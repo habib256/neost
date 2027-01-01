@@ -1,31 +1,43 @@
 # Community 613
 
-> 6 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Delta.c** (5 connections) — `extern/lzma/Delta.c`
-- **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
-- **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
-- **Byte** (3 connections)
-- **Delta.h** (3 connections) — `extern/lzma/Delta.h`
-- **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
+- **Sector** (22 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **sttDataLength** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 356](Community_356.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 302](Community_302.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/Delta.c`
-- `extern/lzma/Delta.h`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 22 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

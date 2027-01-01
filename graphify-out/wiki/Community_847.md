@@ -1,25 +1,30 @@
 # Community 847
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 411](Community_411.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

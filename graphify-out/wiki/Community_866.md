@@ -1,24 +1,28 @@
 # Community 866
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Accent** (3 connections) — `src/gui/Theme.hpp`
-- **id** (1 connections) — `src/gui/Theme.hpp`
-- **label** (1 connections) — `src/gui/Theme.hpp`
+- **Source** (8 connections) — `src/io/FpuTiming.hpp`
+- **Double** (1 connections) — `src/io/FpuTiming.hpp`
+- **Extended** (1 connections) — `src/io/FpuTiming.hpp`
+- **Integer** (1 connections) — `src/io/FpuTiming.hpp`
+- **Packed** (1 connections) — `src/io/FpuTiming.hpp`
+- **Register** (1 connections) — `src/io/FpuTiming.hpp`
+- **Single** (1 connections) — `src/io/FpuTiming.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 364](Community_364.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/Theme.hpp`
+- `src/io/FpuTiming.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

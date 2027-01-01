@@ -1,39 +1,62 @@
 # Community 485
 
-> 14 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **UiCommand** (11 connections) — `src/gui/InfoWindows.hpp`
-- **drawCommandPalette()** (7 connections) — `src/gui/HelpWindows.cpp`
-- **lower()** (4 connections) — `src/gui/HelpWindows.cpp`
-- **rank()** (4 connections) — `src/gui/HelpWindows.cpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **function** (1 connections)
-- **string** (1 connections)
-- **checked** (1 connections) — `src/gui/InfoWindows.hpp`
-- **enabled** (1 connections) — `src/gui/InfoWindows.hpp`
-- **group** (1 connections) — `src/gui/InfoWindows.hpp`
-- **keys** (1 connections) — `src/gui/InfoWindows.hpp`
-- **label** (1 connections) — `src/gui/InfoWindows.hpp`
-- **run** (1 connections) — `src/gui/InfoWindows.hpp`
+- **.start()** (8 connections) — `src/audio/Audio.hpp`
+- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
+- **Mode kiosk — invariants d'implémentation (`gui/AppInit.cpp`, `gui/AppLoop.cpp`, `gui/KioskMenu.cpp`)** (5 connections) — `DEV.md`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
+- **.effectiveLatencyMs()** (4 connections) — `src/audio/Audio.hpp`
+- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.reset()** (2 connections) — `src/core/Pacing.hpp`
+- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
+- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
+- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
+- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
+- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
+- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
+- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
+- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
+- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
+- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
+- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 664](Community_664.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HelpWindows.cpp`
-- `src/gui/InfoWindows.hpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `packaging/raspberry/README.md`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 27 (61%)
+- INFERRED: 17 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

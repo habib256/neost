@@ -1,34 +1,37 @@
 # Community 760
 
-> 9 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.bootDue()** (2 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **scheduler** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **Device** (15 connections) — `src/io/PortDevices.hpp`
+- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
+- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
+- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
+- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
+- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
+- **None** (1 connections) — `src/io/PortDevices.hpp`
+- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
+- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
+- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
+- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
+- **Urc** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

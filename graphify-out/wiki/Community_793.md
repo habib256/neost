@@ -1,26 +1,34 @@
 # Community 793
 
-> 5 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **retro_message_type** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TYPE_NOTIFICATION** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TYPE_NOTIFICATION_ALT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TYPE_PROGRESS** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TYPE_STATUS** (1 connections) — `src/libretro/libretro.h`
+- **ArchState** (15 connections) — `src/core/Cpu68k.hpp`
+- **a** (1 connections) — `src/core/Cpu68k.hpp`
+- **busClock** (1 connections) — `src/core/Cpu68k.hpp`
+- **d** (1 connections) — `src/core/Cpu68k.hpp`
+- **halted** (1 connections) — `src/core/Cpu68k.hpp`
+- **irc** (1 connections) — `src/core/Cpu68k.hpp`
+- **ird** (1 connections) — `src/core/Cpu68k.hpp`
+- **pc0** (1 connections) — `src/core/Cpu68k.hpp`
+- **sr** (1 connections) — `src/core/Cpu68k.hpp`
+- **ssp** (1 connections) — `src/core/Cpu68k.hpp`
+- **stopped** (1 connections) — `src/core/Cpu68k.hpp`
+- **usp** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 383](Community_383.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

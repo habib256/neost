@@ -1,24 +1,29 @@
 # Community 856
 
-> 3 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **retro_log_callback** (3 connections) — `src/libretro/libretro.h`
-- **retro_log_printf_t** (1 connections)
-- **log** (1 connections) — `src/libretro/libretro.h`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **.cmd()** (4 connections) — `tools/drive_explore.py`
+- **.fields()** (3 connections) — `tools/drive_explore.py`
+- **.close()** (2 connections) — `tools/drive_explore.py`
+- **.tail()** (2 connections) — `tools/drive_explore.py`
+- **.__init__()** (1 connections) — `tools/drive_explore.py`
+- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
+- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tools/drive_explore.py`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

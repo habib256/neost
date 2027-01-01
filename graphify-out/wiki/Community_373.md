@@ -1,38 +1,60 @@
 # Community 373
 
-> 16 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
-- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
-- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
-- **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_namesakes_in_one_archive_are_both_kept()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_oversized_member_is_not_extracted()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_content_disposition_names_the_image()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_direct_image_does_not_overwrite()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_error_page_is_not_saved_as_a_disk()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_local_file_urls_are_refused()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_oversized_download_is_refused()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_page_links_keep_http_only()** (2 connections) — `tools/check_fetch_disk.py`
-- **.setUp()** (1 connections) — `tools/check_fetch_disk.py`
-- **.setUpClass()** (1 connections) — `tools/check_fetch_disk.py`
-- **.tearDownClass()** (1 connections) — `tools/check_fetch_disk.py`
+- **StxImage.cpp** (59 connections) — `src/io/StxImage.cpp`
+- **vector** (13 connections)
+- **.parse()** (12 connections) — `src/io/StxImage.hpp`
+- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
+- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
+- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
+- **SttField** (7 connections) — `src/io/StxImage.cpp`
+- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
+- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
+- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
+- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **.copyBaseTo()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
+- **crc16()** (5 connections) — `src/io/StxImage.cpp`
+- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
+- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
+- **data** (5 connections) — `src/io/StxImage.cpp`
+- **.matchesHostOverlay()** (4 connections) — `src/io/StxImage.hpp`
+- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
+- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
+- **put16le()** (4 connections) — `src/io/StxImage.cpp`
+- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
+- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (6 shared connections)
+- [Community 696](Community_696.md) (22 shared connections)
+- [Community 102](Community_102.md) (11 shared connections)
+- [Community 871](Community_871.md) (7 shared connections)
+- [Community 664](Community_664.md) (4 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
+- [Community 302](Community_302.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
+- [Community 235](Community_235.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_fetch_disk.py`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 121 (86%)
+- INFERRED: 20 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

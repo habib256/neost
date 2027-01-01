@@ -4,25 +4,24 @@
 
 ## Key Concepts
 
-- **Cycle** (7 connections) — `tools/combel_sim.cpp`
-- **clocks** (1 connections) — `tools/combel_sim.cpp`
-- **data** (1 connections) — `tools/combel_sim.cpp`
-- **ended** (1 connections) — `tools/combel_sim.cpp`
-- **fault** (1 connections) — `tools/combel_sim.cpp`
+- **Insn** (6 connections) — `src/core/DisasmNav.hpp`
+- **data** (1 connections) — `src/core/DisasmNav.hpp`
+- **len** (1 connections) — `src/core/DisasmNav.hpp`
+- **likely** (1 connections) — `src/core/DisasmNav.hpp`
+- **valid** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 780](Community_780.md) (1 shared connections)
-- [Community 865](Community_865.md) (1 shared connections)
-- [Community 219](Community_219.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/combel_sim.cpp`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,33 +1,38 @@
 # Community 780
 
-> 8 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **main()** (7 connections) — `tools/combel_sim.cpp`
-- **verdict()** (5 connections) — `tools/combel_sim.cpp`
-- **timing()** (4 connections) — `tools/combel_sim.cpp`
-- **watchdog()** (4 connections) — `tools/combel_sim.cpp`
-- **blitter()** (3 connections) — `tools/combel_sim.cpp`
-- **faultMap()** (3 connections) — `tools/combel_sim.cpp`
-- **keyClock()** (3 connections) — `tools/combel_sim.cpp`
-- **registers()** (3 connections) — `tools/combel_sim.cpp`
+- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (8 shared connections)
-- [Community 219](Community_219.md) (6 shared connections)
-- [Community 891](Community_891.md) (1 shared connections)
-- [Community 406](Community_406.md) (1 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/combel_sim.cpp`
+- `tests/ikbd_sci_framing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

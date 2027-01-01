@@ -35,10 +35,10 @@
 
 - [Community 287](Community_287.md) (26 shared connections)
 - [Community 182](Community_182.md) (11 shared connections)
-- [Community 67](Community_67.md) (6 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
 - [Community 171](Community_171.md) (4 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
 - [Community 795](Community_795.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
 - [Community 79](Community_79.md) (1 shared connections)
 - [Community 410](Community_410.md) (1 shared connections)
 - [Community 585](Community_585.md) (1 shared connections)

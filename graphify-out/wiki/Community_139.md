@@ -1,45 +1,61 @@
 # Community 139
 
-> 20 nodes
+> 73 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **CdImage** (42 connections) — `src/io/CdImage.hpp`
+- **CdImage.cpp** (32 connections) — `src/io/CdImage.cpp`
+- **Track** (21 connections) — `src/io/CdImage.hpp`
+- **.insert()** (16 connections) — `src/io/CdRom.hpp`
+- **.openCue()** (10 connections) — `src/io/CdImage.hpp`
+- **.open()** (9 connections) — `src/io/CdImage.hpp`
+- **string** (9 connections)
+- **.readRaw()** (8 connections) — `src/io/CdImage.hpp`
+- **File** (6 connections) — `src/io/CdImage.hpp`
+- **Session** (6 connections) — `src/io/CdImage.hpp`
+- **.buildStreamBlock()** (6 connections) — `src/io/CdRom.hpp`
+- **string** (6 connections)
+- **Mode** (5 connections) — `src/io/CdImage.hpp`
+- **.readUser()** (5 connections) — `src/io/CdImage.hpp`
+- **.path()** (5 connections) — `src/io/CdImage.hpp`
+- **.sessions()** (5 connections) — `src/io/CdImage.hpp`
+- **.path()** (5 connections) — `src/io/CdRom.hpp`
+- **.close()** (4 connections) — `src/io/CdImage.hpp`
+- **.fail()** (4 connections) — `src/io/CdImage.hpp`
+- **.openIso()** (4 connections) — `src/io/CdImage.hpp`
+- **.readFile()** (4 connections) — `src/io/CdImage.hpp`
+- **.swap()** (4 connections) — `src/io/CdImage.hpp`
+- **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
+- **parseNum()** (4 connections) — `src/io/CdImage.cpp`
+- **words()** (4 connections) — `src/io/CdImage.cpp`
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 158](Community_158.md) (5 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
+- [Community 53](Community_53.md) (38 shared connections)
+- [Community 664](Community_664.md) (4 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 714](Community_714.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `src/io/CdImage.cpp`
+- `src/io/CdImage.hpp`
+- `src/io/CdRom.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 140 (80%)
+- INFERRED: 36 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

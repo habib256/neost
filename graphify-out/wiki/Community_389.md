@@ -1,39 +1,54 @@
 # Community 389
 
-> 12 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **RomImage** (19 connections) — `src/core/FirmwareCatalog.hpp`
-- **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
-- **crc** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **known** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **name** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **path** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **tos** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **verdict** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **Known** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **Unlisted** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **Unreadable** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **WrongSize** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
+- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
+- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
+- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
+- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
+- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
+- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::romIsEmuTos()** (3 connections) — `src/io/GemdosHd.cpp`
+- **.romIsEmuTos()** (2 connections) — `src/io/GemdosHd.hpp`
+- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (4 shared connections)
-- [Community 215](Community_215.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 303](Community_303.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 661](Community_661.md) (1 shared connections)
+- [Community 264](Community_264.md) (27 shared connections)
+- [Community 17](Community_17.md) (24 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 587](Community_587.md) (3 shared connections)
+- [Community 702](Community_702.md) (1 shared connections)
+- [Community 710](Community_710.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/FirmwareCatalog.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 72 (64%)
+- INFERRED: 41 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

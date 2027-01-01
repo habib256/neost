@@ -1,27 +1,38 @@
 # Community 779
 
-> 5 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **retro_audio_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_audio_callback_t** (1 connections)
-- **retro_audio_set_state_callback_t** (1 connections)
-- **callback** (1 connections) — `src/libretro/libretro.h`
-- **set_state** (1 connections) — `src/libretro/libretro.h`
+- **Image** (10 connections) — `src/util/WorkstationStarter.hpp`
+- **Index** (9 connections) — `src/util/WorkstationStarter.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **crc32** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **fvdiSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **mintSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **offset** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **resolution** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **size** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **theme** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **archive** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **archiveSize** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **images** (1 connections) — `src/util/WorkstationStarter.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/util/WorkstationStarter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

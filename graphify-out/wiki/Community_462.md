@@ -1,77 +1,55 @@
 # Community 462
 
-> 163 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **json** (128 connections)
 - **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
-- **report_cases()** (25 connections) — `tools/suite_result.py`
-- **run_all.py** (22 connections) — `tools/run_all.py`
-- **run_disk_campaign.py** (22 connections) — `tools/run_disk_campaign.py`
-- **collections** (20 connections)
-- **run_game_replay.py** (18 connections) — `tools/run_game_replay.py`
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
-- **suite_result.py** (18 connections) — `tools/suite_result.py`
-- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
-- **run_selftests.py** (16 connections) — `tools/run_selftests.py`
-- **grade_census.py** (15 connections) — `tools/grade_census.py`
-- **inspect_badmood.py** (15 connections) — `tools/inspect_badmood.py`
-- **run_cyclebench.py** (15 connections) — `tools/run_cyclebench.py`
-- **main()** (14 connections) — `tools/run_spec512_truth.py`
 - **main()** (11 connections) — `tools/cpu_swap_gate.py`
-- **check_game_replays.py** (11 connections) — `tools/check_game_replays.py`
-- **inspect()** (8 connections) — `tools/inspect_badmood.py`
-- **main()** (8 connections) — `tools/run_all.py`
-- **main()** (8 connections) — `tools/run_disk_campaign.py`
-- **main()** (8 connections) — `tools/run_game_replay.py`
-- **play()** (8 connections) — `tools/run_game_replay.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **run_one()** (8 connections) — `tools/run_selftests.py`
-- *... and 138 more nodes in this community*
+- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
+- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
+- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
+- **run()** (5 connections) — `tools/cpu_swap_gate.py`
+- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
+- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
+- **build()** (4 connections) — `tools/cpu_swap_gate.py`
+- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
+- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
+- **build()** (3 connections) — `tools/cpu_swap_gate.py`
+- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
+- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
+- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
+- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
+- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
+- **typing** (1 connections)
 
 ## Relationships
 
-- [Community 86](Community_86.md) (72 shared connections)
-- [Community 23](Community_23.md) (69 shared connections)
-- [Community 37](Community_37.md) (63 shared connections)
-- [Community 565](Community_565.md) (21 shared connections)
-- [Community 32](Community_32.md) (13 shared connections)
-- [Community 449](Community_449.md) (11 shared connections)
-- [Community 549](Community_549.md) (10 shared connections)
-- [Community 327](Community_327.md) (8 shared connections)
-- [Community 415](Community_415.md) (7 shared connections)
-- [Community 735](Community_735.md) (4 shared connections)
-- [Community 107](Community_107.md) (4 shared connections)
-- [Community 252](Community_252.md) (3 shared connections)
+- [Community 549](Community_549.md) (5 shared connections)
+- [Community 614](Community_614.md) (5 shared connections)
+- [Community 86](Community_86.md) (5 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 449](Community_449.md) (1 shared connections)
+- [Community 546](Community_546.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/check_compare_titles.py`
-- `tools/check_env_locks.py`
-- `tools/check_game_replays.py`
-- `tools/check_suite_result.py`
-- `tools/check_warum_dsp_trace.py`
 - `tools/cpu_swap_gate.py`
-- `tools/grade_census.py`
-- `tools/inspect_badmood.py`
-- `tools/probe_vroom_intro_glue.py`
-- `tools/rank_unknowns.py`
-- `tools/run_all.py`
-- `tools/run_cyclebench.py`
-- `tools/run_disk_campaign.py`
-- `tools/run_game_replay.py`
-- `tools/run_glue_sweep.py`
-- `tools/run_selftests.py`
-- `tools/run_spec512_truth.py`
-- `tools/suite_result.py`
 
 ## Audit Trail
 
-- EXTRACTED: 595 (97%)
-- INFERRED: 19 (3%)
+- EXTRACTED: 58 (87%)
+- INFERRED: 9 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

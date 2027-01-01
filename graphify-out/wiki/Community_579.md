@@ -1,32 +1,35 @@
 # Community 579
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **NfClipboard.hpp** (8 connections) — `src/gui/NfClipboard.hpp`
+- **OpenDocuments_mac.mm** (6 connections) — `src/gui/OpenDocuments_mac.mm`
 - **connectNfClipboard()** (4 connections) — `src/gui/NfClipboard.hpp`
 - **appkit** (3 connections)
 - **GLFWwindow** (2 connections) — `src/gui/NfClipboard.hpp`
 - **NfClipboard_mac.mm** (2 connections) — `src/gui/NfClipboard_mac.mm`
 - **NSPasteboard** (1 connections) — `src/gui/NfClipboard.hpp`
 - **NatFeats** (1 connections)
+- **runtime** (1 connections)
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/NfClipboard.hpp`
 - `src/gui/NfClipboard_mac.mm`
+- `src/gui/OpenDocuments_mac.mm`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 18 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

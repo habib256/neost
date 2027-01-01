@@ -1,41 +1,59 @@
 # Community 435
 
-> 12 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
-- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::sendConnect()** (4 connections) — `src/net/HayesModem.cpp`
-- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
-- **function** (3 connections)
-- **Scc** (3 connections)
-- **ring_** (3 connections) — `src/net/HayesModem.cpp`
-- **.~SccModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
-- **ch_** (1 connections) — `src/net/HayesModem.cpp`
+- **check_st_ym_measurements.py** (26 connections) — `tools/check_st_ym_measurements.py`
+- **check_videl_captures.py** (19 connections) — `tools/check_videl_captures.py`
+- **replay()** (10 connections) — `tools/check_st_ym_measurements.py`
+- **references()** (8 connections) — `tools/check_st_ym_measurements.py`
+- **main()** (8 connections) — `tools/check_videl_captures.py`
+- **wave** (8 connections)
+- **fixed_levels()** (7 connections) — `tools/check_st_ym_measurements.py`
+- **archive()** (6 connections) — `tools/check_st_ym_measurements.py`
+- **edges()** (5 connections) — `tools/check_st_ym_measurements.py`
+- **main()** (5 connections) — `tools/check_st_ym_measurements.py`
+- **pcm()** (5 connections) — `tools/check_st_ym_measurements.py`
+- **edges()** (5 connections) — `tools/check_videl_captures.py`
+- **long_intervals()** (4 connections) — `tools/check_st_ym_measurements.py`
+- **bursts()** (4 connections) — `tools/check_videl_captures.py`
+- **itertools** (4 connections)
+- **pulses()** (3 connections) — `tools/check_st_ym_measurements.py`
+- **mono()** (3 connections) — `tools/check_videl_captures.py`
+- **pulses()** (3 connections) — `tools/check_videl_captures.py`
+- **edge_positions()** (2 connections) — `tools/check_st_ym_measurements.py`
+- **durations()** (2 connections) — `tools/check_videl_captures.py`
+- **read()** (2 connections) — `tools/check_videl_captures.py`
+- **refresh()** (2 connections) — `tools/check_videl_captures.py`
+- **registers()** (2 connections) — `tools/check_videl_captures.py`
+- **bisect** (2 connections)
+- **Recompte les mesures YM de Simoes et Tattersall, puis rejoue Sync-Square sans…** (1 connections) — `tools/check_st_ym_measurements.py`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 170](Community_170.md) (3 shared connections)
-- [Community 143](Community_143.md) (3 shared connections)
-- [Community 120](Community_120.md) (3 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
+- [Community 37](Community_37.md) (8 shared connections)
+- [Community 415](Community_415.md) (8 shared connections)
+- [Community 549](Community_549.md) (6 shared connections)
+- [Community 735](Community_735.md) (4 shared connections)
+- [Community 614](Community_614.md) (4 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
+- [Community 233](Community_233.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
+- `tools/check_st_ym_measurements.py`
+- `tools/check_videl_captures.py`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (91%)
-- INFERRED: 3 (9%)
+- EXTRACTED: 94 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

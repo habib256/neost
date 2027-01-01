@@ -1,6 +1,6 @@
 # Community 293
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -19,7 +19,6 @@
 - **onMouseButton()** (4 connections) — `src/web/main_web.cpp`
 - **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
 - **wsAfterFrame()** (4 connections) — `src/web/main_web.cpp`
-- **neost_set_mouse_capture()** (3 connections) — `src/web/main_web.cpp`
 - **wsBeforeFrame()** (3 connections) — `src/web/main_web.cpp`
 - **GLFWwindow** (3 connections)
 - **EM_BOOL** (1 connections)
@@ -27,16 +26,14 @@
 
 ## Relationships
 
-- [Community 68](Community_68.md) (25 shared connections)
-- [Community 808](Community_808.md) (2 shared connections)
-- [Community 846](Community_846.md) (2 shared connections)
+- [Community 68](Community_68.md) (27 shared connections)
+- [Community 314](Community_314.md) (2 shared connections)
 - [Community 193](Community_193.md) (1 shared connections)
 - [Community 668](Community_668.md) (1 shared connections)
-- [Community 709](Community_709.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
 - [Community 121](Community_121.md) (1 shared connections)
 - [Community 61](Community_61.md) (1 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (89%)
+- EXTRACTED: 56 (89%)
 - INFERRED: 7 (11%)
 - AMBIGUOUS: 0 (0%)
 

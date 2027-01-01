@@ -1,25 +1,24 @@
 # Community 924
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **count** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **retro_message** (3 connections) — `src/libretro/libretro.h`
+- **frames** (1 connections) — `src/libretro/libretro.h`
+- **msg** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_timing_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 587
 
-> 47 nodes
+> 45 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **.normalizeAddress()** (30 connections) — `src/core/Bus.hpp`
 - **.wide32()** (24 connections) — `src/core/Bus.hpp`
 - **.busFault()** (23 connections) — `src/core/Bus.hpp`
-- **testNova()** (23 connections) — `tests/nova_logic.cpp`
 - **.peek8()** (22 connections) — `src/core/Bus.hpp`
 - **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
 - **.busFaultN()** (16 connections) — `src/core/Bus.hpp`
@@ -29,35 +28,37 @@
 - **.novaIoSelect()** (9 connections) — `src/core/Bus.hpp`
 - **7. Le 68030 du TT et du Falcon (2026-12-04)** (9 connections) — `docs/PERFORMANCE.md`
 - **.heatNoteAccess()** (8 connections) — `src/core/Bus.hpp`
-- *... and 22 more nodes in this community*
+- **.falconIdeSelect()** (7 connections) — `src/core/Bus.hpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 752](Community_752.md) (44 shared connections)
-- [Community 14](Community_14.md) (39 shared connections)
-- [Community 20](Community_20.md) (24 shared connections)
-- [Community 81](Community_81.md) (21 shared connections)
-- [Community 98](Community_98.md) (14 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 61](Community_61.md) (5 shared connections)
-- [Community 802](Community_802.md) (5 shared connections)
+- [Community 14](Community_14.md) (33 shared connections)
+- [Community 20](Community_20.md) (31 shared connections)
+- [Community 752](Community_752.md) (21 shared connections)
+- [Community 325](Community_325.md) (19 shared connections)
+- [Community 98](Community_98.md) (13 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
+- [Community 81](Community_81.md) (8 shared connections)
+- [Community 200](Community_200.md) (5 shared connections)
 - [Community 18](Community_18.md) (5 shared connections)
 - [Community 182](Community_182.md) (5 shared connections)
-- [Community 593](Community_593.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
 - `docs/PERFORMANCE.md`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/io/Nova.hpp`
-- `tests/nova_logic.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 103 (28%)
-- INFERRED: 260 (72%)
+- EXTRACTED: 94 (28%)
+- INFERRED: 237 (72%)
 - AMBIGUOUS: 0 (0%)
 
 ---

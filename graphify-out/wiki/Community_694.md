@@ -1,36 +1,41 @@
 # Community 694
 
-> 13 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **BitmapExplorerState** (14 connections) — `src/gui/DebugWindows.cpp`
-- **vector** (2 connections)
-- **addr** (1 connections) — `src/gui/DebugWindows.cpp`
-- **argb** (1 connections) — `src/gui/DebugWindows.cpp`
-- **bytes** (1 connections) — `src/gui/DebugWindows.cpp`
-- **follow** (1 connections) — `src/gui/DebugWindows.cpp`
-- **height** (1 connections) — `src/gui/DebugWindows.cpp`
-- **planes** (1 connections) — `src/gui/DebugWindows.cpp`
-- **stride** (1 connections) — `src/gui/DebugWindows.cpp`
-- **tex** (1 connections) — `src/gui/DebugWindows.cpp`
-- **valid** (1 connections) — `src/gui/DebugWindows.cpp`
-- **zoom** (1 connections) — `src/gui/DebugWindows.cpp`
-- **GlScreen** (1 connections)
+- **File** (20 connections) — `src/io/GemdosContent.hpp`
+- **deque** (1 connections)
+- **unordered_set** (1 connections)
+- **vector** (1 connections)
+- **File** (1 connections)
+- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
+- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
+- **known** (1 connections) — `src/io/GemdosContent.hpp`
+- **last** (1 connections) — `src/io/GemdosContent.hpp`
+- **meta** (1 connections) — `src/io/GemdosContent.hpp`
+- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
+- **order** (1 connections) — `src/io/GemdosContent.hpp`
+- **seen** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **sum** (1 connections) — `src/io/GemdosContent.hpp`
+- **used** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 714](Community_714.md) (2 shared connections)
+- [Community 850](Community_850.md) (1 shared connections)
+- [Community 664](Community_664.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebugWindows.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 67
 
-> 294 nodes
+> 242 nodes
 
 ## Key Concepts
 
@@ -14,42 +14,40 @@
 - **DebugWindows.cpp** (65 connections) — `src/gui/DebugWindows.cpp`
 - **array** (65 connections)
 - **cmath** (56 connections)
-- **MediaPages.cpp** (54 connections) — `src/gui/MediaPages.cpp`
-- **HeatMapView.hpp** (51 connections) — `src/core/HeatMapView.hpp`
 - **cstddef** (50 connections)
-- **functional** (48 connections)
 - **ConfigWindow.cpp** (47 connections) — `src/gui/ConfigWindow.cpp`
-- **utility** (44 connections)
-- **HayesModem.cpp** (41 connections) — `src/net/HayesModem.cpp`
-- **WorkstationSession.cpp** (40 connections) — `src/gui/WorkstationSession.cpp`
-- **chrono** (38 connections)
 - **cctype** (37 connections)
 - **Server.cpp** (35 connections) — `src/headless/Server.cpp`
-- **imgui** (32 connections)
 - **PaintModel.hpp** (31 connections) — `src/core/PaintModel.hpp`
 - **ConfigWindow.hpp** (30 connections) — `src/gui/ConfigWindow.hpp`
-- **Theme.hpp** (29 connections) — `src/gui/Theme.hpp`
-- *... and 269 more nodes in this community*
+- **hayes_modem_logic.cpp** (26 connections) — `tests/hayes_modem_logic.cpp`
+- **AppConfig.hpp** (26 connections) — `src/gui/AppConfig.hpp`
+- **MidiEndpoint.hpp** (26 connections) — `src/audio/MidiEndpoint.hpp`
+- **StKeys.hpp** (24 connections) — `src/gui/StKeys.hpp`
+- **HeatMapWindowState.hpp** (22 connections) — `src/gui/HeatMapWindowState.hpp`
+- **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
+- **BeamInspect.hpp** (21 connections) — `src/core/BeamInspect.hpp`
+- **deque** (20 connections)
+- **HeatReport.hpp** (19 connections) — `src/headless/HeatReport.hpp`
+- *... and 217 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (476 shared connections)
-- [Community 541](Community_541.md) (65 shared connections)
-- [Community 757](Community_757.md) (54 shared connections)
-- [Community 61](Community_61.md) (42 shared connections)
-- [Community 4](Community_4.md) (39 shared connections)
-- [Community 98](Community_98.md) (36 shared connections)
-- [Community 334](Community_334.md) (32 shared connections)
-- [Community 802](Community_802.md) (31 shared connections)
-- [Community 1](Community_1.md) (29 shared connections)
-- [Community 196](Community_196.md) (28 shared connections)
-- [Community 177](Community_177.md) (25 shared connections)
-- [Community 314](Community_314.md) (24 shared connections)
+- [Community 899](Community_899.md) (346 shared connections)
+- [Community 664](Community_664.md) (208 shared connections)
+- [Community 541](Community_541.md) (57 shared connections)
+- [Community 61](Community_61.md) (50 shared connections)
+- [Community 41](Community_41.md) (37 shared connections)
+- [Community 757](Community_757.md) (34 shared connections)
+- [Community 98](Community_98.md) (32 shared connections)
+- [Community 200](Community_200.md) (32 shared connections)
+- [Community 177](Community_177.md) (23 shared connections)
+- [Community 314](Community_314.md) (23 shared connections)
+- [Community 196](Community_196.md) (22 shared connections)
+- [Community 1](Community_1.md) (19 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `extern/moira/Moira/MoiraSerialization.h`
 - `src/BuildInfo.hpp`
 - `src/Workstation.hpp`
 - `src/WorkstationBoot.hpp`
@@ -65,14 +63,16 @@
 - `src/audio/MidiInHost.hpp`
 - `src/audio/MidiMessageParser.hpp`
 - `src/audio/MidiOutHost.hpp`
+- `src/audio/MidiTimecode.hpp`
 - `src/audio/MidiZones.hpp`
 - `src/audio/Mt32Synth.hpp`
 - `src/audio/SampleRing.hpp`
+- `src/core/BeamInspect.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2902 (100%)
-- INFERRED: 4 (0%)
+- EXTRACTED: 2434 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

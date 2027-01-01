@@ -1,6 +1,6 @@
 # Community 124
 
-> 58 nodes
+> 57 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **TtRtc::batteryImage()** (3 connections) — `src/io/TtRtc.cpp`
 - **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
 - **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
-- *... and 33 more nodes in this community*
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
 - [Community 829](Community_829.md) (7 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
 - [Community 283](Community_283.md) (5 shared connections)
 - [Community 67](Community_67.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 242](Community_242.md) (3 shared connections)
 - [Community 292](Community_292.md) (3 shared connections)
 - [Community 899](Community_899.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
 - [Community 752](Community_752.md) (1 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 684](Community_684.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 121 (77%)
-- INFERRED: 36 (23%)
+- EXTRACTED: 121 (78%)
+- INFERRED: 35 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

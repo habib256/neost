@@ -1,12 +1,15 @@
 # Community 733
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
+- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
 - **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
 - **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
 - **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
 - **DateTime** (2 connections)
 - **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
 - **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
@@ -14,8 +17,11 @@
 
 ## Relationships
 
-- [Community 200](Community_200.md) (2 shared connections)
+- [Community 200](Community_200.md) (3 shared connections)
 - [Community 283](Community_283.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
@@ -23,8 +29,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

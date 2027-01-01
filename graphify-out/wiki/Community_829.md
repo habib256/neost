@@ -26,10 +26,10 @@
 
 - [Community 124](Community_124.md) (7 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 802](Community_802.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
 - [Community 505](Community_505.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 752](Community_752.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,44 +1,60 @@
 # Community 234
 
-> 14 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **App** (16 connections)
-- **drawWorkstationSession()** (9 connections) — `src/gui/WorkstationSession.cpp`
-- **drawQuestion()** (8 connections) — `src/gui/WorkstationSession.cpp`
-- **carryOn()** (7 connections) — `src/gui/WorkstationSession.cpp`
-- **App::workstationShutDown()** (6 connections) — `src/gui/WorkstationSession.cpp`
-- **screenAnchor()** (6 connections) — `src/gui/WorkstationSession.cpp`
-- **drawHelp()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **drawPoweredOff()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **xaaesUp()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **drawShutdownBanner()** (4 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationHoldModelChange()** (4 connections) — `src/gui/WorkstationSession.cpp`
-- **questionText()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationBeforeFrame()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **ImVec2** (1 connections)
+- **run_falcon_dsp.py** (41 connections) — `tools/run_falcon_dsp.py`
+- **D56** (30 connections) — `tools/run_falcon_dsp.py`
+- **main()** (20 connections) — `tools/run_falcon_dsp.py`
+- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
+- **.jmp()** (12 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
+- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
+- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.alu()** (10 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
+- **program()** (9 connections) — `tools/make_falcon_sci_probe.py`
+- **.movei()** (9 connections) — `tools/run_falcon_dsp.py`
+- **.to_htx()** (9 connections) — `tools/run_falcon_dsp.py`
+- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
+- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
+- **.here()** (5 connections) — `tools/run_falcon_dsp.py`
+- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (12 shared connections)
-- [Community 1](Community_1.md) (6 shared connections)
-- [Community 129](Community_129.md) (6 shared connections)
-- [Community 321](Community_321.md) (5 shared connections)
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
+- [Community 233](Community_233.md) (21 shared connections)
+- [Community 229](Community_229.md) (11 shared connections)
+- [Community 735](Community_735.md) (8 shared connections)
+- [Community 614](Community_614.md) (3 shared connections)
+- [Community 904](Community_904.md) (2 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 215](Community_215.md) (2 shared connections)
+- [Community 549](Community_549.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/WorkstationSession.cpp`
+- `tools/make_falcon_sci_probe.py`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (83%)
-- INFERRED: 10 (17%)
+- EXTRACTED: 107 (54%)
+- INFERRED: 90 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

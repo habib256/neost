@@ -1,29 +1,46 @@
 # Community 661
 
-> 5 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **KnownTos** (8 connections) — `src/core/FirmwareCatalog.hpp`
-- **country** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **crc** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **kib** (1 connections) — `src/core/FirmwareCatalog.hpp`
-- **version** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
+- **vector** (7 connections)
+- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
+- **.baseBytes()** (2 connections) — `src/io/StxImage.hpp`
+- **data** (2 connections) — `src/io/StxImage.hpp`
+- **bitPos** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **dataMark** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
+- **used** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 102](Community_102.md) (5 shared connections)
+- [Community 696](Community_696.md) (2 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
+- [Community 302](Community_302.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/FirmwareCatalog.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,15 +1,18 @@
 # Community 359
 
-> 24 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **AviWriter** (35 connections) — `src/util/AviWriter.hpp`
+- **VideoRecorder::run()** (9 connections) — `src/gui/VideoRecorder.cpp`
 - **.open()** (8 connections) — `src/util/AviWriter.hpp`
+- **.audio()** (6 connections) — `src/util/AviWriter.hpp`
 - **.start()** (6 connections) — `src/gui/VideoRecorder.hpp`
 - **.close()** (3 connections) — `src/util/AviWriter.hpp`
 - **.header()** (3 connections) — `src/util/AviWriter.hpp`
-- **.frames()** (2 connections) — `src/util/AviWriter.hpp`
+- **.isOpen()** (3 connections) — `src/util/AviWriter.hpp`
+- **.bytes()** (2 connections) — `src/util/AviWriter.hpp`
 - **.~AviWriter()** (2 connections) — `src/util/AviWriter.hpp`
 - **.AviWriter()** (1 connections) — `src/util/AviWriter.hpp`
 - **.operator=()** (1 connections) — `src/util/AviWriter.hpp`
@@ -26,28 +29,27 @@
 - **num_** (1 connections) — `src/util/AviWriter.hpp`
 - **ok_** (1 connections) — `src/util/AviWriter.hpp`
 - **rate_** (1 connections) — `src/util/AviWriter.hpp`
-- **samples_** (1 connections) — `src/util/AviWriter.hpp`
-- **w_** (1 connections) — `src/util/AviWriter.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 756](Community_756.md) (9 shared connections)
-- [Community 914](Community_914.md) (5 shared connections)
-- [Community 195](Community_195.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
+- [Community 756](Community_756.md) (12 shared connections)
+- [Community 195](Community_195.md) (4 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 176](Community_176.md) (3 shared connections)
 - [Community 905](Community_905.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
+- `src/gui/VideoRecorder.cpp`
 - `src/gui/VideoRecorder.hpp`
 - `src/util/AviWriter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (80%)
-- INFERRED: 10 (20%)
+- EXTRACTED: 44 (75%)
+- INFERRED: 15 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---
