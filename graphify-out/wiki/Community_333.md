@@ -1,24 +1,12 @@
 # Community 333
 
-> 49 nodes
+> 32 nodes
 
 ## Key Concepts
 
 - **Action** (19 connections) — `src/gui/DebuggerKeys.hpp`
 - **Key** (15 connections) — `src/gui/DebuggerKeys.hpp`
-- **debugger_logic.cpp** (13 connections) — `tests/debugger_logic.cpp`
-- **DebuggerKeys.hpp** (11 connections) — `src/gui/DebuggerKeys.hpp`
-- **testDebuggerLogic()** (6 connections) — `tests/debugger_logic.cpp`
-- **Mods** (5 connections) — `src/gui/DebuggerKeys.hpp`
-- **actionFor()** (5 connections) — `src/gui/DebuggerKeys.hpp`
-- **Binding** (4 connections) — `src/gui/DebuggerKeys.hpp`
-- **check()** (4 connections) — `tests/debugger_logic.cpp`
-- **testKeys()** (4 connections) — `tests/debugger_logic.cpp`
-- **bindings()** (3 connections) — `src/gui/DebuggerKeys.hpp`
-- **testMachineBeam()** (3 connections) — `tests/debugger_logic.cpp`
-- **testZones()** (3 connections) — `tests/debugger_logic.cpp`
 - **keysFor()** (2 connections) — `src/gui/DebuggerKeys.hpp`
-- **size_t** (1 connections)
 - **Assemble** (1 connections) — `src/gui/DebuggerKeys.hpp`
 - **BackToPc** (1 connections) — `src/gui/DebuggerKeys.hpp`
 - **Caller** (1 connections) — `src/gui/DebuggerKeys.hpp`
@@ -29,27 +17,32 @@
 - **GoTo** (1 connections) — `src/gui/DebuggerKeys.hpp`
 - **None** (1 connections) — `src/gui/DebuggerKeys.hpp`
 - **PageDown** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- *... and 24 more nodes in this community*
+- **PageUp** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **RunToCursor** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **StepBack** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **StepInto** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **StepOut** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **StepOver** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **A** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Down** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F5** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F7** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **F8** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **G** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 556](Community_556.md) (3 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 594](Community_594.md) (5 shared connections)
 
 ## Source Files
 
 - `src/gui/DebuggerKeys.hpp`
-- `tests/debugger_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (96%)
-- INFERRED: 3 (4%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

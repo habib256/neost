@@ -1,6 +1,6 @@
 # Community 391
 
-> 73 nodes
+> 78 nodes
 
 ## Key Concepts
 
@@ -29,21 +29,21 @@
 - **.externallyInhibited()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.fetch()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.longword()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
-- *... and 48 more nodes in this community*
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (28 shared connections)
-- [Community 16](Community_16.md) (9 shared connections)
+- [Community 16](Community_16.md) (8 shared connections)
 - [Community 28](Community_28.md) (8 shared connections)
-- [Community 49](Community_49.md) (7 shared connections)
-- [Community 26](Community_26.md) (6 shared connections)
+- [Community 26](Community_26.md) (8 shared connections)
+- [Community 112](Community_112.md) (6 shared connections)
 - [Community 757](Community_757.md) (6 shared connections)
-- [Community 112](Community_112.md) (5 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
+- [Community 171](Community_171.md) (5 shared connections)
 - [Community 118](Community_118.md) (4 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
 - [Community 63](Community_63.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 158 (67%)
-- INFERRED: 78 (33%)
+- EXTRACTED: 162 (67%)
+- INFERRED: 81 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

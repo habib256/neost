@@ -1,43 +1,37 @@
 # Community 555
 
-> 18 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **LibraryDrive** (15 connections) — `src/gui/MediaPages.cpp`
-- **LibraryMedia** (10 connections) — `src/gui/MediaPages.cpp`
-- **cd** (1 connections) — `src/gui/MediaPages.cpp`
-- **connect** (1 connections) — `src/gui/MediaPages.cpp`
-- **eject** (1 connections) — `src/gui/MediaPages.cpp`
-- **floppy** (1 connections) — `src/gui/MediaPages.cpp`
-- **locked** (1 connections) — `src/gui/MediaPages.cpp`
-- **media** (1 connections) — `src/gui/MediaPages.cpp`
-- **mount** (1 connections) — `src/gui/MediaPages.cpp`
-- **mounted** (1 connections) — `src/gui/MediaPages.cpp`
-- **name** (1 connections) — `src/gui/MediaPages.cpp`
-- **All** (1 connections) — `src/gui/MediaPages.cpp`
-- **Archive** (1 connections) — `src/gui/MediaPages.cpp`
-- **Cartridge** (1 connections) — `src/gui/MediaPages.cpp`
-- **Cd** (1 connections) — `src/gui/MediaPages.cpp`
-- **Floppy** (1 connections) — `src/gui/MediaPages.cpp`
-- **Gemdos** (1 connections) — `src/gui/MediaPages.cpp`
-- **HardDisk** (1 connections) — `src/gui/MediaPages.cpp`
+- **ModemPort** (15 connections) — `src/net/HayesModem.hpp`
+- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.hpp`
+- **unique_ptr** (2 connections)
+- **.baud()** (1 connections) — `src/net/HayesModem.hpp`
+- **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (1 connections) — `src/net/HayesModem.hpp`
+- **.dtr()** (1 connections) — `src/net/HayesModem.hpp`
+- **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
+- **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
+- **Mfp** (1 connections)
 
 ## Relationships
 
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
+- [Community 143](Community_143.md) (3 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

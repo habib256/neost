@@ -1,32 +1,26 @@
 # Community 826
 
-> 10 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
-- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
-- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
-- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
-- **string** (3 connections)
-- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
-- **map** (1 connections)
-- **time_point** (1 connections)
-- **asked** (1 connections) — `src/net/NatBackend.cpp`
-- **on** (1 connections) — `src/net/NatBackend.cpp`
+- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 69](Community_69.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

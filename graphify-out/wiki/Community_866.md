@@ -1,28 +1,24 @@
 # Community 866
 
-> 7 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Source** (8 connections) — `src/io/FpuTiming.hpp`
-- **Double** (1 connections) — `src/io/FpuTiming.hpp`
-- **Extended** (1 connections) — `src/io/FpuTiming.hpp`
-- **Integer** (1 connections) — `src/io/FpuTiming.hpp`
-- **Packed** (1 connections) — `src/io/FpuTiming.hpp`
-- **Register** (1 connections) — `src/io/FpuTiming.hpp`
-- **Single** (1 connections) — `src/io/FpuTiming.hpp`
+- **root()** (5 connections) — `tests/TestTemp.hpp`
+- **error_code** (1 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 364](Community_364.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FpuTiming.hpp`
+- `tests/TestTemp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,58 +1,42 @@
 # Community 369
 
-> 24 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **check_st_ym_measurements.py** (26 connections) — `tools/check_st_ym_measurements.py`
-- **stage_web_data.py** (17 connections) — `tools/stage_web_data.py`
-- **zlib** (16 connections)
-- **stage()** (11 connections) — `tools/stage_web_data.py`
-- **replay()** (10 connections) — `tools/check_st_ym_measurements.py`
-- **references()** (8 connections) — `tools/check_st_ym_measurements.py`
-- **fixed_levels()** (7 connections) — `tools/check_st_ym_measurements.py`
-- **archive()** (6 connections) — `tools/check_st_ym_measurements.py`
-- **finalize()** (6 connections) — `tools/stage_web_data.py`
-- **edges()** (5 connections) — `tools/check_st_ym_measurements.py`
-- **main()** (5 connections) — `tools/check_st_ym_measurements.py`
-- **pcm()** (5 connections) — `tools/check_st_ym_measurements.py`
-- **long_intervals()** (4 connections) — `tools/check_st_ym_measurements.py`
-- **digest()** (4 connections) — `tools/stage_web_data.py`
-- **main()** (4 connections) — `tools/stage_web_data.py`
-- **itertools** (4 connections)
-- **pulses()** (3 connections) — `tools/check_st_ym_measurements.py`
-- **drop_links()** (3 connections) — `tools/stage_web_data.py`
-- **is_keyboard_rom()** (3 connections) — `tools/stage_web_data.py`
-- **same_file()** (3 connections) — `tools/stage_web_data.py`
-- **short_hash()** (3 connections) — `tools/stage_web_data.py`
-- **edge_positions()** (2 connections) — `tools/check_st_ym_measurements.py`
-- **urllib_parse** (2 connections)
-- **Recompte les mesures YM de Simoes et Tattersall, puis rejoue Sync-Square sans…** (1 connections) — `tools/check_st_ym_measurements.py`
+- **prog_berr()** (7 connections) — `tools/make_fx68k_programs.py`
+- **NeoST 0.7.0 — migration du cœur 68000** (6 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Relevés du port sur le commit de code `ea55549d`** (5 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **regs_dump()** (4 connections) — `tools/make_fx68k_programs.py`
+- **Verdict du comparatif avec le parent** (4 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Corrections amont des PR #50 à #52** (2 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Doubles fautes déjà présentes dans les deux cœurs** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Débit sur le poste macOS arm64** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Démarrage TOS : prédécrément et PC sur BERR** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Démonstrations STE démarrées sur ST : PC empilé sur BERR** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Fautes de groupe 0 : écarts de l'ancien cœur au banc fx68k (2026-11-10)** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Plan, contrats et recette d'acceptation** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Retours d'exception dans la collection** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Source et périmètre** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **D0-D7/A0-A6 vers $2100 : l'état laissé par les fautes devient une suite…** (1 connections) — `tools/make_fx68k_programs.py`
+- **Bus error sur chaque forme d'accès : lecture et écriture, octet, mot, long, RMW…** (1 connections) — `tools/make_fx68k_programs.py`
 
 ## Relationships
 
-- [Community 415](Community_415.md) (16 shared connections)
-- [Community 24](Community_24.md) (13 shared connections)
-- [Community 565](Community_565.md) (5 shared connections)
-- [Community 735](Community_735.md) (4 shared connections)
-- [Community 86](Community_86.md) (4 shared connections)
-- [Community 435](Community_435.md) (3 shared connections)
-- [Community 578](Community_578.md) (2 shared connections)
-- [Community 614](Community_614.md) (2 shared connections)
-- [Community 549](Community_549.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 107](Community_107.md) (4 shared connections)
+- [Community 485](Community_485.md) (2 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_st_ym_measurements.py`
-- `tools/stage_web_data.py`
+- `docs/MIGRATION_MOIRA_070.md`
+- `tools/make_fx68k_programs.py`
 
 ## Audit Trail
 
-- EXTRACTED: 107 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 20 (87%)
+- INFERRED: 3 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

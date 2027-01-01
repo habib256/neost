@@ -1,10 +1,11 @@
 # Community 45
 
-> 80 nodes
+> 81 nodes
 
 ## Key Concepts
 
 - **Isp1160** (87 connections) — `src/io/Isp1160.hpp`
+- **Isp1160.cpp** (27 connections) — `src/io/Isp1160.cpp`
 - **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
 - **.attach()** (9 connections) — `src/io/Isp1160.hpp`
 - **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
@@ -28,21 +29,22 @@
 - **.is32()** (3 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
 - **Isp1160::softReset()** (3 connections) — `src/io/Isp1160.cpp`
-- **Isp1160::sync()** (3 connections) — `src/io/Isp1160.cpp`
-- *... and 55 more nodes in this community*
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 757](Community_757.md) (21 shared connections)
-- [Community 676](Community_676.md) (11 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 69](Community_69.md) (10 shared connections)
+- [Community 899](Community_899.md) (7 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 - [Community 53](Community_53.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 - [Community 22](Community_22.md) (1 shared connections)
 - [Community 378](Community_378.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
 - [Community 242](Community_242.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 120 (81%)
-- INFERRED: 28 (19%)
+- EXTRACTED: 129 (82%)
+- INFERRED: 28 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

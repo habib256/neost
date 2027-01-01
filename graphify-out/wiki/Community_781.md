@@ -1,33 +1,33 @@
 # Community 781
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **LevelEntry** (12 connections) — `src/core/EmulationLevels.hpp`
-- **group** (1 connections) — `src/core/EmulationLevels.hpp`
-- **id** (1 connections) — `src/core/EmulationLevels.hpp`
-- **level** (1 connections) — `src/core/EmulationLevels.hpp`
-- **modelled** (1 connections) — `src/core/EmulationLevels.hpp`
-- **name** (1 connections) — `src/core/EmulationLevels.hpp`
-- **note** (1 connections) — `src/core/EmulationLevels.hpp`
-- **presence** (1 connections) — `src/core/EmulationLevels.hpp`
+- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
+- **App** (2 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 672](Community_672.md) (2 shared connections)
-- [Community 862](Community_862.md) (1 shared connections)
-- [Community 306](Community_306.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
+- [Community 256](Community_256.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 787](Community_787.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmulationLevels.hpp`
+- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (60%)
+- INFERRED: 6 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,43 +1,27 @@
 # Community 786
 
-> 13 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
-- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
-- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
-- **path** (8 connections)
-- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **get()** (4 connections) — `tests/gemdos_content_logic.cpp`
-- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
+- **Box** (7 connections) — `src/libretro/Osk.cpp`
+- **x0** (1 connections) — `src/libretro/Osk.cpp`
+- **x1** (1 connections) — `src/libretro/Osk.cpp`
+- **y0** (1 connections) — `src/libretro/Osk.cpp`
+- **y1** (1 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (20 shared connections)
-- [Community 556](Community_556.md) (10 shared connections)
-- [Community 711](Community_711.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 714](Community_714.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 586](Community_586.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `src/libretro/Osk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

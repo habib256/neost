@@ -1,78 +1,69 @@
 # Community 61
 
-> 125 nodes
+> 52 nodes
 
 ## Key Concepts
 
 - **MachineType** (102 connections) — `src/core/MachineType.hpp`
 - **machineHas68030()** (59 connections) — `src/core/MachineType.hpp`
-- **machineIsSte()** (41 connections) — `src/core/MachineType.hpp`
-- **TosInfo** (25 connections) — `src/core/TosChoice.hpp`
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
-- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
-- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
 - **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
-- **tosRunsMachine()** (14 connections) — `src/core/TosChoice.cpp`
-- **machineHasWakeState()** (13 connections) — `src/core/MachineType.hpp`
-- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
-- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause : relevé du 2026-11-10 (dossier clos)** (13 connections) — `docs/archive/HYPOTHESES_ST_2026-11-10.md`
-- **Quartz** (12 connections) — `src/core/Pacing.hpp`
 - **mmioNeedsBetterMachine()** (12 connections) — `src/core/MachineType.hpp`
-- **MachinePresets.cpp** (12 connections) — `src/core/MachinePresets.cpp`
-- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
-- **.loadTos()** (10 connections) — `src/core/Bus.hpp`
 - **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
-- **tosUnsupportedMachine()** (10 connections) — `src/core/MachineType.hpp`
-- **readTosInfo()** (10 connections) — `src/core/TosChoice.cpp`
-- **languageChoices()** (10 connections) — `src/core/TosLanguage.cpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
-- **TosChoice.cpp** (10 connections) — `src/core/TosChoice.cpp`
-- *... and 100 more nodes in this community*
+- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
+- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **frameRect()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **Rect** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.finishTosSwitch_()** (7 connections) — `src/core/Machine.hpp`
+- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **Cœur libretro** (6 connections) — `TODO.md`
+- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
+- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
+- **Bus::buildIoFault()** (5 connections) — `src/core/Bus.cpp`
+- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **checkTypedLegends()** (5 connections) — `tests/tos_language_logic.cpp`
+- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
+- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **machineIsMega()** (4 connections) — `src/core/MachineType.hpp`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (35 shared connections)
-- [Community 314](Community_314.md) (33 shared connections)
-- [Community 541](Community_541.md) (33 shared connections)
-- [Community 67](Community_67.md) (28 shared connections)
-- [Community 10](Community_10.md) (24 shared connections)
-- [Community 906](Community_906.md) (17 shared connections)
-- [Community 41](Community_41.md) (15 shared connections)
-- [Community 200](Community_200.md) (15 shared connections)
-- [Community 141](Community_141.md) (12 shared connections)
-- [Community 899](Community_899.md) (10 shared connections)
-- [Community 98](Community_98.md) (6 shared connections)
+- [Community 14](Community_14.md) (18 shared connections)
+- [Community 23](Community_23.md) (18 shared connections)
+- [Community 787](Community_787.md) (15 shared connections)
+- [Community 314](Community_314.md) (14 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 182](Community_182.md) (11 shared connections)
+- [Community 41](Community_41.md) (10 shared connections)
+- [Community 67](Community_67.md) (8 shared connections)
+- [Community 5](Community_5.md) (7 shared connections)
+- [Community 245](Community_245.md) (6 shared connections)
 - [Community 48](Community_48.md) (6 shared connections)
+- [Community 128](Community_128.md) (5 shared connections)
 
 ## Source Files
 
 - `TODO.md`
 - `docs/archive/CHANGELOG_0.5_et_avant.md`
-- `docs/archive/CHANGELOG_0.7.md`
 - `docs/archive/HYPOTHESES_ST_2026-11-10.md`
 - `src/android/AndroidRoms.hpp`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/FirmwareCatalog.cpp`
 - `src/core/Machine.hpp`
-- `src/core/MachinePresets.cpp`
 - `src/core/MachineType.hpp`
-- `src/core/Pacing.hpp`
-- `src/core/ShifterMixed.cpp`
-- `src/core/TosChoice.cpp`
-- `src/core/TosChoice.hpp`
-- `src/core/TosLanguage.cpp`
-- `src/core/VideoGlue.cpp`
-- `src/core/VideoGlue.hpp`
-- `src/gui/App.cpp`
-- `src/gui/MachineSummary.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
+- `tests/tos_language_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 330 (57%)
-- INFERRED: 246 (43%)
+- EXTRACTED: 185 (62%)
+- INFERRED: 111 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

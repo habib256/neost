@@ -1,31 +1,33 @@
 # Community 747
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Panel** (10 connections) — `src/gui/Panels.hpp`
-- **App** (1 connections) — `src/gui/Panels.hpp`
-- **group** (1 connections) — `src/gui/Panels.hpp`
-- **icon** (1 connections) — `src/gui/Panels.hpp`
-- **id** (1 connections) — `src/gui/Panels.hpp`
-- **label** (1 connections) — `src/gui/Panels.hpp`
-- **tip** (1 connections) — `src/gui/Panels.hpp`
-- **window** (1 connections) — `src/gui/Panels.hpp`
+- **3. Les optimisations, et ce qu'elles paient** (13 connections) — `docs/PERFORMANCE.md`
+- **3.5 `busDiag` — un diagnostic éteint qui coûtait à chaque accès bus** (2 connections) — `docs/PERFORMANCE.md`
+- **3.3 `busFaultN` — sortie anticipée pour la RAM ordinaire** (1 connections) — `docs/PERFORMANCE.md`
+- **3.4 Shifter — deux tables au lieu de deux boucles** (1 connections) — `docs/PERFORMANCE.md`
+- **3.6 Shifter — la ligne ordinaire, par segments** (1 connections) — `docs/PERFORMANCE.md`
 
 ## Relationships
 
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 647](Community_647.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
+- [Community 542](Community_542.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/Panels.hpp`
+- `docs/PERFORMANCE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (57%)
+- INFERRED: 6 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

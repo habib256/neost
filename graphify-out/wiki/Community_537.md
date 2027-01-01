@@ -1,44 +1,36 @@
 # Community 537
 
-> 19 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **ScreenGeometry** (11 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (9 connections) — `src/core/HeatMapView.hpp`
-- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
-- **CellSpan** (4 connections) — `src/core/HeatMapView.hpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **end** (1 connections) — `src/core/HeatMapView.hpp`
-- **first** (1 connections) — `src/core/HeatMapView.hpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **Débogage headless (l'outil n°1)** (12 connections) — `DEV.md`
+- **Recettes : cartouches de diagnostic, `--loopback`, `trace_diff`, oracles Hatari** (2 connections) — `DEV.md`
+- **Sondes audio et base de temps (`NEOST_DMASND_TRACE`, `NEOST_MW_TRACE`, `NEOST_QDELTA_DIAG`, `NEOST_BLIT_TRACE`)** (2 connections) — `DEV.md`
+- **Dumps son (`--ym-dump`, `--sound-dump`)** (1 connections) — `DEV.md`
+- **Format de trace** (1 connections) — `DEV.md`
+- **Options et pilotage daté** (1 connections) — `DEV.md`
+- **Paliers de run_all.py et hook pre-push** (1 connections) — `DEV.md`
+- **Selftest : tables de vérité puce nue** (1 connections) — `DEV.md`
+- **Sondes et mode serveur** (1 connections) — `DEV.md`
+- **Traces clavier, ACIA et MIDI** (1 connections) — `DEV.md`
+- **TT030 et Falcon030 : `--inspect-at`, `--translate`, `--dsp-break`** (1 connections) — `DEV.md`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 636](Community_636.md) (3 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 235](Community_235.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `DEV.md`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (89%)
-- INFERRED: 3 (11%)
+- EXTRACTED: 12 (86%)
+- INFERRED: 2 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

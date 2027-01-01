@@ -1,56 +1,48 @@
 # Community 454
 
-> 20 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.loadOverlayBytes()** (13 connections) — `src/io/StxImage.hpp`
-- **.findTrack()** (11 connections) — `src/io/StxImage.hpp`
-- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
-- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **Track** (8 connections)
-- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
-- **STX et `.wd1772`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Formats d'image (ST, MSA, DIM, STX, IPF, CTR, STT)** (7 connections) — `docs/IMPLEMENTED.md`
-- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
-- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
-- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
-- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
-- **Sector** (4 connections)
-- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
-- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
-- **unique_ptr** (1 connections)
+- **MachinePresets.cpp** (12 connections) — `src/core/MachinePresets.cpp`
+- **matchMachinePreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **MachinePreset** (8 connections)
+- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
+- **atariRank()** (6 connections) — `src/core/MachinePresets.cpp`
+- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
+- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
+- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
+- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
+- **size_t** (3 connections)
+- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `docs/archive/CHANGELOG_0.7.md`
+- **string** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 230](Community_230.md) (22 shared connections)
-- [Community 102](Community_102.md) (11 shared connections)
-- [Community 12](Community_12.md) (6 shared connections)
-- [Community 562](Community_562.md) (3 shared connections)
-- [Community 302](Community_302.md) (2 shared connections)
-- [Community 830](Community_830.md) (2 shared connections)
-- [Community 683](Community_683.md) (2 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
+- [Community 245](Community_245.md) (5 shared connections)
+- [Community 508](Community_508.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 472](Community_472.md) (2 shared connections)
+- [Community 787](Community_787.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 625](Community_625.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `docs/archive/CHANGELOG_0.7.md`
+- `src/core/MachinePresets.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (59%)
-- INFERRED: 36 (41%)
+- EXTRACTED: 35 (74%)
+- INFERRED: 12 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

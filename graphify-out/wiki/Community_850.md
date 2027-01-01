@@ -1,32 +1,27 @@
 # Community 850
 
-> 8 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
-- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
-- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
-- **dev** (1 connections) — `src/io/GemdosContent.hpp`
-- **ino** (1 connections) — `src/io/GemdosContent.hpp`
-- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
-- **ok** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **LLE ou HLE : à quel niveau NeoST émule chaque partie** (4 connections) — `docs/LLE_HLE.md`
+- **L'échelle** (2 connections) — `docs/LLE_HLE.md`
+- **Classer une partie** (1 connections) — `docs/LLE_HLE.md`
 
 ## Relationships
 
-- [Community 694](Community_694.md) (1 shared connections)
-- [Community 711](Community_711.md) (1 shared connections)
-- [Community 714](Community_714.md) (1 shared connections)
+- [Community 608](Community_608.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `docs/LLE_HLE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,26 @@
 # Community 830
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
-- **string** (7 connections)
-- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
-- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
-- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
-- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
-- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (7 shared connections)
-- [Community 102](Community_102.md) (7 shared connections)
-- [Community 454](Community_454.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `tests/acsi_capacity_limit_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

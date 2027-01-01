@@ -1,6 +1,6 @@
 # Community 565
 
-> 152 nodes
+> 144 nodes
 
 ## Key Concepts
 
@@ -17,7 +17,6 @@
 - **main()** (10 connections) — `tools/check_glsl.py`
 - **main()** (10 connections) — `tools/import_floppy_dats.py`
 - **check_slang.py** (10 connections) — `tools/check_slang.py`
-- **check_fmovecr_oracle.py** (9 connections) — `tools/check_fmovecr_oracle.py`
 - **inspect()** (8 connections) — `tools/inspect_badmood.py`
 - **expand()** (8 connections) — `tools/slang_to_glsl.py`
 - **main()** (7 connections) — `tools/check_slang.py`
@@ -29,28 +28,27 @@
 - **Pass** (6 connections) — `tools/slang_to_glsl.py`
 - **main()** (6 connections) — `tools/escp_model_table.py`
 - **read_preset()** (6 connections) — `tools/render_shaders.py`
-- *... and 127 more nodes in this community*
+- **render_glsl()** (6 connections) — `tools/render_shaders.py`
+- *... and 119 more nodes in this community*
 
 ## Relationships
 
-- [Community 415](Community_415.md) (72 shared connections)
-- [Community 614](Community_614.md) (37 shared connections)
-- [Community 24](Community_24.md) (31 shared connections)
-- [Community 549](Community_549.md) (13 shared connections)
-- [Community 86](Community_86.md) (8 shared connections)
-- [Community 735](Community_735.md) (7 shared connections)
+- [Community 24](Community_24.md) (41 shared connections)
+- [Community 614](Community_614.md) (40 shared connections)
+- [Community 125](Community_125.md) (24 shared connections)
+- [Community 415](Community_415.md) (20 shared connections)
+- [Community 37](Community_37.md) (18 shared connections)
+- [Community 549](Community_549.md) (11 shared connections)
+- [Community 327](Community_327.md) (11 shared connections)
+- [Community 735](Community_735.md) (8 shared connections)
+- [Community 435](Community_435.md) (7 shared connections)
+- [Community 145](Community_145.md) (6 shared connections)
 - [Community 197](Community_197.md) (5 shared connections)
-- [Community 369](Community_369.md) (5 shared connections)
 - [Community 546](Community_546.md) (5 shared connections)
-- [Community 37](Community_37.md) (5 shared connections)
-- [Community 145](Community_145.md) (4 shared connections)
-- [Community 435](Community_435.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/check_doc_anchors.py`
 - `tools/check_doc_claims.py`
-- `tools/check_fmovecr_oracle.py`
 - `tools/check_glsl.py`
 - `tools/check_icon_glyphs.py`
 - `tools/check_libretro_info.py`
@@ -67,7 +65,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 497 (100%)
+- EXTRACTED: 482 (100%)
 - INFERRED: 2 (0%)
 - AMBIGUOUS: 0 (0%)
 

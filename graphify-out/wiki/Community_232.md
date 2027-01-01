@@ -1,6 +1,6 @@
 # Community 232
 
-> 76 nodes
+> 86 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **CYCLE_ACCURACY.md** (15 connections) — `docs/CYCLE_ACCURACY.md`
 - **WORKSTATION.md** (15 connections) — `docs/WORKSTATION.md`
 - **CPU_SWAP_GATE.md** (14 connections) — `docs/CPU_SWAP_GATE.md`
-- *... and 51 more nodes in this community*
+- *... and 61 more nodes in this community*
 
 ## Relationships
 
-- [Community 486](Community_486.md) (6 shared connections)
-- [Community 611](Community_611.md) (5 shared connections)
-- [Community 800](Community_800.md) (3 shared connections)
-- [Community 790](Community_790.md) (3 shared connections)
+- [Community 561](Community_561.md) (6 shared connections)
+- [Community 576](Community_576.md) (5 shared connections)
 - [Community 37](Community_37.md) (3 shared connections)
 - [Community 788](Community_788.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
 - [Community 842](Community_842.md) (3 shared connections)
 - [Community 642](Community_642.md) (3 shared connections)
-- [Community 796](Community_796.md) (3 shared connections)
+- [Community 97](Community_97.md) (3 shared connections)
 - [Community 939](Community_939.md) (2 shared connections)
 - [Community 817](Community_817.md) (2 shared connections)
+- [Community 674](Community_674.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 935](Community_935.md) (2 shared connections)
 
 ## Source Files
 
@@ -56,6 +56,7 @@
 - `docs/ATARI_FORUM_MESURES.md`
 - `docs/BUS_FALCON_MESURES.md`
 - `docs/CASE_STUDIES.md`
+- `docs/CDROM_MODE_PAGES.md`
 - `docs/CLOSURE_CHANTIER.md`
 - `docs/COMBEL_NETLIST.md`
 - `docs/CPU_SWAP_GATE.md`
@@ -67,12 +68,11 @@
 - `docs/FALCON_BRINGUP.md`
 - `docs/FX68K_BENCH.md`
 - `docs/GLUE_SWEEP.md`
-- `docs/HARDWARE_SOURCES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 620 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 629 (100%)
+- INFERRED: 3 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

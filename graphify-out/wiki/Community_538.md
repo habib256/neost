@@ -1,50 +1,35 @@
 # Community 538
 
-> 17 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Parser** (13 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
-- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `docs/archive/CHANGELOG_0.6.md`
-- **.destinations()** (4 connections) — `src/audio/MidiOutHost.hpp`
-- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
-- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **BreakCondition** (8 connections) — `src/core/Cpu68k.hpp`
+- **BreakCompare** (8 connections) — `src/core/Cpu68k.hpp`
+- **Equal** (1 connections) — `src/core/Cpu68k.hpp`
+- **Greater** (1 connections) — `src/core/Cpu68k.hpp`
+- **GreaterEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **Less** (1 connections) — `src/core/Cpu68k.hpp`
+- **LessEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **NotEqual** (1 connections) — `src/core/Cpu68k.hpp`
+- **op** (1 connections) — `src/core/Cpu68k.hpp`
+- **reg** (1 connections) — `src/core/Cpu68k.hpp`
+- **value** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 220](Community_220.md) (3 shared connections)
-- [Community 206](Community_206.md) (2 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/CHANGELOG_0.6.md`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiMessageParser.hpp`
-- `src/audio/MidiOutHost.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (63%)
-- INFERRED: 13 (37%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,41 +1,56 @@
 # Community 561
 
-> 19 nodes
+> 37 nodes
 
 ## Key Concepts
 
+- **Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter** (16 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **A. CONSTATS UTILES** (16 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **STEEM_DIVERGENCES.md** (12 connections) — `docs/STEEM_DIVERGENCES.md`
 - **son_fdc_ikbd.md** (5 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **mfp_cpu_blitter.md** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **video.md** (2 connections) — `docs/archive/steem-4.2.1/video.md`
+- **10. Interruption parasite (vecteur `$60`)** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **11. Quartz du MFP différent sur STE** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **12. Départ et arrêt des timers, délai vers l'IRQ** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **13. HBL et VBL : date d'effacement de la requête** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **14. Retard de TAI par le 74LS164** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **1. YM2149 : `MOVEM` vers `$FF8800`, attentes manquantes dans NeoST** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **2. Timer B en comptage d'événements : TBI échantillonnée par le quartz du MFP** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **4. Lecture de TxDR : le sens de l'écart est établi** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **5. Prescaler changé timer en marche** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **6. Accès du blitter : attentes de DTACK et bus error** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **7. Tranche du blitter sous EXG : Steem rend la valeur réglable** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **8. STOP qui efface S : PC empilé** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **9. Bus error : 4 cycles de plus dans Steem** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **Écarté : déjà tranché, ou sans apport** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - **A10. Mixage LMC1992 = 00 : trois comportements** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A11. Horloge du YM et du WD1772 sur STE : oscillateur à 8 010 613 Hz** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A12. Type I : délai avant exécution** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A13. Début de READ TRACK décalé au hasard avant la première synchro** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
 - **A14. Index ignoré pendant l'écriture d'un CRC** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **A15. Bogue de la puce DMA de certains STE** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **A1. ACIA : la lecture de RDR suffit à acquitter l'overrun, et RDRF tient jusque-là** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **A2. WRITE TRACK : chaque $F5 recharge le CRC, à $CDB4** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **A3. WRITE TRACK : $F7 alimente le CRC, et l'octet qui suit $F7 est littéral** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **A5. IKBD : souris branchée au port 0 lue comme joystick 0 après $14** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **A6. Commande FDC $FF ignorée (Infestation)** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **A7. Commande type I remplacée en plein SEEK (Awesome)** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **A8. Bas de l'enveloppe du YM : pas E1 à E3 trop forts** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **A9. Préchargement et compteur du DMA en écriture** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **B. CONCORDANCES STEEM + NEOST CONTRE HATARI (déjà tranchées, renfort [D])** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **C. DÉJÀ TRANCHÉ OU SANS SUITE** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
-- **Steem SSE 4.2.1 (r1514) ↔ NeoST ↔ Hatari 36a8acf0 — son, disquette, clavier (2026-12-12)** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
+- [Community 232](Community_232.md) (6 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 - [Community 486](Community_486.md) (1 shared connections)
-- [Community 683](Community_683.md) (1 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/STEEM_DIVERGENCES.md`
+- `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
 - `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- `docs/archive/steem-4.2.1/video.md`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 48 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

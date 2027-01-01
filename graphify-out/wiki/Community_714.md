@@ -1,46 +1,30 @@
 # Community 714
 
-> 16 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **GemdosContent** (27 connections) — `src/io/GemdosContent.hpp`
-- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
-- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
-- **string** (3 connections)
-- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
-- **GemdosContent::replacedAll()** (2 connections) — `src/io/GemdosContent.cpp`
-- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
-- **map** (1 connections)
-- **size_t** (1 connections)
-- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
-- **files_** (1 connections) — `src/io/GemdosContent.hpp`
-- **path_** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
+- **Port** (8 connections) — `src/io/PortDevices.hpp`
+- **CartButton** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Joy0** (1 connections) — `src/io/PortDevices.hpp`
+- **Joy1** (1 connections) — `src/io/PortDevices.hpp`
+- **Printer** (1 connections) — `src/io/PortDevices.hpp`
+- **Rs232** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 711](Community_711.md) (10 shared connections)
-- [Community 694](Community_694.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 850](Community_850.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 624](Community_624.md) (1 shared connections)
-- [Community 264](Community_264.md) (1 shared connections)
-- [Community 786](Community_786.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.cpp`
-- `src/io/GemdosContent.hpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (91%)
-- INFERRED: 3 (9%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

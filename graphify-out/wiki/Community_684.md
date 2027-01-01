@@ -1,29 +1,32 @@
 # Community 684
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
-- **encode()** (2 connections) — `src/io/Mc146818.hpp`
-- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
-- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
-- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
+- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mc146818.hpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

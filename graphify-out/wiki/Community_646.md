@@ -1,33 +1,37 @@
 # Community 646
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Line** (10 connections) — `src/core/M68kOperand.hpp`
-- **optional** (2 connections)
-- **string** (2 connections)
-- **vector** (1 connections)
-- **mnemonic** (1 connections) — `src/core/M68kOperand.hpp`
-- **ok** (1 connections) — `src/core/M68kOperand.hpp`
-- **ops** (1 connections) — `src/core/M68kOperand.hpp`
-- **pcResolved** (1 connections) — `src/core/M68kOperand.hpp`
-- **size** (1 connections) — `src/core/M68kOperand.hpp`
+- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
+- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
+- **.pagePrinter()** (4 connections) — `src/core/Machine.hpp`
+- **printerPagesDefaultDir()** (4 connections) — `src/gui/PrinterWindow.cpp`
+- **.printerPagesDir()** (3 connections) — `src/core/Machine.hpp`
+- **App** (3 connections)
+- **Machine** (2 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 256](Community_256.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 115](Community_115.md) (1 shared connections)
+- [Community 495](Community_495.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/M68kOperand.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/PrinterWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (67%)
+- INFERRED: 8 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

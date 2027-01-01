@@ -1,45 +1,36 @@
 # Community 609
 
-> 15 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **LibraryEntry** (17 connections) — `src/gui/MediaPages.cpp`
-- **GameSetup** (11 connections) — `src/gui/MediaPages.hpp`
-- **optional** (2 connections)
-- **string** (1 connections)
-- **label** (1 connections) — `src/gui/MediaPages.hpp`
-- **machine** (1 connections) — `src/gui/MediaPages.hpp`
-- **mem** (1 connections) — `src/gui/MediaPages.hpp`
-- **compatibility** (1 connections) — `src/gui/MediaPages.cpp`
-- **compilation** (1 connections) — `src/gui/MediaPages.cpp`
-- **key** (1 connections) — `src/gui/MediaPages.cpp`
-- **media** (1 connections) — `src/gui/MediaPages.cpp`
-- **mountedAlias** (1 connections) — `src/gui/MediaPages.cpp`
-- **rel** (1 connections) — `src/gui/MediaPages.cpp`
-- **title** (1 connections) — `src/gui/MediaPages.cpp`
-- **titleKey** (1 connections) — `src/gui/MediaPages.cpp`
+- **run_printer.py** (11 connections) — `tools/run_printer.py`
+- **main()** (5 connections) — `tools/run_printer.py`
+- **read_png()** (4 connections) — `tools/run_printer.py`
+- **program()** (3 connections) — `tools/run_printer.py`
+- **check()** (1 connections) — `tools/run_printer.py`
+- **ink()** (1 connections) — `tools/run_printer.py`
+- **Path** (1 connections)
+- **Programme GEMDOS : Bconout(PRN, octet) pour chaque octet de `payload`, puis…** (1 connections) — `tools/run_printer.py`
+- **(largeur, hauteur, rangées RVB) d'un PNG 8 bits RVB non entrelacé (util/Png).** (1 connections) — `tools/run_printer.py`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 555](Community_555.md) (1 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 751](Community_751.md) (1 shared connections)
+- [Community 614](Community_614.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 549](Community_549.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 735](Community_735.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.cpp`
-- `src/gui/MediaPages.hpp`
+- `tools/run_printer.py`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

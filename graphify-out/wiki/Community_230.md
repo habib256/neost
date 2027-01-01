@@ -1,60 +1,51 @@
 # Community 230
 
-> 32 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **StxImage.cpp** (59 connections) — `src/io/StxImage.cpp`
-- **vector** (13 connections)
-- **.parse()** (12 connections) — `src/io/StxImage.hpp`
-- **.replaceSttTrack()** (10 connections) — `src/io/StxImage.hpp`
-- **.writeSttSector()** (10 connections) — `src/io/StxImage.hpp`
-- **.hasSttSignature()** (8 connections) — `src/io/StxImage.hpp`
-- **SttField** (7 connections) — `src/io/StxImage.cpp`
-- **.writeSttTrack()** (7 connections) — `src/io/StxImage.hpp`
-- **.isStt()** (6 connections) — `src/io/StxImage.hpp`
-- **rd16le()** (6 connections) — `src/io/StxImage.cpp`
-- **sttRecord()** (6 connections) — `src/io/StxImage.cpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **StxImage::parseStt()** (5 connections) — `src/io/StxImage.cpp`
-- **crc16()** (5 connections) — `src/io/StxImage.cpp`
-- **sttDataField()** (5 connections) — `src/io/StxImage.cpp`
-- **sttTrackFromTable()** (5 connections) — `src/io/StxImage.cpp`
-- **data** (5 connections) — `src/io/StxImage.cpp`
-- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
-- **.matchesHostOverlay()** (4 connections) — `src/io/StxImage.hpp`
-- **StxImage::sides()** (4 connections) — `src/io/StxImage.cpp`
-- **StxImage::tracksPerSide()** (4 connections) — `src/io/StxImage.cpp`
-- **put16le()** (4 connections) — `src/io/StxImage.cpp`
-- **rd32le()** (4 connections) — `src/io/StxImage.cpp`
-- **sttMatches()** (4 connections) — `src/io/StxImage.cpp`
-- *... and 7 more nodes in this community*
+- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
+- **string** (9 connections)
+- **Machines et contenus (TT, Falcon, .m3u, CD, archives, .gemdos)** (9 connections) — `docs/LIBRETRO.md`
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
+- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
+- **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
+- **size_t** (4 connections)
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
+- **vector** (3 connections)
+- **Configuration matérielle par liste** (1 connections) — `docs/LIBRETRO.md`
+- **Coprocesseur du Mega STE et tailles de RAM** (1 connections) — `docs/LIBRETRO.md`
+- **Disques durs et cartouches du dossier système** (1 connections) — `docs/LIBRETRO.md`
+- **Firmware embarqué** (1 connections) — `docs/LIBRETRO.md`
+- **Images CTR et IPF** (1 connections) — `docs/LIBRETRO.md`
+- **Mémoire de 8 Mio : ST-RAM chez Hatari et hatariB, TT-RAM chez NeoST** (1 connections) — `docs/LIBRETRO.md`
 
 ## Relationships
 
-- [Community 454](Community_454.md) (22 shared connections)
-- [Community 102](Community_102.md) (11 shared connections)
-- [Community 830](Community_830.md) (7 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 556](Community_556.md) (2 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
+- [Community 92](Community_92.md) (2 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
 - [Community 314](Community_314.md) (1 shared connections)
-- [Community 235](Community_235.md) (1 shared connections)
-- [Community 683](Community_683.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `docs/LIBRETRO.md`
+- `src/android/AndroidMenu.cpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 121 (86%)
-- INFERRED: 19 (14%)
+- EXTRACTED: 44 (81%)
+- INFERRED: 10 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,40 +1,43 @@
 # Community 625
 
-> 14 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **List** (13 connections) — `src/core/WatchList.hpp`
-- **Item** (10 connections) — `src/core/WatchList.hpp`
-- **.items()** (5 connections) — `src/core/WatchList.hpp`
-- **.changed()** (4 connections) — `src/core/WatchList.hpp`
-- **.remove()** (4 connections) — `src/core/WatchList.hpp`
-- **size_t** (2 connections)
-- **vector** (2 connections)
-- **.toConfig()** (1 connections) — `src/core/WatchList.hpp`
-- **optional** (1 connections)
-- **string** (1 connections)
-- **atStop** (1 connections) — `src/core/WatchList.hpp`
-- **beforeStop** (1 connections) — `src/core/WatchList.hpp`
-- **expr** (1 connections) — `src/core/WatchList.hpp`
-- **format** (1 connections) — `src/core/WatchList.hpp`
+- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
+- **Bureau : modèles, profils, CRT, son** (13 connections) — `docs/IMPLEMENTED.md`
+- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
+- **Index** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
+- **Seek** (1 connections) — `src/io/Fdc.hpp`
+- **Step** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 275](Community_275.md) (6 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 154](Community_154.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 436](Community_436.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 256](Community_256.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/WatchList.hpp`
+- `docs/IMPLEMENTED.md`
+- `src/audio/DriveSound.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (81%)
-- INFERRED: 6 (19%)
+- EXTRACTED: 14 (50%)
+- INFERRED: 14 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

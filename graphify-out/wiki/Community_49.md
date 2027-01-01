@@ -1,11 +1,10 @@
 # Community 49
 
-> 74 nodes
+> 37 nodes
 
 ## Key Concepts
 
 - **.reset()** (80 connections) — `src/core/Machine.hpp`
-- **Moira — copie vendorisée (fork NeoST)** (45 connections) — `extern/moira/NEOST_VENDOR.md`
 - **bus030_logic.cpp** (34 connections) — `tests/bus030_logic.cpp`
 - **stepTimes()** (27 connections) — `tests/bus030_logic.cpp`
 - **testBus030Cycles()** (27 connections) — `tests/bus030_logic.cpp`
@@ -29,37 +28,37 @@
 - **testTtImmediateRegister()** (9 connections) — `tests/bus030_logic.cpp`
 - **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
 - **testFalconBriefAfterFull()** (8 connections) — `tests/bus030_logic.cpp`
-- *... and 49 more nodes in this community*
+- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (31 shared connections)
-- [Community 27](Community_27.md) (19 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 200](Community_200.md) (8 shared connections)
-- [Community 391](Community_391.md) (7 shared connections)
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 19](Community_19.md) (5 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 822](Community_822.md) (4 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 134](Community_134.md) (3 shared connections)
+- [Community 10](Community_10.md) (26 shared connections)
+- [Community 27](Community_27.md) (17 shared connections)
+- [Community 505](Community_505.md) (11 shared connections)
+- [Community 171](Community_171.md) (9 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
+- [Community 647](Community_647.md) (6 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
 
 ## Source Files
 
 - `docs/CPU_SWAP_GATE.md`
-- `extern/moira/Moira/Cache/Cache.h`
-- `extern/moira/Moira/Moira.h`
 - `extern/moira/NEOST_VENDOR.md`
 - `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/io/Ikbd.hpp`
 - `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 197 (54%)
-- INFERRED: 169 (46%)
+- EXTRACTED: 145 (48%)
+- INFERRED: 157 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

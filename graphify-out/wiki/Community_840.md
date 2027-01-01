@@ -1,28 +1,25 @@
 # Community 840
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **end** (1 connections) — `src/core/Shifter.hpp`
-- **lineStart** (1 connections) — `src/core/Shifter.hpp`
-- **mask** (1 connections) — `src/core/Shifter.hpp`
-- **start** (1 connections) — `src/core/Shifter.hpp`
+- **Checks** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **count** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_written_track_logic.cpp`
 
 ## Relationships
 
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `tests/stx_written_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

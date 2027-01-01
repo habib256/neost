@@ -1,27 +1,30 @@
 # Community 693
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
-- **busHz** (1 connections) — `src/core/Pacing.hpp`
-- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
-- **label** (1 connections) — `src/core/Pacing.hpp`
-- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
-- **name** (1 connections) — `src/core/Pacing.hpp`
+- **LanguageChoice** (9 connections) — `src/core/TosLanguage.hpp`
+- **country** (1 connections) — `src/core/TosLanguage.hpp`
+- **emuTos** (1 connections) — `src/core/TosLanguage.hpp`
+- **image** (1 connections) — `src/core/TosLanguage.hpp`
+- **keyboard** (1 connections) — `src/core/TosLanguage.hpp`
+- **keyboardOnly** (1 connections) — `src/core/TosLanguage.hpp`
+- **nvram** (1 connections) — `src/core/TosLanguage.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (2 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Pacing.hpp`
+- `src/core/TosLanguage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

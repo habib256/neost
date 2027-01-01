@@ -1,17 +1,15 @@
 # Community 671
 
-> 20 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
 - **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **.finish()** (6 connections) — `tests/fuzz_diskimage.cpp`
 - **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
 - **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
 - **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
 - **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.irq()** (3 connections) — `tests/fuzz_diskimage.cpp`
 - **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
@@ -29,10 +27,9 @@
 
 - [Community 158](Community_158.md) (4 shared connections)
 - [Community 122](Community_122.md) (3 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
+- [Community 647](Community_647.md) (3 shared connections)
 - [Community 52](Community_52.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (78%)
-- INFERRED: 9 (22%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

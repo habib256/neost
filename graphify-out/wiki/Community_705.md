@@ -1,55 +1,35 @@
 # Community 705
 
-> 23 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **centerOnce()** (11 connections) — `src/gui/UiCommon.cpp`
-- **Demo** (7 connections) — `src/gui/WelcomeWindow.cpp`
-- **drawWelcomeWindow()** (7 connections) — `src/gui/WelcomeWindow.cpp`
-- **drawAboutWindow()** (5 connections) — `src/gui/HelpWindows.cpp`
-- **demoFile()** (5 connections) — `src/gui/WelcomeWindow.cpp`
-- **drawShortcutsWindow()** (4 connections) — `src/gui/HelpWindows.cpp`
-- **drawThanksWindow()** (4 connections) — `src/gui/HelpWindows.cpp`
-- **collectMessages()** (4 connections) — `src/gui/MessagesWindow.cpp`
-- **drawMessagesWindow()** (4 connections) — `src/gui/MessagesWindow.cpp`
-- **App** (4 connections)
-- **drawMessageToasts()** (3 connections) — `src/gui/MessagesWindow.cpp`
-- **isWarning()** (3 connections) — `src/gui/MessagesWindow.cpp`
-- **App** (3 connections)
-- **string** (1 connections)
-- **string** (1 connections)
-- **App** (1 connections)
-- **ConfigUi** (1 connections)
-- **path** (1 connections)
-- **by** (1 connections) — `src/gui/WelcomeWindow.cpp`
-- **packaged** (1 connections) — `src/gui/WelcomeWindow.cpp`
-- **source** (1 connections) — `src/gui/WelcomeWindow.cpp`
-- **title** (1 connections) — `src/gui/WelcomeWindow.cpp`
-- **what** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.clear()** (6 connections) — `src/io/ImageUndo.hpp`
+- **.attach()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.setOn()** (4 connections) — `src/io/ImageUndo.hpp`
+- **.setUndo()** (2 connections) — `src/io/UsbDevice.hpp`
+- **string** (2 connections)
+- **Kind** (2 connections)
 
 ## Relationships
 
-- [Community 67](Community_67.md) (11 shared connections)
-- [Community 541](Community_541.md) (9 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
-- [Community 672](Community_672.md) (1 shared connections)
-- [Community 436](Community_436.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 526](Community_526.md) (1 shared connections)
+- [Community 22](Community_22.md) (3 shared connections)
+- [Community 147](Community_147.md) (3 shared connections)
+- [Community 499](Community_499.md) (2 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HelpWindows.cpp`
-- `src/gui/MessagesWindow.cpp`
-- `src/gui/UiCommon.cpp`
-- `src/gui/WelcomeWindow.cpp`
+- `src/io/ImageUndo.hpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (62%)
-- INFERRED: 19 (38%)
+- EXTRACTED: 16 (80%)
+- INFERRED: 4 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

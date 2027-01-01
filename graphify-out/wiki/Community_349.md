@@ -1,33 +1,48 @@
 # Community 349
 
-> 7 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **testMachineTimerBAer()** (3 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **main()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.equal()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **count** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **failures** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **Ne2000.cpp** (38 connections) — `src/io/Ne2000.cpp`
+- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
+- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
+- **.page0Write()** (4 connections) — `src/io/Ne2000.hpp`
+- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
+- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
+- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
+- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
+- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 556](Community_556.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 657](Community_657.md) (1 shared connections)
+- [Community 89](Community_89.md) (16 shared connections)
+- [Community 381](Community_381.md) (14 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 709](Community_709.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_timer_b_aer_logic.cpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 55 (81%)
+- INFERRED: 13 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

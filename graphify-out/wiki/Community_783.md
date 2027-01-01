@@ -1,34 +1,26 @@
 # Community 783
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Segment** (11 connections) — `src/core/HeatMapView.hpp`
-- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **row0** (1 connections) — `src/core/HeatMapView.hpp`
-- **rows** (1 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (1 connections)
+- **** (5 connections) — `src/io/Ikbd.cpp`
+- **ACIA_IRQ** (1 connections) — `src/io/Ikbd.cpp`
+- **ACIA_OVRN** (1 connections) — `src/io/Ikbd.cpp`
+- **ACIA_RDRF** (1 connections) — `src/io/Ikbd.cpp`
+- **ACIA_TDRE** (1 connections) — `src/io/Ikbd.cpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 905](Community_905.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
-- `src/gui/HeatMapCanvas.cpp`
+- `src/io/Ikbd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

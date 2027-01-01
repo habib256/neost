@@ -1,55 +1,61 @@
 # Community 170
 
-> 19 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
-- **.onVbl()** (7 connections) — `src/io/PortDevices.hpp`
-- **.setRs232Ri()** (7 connections) — `src/io/Mfp.hpp`
-- **.setMonitorButton()** (6 connections) — `src/io/Mfp.hpp`
-- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
-- **.serialBaud()** (4 connections) — `src/io/Mfp.hpp`
-- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **Mfp** (3 connections)
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
-- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
-- **main()** (2 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **size_t** (2 connections)
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
+- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
+- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
+- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
+- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **.fromId()** (8 connections) — `src/io/PortDevices.hpp`
+- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
+- **.portFromId()** (7 connections) — `src/io/PortDevices.hpp`
+- **string** (7 connections)
+- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
+- **ki()** (5 connections) — `src/io/DongleTable.cpp`
+- **lower()** (5 connections) — `src/io/DongleTable.cpp`
+- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
+- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
+- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
+- **trim()** (4 connections) — `src/io/DongleTable.cpp`
+- **Model** (4 connections)
+- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
+- **vector** (2 connections)
+- **Device** (2 connections)
+- **Model** (2 connections)
+- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **cart** (1 connections) — `src/io/DongleTable.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 290](Community_290.md) (10 shared connections)
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 143](Community_143.md) (2 shared connections)
+- [Community 290](Community_290.md) (11 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
 - [Community 899](Community_899.md) (2 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
-- [Community 895](Community_895.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 - [Community 428](Community_428.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 259](Community_259.md) (1 shared connections)
+- [Community 778](Community_778.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mfp.hpp`
+- `src/io/DongleTable.cpp`
+- `src/io/DongleTable.hpp`
 - `src/io/PortDevices.hpp`
-- `src/net/HayesModem.cpp`
-- `tests/mfp_gpip_composite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (53%)
-- INFERRED: 28 (47%)
+- EXTRACTED: 84 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

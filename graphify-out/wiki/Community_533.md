@@ -4,35 +4,38 @@
 
 ## Key Concepts
 
-- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
-- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
-- **.shapeWrites()** (2 connections) — `src/core/YM2149.hpp`
-- **.YmDump()** (2 connections) — `src/headless/YmDump.hpp`
-- **.save()** (2 connections) — `src/headless/YmDump.hpp`
-- **YM2149** (2 connections)
-- **array** (1 connections)
-- **vector** (1 connections)
-- **changed_** (1 connections) — `src/headless/YmDump.hpp`
-- **clock_** (1 connections) — `src/headless/YmDump.hpp`
-- **frames_** (1 connections) — `src/headless/YmDump.hpp`
-- **rate_** (1 connections) — `src/headless/YmDump.hpp`
-- **writes_** (1 connections) — `src/headless/YmDump.hpp`
+- **HayesModem::poll()** (16 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::hangUp()** (7 connections) — `src/net/HayesModem.cpp`
+- **.onDtr()** (6 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (6 connections) — `src/net/HayesModem.cpp`
+- **.busy()** (6 connections) — `src/net/HayesModem.hpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (4 connections) — `src/net/HayesModem.cpp`
+- **.dtrDropped()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.sendConnect()** (3 connections) — `src/net/HayesModem.hpp`
+- **.guardPolls()** (3 connections) — `src/net/HayesModem.hpp`
+- **.pollRing()** (2 connections) — `src/net/HayesModem.hpp`
+- **Result** (2 connections)
 
 ## Relationships
 
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 906](Community_906.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 120](Community_120.md) (13 shared connections)
+- [Community 56](Community_56.md) (11 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 143](Community_143.md) (3 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
-- `src/headless/YmDump.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 42 (84%)
+- INFERRED: 8 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

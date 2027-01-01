@@ -1,34 +1,30 @@
 # Community 718
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **HostDir** (13 connections) — `src/core/NfHostFs.win.hpp`
-- **hostReadDir()** (5 connections) — `src/core/NfHostFs.win.hpp`
-- **Entry** (3 connections) — `src/core/NfHostFs.win.hpp`
-- **hostRewindDir()** (3 connections) — `src/core/NfHostFs.win.hpp`
-- **array** (1 connections)
-- **buffer** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **cursor** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **d_name** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **fetch** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **handle** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **restart** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **initializer_list** (1 connections)
+- **path** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 62](Community_62.md) (7 shared connections)
-- [Community 497](Community_497.md) (2 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.win.hpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

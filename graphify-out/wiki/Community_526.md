@@ -1,39 +1,36 @@
 # Community 526
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **UiCommand** (11 connections) — `src/gui/InfoWindows.hpp`
-- **drawCommandPalette()** (7 connections) — `src/gui/HelpWindows.cpp`
-- **lower()** (4 connections) — `src/gui/HelpWindows.cpp`
-- **rank()** (4 connections) — `src/gui/HelpWindows.cpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **function** (1 connections)
-- **string** (1 connections)
-- **checked** (1 connections) — `src/gui/InfoWindows.hpp`
-- **enabled** (1 connections) — `src/gui/InfoWindows.hpp`
-- **group** (1 connections) — `src/gui/InfoWindows.hpp`
-- **keys** (1 connections) — `src/gui/InfoWindows.hpp`
-- **label** (1 connections) — `src/gui/InfoWindows.hpp`
-- **run** (1 connections) — `src/gui/InfoWindows.hpp`
+- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
+- **FILE** (2 connections)
+- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
+- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
+- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
+- **datime** (1 connections) — `src/io/GemdosHd.hpp`
+- **datimeSet** (1 connections) — `src/io/GemdosHd.hpp`
+- **deleted** (1 connections) — `src/io/GemdosHd.hpp`
+- **fp** (1 connections) — `src/io/GemdosHd.hpp`
+- **mode** (1 connections) — `src/io/GemdosHd.hpp`
+- **readOnly** (1 connections) — `src/io/GemdosHd.hpp`
+- **used** (1 connections) — `src/io/GemdosHd.hpp`
+- **written** (1 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 705](Community_705.md) (1 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
+- [Community 702](Community_702.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HelpWindows.cpp`
-- `src/gui/InfoWindows.hpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

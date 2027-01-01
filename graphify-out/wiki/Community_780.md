@@ -1,31 +1,27 @@
 # Community 780
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Minimap** (13 connections) — `src/core/HeatMapView.hpp`
-- **corner** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **t** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- **x1** (1 connections) — `src/core/HeatMapView.hpp`
-- **y0** (1 connections) — `src/core/HeatMapView.hpp`
-- **y1** (1 connections) — `src/core/HeatMapView.hpp`
+- **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
+- **Known** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Unlisted** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Unreadable** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **WrongSize** (1 connections) — `src/core/FirmwareCatalog.hpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (4 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/core/FirmwareCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

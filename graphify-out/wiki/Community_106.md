@@ -1,11 +1,12 @@
 # Community 106
 
-> 55 nodes
+> 56 nodes
 
 ## Key Concepts
 
 - **StePads** (55 connections) — `src/io/StePads.hpp`
 - **10. GEMDOS HD / cartouche / RTC / SCU / joysticks — `GemdosHd.cpp`, `Rtc.cpp`, `Scu.hpp`, `StePads.hpp` ↔ `gemdos.c`, `cart.c`, `rtc.c`, `scu_vme.c`, `joy.c`** (11 connections) — `docs/HATARI_MAPPING.md`
+- **.normalizeAutoStartProgram()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
 - **.sel()** (4 connections) — `src/io/StePads.hpp`
 - **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
@@ -28,35 +29,35 @@
 - **analog_** (1 connections) — `src/io/StePads.hpp`
 - **ANALOG_MAX** (1 connections) — `src/io/StePads.hpp`
 - **ANALOG_MID** (1 connections) — `src/io/StePads.hpp`
-- **ANALOG_MIN** (1 connections) — `src/io/StePads.hpp`
-- *... and 30 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 822](Community_822.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
+- [Community 647](Community_647.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 666](Community_666.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
-- [Community 634](Community_634.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 264](Community_264.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 935](Community_935.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
 - `TODO.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/IMPLEMENTED.md`
+- `src/io/GemdosHd.hpp`
 - `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (76%)
-- INFERRED: 19 (24%)
+- EXTRACTED: 62 (77%)
+- INFERRED: 19 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

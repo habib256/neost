@@ -1,38 +1,33 @@
 # Community 674
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Anchor** (15 connections) — `src/core/StepBack.hpp`
-- **Input** (5 connections) — `src/core/StepBack.hpp`
+- **JoyScript.hpp** (17 connections) — `src/util/JoyScript.hpp`
+- **parse()** (6 connections) — `src/util/JoyScript.hpp`
+- **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
+- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
+- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
+- **isBlank()** (2 connections) — `src/util/JoyScript.hpp`
+- **string** (2 connections)
 - **vector** (1 connections)
-- **clock** (1 connections) — `src/core/StepBack.hpp`
-- **disk** (1 connections) — `src/core/StepBack.hpp`
-- **inputs** (1 connections) — `src/core/StepBack.hpp`
-- **padButtons** (1 connections) — `src/core/StepBack.hpp`
-- **parAttached** (1 connections) — `src/core/StepBack.hpp`
-- **parJoy** (1 connections) — `src/core/StepBack.hpp`
-- **pc** (1 connections) — `src/core/StepBack.hpp`
-- **state** (1 connections) — `src/core/StepBack.hpp`
-- **clock** (1 connections) — `src/core/StepBack.hpp`
-- **in** (1 connections) — `src/core/StepBack.hpp`
 
 ## Relationships
 
-- [Community 228](Community_228.md) (3 shared connections)
-- [Community 743](Community_743.md) (2 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 232](Community_232.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/StepBack.hpp`
+- `src/util/JoyScript.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

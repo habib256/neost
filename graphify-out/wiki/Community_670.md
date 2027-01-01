@@ -22,10 +22,11 @@
 
 ## Relationships
 
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 177](Community_177.md) (2 shared connections)
 - [Community 128](Community_128.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
 - [Community 39](Community_39.md) (1 shared connections)
 

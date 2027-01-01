@@ -1,52 +1,55 @@
 # Community 183
 
-> 55 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
-- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
-- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
-- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
-- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_acos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_asin()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_atan()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- **floatx80_cos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
-- *... and 30 more nodes in this community*
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (15 connections)
+- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **CarryReport** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **rememberJournalMark()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **brought** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **left** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 15](Community_15.md) (16 shared connections)
-- [Community 881](Community_881.md) (3 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 663](Community_663.md) (1 shared connections)
+- [Community 23](Community_23.md) (11 shared connections)
+- [Community 314](Community_314.md) (8 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 787](Community_787.md) (2 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/SoftFloatFpsp.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 469 (97%)
-- INFERRED: 15 (3%)
+- EXTRACTED: 48 (89%)
+- INFERRED: 6 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

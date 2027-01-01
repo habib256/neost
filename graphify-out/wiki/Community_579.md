@@ -1,36 +1,37 @@
 # Community 579
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **NfClipboard.hpp** (8 connections) — `src/gui/NfClipboard.hpp`
-- **nfclipboard_mac.mm** (5 connections) — `tests/nfclipboard_mac.mm`
-- **connectNfClipboard()** (4 connections) — `src/gui/NfClipboard.hpp`
-- **appkit** (3 connections)
-- **GLFWwindow** (2 connections) — `src/gui/NfClipboard.hpp`
-- **NfClipboard_mac.mm** (2 connections) — `src/gui/NfClipboard_mac.mm`
-- **NSPasteboard** (1 connections) — `src/gui/NfClipboard.hpp`
-- **NatFeats** (1 connections)
+- **.syncPinFell()** (12 connections) — `src/io/Scc.hpp`
+- **.setLoopback()** (8 connections) — `src/io/Scc.hpp`
+- **.externalSync()** (7 connections) — `src/io/Scc.hpp`
+- **.leaveHunt()** (6 connections) — `src/io/Scc.hpp`
+- **.setSyncInput()** (5 connections) — `src/io/Scc.hpp`
+- **.syncHuntLevel()** (5 connections) — `src/io/Scc.hpp`
+- **.syncPinLow()** (3 connections) — `src/io/Scc.hpp`
+- **SCC : bouclages** (3 connections) — `docs/IMPLEMENTED.md`
+- **.endSdlcFrameAtPin()** (2 connections) — `src/io/Scc.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 556](Community_556.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 608](Community_608.md) (11 shared connections)
+- [Community 452](Community_452.md) (10 shared connections)
+- [Community 818](Community_818.md) (9 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NfClipboard.hpp`
-- `src/gui/NfClipboard_mac.mm`
-- `tests/nfclipboard_mac.mm`
+- `docs/IMPLEMENTED.md`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 15 (36%)
+- INFERRED: 27 (64%)
 - AMBIGUOUS: 0 (0%)
 
 ---

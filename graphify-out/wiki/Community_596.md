@@ -24,11 +24,10 @@
 
 ## Relationships
 
-- [Community 899](Community_899.md) (8 shared connections)
+- [Community 899](Community_899.md) (11 shared connections)
 - [Community 355](Community_355.md) (4 shared connections)
-- [Community 556](Community_556.md) (3 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,12 +1,15 @@
 # Community 129
 
-> 83 nodes
+> 121 nodes
 
 ## Key Concepts
 
+- **WorkstationSession.cpp** (40 connections) — `src/gui/WorkstationSession.cpp`
+- **WorkstationRun** (24 connections) — `src/gui/App.hpp`
 - **WorkstationShutdown** (22 connections) — `src/WorkstationBoot.hpp`
 - **WorkstationBoot** (22 connections) — `src/WorkstationBoot.hpp`
 - **App** (16 connections)
+- **Then** (13 connections) — `src/gui/App.hpp`
 - **WebWorkstation** (12 connections) — `src/web/main_web.cpp`
 - **workstationAfterFrame()** (11 connections) — `src/gui/WorkstationSession.cpp`
 - **Stage** (10 connections) — `src/WorkstationBoot.hpp`
@@ -16,6 +19,7 @@
 - **Phase** (8 connections) — `src/WorkstationBoot.hpp`
 - **drawBootBanner()** (8 connections) — `src/gui/WorkstationSession.cpp`
 - **drawQuestion()** (8 connections) — `src/gui/WorkstationSession.cpp`
+- **workstationHold()** (8 connections) — `src/gui/WorkstationSession.cpp`
 - **carryOn()** (7 connections) — `src/gui/WorkstationSession.cpp`
 - **App::workstationShutDown()** (6 connections) — `src/gui/WorkstationSession.cpp`
 - **screenAnchor()** (6 connections) — `src/gui/WorkstationSession.cpp`
@@ -25,21 +29,22 @@
 - **drawPoweredOff()** (5 connections) — `src/gui/WorkstationSession.cpp`
 - **since()** (5 connections) — `src/gui/WorkstationSession.cpp`
 - **workstationFastPacing()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **xaaesUp()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **.stuck()** (4 connections) — `src/WorkstationBoot.hpp`
-- **drawShutdownBanner()** (4 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationHoldModelChange()** (4 connections) — `src/gui/WorkstationSession.cpp`
-- *... and 58 more nodes in this community*
+- *... and 96 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (22 shared connections)
-- [Community 1](Community_1.md) (7 shared connections)
-- [Community 437](Community_437.md) (6 shared connections)
-- [Community 541](Community_541.md) (6 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
+- [Community 1](Community_1.md) (13 shared connections)
+- [Community 899](Community_899.md) (7 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 692](Community_692.md) (1 shared connections)
 - [Community 68](Community_68.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 137 (81%)
-- INFERRED: 33 (19%)
+- EXTRACTED: 195 (85%)
+- INFERRED: 35 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

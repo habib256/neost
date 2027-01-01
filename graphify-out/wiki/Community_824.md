@@ -1,38 +1,29 @@
 # Community 824
 
-> 11 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **testFpuTiming()** (10 connections) — `tests/fpu_timing_logic.cpp`
-- **fpu_timing_logic.cpp** (10 connections) — `tests/fpu_timing_logic.cpp`
-- **example()** (7 connections) — `tests/fpu_timing_logic.cpp`
-- **typical()** (5 connections) — `tests/fpu_timing_logic.cpp`
-- **Timeline** (4 connections) — `src/io/FpuTiming.hpp`
-- **.issue()** (4 connections) — `src/io/FpuTiming.hpp`
-- **row()** (4 connections) — `tests/fpu_timing_logic.cpp`
-- **equal()** (3 connections) — `tests/fpu_timing_logic.cpp`
-- **mem()** (3 connections) — `tests/fpu_timing_logic.cpp`
-- **reg()** (3 connections) — `tests/fpu_timing_logic.cpp`
-- **busyUntil** (1 connections) — `src/io/FpuTiming.hpp`
+- **.getCTS()** (6 connections) — `src/io/Scc.hpp`
+- **.getDCD()** (6 connections) — `src/io/Scc.hpp`
+- **Scc::alignModemInputs()** (3 connections) — `src/io/Scc.cpp`
+- **.cablePlugged()** (3 connections) — `src/io/Scc.hpp`
 
 ## Relationships
 
-- [Community 364](Community_364.md) (7 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 427](Community_427.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 608](Community_608.md) (4 shared connections)
+- [Community 818](Community_818.md) (3 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/FpuTiming.hpp`
-- `tests/fpu_timing_logic.cpp`
+- `src/io/Scc.cpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 6 (43%)
+- INFERRED: 8 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

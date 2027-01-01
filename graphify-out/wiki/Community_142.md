@@ -1,50 +1,62 @@
 # Community 142
 
-> 18 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **WorkstationStarter.cpp** (26 connections) — `src/util/WorkstationStarter.cpp`
-- **lzmaAloneRange()** (10 connections) — `src/util/WorkstationStarter.cpp`
-- **install()** (9 connections) — `src/util/WorkstationStarter.cpp`
-- **readIndex()** (9 connections) — `src/util/WorkstationStarter.cpp`
-- **string** (9 connections)
-- **.find()** (6 connections) — `src/util/WorkstationStarter.hpp`
-- **fail()** (6 connections) — `src/util/WorkstationStarter.cpp`
-- **writeFile()** (6 connections) — `src/util/WorkstationStarter.cpp`
-- **readAll()** (5 connections) — `src/util/WorkstationStarter.cpp`
-- **parseU64()** (3 connections) — `src/util/WorkstationStarter.cpp`
-- **plainName()** (3 connections) — `src/util/WorkstationStarter.cpp`
-- **removeStaleTemporaries()** (3 connections) — `src/util/WorkstationStarter.cpp`
-- **trim()** (3 connections) — `src/util/WorkstationStarter.cpp`
-- **path** (3 connections)
-- **size_t** (2 connections)
-- **vector** (2 connections)
-- **Index** (1 connections)
-- **Image** (1 connections)
+- **run()** (40 connections) — `src/headless/Server.cpp`
+- **drawBeamInspector()** (20 connections) — `src/gui/BeamInspector.cpp`
+- **Debugger** (18 connections) — `src/headless/Server.cpp`
+- **string** (11 connections)
+- **Machine** (9 connections)
+- **Slot** (8 connections) — `src/headless/Server.cpp`
+- **.resumeFromBreak()** (7 connections) — `src/io/Dsp56001.hpp`
+- **frameOrStop()** (7 connections) — `src/headless/Server.cpp`
+- **startRun()** (6 connections) — `src/gui/BeamInspector.cpp`
+- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
+- **StopInfo** (5 connections) — `src/headless/Server.cpp`
+- **.resolve()** (5 connections) — `src/headless/Server.cpp`
+- **arity()** (5 connections) — `src/headless/Server.cpp`
+- **runningTextBase()** (5 connections) — `src/headless/Server.cpp`
+- **.symToken()** (4 connections) — `src/headless/Server.cpp`
+- **.frameInProgress()** (4 connections) — `src/core/Machine.hpp`
+- **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
+- **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
+- **hexN()** (4 connections) — `src/headless/Server.cpp`
+- **resumeCpu()** (4 connections) — `src/headless/Server.cpp`
+- **words()** (4 connections) — `src/headless/Server.cpp`
+- **vector** (4 connections)
+- **parseLong()** (3 connections) — `src/headless/Server.cpp`
+- **prgTextSize()** (3 connections) — `src/headless/Server.cpp`
+- **reply()** (3 connections) — `src/headless/Server.cpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 556](Community_556.md) (6 shared connections)
-- [Community 74](Community_74.md) (4 shared connections)
-- [Community 200](Community_200.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 98](Community_98.md) (16 shared connections)
+- [Community 899](Community_899.md) (15 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 541](Community_541.md) (5 shared connections)
+- [Community 182](Community_182.md) (5 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 166](Community_166.md) (4 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
 
 ## Source Files
 
-- `src/util/WorkstationStarter.cpp`
-- `src/util/WorkstationStarter.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/BeamInspector.cpp`
+- `src/headless/Server.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (88%)
-- INFERRED: 8 (12%)
+- EXTRACTED: 101 (65%)
+- INFERRED: 54 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

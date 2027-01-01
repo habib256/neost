@@ -1,13 +1,15 @@
 # Community 237
 
-> 26 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **TODO — NeoST** (14 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
 - **10. Falcon030, 68040/68060 et travaux communs TT-Falcon** (4 connections) — `TODO.md`
-- **VIDEL, DSP, Crossbar** (4 connections) — `TODO.md`
+- **5.4 Instruments du harnais** (4 connections) — `TODO.md`
+- **.reset()** (3 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::Crossbar()** (3 connections) — `src/core/Crossbar.cpp`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
 - **Mode d'emploi de ce fichier** (3 connections) — `TODO.md`
@@ -27,28 +29,30 @@
 - **Carte des sections** (1 connections) — `TODO.md`
 - **Livré sans essai complet — à finir ou à tester** (1 connections) — `TODO.md`
 - **Mesures à recueillir dès que le matériel est disponible** (1 connections) — `TODO.md`
-- **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
-- **Station MIDI** (1 connections) — `TODO.md`
-- *... and 1 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
 - [Community 133](Community_133.md) (4 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
+- [Community 559](Community_559.md) (1 shared connections)
+- [Community 454](Community_454.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 - [Community 752](Community_752.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
+- [Community 647](Community_647.md) (1 shared connections)
 
 ## Source Files
 
 - `TODO.md`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (86%)
-- INFERRED: 5 (14%)
+- EXTRACTED: 34 (87%)
+- INFERRED: 5 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

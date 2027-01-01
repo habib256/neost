@@ -1,30 +1,27 @@
 # Community 793
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **wsNotify()** (8 connections) — `src/web/main_web.cpp`
-- **neost_ws_set_fast()** (4 connections) — `src/web/main_web.cpp`
-- **neost_ws_shutdown()** (4 connections) — `src/web/main_web.cpp`
-- **wsSetFast()** (4 connections) — `src/web/main_web.cpp`
-- **wsXaaesUp()** (4 connections) — `src/web/main_web.cpp`
-- **wsGuestUp()** (2 connections) — `src/web/main_web.cpp`
+- **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
+- **Next** (1 connections) — `src/libretro/Osk.hpp`
+- **Previous** (1 connections) — `src/libretro/Osk.hpp`
+- **ToggleDrive** (1 connections) — `src/libretro/Osk.hpp`
+- **ToggleTray** (1 connections) — `src/libretro/Osk.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (9 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 634](Community_634.md) (1 shared connections)
-- [Community 640](Community_640.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/libretro/Osk.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

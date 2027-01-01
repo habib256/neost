@@ -1,51 +1,62 @@
 # Community 166
 
-> 28 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **Reader** (15 connections) — `src/util/Archive.hpp`
-- **ZipMember** (14 connections) — `src/util/Archive.hpp`
-- **Member** (12 connections) — `src/util/Archive.hpp`
-- **.members()** (6 connections) — `src/util/Archive.hpp`
-- **string** (2 connections)
-- **vector** (2 connections)
-- **.Reader()** (1 connections) — `src/util/Archive.hpp`
-- **.operator=()** (1 connections) — `src/util/Archive.hpp`
-- **.directory()** (1 connections) — `src/util/Archive.hpp`
-- **unique_ptr** (1 connections)
-- **SevenZip** (1 connections)
-- **directory** (1 connections) — `src/util/Archive.hpp`
-- **dosDate** (1 connections) — `src/util/Archive.hpp`
-- **dosTime** (1 connections) — `src/util/Archive.hpp`
-- **name** (1 connections) — `src/util/Archive.hpp`
-- **size** (1 connections) — `src/util/Archive.hpp`
-- **data_** (1 connections) — `src/util/Archive.hpp`
-- **kMaxUnpacked** (1 connections) — `src/util/Archive.hpp`
-- **sz_** (1 connections) — `src/util/Archive.hpp`
-- **zip_** (1 connections) — `src/util/Archive.hpp`
-- **compressedSize** (1 connections) — `src/util/Archive.hpp`
-- **crc** (1 connections) — `src/util/Archive.hpp`
-- **dosDate** (1 connections) — `src/util/Archive.hpp`
-- **dosTime** (1 connections) — `src/util/Archive.hpp`
-- **localHeader** (1 connections) — `src/util/Archive.hpp`
-- *... and 3 more nodes in this community*
+- **SymbolTable** (27 connections) — `src/core/Symbols.hpp`
+- **Symbols.cpp** (22 connections) — `src/core/Symbols.cpp`
+- **.lookup()** (18 connections) — `src/core/Symbols.hpp`
+- **.nameFor()** (15 connections) — `src/core/Symbols.hpp`
+- **applyDebugLaunch()** (14 connections) — `src/gui/AppInit.cpp`
+- **.load()** (13 connections) — `src/core/Symbols.hpp`
+- **testElfDwarf()** (10 connections) — `tests/debugger_tools_logic.cpp`
+- **string** (9 connections)
+- **.count()** (8 connections) — `src/core/Symbols.hpp`
+- **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
+- **testRealElf()** (7 connections) — `tests/debugger_tools_logic.cpp`
+- **.lineFor()** (6 connections) — `src/core/Symbols.hpp`
+- **Sym** (5 connections) — `src/core/Symbols.hpp`
+- **.addressOfLine()** (5 connections) — `src/core/Symbols.hpp`
+- **.loadElf()** (5 connections) — `src/core/Symbols.hpp`
+- **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
+- **.all()** (5 connections) — `src/core/Symbols.hpp`
+- **.lastError()** (5 connections) — `src/core/Symbols.hpp`
+- **.lineCount()** (5 connections) — `src/core/Symbols.hpp`
+- **lower()** (5 connections) — `src/core/Symbols.cpp`
+- **.finalize()** (4 connections) — `src/core/Symbols.hpp`
+- **SymbolTable::finalize()** (3 connections) — `src/core/Symbols.cpp`
+- **string** (3 connections)
+- **SymbolTable::clear()** (2 connections) — `src/core/Symbols.cpp`
+- **be16()** (2 connections) — `src/core/Symbols.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 169](Community_169.md) (5 shared connections)
-- [Community 235](Community_235.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
+- [Community 98](Community_98.md) (16 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
+- [Community 121](Community_121.md) (6 shared connections)
+- [Community 228](Community_228.md) (5 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
+- [Community 142](Community_142.md) (4 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 213](Community_213.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Archive.hpp`
+- `src/core/Symbols.cpp`
+- `src/core/Symbols.hpp`
+- `src/gui/AppInit.cpp`
+- `tests/debugger_tools_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (93%)
-- INFERRED: 3 (7%)
+- EXTRACTED: 79 (55%)
+- INFERRED: 64 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

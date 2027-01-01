@@ -1,30 +1,24 @@
 # Community 862
 
-> 7 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Level** (12 connections) — `src/core/EmulationLevels.hpp`
-- **levelIsLow()** (2 connections) — `src/core/EmulationLevels.hpp`
-- **H1** (1 connections) — `src/core/EmulationLevels.hpp`
-- **H2** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L0** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L1** (1 connections) — `src/core/EmulationLevels.hpp`
-- **L2** (1 connections) — `src/core/EmulationLevels.hpp`
+- **KeyChar** (3 connections) — `src/gui/HeatMapHarness.cpp`
+- **ch** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **key** (1 connections) — `src/gui/HeatMapHarness.cpp`
 
 ## Relationships
 
-- [Community 672](Community_672.md) (4 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 781](Community_781.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmulationLevels.hpp`
+- `src/gui/HeatMapHarness.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

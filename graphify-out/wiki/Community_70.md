@@ -1,14 +1,22 @@
 # Community 70
 
-> 9 nodes
+> 17 nodes
 
 ## Key Concepts
 
+- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
 - **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
 - **.send()** (4 connections) — `tests/selftest_logic.cpp`
 - **Scheduler** (4 connections)
+- **Bus** (3 connections)
+- **.poke16()** (2 connections) — `tests/selftest_logic.cpp`
+- **.peek16()** (2 connections) — `tests/selftest_logic.cpp`
 - **Mfp** (2 connections)
 - **initializer_list** (1 connections)
+- **blit** (1 connections) — `tests/selftest_logic.cpp`
+- **bus** (1 connections) — `tests/selftest_logic.cpp`
+- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- **Blitter** (1 connections)
 - **Ikbd** (1 connections)
 - **ikbd** (1 connections) — `tests/selftest_logic.cpp`
 - **mfp** (1 connections) — `tests/selftest_logic.cpp`
@@ -16,12 +24,13 @@
 
 ## Relationships
 
-- [Community 505](Community_505.md) (3 shared connections)
+- [Community 647](Community_647.md) (4 shared connections)
+- [Community 158](Community_158.md) (3 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
 - [Community 52](Community_52.md) (2 shared connections)
-- [Community 158](Community_158.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
 
 ## Source Files
 
@@ -29,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 29 (91%)
+- INFERRED: 3 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,33 +1,31 @@
 # Community 723
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **CdRequest** (10 connections) — `src/gui/ConfigWindow.hpp`
-- **.pending()** (2 connections) — `src/gui/ConfigWindow.hpp`
-- **string** (2 connections)
-- **drive** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **eject** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **force** (1 connections) — `src/gui/ConfigWindow.hpp`
-- **insert** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **HeatPause** (5 connections) — `src/core/Bus.hpp`
+- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
+- **.HeatPause()** (2 connections) — `src/core/Bus.hpp`
+- **HeatMap** (2 connections)
+- **.~HeatPause()** (1 connections) — `src/core/Bus.hpp`
+- **saved** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 11](Community_11.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 555](Community_555.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/ConfigWindow.hpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 8 (73%)
+- INFERRED: 3 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

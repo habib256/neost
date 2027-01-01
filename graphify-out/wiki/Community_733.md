@@ -1,25 +1,23 @@
 # Community 733
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Transfer** (8 connections) — `src/core/NfVdi.cpp`
-- **.clip()** (2 connections) — `src/core/NfVdi.cpp`
-- **dx** (1 connections) — `src/core/NfVdi.cpp`
-- **dy** (1 connections) — `src/core/NfVdi.cpp`
-- **height** (1 connections) — `src/core/NfVdi.cpp`
-- **sx** (1 connections) — `src/core/NfVdi.cpp`
-- **sy** (1 connections) — `src/core/NfVdi.cpp`
-- **width** (1 connections) — `src/core/NfVdi.cpp`
+- **Geo** (9 connections) — `src/libretro/Osk.cpp`
+- **kbW** (1 connections) — `src/libretro/Osk.cpp`
+- **sx** (1 connections) — `src/libretro/Osk.cpp`
+- **sy** (1 connections) — `src/libretro/Osk.cpp`
+- **top** (1 connections) — `src/libretro/Osk.cpp`
+- **x0** (1 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 58](Community_58.md) (2 shared connections)
+- [Community 586](Community_586.md) (4 shared connections)
 
 ## Source Files
 
-- `src/core/NfVdi.cpp`
+- `src/libretro/Osk.cpp`
 
 ## Audit Trail
 

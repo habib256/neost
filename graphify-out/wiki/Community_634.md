@@ -1,51 +1,34 @@
 # Community 634
 
-> 15 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **coldBoot()** (6 connections) — `src/web/main_web.cpp`
-- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
-- **keepingHeldInput()** (5 connections) — `src/web/main_web.cpp`
-- **neost_load_tos()** (5 connections) — `src/web/main_web.cpp`
-- **stepRewind()** (5 connections) — `src/web/main_web.cpp`
-- **.normalizeAutoStartProgram()** (4 connections) — `src/io/GemdosHd.hpp`
-- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
-- **warmBoot()** (4 connections) — `src/web/main_web.cpp`
-- **wsBootBegin()** (4 connections) — `src/web/main_web.cpp`
-- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `docs/archive/CHANGELOG_0.6.md`
-- **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
-- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `docs/archive/CHANGELOG_0.7.md`
-- **Machine** (1 connections)
+- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
+- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
+- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
+- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
+- **addr** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **name** (1 connections) — `src/core/HeatMapView.hpp`
+- **what** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (20 shared connections)
-- [Community 638](Community_638.md) (2 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 640](Community_640.md) (1 shared connections)
-- [Community 793](Community_793.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/CHANGELOG_0.6.md`
-- `docs/archive/CHANGELOG_0.7.md`
-- `src/io/GemdosHd.hpp`
-- `src/web/main_web.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (78%)
-- INFERRED: 11 (22%)
+- EXTRACTED: 14 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

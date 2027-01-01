@@ -1,53 +1,40 @@
 # Community 410
 
-> 30 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Stroke** (24 connections) — `src/core/PaintModel.hpp`
-- **PixelBlock** (9 connections) — `src/core/PaintModel.hpp`
-- **Result** (7 connections) — `src/core/PaintModel.hpp`
-- **PaletteEdit** (6 connections) — `src/core/PaintModel.hpp`
-- **ByteEdit** (5 connections) — `src/core/PaintModel.hpp`
-- **Pattern** (4 connections) — `src/core/PaintModel.hpp`
-- **vector** (3 connections)
-- **Stroke::finish()** (2 connections) — `src/core/PaintModel.cpp`
-- **.refuse()** (2 connections) — `src/core/PaintModel.hpp`
-- **array** (2 connections)
-- **optional** (2 connections)
-- **.finish()** (1 connections) — `src/core/PaintModel.hpp`
-- **unordered_map** (1 connections)
-- **unordered_set** (1 connections)
-- **addr** (1 connections) — `src/core/PaintModel.hpp`
-- **after** (1 connections) — `src/core/PaintModel.hpp`
-- **before** (1 connections) — `src/core/PaintModel.hpp`
-- **done** (1 connections) — `src/core/PaintModel.hpp`
-- **kept** (1 connections) — `src/core/PaintModel.hpp`
-- **palette** (1 connections) — `src/core/PaintModel.hpp`
-- **restored** (1 connections) — `src/core/PaintModel.hpp`
-- **after** (1 connections) — `src/core/PaintModel.hpp`
-- **before** (1 connections) — `src/core/PaintModel.hpp`
-- **rows** (1 connections) — `src/core/PaintModel.hpp`
-- **height** (1 connections) — `src/core/PaintModel.hpp`
-- *... and 5 more nodes in this community*
+- **unicode_core()** (9 connections) — `tools/run_libretro.py`
+- **assert_bars()** (5 connections) — `tools/run_libretro.py`
+- **case_program()** (4 connections) — `tools/run_libretro.py`
+- **case_unicode_program()** (4 connections) — `tools/run_libretro.py`
+- **case_zip_program()** (4 connections) — `tools/run_libretro.py`
+- **case_unicode_archive()** (3 connections) — `tools/run_libretro.py`
+- **case_unicode_floppy()** (3 connections) — `tools/run_libretro.py`
+- **case_unicode_playlist()** (3 connections) — `tools/run_libretro.py`
+- **Le programme généré tourne : ses seize couleurs à l'écran, sans redémarrage.** (1 connections) — `tools/run_libretro.py`
+- **Un jeu GEMDOS zippé : l'arbre extrait une fois, le programme démarre sur C:.** (1 connections) — `tools/run_libretro.py`
+- **Un .TOS démarre seul depuis son dossier, monté en C:.** (1 connections) — `tools/run_libretro.py`
+- **Dossiers system et saves sous un nom non ASCII, médias de même.** (1 connections) — `tools/run_libretro.py`
+- **Disquette à nom accentué et japonais : copie privée sous saves/ non ASCII, état…** (1 connections) — `tools/run_libretro.py`
+- **Liste .m3u non ASCII qui nomme des disquettes non ASCII.** (1 connections) — `tools/run_libretro.py`
+- **Archive .zip non ASCII, disquette non ASCII dedans : extraite sous saves/ non…** (1 connections) — `tools/run_libretro.py`
+- **Programme dans un dossier non ASCII : monté en C:, il démarre.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 287](Community_287.md) (10 shared connections)
-- [Community 223](Community_223.md) (7 shared connections)
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 795](Community_795.md) (1 shared connections)
+- [Community 76](Community_76.md) (10 shared connections)
+- [Community 172](Community_172.md) (2 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.cpp`
-- `src/core/PaintModel.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 28 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

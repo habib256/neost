@@ -1,29 +1,41 @@
 # Community 438
 
-> 4 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **pickBootRom()** (6 connections) — `src/web/main_web.cpp`
-- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
-- **MachinePreset** (3 connections)
-- **string** (2 connections)
+- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_monitor_logic.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (5 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
+- [Community 647](Community_647.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `tests/ikbd_monitor_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (77%)
-- INFERRED: 3 (23%)
+- EXTRACTED: 17 (74%)
+- INFERRED: 6 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

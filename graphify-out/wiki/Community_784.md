@@ -1,27 +1,28 @@
 # Community 784
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **FillStyle** (4 connections) — `src/gui/PaintEditor.cpp`
-- **Pattern** (2 connections)
-- **name** (1 connections) — `src/gui/PaintEditor.cpp`
-- **pattern** (1 connections) — `src/gui/PaintEditor.cpp`
+- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
+- **ABS** (1 connections) — `src/io/Ikbd.hpp`
+- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
+- **OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **REL** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/PaintEditor.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

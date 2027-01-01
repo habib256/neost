@@ -1,15 +1,19 @@
 # Community 286
 
-> 19 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **Atari TT030** (20 connections) — `docs/TT_BRINGUP.md`
 - **Disque SCSI** (5 connections) — `docs/TT_BRINGUP.md`
+- **Vidéo du TT : modes, palette et balayage** (4 connections) — `docs/TT_BRINGUP.md`
 - **Carte mémoire et expiration du bus** (2 connections) — `docs/TT_BRINGUP.md`
 - **Horloge MC146818A (RTC et NVRAM)** (2 connections) — `docs/TT_BRINGUP.md`
 - **Interruptions et horloge** (2 connections) — `docs/TT_BRINGUP.md`
+- **Trames SDLC sur le port LAN** (2 connections) — `docs/TT_BRINGUP.md`
 - **Amorçage avec EmuTOS** (1 connections) — `docs/TT_BRINGUP.md`
+- **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
+- **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
 - **Commandes et messages de la cible** (1 connections) — `docs/TT_BRINGUP.md`
 - **Coprocesseur** (1 connections) — `docs/TT_BRINGUP.md`
 - **DMA du SCC** (1 connections) — `docs/TT_BRINGUP.md`
@@ -23,18 +27,18 @@
 - **Sources** (1 connections) — `docs/TT_BRINGUP.md`
 - **Stimuli de mesure pour vidéo, DMA et interruptions** (1 connections) — `docs/TT_BRINGUP.md`
 - **Systèmes et pilotes réels** (1 connections) — `docs/TT_BRINGUP.md`
+- **TT-high (ECL), duochrome, fréquences de balayage et quartz** (1 connections) — `docs/TT_BRINGUP.md`
 
 ## Relationships
 
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 771](Community_771.md) (1 shared connections)
-- [Community 916](Community_916.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
 - [Community 427](Community_427.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
 - [Community 505](Community_505.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 29 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

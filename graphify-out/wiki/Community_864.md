@@ -4,22 +4,23 @@
 
 ## Key Concepts
 
-- **Point** (3 connections) — `src/core/PaintModel.hpp`
-- **x** (1 connections) — `src/core/PaintModel.hpp`
-- **y** (1 connections) — `src/core/PaintModel.hpp`
+- **scc_status_modes_logic.cpp** (4 connections) — `tests/scc_status_modes_logic.cpp`
+- **testSccStatusModes()** (3 connections) — `tests/scc_status_modes_logic.cpp`
+- **main()** (2 connections) — `tests/scc_status_modes_logic.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/PaintModel.hpp`
+- `tests/scc_status_modes_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

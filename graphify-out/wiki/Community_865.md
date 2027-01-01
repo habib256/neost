@@ -1,28 +1,24 @@
 # Community 865
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **.bus()** (7 connections) — `tools/combel_sim.cpp`
-- **.step()** (4 connections) — `tools/combel_sim.cpp`
-- **.edge()** (3 connections) — `tools/combel_sim.cpp`
-- **.read()** (3 connections) — `tools/combel_sim.cpp`
-- **.control()** (3 connections) — `tools/combel_sim.cpp`
-- **.combine()** (3 connections) — `tools/combel_sim.cpp`
+- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
+- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 219](Community_219.md) (6 shared connections)
-- [Community 848](Community_848.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/combel_sim.cpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

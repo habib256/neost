@@ -1,60 +1,63 @@
 # Community 424
 
-> 27 nodes
+> 32 nodes
 
 ## Key Concepts
 
 - **.readControl()** (11 connections) — `src/io/Scc.hpp`
-- **.updateBrg()** (10 connections) — `src/io/Scc.hpp`
-- **.onBrgEvent()** (9 connections) — `src/io/Scc.hpp`
-- **.resetChannel()** (8 connections) — `src/io/Scc.hpp`
+- **SCC Z85C30 (Mega STE, TT, Falcon)** (9 connections) — `docs/IMPLEMENTED.md`
 - **.doIACK()** (7 connections) — `src/io/Scc.hpp`
 - **.readDataReg()** (7 connections) — `src/io/Scc.hpp`
-- **serialSource()** (7 connections) — `src/io/Scc.cpp`
 - **SCC et SCU — écarts voulus (ne pas réaligner)** (7 connections) — `docs/HATARI_DIVERGENCES.md`
 - **SCC : correspondance du manuel Zilog UM0109 et de MAME avec le code** (7 connections) — `docs/IMPLEMENTED.md`
-- **SCC Z85C30 (Mega STE)** (7 connections) — `docs/MAME_DIVERGENCES.md`
-- **.resetFull()** (6 connections) — `src/io/Scc.hpp`
 - **.specialMask()** (6 connections) — `src/io/Scc.hpp`
 - **.handleRead()** (5 connections) — `src/io/Scc.hpp`
-- **.nextBrgPeriod()** (5 connections) — `src/io/Scc.hpp`
-- **brgSource()** (5 connections) — `src/io/Scc.cpp`
-- **.getVectorStatus()** (4 connections) — `src/io/Scc.hpp`
+- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (5 connections) — `docs/IMPLEMENTED.md`
+- **.popRx()** (4 connections) — `src/io/Scc.hpp`
+- **.processIack()** (4 connections) — `src/io/Scc.hpp`
 - **.read8()** (4 connections) — `src/io/Scc.hpp`
 - **.updateRR2()** (4 connections) — `src/io/Scc.hpp`
+- **.sendingCrc()** (4 connections) — `src/io/Scc.hpp`
 - **.setLineIRQ()** (4 connections) — `src/io/Scc.hpp`
-- **.updateTtClock()** (3 connections) — `src/io/Scc.hpp`
+- **.reset()** (4 connections) — `src/io/Scu.hpp`
+- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **SCC et SCU — refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaRequestA()** (3 connections) — `src/io/Scc.hpp`
+- **.syncState()** (3 connections) — `src/io/Scu.hpp`
+- **SCC : registres, décodage et validation** (3 connections) — `docs/IMPLEMENTED.md`
 - **Scc::getVectorStatus()** (2 connections) — `src/io/Scc.cpp`
 - **Scc::processIack()** (2 connections) — `src/io/Scc.cpp`
-- **Scc::reset()** (2 connections) — `src/io/Scc.cpp`
 - **Scc::updateIRQ()** (2 connections) — `src/io/Scc.cpp`
-- **Scc::updateRR2()** (2 connections) — `src/io/Scc.cpp`
-- *... and 2 more nodes in this community*
+- **SCC et SCU — écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (32 shared connections)
-- [Community 818](Community_818.md) (16 shared connections)
-- [Community 608](Community_608.md) (7 shared connections)
-- [Community 641](Community_641.md) (5 shared connections)
+- [Community 608](Community_608.md) (18 shared connections)
+- [Community 818](Community_818.md) (12 shared connections)
+- [Community 452](Community_452.md) (8 shared connections)
+- [Community 641](Community_641.md) (2 shared connections)
 - [Community 666](Community_666.md) (2 shared connections)
-- [Community 752](Community_752.md) (2 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 647](Community_647.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 363](Community_363.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/IMPLEMENTED.md`
-- `docs/MAME_DIVERGENCES.md`
 - `src/io/Scc.cpp`
 - `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (48%)
-- INFERRED: 54 (52%)
+- EXTRACTED: 43 (48%)
+- INFERRED: 46 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

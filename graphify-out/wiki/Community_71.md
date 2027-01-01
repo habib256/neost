@@ -1,71 +1,64 @@
 # Community 71
 
-> 66 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **.write8Impl()** (18 connections) — `src/core/Shifter.hpp`
-- **.read8()** (17 connections) — `src/core/Shifter.hpp`
+- **Closure (Sync) — journal d'enquête d'août 2026, cycles 1 à 6, et détails d'époque des cycles 7 et 8 (archive)** (15 connections) — `docs/archive/CLOSURE_CHANTIER_2026-08.md`
 - **Closure (Sync) — corrections retenues et journal d'enquête (clos)** (15 connections) — `docs/CLOSURE_CHANTIER.md`
 - **.renderGlueFrame()** (14 connections) — `src/core/Shifter.hpp`
-- **kHblOff()** (12 connections) — `src/core/Machine.cpp`
-- **Vidéo — refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.videoCounter()** (11 connections) — `src/core/Shifter.hpp`
-- **.finishFrame()** (10 connections) — `src/core/Shifter.hpp`
-- **Récits retirés de docs/IMPLEMENTED.md — cœur et vidéo (2026-06 à 2026-10)** (10 connections) — `docs/archive/IMPLEMENTED_RECITS_COEUR_VIDEO.md`
 - **.recordSyncWrite()** (8 connections) — `src/core/Shifter.hpp`
 - **.updateGlueRes()** (8 connections) — `src/core/Shifter.hpp`
 - **2. Vidéo (GLUE, MMU, Shifter) — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **2. Vidéo / Shifter / Glue — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`, `conv_st.c`** (8 connections) — `docs/HATARI_MAPPING.md`
-- **.writeShifterRes()** (7 connections) — `src/core/Shifter.hpp`
-- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `docs/archive/CHANGELOG_0.6.md`
-- **Vidéo (Shifter)** (7 connections) — `docs/IMPLEMENTED.md`
-- **.commitAnchor()** (6 connections) — `src/core/Shifter.hpp`
+- **.onTimerB()** (6 connections) — `src/core/Machine.hpp`
 - **.prefetchBytes()** (6 connections) — `src/core/Shifter.hpp`
-- **Bordures et GLUE** (6 connections) — `docs/IMPLEMENTED.md`
-- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.timerBPosForLine()** (6 connections) — `src/core/Shifter.hpp`
+- **Closure (Sync) boote : datation des écritures freq/res par parité d'accès (2026-08-12)** (5 connections) — `docs/archive/CHANGELOG_0.5_et_avant.md`
+- **Cycle 5 (2026-08-12) — LE FIX : datation par parité d'`into` ; la démo VIT** (5 connections) — `docs/archive/CLOSURE_CHANTIER_2026-08.md`
+- **Cycle Timer B (2026-08-11 soir) — portage posé, activation à débugger** (5 connections) — `docs/archive/CLOSURE_CHANTIER_2026-08.md`
 - **Registres du STE (scroll, compteur, RESET)** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Vidéo — écarts voulus (ne pas réaligner)** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Compteur vidéo `$FF8205/07/09`** (5 connections) — `docs/IMPLEMENTED.md`
-- **.syncCpuBus()** (4 connections) — `src/core/Shifter.hpp`
+- **.lineLenEnv()** (4 connections) — `src/core/Shifter.hpp`
 - **.writeVideoCounterByte()** (4 connections) — `src/core/Shifter.hpp`
-- *... and 41 more nodes in this community*
+- **Cycle 6 (2026-08-12) — le hachis cerné : motifs de transitoires hors répertoire** (4 connections) — `docs/archive/CLOSURE_CHANTIER_2026-08.md`
+- **Recettes et diagnostics** (4 connections) — `docs/CLOSURE_CHANTIER.md`
+- **.lineStoppedOver()** (3 connections) — `src/core/Shifter.hpp`
+- **Cycle 8 (2026-12-05) — STE, Mega STE et WS2 : la ligne stabilisée en haute résolution seule** (3 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Cycles 1 à 4 (2026-08-11 et 12) — pourquoi l'écran restait noir** (3 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Bordures et lignes truquées (GLUE)** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Shifter et pixels** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.restartVideoCounter()** (2 connections) — `src/core/Shifter.hpp`
+- **.timerBFrameCycleForLine()** (2 connections) — `src/core/Shifter.hpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (19 shared connections)
-- [Community 48](Community_48.md) (18 shared connections)
-- [Community 6](Community_6.md) (10 shared connections)
-- [Community 396](Community_396.md) (7 shared connections)
-- [Community 61](Community_61.md) (5 shared connections)
-- [Community 95](Community_95.md) (5 shared connections)
-- [Community 97](Community_97.md) (4 shared connections)
-- [Community 822](Community_822.md) (4 shared connections)
-- [Community 242](Community_242.md) (4 shared connections)
-- [Community 314](Community_314.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 244](Community_244.md) (3 shared connections)
+- [Community 5](Community_5.md) (21 shared connections)
+- [Community 396](Community_396.md) (5 shared connections)
+- [Community 935](Community_935.md) (3 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 232](Community_232.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/CLOSURE_CHANTIER.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/IMPLEMENTED.md`
-- `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- `docs/PERFORMANCE.md`
-- `docs/archive/CHANGELOG_0.6.md`
-- `docs/archive/CHANGELOG_0.7.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `docs/archive/IMPLEMENTED_RECITS_COEUR_VIDEO.md`
-- `src/core/Bus.hpp`
-- `src/core/Machine.cpp`
+- `docs/archive/CHANGELOG_0.5_et_avant.md`
+- `docs/archive/CLOSURE_CHANTIER_2026-08.md`
+- `src/core/Machine.hpp`
 - `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (41%)
-- INFERRED: 127 (59%)
+- EXTRACTED: 64 (55%)
+- INFERRED: 52 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

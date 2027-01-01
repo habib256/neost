@@ -1,54 +1,61 @@
 # Community 23
 
-> 31 nodes
+> 83 nodes
 
 ## Key Concepts
 
-- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
-- **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
-- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
-- **download()** (9 connections) — `tools/fetch_disk.py`
-- **main()** (6 connections) — `tools/fetch_disk.py`
-- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
-- **candidate_links()** (5 connections) — `tools/fetch_disk.py`
-- **find_download_links()** (5 connections) — `tools/fetch_disk.py`
-- **is_direct_link()** (4 connections) — `tools/fetch_disk.py`
-- **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_namesakes_in_one_archive_are_both_kept()** (3 connections) — `tools/check_fetch_disk.py`
-- **.test_oversized_member_is_not_extracted()** (3 connections) — `tools/check_fetch_disk.py`
-- **image_name()** (3 connections) — `tools/fetch_disk.py`
-- **is_http()** (3 connections) — `tools/fetch_disk.py`
-- **write_new()** (3 connections) — `tools/fetch_disk.py`
-- **.test_content_disposition_names_the_image()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_direct_image_does_not_overwrite()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_direct_link_with_query_is_direct()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_error_page_is_not_saved_as_a_disk()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_local_file_urls_are_refused()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_oversized_download_is_refused()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_page_links_keep_http_only()** (2 connections) — `tools/check_fetch_disk.py`
-- **.setUp()** (1 connections) — `tools/check_fetch_disk.py`
-- **.setUpClass()** (1 connections) — `tools/check_fetch_disk.py`
-- *... and 6 more nodes in this community*
+- **loadContent()** (104 connections) — `src/libretro/neost_libretro.cpp`
+- **string** (58 connections)
+- **notify()** (34 connections) — `src/libretro/neost_libretro.cpp`
+- **mountHardDisk()** (27 connections) — `src/libretro/neost_libretro.cpp`
+- **optionValue()** (25 connections) — `src/libretro/neost_libretro.cpp`
+- **unpackArchive()** (23 connections) — `src/libretro/neost_libretro.cpp`
+- **Machine** (22 connections)
+- **logf()** (19 connections) — `src/libretro/neost_libretro.cpp`
+- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
+- **chooseTos()** (18 connections) — `src/libretro/neost_libretro.cpp`
+- **extOf()** (18 connections) — `src/libretro/neost_libretro.cpp`
+- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **checkBootFailed()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
+- **readM3u()** (14 connections) — `src/libretro/neost_libretro.cpp`
+- **vector** (13 connections)
+- **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **convertKeyboardForState()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **lower()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **mountCd()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **mountInstalledDisks()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **applyKeyboardProcessor()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **mountPlayerFolder()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **explainForeignRom()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 415](Community_415.md) (8 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
-- [Community 546](Community_546.md) (1 shared connections)
+- [Community 314](Community_314.md) (120 shared connections)
+- [Community 193](Community_193.md) (27 shared connections)
+- [Community 48](Community_48.md) (26 shared connections)
+- [Community 61](Community_61.md) (18 shared connections)
+- [Community 176](Community_176.md) (17 shared connections)
+- [Community 183](Community_183.md) (11 shared connections)
+- [Community 41](Community_41.md) (10 shared connections)
+- [Community 834](Community_834.md) (10 shared connections)
+- [Community 32](Community_32.md) (9 shared connections)
+- [Community 371](Community_371.md) (9 shared connections)
+- [Community 787](Community_787.md) (8 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
 
 ## Source Files
 
-- `tools/check_fetch_disk.py`
-- `tools/fetch_disk.py`
+- `docs/LIBRETRO.md`
+- `src/io/GemdosHd.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 479 (80%)
+- INFERRED: 122 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

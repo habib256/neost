@@ -1,49 +1,42 @@
 # Community 381
 
-> 23 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **FloppyCompatibility** (29 connections) — `src/gui/MediaPages.hpp`
-- **optional** (1 connections)
-- **size_t** (1 connections)
-- **crc** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultAddress** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultPc** (1 connections) — `src/gui/MediaPages.hpp`
-- **filename** (1 connections) — `src/gui/MediaPages.hpp`
-- **minimumRam** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemCountry** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemEmuTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemMachine** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **size** (1 connections) — `src/gui/MediaPages.hpp`
-- **symptom** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedCountry** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedDescription** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedMachine** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedMono** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedRam** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedRomFile** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **title** (1 connections) — `src/gui/MediaPages.hpp`
-- **verifiedUntil** (1 connections) — `src/gui/MediaPages.hpp`
+- **.deliverFrame()** (10 connections) — `src/io/Ne2000.hpp`
+- **.setIsr()** (10 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::transmit()** (9 connections) — `src/io/Ne2000.cpp`
+- **.receiveLoop()** (6 connections) — `src/io/Ne2000.hpp`
+- **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
+- **.acceptsAddress()** (5 connections) — `src/io/Ne2000.hpp`
+- **.localDmaOff()** (5 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::remoteDmaReadByte()** (5 connections) — `src/io/Ne2000.cpp`
+- **.page0Read()** (4 connections) — `src/io/Ne2000.hpp`
+- **.loopMode()** (4 connections) — `src/io/Ne2000.hpp`
+- **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
+- **.multicastHit()** (3 connections) — `src/io/Ne2000.hpp`
+- **.trace()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::countMissed()** (3 connections) — `src/io/Ne2000.cpp`
+- **.poweredDown()** (3 connections) — `src/io/Ne2000.hpp`
+- **.countMissed()** (2 connections) — `src/io/Ne2000.hpp`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 89](Community_89.md) (16 shared connections)
+- [Community 349](Community_349.md) (14 shared connections)
+- [Community 291](Community_291.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.hpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 38 (67%)
+- INFERRED: 19 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

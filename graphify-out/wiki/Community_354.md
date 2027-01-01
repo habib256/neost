@@ -1,37 +1,38 @@
 # Community 354
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Mode** (15 connections) — `src/core/M68kOperand.hpp`
-- **AbsL** (1 connections) — `src/core/M68kOperand.hpp`
-- **AbsW** (1 connections) — `src/core/M68kOperand.hpp`
-- **AddrReg** (1 connections) — `src/core/M68kOperand.hpp`
-- **DataReg** (1 connections) — `src/core/M68kOperand.hpp`
-- **Disp** (1 connections) — `src/core/M68kOperand.hpp`
-- **Imm** (1 connections) — `src/core/M68kOperand.hpp`
-- **Ind** (1 connections) — `src/core/M68kOperand.hpp`
-- **Index** (1 connections) — `src/core/M68kOperand.hpp`
-- **Other** (1 connections) — `src/core/M68kOperand.hpp`
-- **PcDisp** (1 connections) — `src/core/M68kOperand.hpp`
-- **PcIndex** (1 connections) — `src/core/M68kOperand.hpp`
-- **PostInc** (1 connections) — `src/core/M68kOperand.hpp`
-- **PreDec** (1 connections) — `src/core/M68kOperand.hpp`
-- **Target** (1 connections) — `src/core/M68kOperand.hpp`
+- **NeoSTActivity.java** (10 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **NeoSTActivity** (7 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **.onActivityResult()** (4 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **.copyKeyboardRom()** (3 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **.getLibraries()** (2 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **android.content.Intent** (2 connections)
+- **android.net.Uri** (2 connections)
+- **org.libsdl.app.SDLActivity** (2 connections)
+- **Override** (2 connections)
+- **.pickKeyboardRom()** (1 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- **activitynotfoundexception** (1 connections)
+- **file** (1 connections)
+- **fileoutputstream** (1 connections)
+- **inputstream** (1 connections)
+- **log** (1 connections)
+- **outputstream** (1 connections)
 
 ## Relationships
 
-- [Community 256](Community_256.md) (1 shared connections)
+- [Community 259](Community_259.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/M68kOperand.hpp`
+- `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

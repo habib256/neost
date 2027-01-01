@@ -1,6 +1,6 @@
 # Community 677
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **.Rig()** (5 connections) — `tests/dio_ste_logic.cpp`
 - **.time()** (5 connections) — `tests/dio_ste_logic.cpp`
 - **.put16()** (4 connections) — `tests/dio_ste_logic.cpp`
+- **.begin()** (4 connections) — `tests/dio_ste_logic.cpp`
 - **.put32()** (3 connections) — `tests/dio_ste_logic.cpp`
 - **.get16()** (2 connections) — `tests/dio_ste_logic.cpp`
 - **.get32()** (2 connections) — `tests/dio_ste_logic.cpp`
@@ -19,12 +20,11 @@
 ## Relationships
 
 - [Community 20](Community_20.md) (2 shared connections)
-- [Community 556](Community_556.md) (1 shared connections)
+- [Community 647](Community_647.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 822](Community_822.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
@@ -32,8 +32,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (80%)
-- INFERRED: 5 (20%)
+- EXTRACTED: 20 (74%)
+- INFERRED: 7 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

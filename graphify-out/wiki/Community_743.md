@@ -1,37 +1,30 @@
 # Community 743
 
-> 10 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **StepBack** (20 connections) — `src/core/StepBack.hpp`
-- **.depth()** (5 connections) — `src/core/StepBack.hpp`
-- **size_t** (4 connections)
-- **.inputsSinceLastPause()** (3 connections) — `src/core/StepBack.hpp`
-- **deque** (1 connections)
-- **anchors_** (1 connections) — `src/core/StepBack.hpp`
-- **bytes_** (1 connections) — `src/core/StepBack.hpp`
-- **kBudget** (1 connections) — `src/core/StepBack.hpp`
-- **kMaxReplay** (1 connections) — `src/core/StepBack.hpp`
-- **replaying_** (1 connections) — `src/core/StepBack.hpp`
+- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
+- **delay()** (4 connections) — `tools/make_blankline_test.py`
+- **relative()** (4 connections) — `tools/make_blankline_test.py`
+- **label()** (3 connections) — `tools/make_blankline_test.py`
+- **w()** (3 connections) — `tools/make_blankline_test.py`
+- **Path** (1 connections)
 
 ## Relationships
 
-- [Community 228](Community_228.md) (7 shared connections)
-- [Community 571](Community_571.md) (3 shared connections)
-- [Community 674](Community_674.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 229](Community_229.md) (2 shared connections)
+- [Community 735](Community_735.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StepBack.hpp`
+- `tools/make_blankline_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (85%)
-- INFERRED: 4 (15%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

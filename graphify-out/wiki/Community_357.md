@@ -1,56 +1,67 @@
 # Community 357
 
-> 22 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **KeyboardWindow.cpp** (18 connections) — `src/gui/KeyboardWindow.cpp`
+- **.mouseEvent()** (23 connections) — `src/core/Machine.hpp`
+- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
+- **.switchKioskMode()** (19 connections) — `src/gui/App.hpp`
+- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
+- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
 - **drawKeyboardWindow()** (9 connections) — `src/gui/KeyboardWindow.cpp`
+- **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
+- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
 - **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **stkeyboard_layout_logic.cpp** (7 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **.mountedCartPath()** (7 connections) — `src/core/Bus.hpp`
+- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
+- **onKey()** (7 connections) — `src/gui/InputCallbacks.cpp`
+- **GLFWwindow** (7 connections)
+- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
 - **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **StKeyboardLayout.hpp** (6 connections) — `src/gui/StKeyboardLayout.hpp`
+- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
 - **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
 - **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- **hostWindowFocused()** (4 connections) — `src/gui/InputCallbacks.cpp`
 - **Machine** (4 connections)
+- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
 - **refreshLegends()** (3 connections) — `src/gui/KeyboardWindow.cpp`
-- **testStKeyboardLayout()** (3 connections) — `tests/stkeyboard_layout_logic.cpp`
-- **StKeyboardLayout.cpp** (3 connections) — `src/gui/StKeyboardLayout.cpp`
-- **isArrow()** (2 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyCount()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
-- **keys()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
-- **check()** (2 connections) — `tests/stkeyboard_layout_logic.cpp`
-- **size_t** (1 connections)
-- **Key** (1 connections)
-- **Machine** (1 connections)
-- **ImDrawList** (1 connections)
-- **ImU32** (1 connections)
-- **ImVec2** (1 connections)
+- **Carte de chaleur : harnais `--heat-at N CMD`** (3 connections) — `DEV.md`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (12 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 556](Community_556.md) (1 shared connections)
-- [Community 729](Community_729.md) (1 shared connections)
-- [Community 374](Community_374.md) (1 shared connections)
+- [Community 541](Community_541.md) (16 shared connections)
+- [Community 67](Community_67.md) (14 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 787](Community_787.md) (3 shared connections)
+- [Community 216](Community_216.md) (3 shared connections)
+- [Community 177](Community_177.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
 
 ## Source Files
 
+- `DEV.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
 - `src/gui/InputCallbacks.cpp`
 - `src/gui/KeyboardWindow.cpp`
-- `src/gui/StKeyboardLayout.cpp`
-- `src/gui/StKeyboardLayout.hpp`
-- `tests/stkeyboard_layout_logic.cpp`
+- `src/util/DesktopPointer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (84%)
-- INFERRED: 9 (16%)
+- EXTRACTED: 73 (51%)
+- INFERRED: 70 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

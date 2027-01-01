@@ -1,28 +1,25 @@
 # Community 848
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Cycle** (7 connections) — `tools/combel_sim.cpp`
-- **clocks** (1 connections) — `tools/combel_sim.cpp`
-- **data** (1 connections) — `tools/combel_sim.cpp`
-- **ended** (1 connections) — `tools/combel_sim.cpp`
-- **fault** (1 connections) — `tools/combel_sim.cpp`
+- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
+- **cursor()** (2 connections) — `tools/run_libretro.py`
+- **move()** (2 connections) — `tools/run_libretro.py`
+- **Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 778](Community_778.md) (1 shared connections)
-- [Community 865](Community_865.md) (1 shared connections)
-- [Community 219](Community_219.md) (1 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/combel_sim.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 147
 
-> 42 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -14,35 +14,36 @@
 - **.restore()** (7 connections) — `src/io/ImageUndo.hpp`
 - **.readBlock()** (6 connections) — `src/io/ImageUndo.hpp`
 - **.writeBlock()** (6 connections) — `src/io/ImageUndo.hpp`
-- **.clear()** (6 connections) — `src/io/ImageUndo.hpp`
 - **.can()** (5 connections) — `src/io/ImageUndo.hpp`
 - **size_t** (5 connections)
 - **FILE** (5 connections)
 - **.mark()** (4 connections) — `src/io/ImageUndo.hpp`
-- **.setOn()** (4 connections) — `src/io/ImageUndo.hpp`
 - **.intervals()** (3 connections) — `src/io/ImageUndo.hpp`
 - **.undoRestore()** (3 connections) — `src/io/UsbDevice.hpp`
 - **.undoRollback()** (3 connections) — `src/io/UsbDevice.hpp`
 - **types** (3 connections)
 - **.bytes()** (2 connections) — `src/io/ImageUndo.hpp`
 - **ImageUndo::trim()** (2 connections) — `src/io/ImageUndo.cpp`
-- **.setUndo()** (2 connections) — `src/io/UsbDevice.hpp`
 - **.undoCan()** (2 connections) — `src/io/UsbDevice.hpp`
 - **.undoMark()** (2 connections) — `src/io/UsbDevice.hpp`
-- *... and 17 more nodes in this community*
+- **vector** (2 connections)
+- **deque** (2 connections)
+- **map** (2 connections)
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 22](Community_22.md) (6 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 103](Community_103.md) (3 shared connections)
-- [Community 499](Community_499.md) (2 shared connections)
-- [Community 571](Community_571.md) (2 shared connections)
+- [Community 22](Community_22.md) (5 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 705](Community_705.md) (3 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
 - [Community 157](Community_157.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 556](Community_556.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 77 (78%)
-- INFERRED: 22 (22%)
+- EXTRACTED: 74 (80%)
+- INFERRED: 19 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

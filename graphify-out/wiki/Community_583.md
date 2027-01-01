@@ -1,41 +1,38 @@
 # Community 583
 
-> 16 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Row** (10 connections) — `src/core/Profiler.hpp`
-- **.byRoutine()** (10 connections) — `src/core/Profiler.hpp`
-- **.byAddress()** (8 connections) — `src/core/Profiler.hpp`
-- **Sort** (7 connections) — `src/core/Profiler.hpp`
-- **sortRows()** (6 connections) — `src/core/Profiler.cpp`
-- **vector** (3 connections)
-- **string** (1 connections)
-- **SymbolTable** (1 connections)
-- **addr** (1 connections) — `src/core/Profiler.hpp`
-- **count** (1 connections) — `src/core/Profiler.hpp`
-- **cycles** (1 connections) — `src/core/Profiler.hpp`
-- **lines** (1 connections) — `src/core/Profiler.hpp`
-- **name** (1 connections) — `src/core/Profiler.hpp`
-- **Address** (1 connections) — `src/core/Profiler.hpp`
-- **Count** (1 connections) — `src/core/Profiler.hpp`
-- **Cycles** (1 connections) — `src/core/Profiler.hpp`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
+- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
+- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
 
 ## Relationships
 
-- [Community 213](Community_213.md) (8 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Profiler.cpp`
-- `src/core/Profiler.hpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

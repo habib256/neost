@@ -1,46 +1,50 @@
 # Community 256
 
-> 18 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Operand** (23 connections) — `src/core/M68kOperand.hpp`
-- **M68kOperand.cpp** (19 connections) — `src/core/M68kOperand.cpp`
-- **indexReg()** (7 connections) — `src/core/M68kOperand.cpp`
-- **string** (7 connections)
-- **lower()** (6 connections) — `src/core/M68kOperand.cpp`
-- **parse()** (6 connections) — `src/core/M68kOperand.cpp`
-- **number()** (5 connections) — `src/core/M68kOperand.cpp`
-- **regIndex()** (5 connections) — `src/core/M68kOperand.cpp`
-- **conditionTrue()** (4 connections) — `src/core/M68kOperand.cpp`
-- **trim()** (4 connections) — `src/core/M68kOperand.cpp`
-- **Operand** (1 connections)
-- **disp** (1 connections) — `src/core/M68kOperand.hpp`
-- **reg** (1 connections) — `src/core/M68kOperand.hpp`
-- **scale** (1 connections) — `src/core/M68kOperand.hpp`
-- **text** (1 connections) — `src/core/M68kOperand.hpp`
-- **value** (1 connections) — `src/core/M68kOperand.hpp`
-- **xlong** (1 connections) — `src/core/M68kOperand.hpp`
-- **xreg** (1 connections) — `src/core/M68kOperand.hpp`
+- **CrtParams** (23 connections) — `src/gui/CrtParams.h`
+- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
+- **barrel** (1 connections) — `src/gui/CrtParams.h`
+- **brightness** (1 connections) — `src/gui/CrtParams.h`
+- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
+- **contrast** (1 connections) — `src/gui/CrtParams.h`
+- **hue** (1 connections) — `src/gui/CrtParams.h`
+- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
+- **persistence** (1 connections) — `src/gui/CrtParams.h`
+- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
+- **saturation** (1 connections) — `src/gui/CrtParams.h`
+- **scanlines** (1 connections) — `src/gui/CrtParams.h`
+- **Aperture** (1 connections) — `src/gui/CrtParams.h`
+- **Dot** (1 connections) — `src/gui/CrtParams.h`
+- **Off** (1 connections) — `src/gui/CrtParams.h`
+- **Triad** (1 connections) — `src/gui/CrtParams.h`
+- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
+- **sharpness** (1 connections) — `src/gui/CrtParams.h`
 
 ## Relationships
 
-- [Community 175](Community_175.md) (13 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 740](Community_740.md) (2 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 43](Community_43.md) (4 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 781](Community_781.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 625](Community_625.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/M68kOperand.cpp`
-- `src/core/M68kOperand.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtParams.h`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

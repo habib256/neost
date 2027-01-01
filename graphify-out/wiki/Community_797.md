@@ -1,35 +1,27 @@
 # Community 797
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **drawTosInstall()** (6 connections) — `src/gui/TosInstall.cpp`
-- **installDroppedTos()** (5 connections) — `src/gui/TosInstall.cpp`
-- **userRomsDir()** (5 connections) — `src/gui/TosInstall.cpp`
-- **userRomsDirPath()** (5 connections) — `src/gui/TosInstall.cpp`
-- **string** (4 connections)
-- **App** (4 connections)
-- **modelLabel()** (3 connections) — `src/gui/TosInstall.cpp`
-- **ConfigUi** (1 connections)
+- **Synth** (4 connections) — `tests/disasm_nav_logic.cpp`
+- **.operator()()** (2 connections) — `tests/disasm_nav_logic.cpp`
+- **map** (1 connections)
+- **Insn** (1 connections)
+- **starts** (1 connections) — `tests/disasm_nav_logic.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 680](Community_680.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/TosInstall.cpp`
+- `tests/disasm_nav_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (82%)
-- INFERRED: 4 (18%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
