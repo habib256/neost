@@ -373,7 +373,7 @@ Arité stricte : un argument de trop est une erreur.
 | `probe NOM=ADR:LEN` | `ok` | ajoute une sonde (LEN 1, 2 ou 4) ; nom ≤ 64 caractères, unique |
 | `shot FICHIER` | `ok` | capture PNG si `FICHIER` finit par `.png` (casse indifférente), PPM (P6) sinon |
 | `slots` | `ok used=<n>/<max> bytes=<total>` | |
-| `insert A\|B FICHIER` | `ok drive=<A\|B> path=<FICHIER>` | change la disquette **à chaud** (.st/.msa/.dim/.stx/.ipf), comme la main de l'utilisateur ; aucune trame ne passe. Arme la fenêtre de changement de média d'Hatari (**WPRT forcé 18 VBL**, [D] Hatari `floppy.h:20` et `floppy.c:475-501` @ f0736b24), que le TOS lit pour remarquer l'échange (`Mediach`). `err` si l'image est illisible (le lecteur reste **tel quel**) ou si B est débranché (`--drive-b off`). ⚠ Laisser passer **≥ 40 trames** avant que le programme ne touche le lecteur : le TOS ne lit WPRT de A que toutes les 16 VBL ([D] Hatari `fdc.c:217-221` @ f0736b24, qui rapporte le code du TOS 1.02 FR entre `$FC1BC4` et `$FC1EBC` : un lecteur testé toutes les 8 VBL, donc chacun toutes les 16 avec deux lecteurs ; ROM non relue ici), et un accès < 0,5 s après le précédent pendant que WPRT est haut lui fait conclure « pas de changement » (EmuTOS `flop_mediach`, comme Atari TOS ; [E] ni version ni adresse : à remplacer par `bios/floppy.c` d'EmuTOS à une révision nommée et par l'adresse de la routine dans une ROM Atari désassemblée). Les écritures suivent `--disk-ro` |
+| `insert A\|B FICHIER` | `ok drive=<A\|B> path=<FICHIER>` | change la disquette **à chaud** (.st/.msa/.dim/.stx/.ipf/.scp), comme la main de l'utilisateur ; aucune trame ne passe. Arme la fenêtre de changement de média d'Hatari (**WPRT forcé 18 VBL**, [D] Hatari `floppy.h:20` et `floppy.c:475-501` @ f0736b24), que le TOS lit pour remarquer l'échange (`Mediach`). `err` si l'image est illisible (le lecteur reste **tel quel**) ou si B est débranché (`--drive-b off`). ⚠ Laisser passer **≥ 40 trames** avant que le programme ne touche le lecteur : le TOS ne lit WPRT de A que toutes les 16 VBL ([D] Hatari `fdc.c:217-221` @ f0736b24, qui rapporte le code du TOS 1.02 FR entre `$FC1BC4` et `$FC1EBC` : un lecteur testé toutes les 8 VBL, donc chacun toutes les 16 avec deux lecteurs ; ROM non relue ici), et un accès < 0,5 s après le précédent pendant que WPRT est haut lui fait conclure « pas de changement » (EmuTOS `flop_mediach`, comme Atari TOS ; [E] ni version ni adresse : à remplacer par `bios/floppy.c` d'EmuTOS à une révision nommée et par l'adresse de la routine dans une ROM Atari désassemblée). Les écritures suivent `--disk-ro` |
 | `eject A\|B` | `ok drive=<A\|B> path=-` | même fenêtre (WPRT forcé), puis lecteur vide (le TOS lit « Drive not ready ») |
 | `quit` | `ok bye` | alias `exit` ; puis le processus sort (code 0) ; une fin de stdin fait pareil |
 
@@ -414,7 +414,7 @@ l'ouverture de la sortie. Les captures périodiques vérifient chaque chemin cal
 En mode serveur, `shot` et `export` répondent `err` si la destination désigne un média
 réservé ou une disquette montée à chaud. Pour une disquette extraite d'une archive, la
 protection couvre l'archive et l'image montée. Le compagnon `.wd1772` qui contient les
-écritures d'une image STX ou IPF est aussi réservé, y compris si l'image a une autre
+écritures d'une image STX, IPF ou SCP est aussi réservé, y compris si l'image a une autre
 extension. Ces contrôles s'appliquent avec ou sans
 `--disk-ro`, qui garde les écritures invitées de la disquette en RAM.
 

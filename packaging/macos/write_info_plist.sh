@@ -46,7 +46,7 @@ cat <<HEAD
     <array>
 HEAD
 # NeoST écrit dans les images de disquette et de disque dur montées : Editor.
-doc_type "Atari floppy disk image" Editor st msa stx stt dim ipf ctr
+doc_type "Atari floppy disk image" Editor st msa stx stt dim ipf ctr scp
 doc_type "Atari hard disk image"   Editor hd acsi vhd raw scsi
 doc_type "Archive of Atari disks"  Viewer zip 7z gz
 doc_type "Atari ROM or cartridge image" Viewer stc img rom bin

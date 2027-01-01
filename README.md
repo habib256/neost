@@ -109,7 +109,7 @@ On **Windows**, SmartScreen warns on first launch (*More info* → *Run anyway*)
    TT030, Falcon 030, Falcon030 + DFB1 or Falcon 040. One click sets the machine, RAM,
    fast RAM, CPU, the monitor it shipped with and a matching ROM, then restarts.
    The menu next to it selects the language of TOS or EmuTOS and its keyboard.
-3. **Insert a floppy.** Drop a `.st`, `.msa`, `.dim`, `.stt`, `.stx` or `.ipf` on the window, or
+3. **Insert a floppy.** Drop a `.st`, `.msa`, `.dim`, `.stt`, `.stx`, `.ipf` or `.scp` on the window, or
    open **Disk Library** for the [bundled disks](#bundled-disks) and your own
    library.
 
@@ -196,7 +196,7 @@ check it if a European demo looks torn.
 | Area | What you get |
 |---|---|
 | **Sound** | YM2149 with noise and envelopes, STE DMA sound, Microwire filters, the Falcon's DSP and sound matrix — and the clatter of the floppy drive |
-| **Floppies** | `.st`, `.msa`, `.dim`, and `.stx` (Pasti) and `.ipf` (SPS/CAPS) for copy-protected originals, with NeoST's own IPF decoder; `.zip`, `.7z` and `.st.gz` archives; a disk library searchable by game, compilation or team |
+| **Floppies** | `.st`, `.msa`, `.dim`, and `.stx` (Pasti), `.ipf` (SPS/CAPS), `.ctr` and `.scp` (SuperCard Pro flux) for copy-protected originals, with NeoST's own IPF decoder; `.zip`, `.7z` and `.st.gz` archives; a disk library searchable by game, compilation or team |
 | **Hard disks** | a host folder as **C:** through GEMDOS; ACSI, SCSI and IDE disk images; `.iso`/`.cue` CD-ROMs on the TT and the Falcon |
 | **MIDI** | USB keyboards and synths on the ST's MIDI ports on macOS, Linux and Windows: several inputs merged, per-channel routing, a built-in General MIDI synth, and a Roland MT-32 / CM-32L if you bring its ROMs. Cubase Lite has been checked note for note, and the Steinberg dongle is emulated |
 | **Hardware people really plugged in** | UltraSatan SD on ACSI; NetUSBee / EtherNEC with a NE2000 and a built-in NAT — the CAB browser loads [theoldnet.com](https://theoldnet.com) — plus USB keyboards, mice and disk images through the original USB4TOS drivers; a Hayes modem; a MIDI ring between machines; copy-protection dongles. All off by default. [`docs/EXTENSIONS.md`](docs/EXTENSIONS.md) · [`docs/NETUSBEE.md`](docs/NETUSBEE.md) |
@@ -332,10 +332,15 @@ write protection seen by the Atari. A floppy mounted read-only stays locked.
 The setting lasts until you eject or replace the floppy, and survives **Boot A:**.
 
 **Floppies.** Writes go back to the image — to a `.wd1772` side
-file for `.stx` and `.ipf`, which are never modified. A `.zip`, `.7z` or `.st.gz` works
+file for `.stx`, `.ipf` and `.scp`, which are never modified. A `.zip`, `.7z` or `.st.gz` works
 too: its images are unpacked once into `archives/` next to `neost.cfg`, the first in A,
 a second in B. Disks named as a set, *(Disk 1 of 2)* or *_a* and *_b*, follow each other
 with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd> or the status bar. IPF uses NeoST's own decoder, no libcapsimage.
+
+**KryoFlux STREAM.** On desktop, open the first track (for example, `track00.0.raw`).
+Keep all tracks together in the same folder or ZIP, with a common filename prefix.
+NeoST reads up to five complete revolutions per track and saves writes to
+`track00.0.raw.wd1772`. Other `.raw` hard disk images such as `disk.raw` retain their usual handling.
 
 **Code wheels.** Open **Cheats → Code wheel** to try the example or load a local
 UTF-8 TSV file. Enter an outer label, an inner label, and an answer on each row.
@@ -446,7 +451,7 @@ starts [Valbrume](https://github.com/habib256/neostgames) from its released disk
 https://habib256.github.io/neost/?machine=st&mem=2m&rom=etos192fr.img&disk=https://raw.githubusercontent.com/habib256/neostgames/main/releases/Valbrume.st
 ```
 
-`disk=` downloads a `.st`, `.msa`, `.dim`, `.stt`, `.stx` or `.ipf` image from the same site,
+`disk=` downloads a `.st`, `.msa`, `.dim`, `.stt`, `.stx`, `.ipf` or `.scp` image from the same site,
 or from one that allows it through CORS, as raw.githubusercontent.com does, and boots it in A:.
 `rom=` picks one of the EmuTOS ROMs of the page: `etos192fr.img` runs an ST at 50 Hz, the
 default `etos192us.img` at 60 Hz. Use `etos256fr.img` on an STE. What the ST writes lasts for the
@@ -617,6 +622,7 @@ part of the release test suite; they are not shipped in the packages.
 | Floppy drive sounds of a real Epson SMD-480L, by Stefan jL, from [Steem SSE](https://sourceforge.net/projects/steemsse/) (`roms/drivesound/epson_smd480l`) | drive sounds, the default set | freeware, credit kept (see `THIRD-PARTY.txt`) |
 | 3.5-inch floppy drive samples of [MAME](https://github.com/mamedev/mame) (`roms/drivesound/mame_35`, `samples/floppy` @ a3d8e865c1e0) | drive sounds, the other set | CC0 1.0 |
 | IPF decoder adapted from [MAME](https://github.com/mamedev/mame) `ipf_dsk.cpp` (`src/io/IpfImage.cpp`) | reads SPS/CAPS floppy images | BSD-3-Clause — © Olivier Galibert |
+| Data separator adapted from [MAME](https://github.com/mamedev/mame) `wd_fdc.cpp` (`src/io/ScpImage.cpp`) | reads SCP flux images | BSD-3-Clause — © Olivier Galibert |
 | DSP56001 core adapted from [Hatari](https://www.hatari-emu.org/) `dsp_cpu.c` / `dsp_core.c` (`src/io/Dsp56001*.cpp`) | Falcon030 DSP | GPLv2+ — © 2003-2008 ARAnyM developer team |
 | Falcon Crossbar parts adapted from [Hatari](https://www.hatari-emu.org/) `crossbar.c` (`src/core/Crossbar.cpp`) | Falcon030 sound matrix | GPLv2+ — © the Hatari developers |
 | Falcon VIDEL parts adapted from [Hatari](https://www.hatari-emu.org/) `videl.c` (`src/core/Videl.cpp`) | Falcon030 video | GPLv2+ — © the Hatari developers |

@@ -5052,6 +5052,93 @@ def case_ctr_floppy(module, work):
     return "CT Raw mounted directly and from a zipped playlist entry; states restore it and truncated images are refused"
 
 
+def scp_image(st, tracks, sectors=9, turns=2):
+    """Image SCP (spécification v2.5) des premières pistes d'une .st : cellules MFM, puis intervalles de 25 ns."""
+    import struct
+
+    def crc(data):
+        value = 0xFFFF
+        for byte in data:
+            value ^= byte << 8
+            for _ in range(8):
+                value = ((value << 1) ^ 0x1021 if value & 0x8000 else value << 1) & 0xFFFF
+        return value
+
+    out = bytearray(16 + 4 * 168)
+    for index in range(tracks * 2):
+        cells = []
+
+        def put(data):
+            for byte in data:
+                for k in range(7, -1, -1):
+                    bit = byte >> k & 1
+                    cells.append(int(not bit and not (cells and cells[-1])))
+                    cells.append(bit)
+
+        def field(body):
+            put(bytes(12))
+            cells.extend(int(c) for c in f"{0x4489:016b}" * 3)
+            put(body + crc(b"\xA1\xA1\xA1" + body).to_bytes(2, "big"))
+
+        put(b"\x4E" * 60)
+        for sector in range(sectors):
+            at = (index * sectors + sector) * 512
+            field(bytes([0xFE, index // 2, index % 2, sector + 1, 2]))
+            put(b"\x4E" * 22)
+            field(b"\xFB" + st[at:at + 512])
+            put(b"\x4E" * 40)
+        put(b"\x4E" * (6250 - len(cells) // 16))
+        times = [80 * i + 40 for i, cell in enumerate(cells) if cell]
+        flux = struct.pack(f">{len(times)}H", *(b - a for a, b in zip([0] + times, times)))
+        start = len(out)
+        struct.pack_into("<I", out, 16 + 4 * index, start)
+        out += b"TRK" + bytes([index])
+        for turn in range(turns):
+            out += struct.pack("<3I", 80 * len(cells), len(times), 4 + 12 * turns + turn * len(flux))
+        out += flux * turns
+    struct.pack_into("<3s9BI", out, 0, b"SCP", 0x25, 0x15, turns, 0, tracks * 2 - 1, 1, 0, 0, 0, sum(out[16:]))
+    return bytes(out)
+
+
+def case_scp_floppy(module, work):
+    """Capture SCP (SuperCard Pro) : le flux démarre un programme, directement et depuis un zip ; état repris ;
+    les écritures vont au compagnon, jamais dans la capture ; fichier tronqué refusé."""
+    import zipfile
+
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    write_prg(media / "GAME.PRG", SUPER + [0x21FC, 0x4741, 0x4D45, 0x0604] + LOOP)
+    write_floppy(media / "plain.st", {"GAME.PRG": (media / "GAME.PRG").read_bytes()})
+    image = scp_image((media / "plain.st").read_bytes(), 4)
+    (media / "plain.st").unlink()
+    plain = media / "Flux.scp"
+    plain.write_bytes(image)
+
+    def started():
+        for _ in range(60):
+            c.run(50)
+            if c.ram()[0x604:0x608] == b"GAME":
+                return True
+        return False
+
+    assert c.load(plain), c.messages
+    assert started(), "the program on the SCP floppy did not start"
+    state = c.save_state()
+    assert state and c.load_state(state)
+    c.run(5)
+    c.lib.retro_unload_game()
+    assert plain.read_bytes() == image, "the capture was rewritten"
+    with zipfile.ZipFile(media / "Packed.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("Flux.scp", image)
+    assert c.load(media / "Packed.zip"), c.messages
+    assert started(), "the program on the zipped SCP floppy did not start"
+    c.lib.retro_unload_game()
+    broken = media / "Broken.scp"
+    broken.write_bytes(image[:-5000])
+    assert not c.load(broken), "truncated SCP image was mounted"
+    c.close()
+    return "SCP flux boots a program, plain and zipped; state restored, capture untouched, truncated file refused"
+
+
 def case_archive_as_disk(module, work):
     """Archive dans une liste .m3u ou choisie dans Disc Control : sa disquette est montée,
     pas les octets de l'archive ; sans disquette, l'insertion est refusée. L'état se

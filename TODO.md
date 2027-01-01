@@ -140,6 +140,10 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   NeoST présente noire une trame démarrée en résolution 2 sur moniteur couleur (synchros 71 Hz hors
   plage), Hatari la rend en basse résolution. Tranche : le schéma des sorties RGB du Shifter, ou une
   capture sur un moniteur couleur. → `docs/HATARI_DIVERGENCES.md` § 2.
+- **STE, ligne finie à 60 Hz (158 octets) : les 16 derniers pixels** · P3 ⭘ · [D] — quand une impulsion à 60 Hz ne couvre que la
+  fin de DE, le RTL peint la couleur 0 sur les colonnes 352 à 367, NeoST y peint l'image. Mêmes octets lus, lignes suivantes
+  identiques. Reproduire : `tools/run_stcpu_raster.py --kind f60 --width 344 --step 16`, dates 0 et 416. Une ligne
+  entièrement à 60 Hz dans un écran à 50 Hz (dates 64 à 368) est, elle, identique au pixel. Tranche : une capture d'un vrai STE.
 - **Plan mémoire : bus ouvert** · P3 ⏸ source · [F] — trois valeurs selon la zone (`$00` fenêtre
   ROM, dernier mot sur banque RAM vide, relevé sur STF ([A] rapporté, Hatari `cpu/memory.c:904-908` @ 36a8acf0), `$FF` cartouche et octets pairs du MFP) ; MAME rend `$FF`
   partout. L'attente MFP d'un accès du blitter n'est pas facturée au CPU. Tranche : une lecture
@@ -1056,9 +1060,8 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   directement avec une offre d'aide ; le paquet publié passe `--only hdui,statedisk,gemdos`.
 - **Vérifier un état sauvegardé juste après l'écriture** · P3 ⭘ — le relire et contrôler son CRC
   (déjà vérifié au chargement) ; un état raté est supprimé et le menu le dit, comme BMAtariST 0.1.1.
-- **Format `.scp` (SuperCard Pro, flux magnétique)** · P3 ⭘ — lu par BMAtariST via Hatari ; NeoST lit
-  `.st/.msa/.dim/.stx/.ipf`. Formats SCP et KryoFlux STREAM (`.raw`, transitions de flux) toujours absents.
-  Confronter au modèle FDC des `.stx`.
+- **Validation des captures de flux** · P3 ⭘ — comparer une capture KryoFlux STREAM native au disque de référence.
+  Jouer en SCP un titre à bits faibles, puis comparer le masque estimé sur un tour aux variations relevées sur plusieurs tours.
 - **Page web : lien vers les licences** · P3 ⭘ — la page web ne **renvoie** vers aucune licence
   (`web/shell.html` ne cite ni GPL ni licence, revérifié le 2027-01-01). UX, pas conformité : les trois
   fichiers sont livrés dans `wasm/licenses/` depuis le 2026-09-01, ce qui satisfait la GPL ; un lien en

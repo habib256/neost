@@ -781,8 +781,13 @@ puis les efface ; GPIP5 du second MFP remonte avec eux. Une erreur de bus
 et la fin du compte coupent aussi le bit e. Le banc fait échouer un READ(6)
 vers `$C00000`, relit `$80` puis `$00`, et reprend le transfert en TT-RAM.
 [B] *TT030 Hardware Reference Manual*, § II.6.1 (p. 10-11 du PDF) et § V
-(p. 25). [F] Une écriture du registre efface encore b et z ; le manuel ne dit
-pas si un bit resté posé bloque un nouveau DMA.
+(p. 25). Une écriture du registre garde b et z, et l'interruption avec eux ([B] Atari, « Design Specification for the TT DMAC »,
+`PGSTREAM/TEXT/TTDMA.TXT`, sha256 ca6389ff…, carte des registres : b et z « cleared by read », le dépassement seul
+« cleared by read or write » ; [A] rapporté, N. Pomarède et C. Zietz sur un TT, Hatari `ad468db6`). DMA armé, un compte mis
+à zéro par le CPU pose aussi z, même entre deux octets d'une nouvelle valeur ([A] rapporté, même essai ; [F] pour le DMAC
+du SCC, même puce mais non essayée). [F] Un bit resté posé ne bloque pas un nouveau DMA, et la fin du compte coupe e :
+le manuel dit « automatically disabled », TTDMA.TXT demande au pilote d'effacer le bit. Tranche : sur un TT, lire
+`$FF8715` après un transfert, puis en lancer un second sans l'avoir relu. Garde : `testTtScsiDmac`.
 
 Le headless monte jusqu’à six cibles de plus avec `--scsi N:image` (N de 1 à
 6), la configuration par les clés `scsi1` à `scsi6`, l’interface graphique

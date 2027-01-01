@@ -754,7 +754,8 @@ private:
     int64_t timerPeriodSubCycles(int timer, bool fromCounter) const;
 
     // [B] TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuille 6 : rappel haut RP600
-    // sur les broches GPIP. SCSIRQ est active haut, DCH inversée.
+    // sur les broches GPIP. SCSIRQ est active haut, DCH inversée. [A] rapporté : bits 0 et 1 lus à 1 sur un TT,
+    // Hatari a19edb07 (21 décembre 2026).
     uint8_t ttGpipInput_ = 0x6F;
     bool secondTtMfp_ = false;
     Scheduler::Source timerSource(int timer) const;

@@ -1,5 +1,6 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 #include "util/RomProbe.hpp"
+#include "io/KryoFlux.hpp"
 #include "util/Utf8Io.hpp"
 #include "util/ArchiveDisks.hpp"
 
@@ -45,13 +46,13 @@ bool looksLikeTosRom(const std::string& path) {
 }
 
 bool isFloppyImageExtension(std::string_view ext) {
-    return ext == ".st" || ext == ".msa" || ext == ".dim" || ext == ".stx" || ext == ".ipf" || ext == ".ctr" || ext == ".stt";
+    return ext == ".st" || ext == ".msa" || ext == ".dim" || ext == ".stx" || ext == ".ipf" || ext == ".ctr" || ext == ".scp" || ext == ".stt";
 }
 
 bool isFloppyImageName(const std::string& path) {
     std::string ext = fs::path(path).extension().string();
     for (auto& ch : ext) ch = char(std::tolower(static_cast<unsigned char>(ch)));
-    return isFloppyImageExtension(ext);
+    return isFloppyImageExtension(ext) || kryoflux::isFirstTrack(path);
 }
 
 // L'en-tête prime sur l'extension : un TOS nommé « .st » reste un TOS. Une

@@ -1195,7 +1195,7 @@ std::string privateCopy(const std::string& original, bool hardDisk = false) {
         fs::path sidecar = legacy, newSidecar = stage / leaf;
         sidecar.replace_extension(".wd1772");
         newSidecar.replace_extension(".wd1772");
-        if ((ext == ".stx" || ext == ".ipf" || ext == ".ctr") && fs::is_regular_file(sidecar, lookup) && fileImageKey(legacy) == key)
+        if ((ext == ".stx" || ext == ".ipf" || ext == ".ctr" || ext == ".scp") && fs::is_regular_file(sidecar, lookup) && fileImageKey(legacy) == key)
             fs::copy_file(sidecar, newSidecar, ec);
         logf(RETRO_LOG_INFO, "Previous private image remains available at %s\n", legacy.string().c_str());
     }
@@ -4645,7 +4645,7 @@ RETRO_API void retro_get_system_info(retro_system_info* info) {
     std::memset(info, 0, sizeof *info);
     info->library_name = "NeoST";
     info->library_version = NEOST_VERSION_STR;
-    info->valid_extensions = "st|msa|dim|stt|stx|ipf|ctr|m3u|m3u8|prg|tos|ttp|app|gtp|stc|cart|hd|vhd|raw|acsi|ahd|scsi|shd|ide|gem|gemdos|iso|cue|zip|zst|7z|gz";
+    info->valid_extensions = "st|msa|dim|stt|stx|ipf|ctr|scp|m3u|m3u8|prg|tos|ttp|app|gtp|stc|cart|hd|vhd|raw|acsi|ahd|scsi|shd|ide|gem|gemdos|iso|cue|zip|zst|7z|gz";
     info->need_fullpath = true;
     // Les archives sont à nous (util/Archive) : RetroArch n'en extrairait qu'un fichier,
     // et les autres disquettes d'un jeu, ou les données d'un programme, seraient perdues.

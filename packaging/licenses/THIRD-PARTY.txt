@@ -31,6 +31,7 @@ Bundled components
 | TimGM6mb (`roms/gm/TimGM6mb.sf2`, data file, by Tim Brechbill) | General MIDI SoundFont for the built-in synth | GPLv2 — `GPL-2.0.txt` |
 | SDL2 2.30.9 (`lib/*/libSDL2.so`, **Android package only**) | window, GLES, audio, life cycle | zlib |
 | IPF decoder (`src/io/IpfImage.cpp`, in the binary) | reads SPS/CAPS floppy images | BSD-3-Clause — adapted from MAME, (c) Olivier Galibert |
+| WD1772 data separator (`src/io/ScpImage.cpp`, in the binary) | reads SCP flux images | BSD-3-Clause — adapted from MAME, (c) Olivier Galibert |
 | DSP56001 core (`src/io/Dsp56001*.cpp`, in the binary) | Falcon030 DSP | **GPLv2 or later** — adapted from Hatari, (c) 2003-2008 ARAnyM developer team |
 | Falcon Crossbar parts (`src/core/Crossbar.cpp`, in the binary) | Falcon030 sound matrix | **GPLv2 or later** — adapted from Hatari `crossbar.c`, (c) the Hatari developers |
 | Falcon VIDEL parts (`src/core/Videl.cpp`, in the binary) | Falcon030 video | **GPLv2 or later** — adapted from Hatari `videl.c`, (c) the Hatari developers |
@@ -311,6 +312,8 @@ IPF decoder (MAME, BSD-3-Clause)
 The first stage of `src/io/IpfImage.cpp` (IPF container → MFM cell stream) is adapted
 from MAME's `src/lib/formats/ipf_dsk.cpp` (https://github.com/mamedev/mame), whose
 licence is reproduced here. NeoST does NOT use the SPS/CAPS library (libcapsimage).
+The data separator of `src/io/ScpImage.cpp` is adapted from MAME's
+`src/devices/machine/wd_fdc.cpp`, same author and same licence.
 
     Copyright (c) Olivier Galibert
     All rights reserved.

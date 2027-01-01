@@ -51,6 +51,8 @@
 #include "util/Log.hpp"
 #include "io/WrittenTrack.hpp"
 #include "io/IpfImage.hpp"
+#include "io/ScpImage.hpp"
+#include "io/KryoFlux.hpp"
 #include "io/DiskImageCodec.hpp"
 #include "core/Cpu68k.hpp"
 #include "core/Bus.hpp"
@@ -731,12 +733,13 @@ bool Fdc::sameHostFile(const std::string& a, const std::string& b) {
     return neost::hostfile::sameFile(a, b);
 }
 
-// Fichier compagnon des écritures STX/IPF/CTR (cf. Hatari STX_FileNameToSave) : extension
-// .stx, .ipf ou .ctr remplacée par .wd1772. Deux versions du même nom de base
+// Fichier compagnon des écritures STX/IPF/CTR/SCP (cf. Hatari STX_FileNameToSave) : extension
+// .stx, .ipf, .ctr ou .scp remplacée par .wd1772. Deux versions du même nom de base
 // partagent donc le même compagnon.
 static std::string wd1772Companion(const std::string& path) {
     std::string out = path;
-    if (hasExtension(out, ".stx") || hasExtension(out, ".ipf") || hasExtension(out, ".ctr")) out.resize(out.size() - 4);
+    if (hasExtension(out, ".stx") || hasExtension(out, ".ipf") || hasExtension(out, ".ctr")
+        || hasExtension(out, ".scp")) out.resize(out.size() - 4);
     return out + ".wd1772";
 }
 
@@ -755,10 +758,12 @@ std::string Fdc::imageCompanionPath(const std::string& path) {
     std::error_code ec;
     if (!std::filesystem::is_regular_file(path, ec)) return {};
     std::ifstream file(neost::u8::path(path), std::ios::binary);
-    uint8_t header[12];
+    uint8_t header[16];
     file.read(reinterpret_cast<char*>(header), sizeof header);
     const auto size = static_cast<std::size_t>(file.gcount());
-    if (hasStxSignature(header, size) || ipf::hasCapsHeader(header, size)) return wd1772Companion(path);
+    if (kryoflux::isFirstTrack(path)) return wd1772Companion(path);
+    if (hasStxSignature(header, size) || ipf::hasCapsHeader(header, size) || scp::hasHeader(header, size))
+        return wd1772Companion(path);
     return {};
 }
 
@@ -786,16 +791,17 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
     if (!f) { neost::log::err("[FDC] image not found: %s\n", path.c_str()); return false; }
     const std::streamsize n = f.tellg();
     // tellg() peut renvoyer -1 (taille indéterminable) OU 2^63-1 (répertoire sous
-    // Linux, qui N'EST PAS -1) → allocation géante. Seul un conteneur CAPS peut
-    // dépasser la borne usuelle : le CTR peut stocker cinq tours par piste.
+    // Linux, qui N'EST PAS -1) → allocation géante. Seules les captures dépassent la
+    // borne usuelle : jusqu'à cinq tours par piste en CTR et en SCP.
     constexpr std::streamsize kMaxImage = 8 * 1024 * 1024;
     constexpr std::streamsize kMaxCaps = 64 * 1024 * 1024;
+    constexpr std::streamsize kMaxScp = 192 * 1024 * 1024;   // cinq tours en haute densité
     std::streamsize limit = kMaxImage;
-    if (n > kMaxImage && n <= kMaxCaps) {
-        uint8_t header[12];
+    if (n > kMaxImage && n <= kMaxScp) {
+        uint8_t header[16];
         f.seekg(0);
-        if (f.read(reinterpret_cast<char*>(header), sizeof header) && ipf::hasCapsHeader(header, sizeof header))
-            limit = kMaxCaps;
+        if (f.read(reinterpret_cast<char*>(header), sizeof header))
+            limit = ipf::hasCapsHeader(header, sizeof header) ? kMaxCaps : scp::hasHeader(header, sizeof header) ? kMaxScp : kMaxImage;
     }
     if (n <= 0 || n > limit) {
         neost::log::err("[FDC] invalid image (%lld B, max %lld B): %s\n",
@@ -813,15 +819,33 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         return false;
     }
 
+    const bool stream = kryoflux::isFirstTrack(path);
+    if (!stream && !kryoflux::firstTrack(path).empty()) {
+        neost::log::err("[FDC] select the first KryoFlux track (00.0.raw): %s\n", path.c_str());
+        return false;
+    }
+    if (stream) {
+        if (probe) return false;
+        std::string badTrack;
+        if (!kryoflux::load(path, raw, badTrack)) {
+            neost::log::err("[FDC] unreadable KryoFlux track: %s — not mounted.\n", badTrack.c_str());
+            return false;
+        }
+    }
     const bool isCaps = ipf::hasCapsHeader(raw.data(), raw.size());
+    const bool isScp = scp::hasHeader(raw.data(), raw.size());
     const bool isStx = hasStxSignature(raw.data(), raw.size());
     const bool isStt = StxImage::hasSttSignature(raw.data(), raw.size());
     if (!isStt && hasExtension(path, ".stt")) {
         neost::log::err("[FDC] unreadable STT header: %s — not mounted.\n", path.c_str());
         return false;
     }
-    if (probe && (isCaps || isStx || isStt)) return false;
-    std::string companion = (isCaps || isStx) ? wd1772Companion(path) : std::string();
+    if (!isScp && hasExtension(path, ".scp")) {
+        neost::log::err("[FDC] unreadable SCP header: %s — not mounted.\n", path.c_str());
+        return false;
+    }
+    if (probe && (isCaps || isScp || isStx || isStt)) return false;
+    std::string companion = (isCaps || isScp || isStx) ? wd1772Companion(path) : std::string();
     if (sameHostFile(path, companion)
         || shareFloppyCompanion(path, companion, other.path, other.wd1772Path)) {
         neost::log::err("[FDC] refused: %s would share a companion file with another floppy file\n",
@@ -833,7 +857,53 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
     // par le lecteur WD1772 d'ipf::toStx avant le montage sur le chemin STX.
     const char* fmt = nullptr;
     std::unique_ptr<StxImage> stx;
-    if (isCaps) {
+    auto addTurn = [&](std::vector<uint8_t>&& blob, std::vector<ipf::TrackRev>& revs, unsigned turn) {
+        auto image = std::make_unique<StxImage>();
+        if (!image->parse(std::move(blob))) {
+            neost::log::err("[FDC] unreadable %s track in revolution %u: %s — not mounted.\n", fmt, turn + 1, path.c_str());
+            return false;
+        }
+        for (auto& r : revs)
+            if (auto* t = image->findTrack(r.cylinder, r.head)) {
+                t->revolutionBytes = uint16_t(r.bytes);
+                t->capturedDensity = r.capturedDensity;
+                t->capturedTrackCycles = std::move(r.readTrackCycles);
+                t->capturedTrackStable = std::move(r.readTrackStable);
+                for (const auto& weak : r.weakFields) {
+                    if (weak.sector >= t->sectors.size()) continue;
+                    auto& sector = t->sectors[weak.sector];
+                    sector.checkWeakCrc = true;
+                    sector.weakCrcSeed = weak.seed;
+                    sector.weakCrcSuffix = weak.suffix;
+                    sector.weakCrcStable = weak.stable;
+                }
+            }
+        if (turn == 0) stx = std::move(image);
+        else stx->appendCapture(std::move(image));
+        return true;
+    };
+    auto report = [&](const ipf::StxStats& st, unsigned turns) {
+        neost::log::err("[FDC] %s: %d tracks, %u sampled revolutions max, %d sector IDs on the first"
+                                " (%d bad ID CRC, %d no data, %d bad data CRC, %d deleted,"
+                                " %d weak, %d timed)\n",
+                        fmt, st.tracks, turns, st.sectors, st.idCrcErrors,
+                        st.noData, st.dataCrcErrors, st.deleted, st.fuzzySectors, st.timedSectors);
+    };
+    if (isScp) {
+        // SCP garde le flux : le séparateur du WD1772 en tire les cellules, puis le même lecteur.
+        fmt = stream ? "KryoFlux" : "SCP";
+        std::vector<scp::Turn> turns;
+        ipf::StxStats st;
+        std::string err, warning;
+        if (!scp::toTurns(raw, turns, &st, &err, &warning)) {
+            neost::log::err("[FDC] unreadable %s image (%s): %s — not mounted.\n", fmt, err.c_str(), path.c_str());
+            return false;
+        }
+        if (!warning.empty()) neost::log::err("[FDC] SCP image: %s: %s\n", warning.c_str(), path.c_str());
+        for (unsigned turn = 0; turn < turns.size(); ++turn)
+            if (!addTurn(std::move(turns[turn].stx), turns[turn].revs, turn)) return false;
+        report(st, unsigned(turns.size()));
+    } else if (isCaps) {
         std::vector<ipf::CellTrack> cells;
         ipf::Info info;
         std::string err;
@@ -849,36 +919,14 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         for (unsigned turn = 0; turn < turns; ++turn) {
             std::vector<uint8_t> blob;
             std::vector<ipf::TrackRev> revs;
-            auto image = std::make_unique<StxImage>();
-            if (!ipf::toStx(cells, blob, &revs, turn == 0 ? &st : nullptr, turn)
-                || !image->parse(std::move(blob))) {
+            if (!ipf::toStx(cells, blob, &revs, turn == 0 ? &st : nullptr, turn)) {
                 neost::log::err("[FDC] unreadable %s track in revolution %u: %s — not mounted.\n",
                                 fmt, turn + 1, path.c_str());
                 return false;
             }
-            for (auto& r : revs)
-                if (auto* t = image->findTrack(r.cylinder, r.head)) {
-                    t->revolutionBytes = uint16_t(r.bytes);
-                    t->capturedDensity = r.capturedDensity;
-                    t->capturedTrackCycles = std::move(r.readTrackCycles);
-                    t->capturedTrackStable = std::move(r.readTrackStable);
-                    for (const auto& weak : r.weakFields) {
-                        if (weak.sector >= t->sectors.size()) continue;
-                        auto& sector = t->sectors[weak.sector];
-                        sector.checkWeakCrc = true;
-                        sector.weakCrcSeed = weak.seed;
-                        sector.weakCrcSuffix = weak.suffix;
-                        sector.weakCrcStable = weak.stable;
-                    }
-                }
-            if (turn == 0) stx = std::move(image);
-            else stx->appendCapture(std::move(image));
+            if (!addTurn(std::move(blob), revs, turn)) return false;
         }
-        neost::log::err("[FDC] %s: %d tracks, %u sampled revolutions max, %d sector IDs on the first"
-                                " (%d bad ID CRC, %d no data, %d bad data CRC, %d deleted,"
-                                " %d weak, %d timed)\n",
-                        fmt, st.tracks, turns, st.sectors, st.idCrcErrors,
-                        st.noData, st.dataCrcErrors, st.deleted, st.fuzzySectors, st.timedSectors);
+        report(st, turns);
     } else if (isStx || isStt) {
         fmt = isStt ? "STT" : "STX";
         stx = std::make_unique<StxImage>();
@@ -900,8 +948,9 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         const int tps = stx->tracksPerSide();
         dk.stx     = std::move(stx);
         // Pour IPF/CTR, la STX décodée ne permet pas de reconnaître le
-        // fichier source : garder le conteneur CAPS d'origine.
+        // fichier source : garder le conteneur CAPS d'origine, ou l'empreinte du SCP.
         if (isCaps) dk.host->image = std::move(raw);
+        else if (isScp) dk.host->image = scp::fingerprint(raw);
         else dk.host->image = dk.stx->baseBytes();
         dk.raw     = false;
         dk.path    = path;
@@ -1650,8 +1699,8 @@ void Fdc::setIntrqLine(bool on) {
 // [B] Atari, « Atari Computer System Interface (ACSI) », notes d'application, 27 sept. 1985
 //     (Atari_ACSI_AppNotes_1985.pdf, sha256 a027f606), p. 2 : IRQ active basse, rappel de 1 kΩ côté initiateur ; p. 4-5 : la cible relâche IRQ au
 //     front descendant de /CS suivant (octet de commande ou lecture du statut).
-// [D] Hatari mfp.c MFP_Main_Compute_GPIP5_FDC_HDC @ 36a8acf0 (deux lignes, b83e3cc7) ; Hatari ne
-//     relâche pas l'IRQ ACSI à la lecture du statut, NeoST suit la note d'application.
+// [D] Hatari mfp.c MFP_Main_Compute_GPIP5_FDC_HDC @ 36a8acf0 (deux lignes, b83e3cc7) ; depuis 893432a4
+//     (23 décembre 2026), Hatari relâche aussi l'IRQ ACSI à la lecture du statut.
 void Fdc::fdcSetIrq(uint8_t source) {
     const bool was = irqSignal_ != 0;
     if (source == IRQ_HDC)        irqSignal_ |= IRQ_HDC;

@@ -152,6 +152,7 @@ add_library(neost_core STATIC
     src/io/StxImage.cpp
     src/io/WrittenTrack.cpp
     src/io/IpfImage.cpp
+    src/io/ScpImage.cpp src/io/KryoFlux.cpp
     src/io/Rtc.cpp
     src/io/FalconNvram.cpp
     src/io/TtRtc.cpp
@@ -378,7 +379,7 @@ set_source_files_properties(
     src/io/FalconNvram.cpp src/io/TtRtc.cpp
     src/core/VideoCounter.cpp src/core/ShifterMixed.cpp src/core/YM2149.cpp src/core/DmaSound.cpp src/core/Crossbar.cpp src/core/Videl.cpp
     src/core/Blitter.cpp
-    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/IkbdMcu.cpp src/io/Hd6301.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/GemdosContent.cpp src/io/Acsi.cpp src/io/ImageUndo.cpp src/io/Ncr5380.cpp src/io/TtScsi.cpp src/io/FalconIde.cpp src/io/CdRom.cpp src/io/CdImage.cpp src/io/EscpPrinter.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/TosLanguage.cpp src/core/MachinePresets.cpp src/core/BitmapView.cpp src/core/PaintModel.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/HostFile.cpp src/util/Utf8Io.cpp src/util/Env.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/AviWriter.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp src/core/DebugReport.cpp src/core/DisasmNav.cpp src/core/BreakList.cpp src/core/WatchList.cpp src/core/M68kOperand.cpp src/core/DebugLaunch.cpp src/core/BeamInspect.cpp src/core/DebugExpr.cpp src/core/M68kAsm.cpp src/core/Profiler.cpp src/core/StepBack.cpp src/core/ElfDebug.cpp
+    src/core/Machine.cpp src/core/EmuFiber.cpp src/core/Rewind.cpp src/core/Tracer.cpp src/core/Symbols.cpp src/io/Mfp.cpp src/io/Ikbd.cpp src/io/IkbdMcu.cpp src/io/Hd6301.cpp src/io/Fdc.cpp src/io/StxImage.cpp src/io/WrittenTrack.cpp src/io/IpfImage.cpp src/io/ScpImage.cpp src/io/KryoFlux.cpp src/io/Rtc.cpp src/io/MidiAcia.cpp src/io/Fpu.cpp src/io/GemdosHd.cpp src/io/GemdosContent.cpp src/io/Acsi.cpp src/io/ImageUndo.cpp src/io/Ncr5380.cpp src/io/TtScsi.cpp src/io/FalconIde.cpp src/io/CdRom.cpp src/io/CdImage.cpp src/io/EscpPrinter.cpp src/io/Scc.cpp src/io/MediaScan.cpp src/io/CompDisks.cpp src/io/FloppyCatalog.cpp src/audio/DriveSoundMix.cpp src/io/Ne2000.cpp src/io/UltraSatan.cpp src/io/Isp1160.cpp src/io/CartridgeKey.cpp src/io/PortDevices.cpp src/io/DongleTable.cpp src/core/Framing.cpp src/core/TosChoice.cpp src/core/TosLanguage.cpp src/core/MachinePresets.cpp src/core/BitmapView.cpp src/core/PaintModel.cpp src/core/HeatMapView.cpp src/util/HostPath.cpp src/util/HostFile.cpp src/util/Utf8Io.cpp src/util/Env.cpp src/util/Crc32.cpp src/util/Png.cpp src/util/AviWriter.cpp src/util/ArchiveDisks.cpp src/util/Log.cpp src/util/ConfigPath.cpp src/util/RomProbe.cpp src/gui/AppConfig.cpp src/core/DebugReport.cpp src/core/DisasmNav.cpp src/core/BreakList.cpp src/core/WatchList.cpp src/core/M68kOperand.cpp src/core/DebugLaunch.cpp src/core/BeamInspect.cpp src/core/DebugExpr.cpp src/core/M68kAsm.cpp src/core/Profiler.cpp src/core/StepBack.cpp src/core/ElfDebug.cpp
     PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
 
 # =============================================================================
@@ -627,7 +628,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp
     tests/stx_sector_dam_logic.cpp
     tests/stx_raw_track_overlay_logic.cpp
     tests/stx_raw_track_wrap_logic.cpp
-    tests/stx_read_address_crc_logic.cpp tests/ipf_image_logic.cpp tests/ikbd_acia_init_logic.cpp
+    tests/stx_read_address_crc_logic.cpp tests/ipf_image_logic.cpp tests/scp_image_logic.cpp tests/ikbd_acia_init_logic.cpp
     tests/spectrum512_logic.cpp src/util/Spectrum512.cpp
     tests/ikbd_acia_reset_logic.cpp
     tests/ikbd_sci_reset_logic.cpp

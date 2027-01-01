@@ -390,10 +390,11 @@ def stage_content(c, media, rng, steps, log, work):
     bad.mkdir()
     zipdata = (media / "BARS_L.ZIP").read_bytes()
     files = {
-        "empty.st": b"", "empty.msa": b"", "empty.stx": b"", "empty.ipf": b"", "empty.dim": b"",
+        "empty.st": b"", "empty.msa": b"", "empty.stx": b"", "empty.ipf": b"", "empty.scp": b"", "empty.dim": b"",
         "tiny.st": b"\x60", "random.st": rng.randbytes(737280), "odd.st": rng.randbytes(1000),
         "random.msa": b"\x0e\x0f" + rng.randbytes(4000), "random.stx": b"RSY\0" + rng.randbytes(5000),
-        "random.ipf": b"CAPS" + rng.randbytes(5000), "random.dim": b"\x42\x42" + rng.randbytes(9000),
+        "random.ipf": b"CAPS" + rng.randbytes(5000), "random.scp": b"SCP" + rng.randbytes(9000),
+        "random.dim": b"\x42\x42" + rng.randbytes(9000),
         "empty.zip": b"", "corrupt.zip": zipdata[:len(zipdata) // 2], "flipped.zip": flip(zipdata, rng, 30),
         "random.zip": b"PK\x03\x04" + rng.randbytes(3000), "empty.gz": b"", "corrupt.gz": b"\x1f\x8b\x08\0" + rng.randbytes(200),
         "random.7z": b"7z\xbc\xaf\x27\x1c" + rng.randbytes(2000), "empty.7z": b"",

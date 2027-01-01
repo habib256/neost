@@ -533,9 +533,9 @@
       </div>
       <div class="row">
         <label class="file" for="fileInsert">Load file into A:…</label>
-        <input type="file" id="fileInsert" accept=".st,.msa,.dim,.stt,.stx,.ipf,.ctr">
+        <input type="file" id="fileInsert" accept=".st,.msa,.dim,.stt,.stx,.ipf,.ctr,.scp">
         <label class="file" for="fileInsertB">Load file into B:…</label>
-        <input type="file" id="fileInsertB" accept=".st,.msa,.dim,.stt,.stx,.ipf,.ctr">
+        <input type="file" id="fileInsertB" accept=".st,.msa,.dim,.stt,.stx,.ipf,.ctr,.scp">
         <button id="btnMount" class="primary" title="Restart with the floppy currently in drive A:">Boot from A:</button>
         <button id="btnDownloadA" disabled title="Save the floppy in drive A: to your computer, with everything the ST wrote to it. Unless Keep my floppies in this browser is ticked, writes only live in this page: they are lost when it is closed or reloaded.">⤓ Download A:</button>
       </div>
@@ -664,7 +664,7 @@
       <li><b>Trackpad mode</b> under <b>More settings → Joystick &amp; touch</b> lets you hold a click and slide on the screen to move the Atari pointer. Release to use the page again. A stationary click or secondary click acts at the Atari pointer.</li>
       <li><b>Touch screens</b>: pick <b>Mouse</b>, <b>Joystick</b> or <b>Keyboard</b> in the bar under the screen — one at a time (the choice is remembered), and the controls sit below the picture, never on it. <b>Mouse</b> (the default on phones and tablets): drag on the picture or on the touchpad to move, tap to click, tap with two fingers for a right click; hold <b>L</b> or <b>R</b> to keep a button down (dragging in GEM). <b>Joystick</b>: put your left thumb anywhere in the left area and slide (eight directions; the pad comes under your thumb); <b>FIRE</b> and <b>2</b> on the right, both pressed when your thumb sits between them, and <b>SPACE</b> above. FIRE is the fire button of the port picked in <b>More settings → Joystick &amp; touch</b>; <b>2</b> is the ST's other button line: the left mouse button (port 0 fire) when the joystick is on port 1, the right mouse button (port 1 fire) when it is on port 0. <b>Keyboard</b>: Atari ST keys sent as they are; <b>Shift</b>, <b>Ctrl</b> and <b>Alt</b> stay down until the next key (tap again to release). On a narrow screen it has two layers: <b>Fn</b> shows F1–F10, Help, Undo, Tab, the arrows and the punctuation, <b>ABC</b> comes back. Letters are labelled for the TOS language (AZERTY under a French TOS, QWERTZ under a German one). <b>⛶ Full screen</b> gives the picture the whole width in portrait, and the whole height in landscape with the controls on both sides; turn the phone at any time, and <b>✕</b> leaves. On a touch device, the floppy file pickers in <b>More settings → Floppies</b> and the <b>Open state / TOS…</b> button replace dropping a file.</li>
       <li><b>Screenshot</b>: saves what the screen shows — the cropped picture when Auto zoom is on — as a PNG, low resolution pixels doubled to keep the screen's shape.</li>
-      <li><b>Drag and drop</b>: drop a <code>.st</code> / <code>.msa</code> / <code>.dim</code> / <code>.stt</code> / <code>.stx</code> / <code>.ipf</code> image onto the screen to <b>insert</b> it in A: without a reset — that is how you swap to "disk 2" mid-game. Hold <kbd>Shift</kbd> while dropping to mount it <b>and reboot</b>.</li>
+      <li><b>Drag and drop</b>: drop a <code>.st</code> / <code>.msa</code> / <code>.dim</code> / <code>.stt</code> / <code>.stx</code> / <code>.ipf</code> / <code>.scp</code> image onto the screen to <b>insert</b> it in A: without a reset — that is how you swap to "disk 2" mid-game. Hold <kbd>Shift</kbd> while dropping to mount it <b>and reboot</b>.</li>
       <li><b>Your floppies</b>: with <b>Keep my floppies in this browser</b> ticked (the default), the floppies you load or drop, and what the ST writes to them (saved games…), are saved in this browser and come back in A: and B: at the next visit. Nothing is uploaded. <b>Forget this floppy</b> ejects the one selected in the list and erases it; unticking the box erases them all (do it on a shared computer). The browser may refuse the storage (full, private window): the page then says so. <b>⤓ Download A:</b> saves the floppy in A: with its writes (for <code>.stx</code>/<code>.ipf</code>, which are never rewritten, it saves the <code>.wd1772</code> file that holds the writes — Hatari reads it too).</li>
       <li><b>Hard disk (GEMDOS)</b>: <b>Folder as C:…</b> and <b>Folder as D:…</b> copy a folder of your computer into the page and show it to the ST as a hard disk — tools on C:, your work on D:, for example. <b>Empty D:</b> gives a blank D:. <b>Start at boot</b> names a program the desktop launches at each boot (<code>C:\DEVPAC\DEVPAC.PRG</code>). Each change reboots the ST. Nothing is uploaded. With <b>Keep C:/D: in this browser</b> ticked, the drives and the Start at boot program are saved in this browser and come back at the next visit; untick it on a shared computer, which also erases them. <b>⤓ Download C:/D: (.zip)</b> saves them, with what the ST wrote, as a file of your own; <b>Load .zip…</b> brings such an archive back. A teacher can also give a link that sets everything up: <code>index.html?machine=st&amp;mem=1m&amp;mono=1&amp;hd=course.zip&amp;boot=C:\DEVPAC\DEVPAC.PRG</code> loads <code>course.zip</code> (served next to the page, with <code>C/</code> and <code>D/</code> folders) and starts the program. If this browser kept a drive that the archive also fills, the page asks which copy to use. Pages that embed NeoST can do the same from JavaScript (README, "GEMDOS drives for pages embedding NeoST").</li>
       <li><b>NeoST Workstation 800x600 Ocean</b> boots FreeMiNT, XaAES and TeraDesk on a temporary disk. No files are uploaded. The bar under the screen shows the boot steps; with <b>Fast start</b> ticked (the default) the boot runs as fast as the browser can, sound off, up to the desktop, and a key or a click returns to real speed. <b>Shut down Workstation</b> asks XaAES to halt the system (Ctrl+Alt+H, then OK), and <b>Start again</b> powers it back on. Closing or reloading the tab cannot wait for FreeMiNT: the browser only asks, and the disk of this page starts afresh at the next visit anyway.</li>
@@ -1092,7 +1092,7 @@
         url = new URL(urlParams.get('disk'), location.href);
         name = decodeURIComponent(url.pathname.split('/').pop()).replace(/[^\w .()-]/g, '_');
       } catch (e) { return; }
-      if (!/^https?:$/.test(url.protocol) || !/\.(st|msa|dim|stt|stx|ipf)$/i.test(name)) {
+      if (!/^https?:$/.test(url.protocol) || !/\.(st|msa|dim|stt|stx|ipf|scp)$/i.test(name)) {
         console.warn('[web] ?disk= ignored: expected an http(s) address of a floppy image');
         return;
       }
@@ -1845,7 +1845,7 @@
       // Peuple les menus depuis le FS virtuel : montre exactement ce qui a été
       // embarqué (tout en local, EmuTOS+diskA pour le déploiement libre). La ROM
       // présélectionnée suit la machine : EmuTOS 256 Ko (STE/Mega STE) ou 192 Ko.
-      populateSelect('diskSel', '/disks', /^(?!diskA\.st$).+\.(st|msa|dim|stt|stx|ipf)$/i, demo && demo.file);
+      populateSelect('diskSel', '/disks', /^(?!diskA\.st$).+\.(st|msa|dim|stt|stx|ipf|scp)$/i, demo && demo.file);
       // ROM présélectionnée : celle que le cœur a chargée (TOS d'origine d'un modèle choisi,
       // sinon l'EmuTOS de la machine).
       var bootRom = Module.ccall('neost_boot_rom', 'string', [], []);
@@ -2725,7 +2725,7 @@
       if (driveA === path) callEject(0);
       if (fdKeep.driveB === path) callEject(1);
       [path, path.replace(/\.[^.\/]+$/, '') + '.wd1772'].forEach(function (f) {
-        if (/\.(stx|ipf|ctr)$/i.test(path) || f === path)
+        if (/\.(stx|ipf|ctr|scp)$/i.test(path) || f === path)
           try { if (Module.FS.analyzePath(f).exists) Module.FS.unlink(f); } catch (e) {}
       });
       delete uploadNames[path];
@@ -2901,7 +2901,7 @@
     // Vérifié dans le cœur (Fdc::writeBack) : le write-through est actif sur le web
     // (hostWriteBack_ vaut true par défaut, rien ne le coupe ici) et réécrit le
     // fichier MEMFS MONTÉ — en place pour .st/.dim, ré-encodé en entier pour .msa.
-    // .stx/.ipf/.ctr ne sont JAMAIS réécrites (raw = false) : leurs écritures vont dans
+    // .stx/.ipf/.ctr/.scp ne sont JAMAIS réécrites (raw = false) : leurs écritures vont dans
     // un compagnon <nom>.wd1772 (Fdc::stxPersist, format partagé avec Hatari). On
     // exporte alors CE fichier — ou on dit qu'il n'y a rien, plutôt que de proposer
     // une image identique à celle qu'on a déposée.
@@ -2910,8 +2910,8 @@
       if (!ready || !p) { Module.setStatus('Drive A: is empty.'); return; }
       var name = uploadNames[p] || p.split('/').pop();
       var src = p, outName = name, note = '';
-      if (/\.(stx|ipf|ctr)$/i.test(p)) {
-        var comp = p.replace(/\.(stx|ipf|ctr)$/i, '') + '.wd1772';
+      if (/\.(stx|ipf|ctr|scp)$/i.test(p)) {
+        var comp = p.replace(/\.(stx|ipf|ctr|scp)$/i, '') + '.wd1772';
         var exists = false;
         try { Module.FS.stat(comp); exists = true; } catch (e) {}
         if (!exists) {
@@ -2920,7 +2920,7 @@
           return;
         }
         src = comp;
-        outName = name.replace(/\.(stx|ipf|ctr)$/i, '') + '.wd1772';
+        outName = name.replace(/\.(stx|ipf|ctr|scp)$/i, '') + '.wd1772';
         note = ' (the writes made to ' + name + ' — keep it next to the image)';
       }
       try {
@@ -2940,7 +2940,7 @@
       focusScreen();
     });
 
-    var floppyExtension = /\.(st|msa|dim|stt|stx|ipf|ctr)$/i;
+    var floppyExtension = /\.(st|msa|dim|stt|stx|ipf|ctr|scp)$/i;
     // Charge une image disquette locale (File) → FS virtuel → A:. `withReset` :
     // montage + boot à froid ; sinon insertion à chaud (machine qui continue).
     function mountLocalFile(file, withReset, driveB) {
@@ -2948,8 +2948,8 @@
       var m = floppyExtension.exec(file.name);
       if (!m) { Module.setStatus('Unrecognized floppy image: ' + file.name); return; }
       // Garde de taille : la plus grosse image ST légitime (.stx ED) reste < 4 Mo —
-      // au-delà, c'est un mauvais fichier, et MEMFS échouerait de toute façon.
-      if (file.size > 8 * 1024 * 1024) {
+      // au-delà, c'est un mauvais fichier, sauf une capture de flux (.ctr, .scp).
+      if (file.size > (/^scp$/i.test(m[1]) ? 192 : /^ctr$/i.test(m[1]) ? 64 : 8) * 1024 * 1024) {
         Module.setStatus('File too large for a floppy image: ' + file.name);
         return;
       }
@@ -2973,7 +2973,7 @@
         try {
           try { Module.FS.mkdir('/uploads'); } catch (e) { /* déjà là */ }
           var names = Module.FS.readdir('/uploads');
-          var suffixes = /\.(stx|ipf|ctr)$/.test(ext) ? ['.stx', '.ipf', '.ctr', '.wd1772'] : [ext];
+          var suffixes = /\.(stx|ipf|ctr|scp)$/.test(ext) ? ['.stx', '.ipf', '.ctr', '.scp', '.wd1772'] : [ext];
           var stem = base;
           for (var n = 2; suffixes.some(function (s) { return names.indexOf(stem + s) >= 0; }); ++n)
             stem = base + ' (' + n + ')';

@@ -2115,8 +2115,15 @@ void Bus::writeTtSccDma(uint32_t addr, uint8_t value) {
     if (reg < 16 && (reg & 1)) {
         uint32_t& word = reg < 8 ? ttSccDmaAddress_ : ttSccDmaCount_;
         const unsigned shift = 24 - (reg & 6) * 4;
+        const uint32_t before = word;
         word = (word & ~(0xFFu << shift)) | (uint32_t(value) << shift);
         if (reg < 8) ttSccDmaLanes_ = 0;
+        // Compte mis à zéro par le CPU, DMA armé : cf. TtScsi::write. [B] TTDMA.TXT : même puce et mêmes registres en
+        // mode SCC. [F] L'essai sur TT n'a porté que sur le mode SCSI ; le refaire en $FF8C15 le trancherait.
+        else if ((ttSccDmaControl_ & kSccDmaEnable) && before && !word) {
+            ttSccDmaControl_ |= kSccDmaComplete;
+            syncTtSccDmaIrq();
+        }
     } else if (reg == 21) {
         const uint8_t oldControl = ttSccDmaControl_;
         ttSccDmaControl_ = (oldControl & kSccDmaStatus) |

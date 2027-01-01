@@ -33,6 +33,17 @@ Sauter à une section : `grep -n '^##' CHANGELOG.md` ; à une version close : `g
 - **Falcon, état refusé pendant un changement de mode (2027-01-01)**. Une trame finie plus tôt que son image était prise pour un état abîmé :
   Yepyha, Lost Blubb et Plasma ne pouvaient pas être sauvés à ces trames.
 
+- **TT, registre de contrôle du DMA SCSI (2027-01-01)**. Une écriture de `$FF8715` n'efface plus les bits « compte nul » et « erreur de
+  bus » ni leur interruption : seule une lecture le fait. Un compteur mis à zéro par le programme, DMA armé, lève aussi le premier,
+  sur les DMA du SCSI et du SCC. [Détail et sources](docs/TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples).
+
+### Disquettes
+
+- **Images SCP (2027-01-01)**. NeoST lit les captures de flux SuperCard Pro, sur le bureau, dans la page web, sous Android et dans le
+  module libretro, seules ou dans une archive. Les disques protégés gardent leurs secteurs hors norme, et chaque tour capturé est
+  relu tel quel. La capture n'est jamais modifiée : les sauvegardes vont dans un fichier `.wd1772`.
+  [Détail et limites](docs/IMPLEMENTED.md#formats-dimage-st-msa-dim-stx-ipf-ctr-scp-stt).
+
 ### Libretro
 
 - **Libretro, toucher et reprise d'état (2026-12-31)**. Le toucher se convertit avec un cadre déduit de la machine émulée, et non plus avec

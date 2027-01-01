@@ -158,7 +158,7 @@ static int parseCommandLine(Workstation& ws, App& A, int argc, char** argv,
             std::printf(
                 "NeoST - Atari ST emulator\n"
                 "Usage: neost [options] [<rom.img> [<disk.st>]]\n"
-                "       neost [options] <disk.st|.msa|.dim|.stt|.stx|.ipf>\n"
+                "       neost [options] <disk.st|.msa|.dim|.stt|.stx|.ipf|.scp>\n"
                 "\n"
                 "  --help, -h            this help\n"
                 "  --version             build identity\n"
@@ -735,7 +735,7 @@ int appInit(App& A, int argc, char** argv) {
             case Positional::Invalid:
                 std::fprintf(stderr, "[main] '%s' is neither a TOS ROM image ($601E/$602E "
                                      "header, 192/256/512/1024 KB) nor a floppy image "
-                                     "(.st .msa .dim .stt .stx .ipf, or .zip .7z .gz): refused\n", pos[0].c_str());
+                                     "(.st .msa .dim .stt .stx .ipf .scp, or .zip .7z .gz): refused\n", pos[0].c_str());
                 return 2;
         }
     }

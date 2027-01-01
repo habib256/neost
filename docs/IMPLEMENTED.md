@@ -1467,12 +1467,12 @@ Lignes du modèle de l'USART et du MFP établies sur les manuels Motorola et sur
   → [UltraSatan](EXTENSIONS.md#ultrasatan--interface-sdmmc-sur-le-bus-acsi---ultrasatan-gui-hard-disks),
   [tests](EXTENSIONS.md#tests-ultrasatan--netusbee)
 
-### Formats d'image (ST, MSA, DIM, STX, IPF, CTR, STT)
+### Formats d'image (ST, MSA, DIM, STX, IPF, CTR, SCP, KryoFlux STREAM, STT)
 
 - Formats : `.st` (brut), `.msa` (décompression RLE), `.dim` (en-tête 32 o retiré, port
-  `floppies/dim.c` : ID 'BB', non compressé), `.stx` (Pasti) et `.ipf` (SPS/CAPS).
+  `floppies/dim.c` : ID 'BB', non compressé), `.stx` (Pasti), `.ipf` (SPS/CAPS) et `.scp` (SuperCard Pro).
   Détection par CONTENU (indépendante de l'extension). Écritures recopiées dans le `.st`,
-  le `.msa` et le `.dim` (ré-encodés) ; `.stx`/`.ipf` en overlay `.wd1772`, protégées si le
+  le `.msa` et le `.dim` (ré-encodés) ; `.stx`/`.ipf`/`.ctr`/`.scp` en overlay `.wd1772`, protégées si le
   fichier hôte est en lecture seule. Un `.dim` à en-tête non standard (extension `.dim`,
   signature `BB`) perd son en-tête et se monte en lecture seule. Une image n'entre que dans
   un lecteur à la fois. Au montage, NeoST détermine par le contenu si l'image a un compagnon.
@@ -1560,6 +1560,35 @@ Lignes du modèle de l'USART et du MFP établies sur les manuels Motorola et sur
   Le calque sectoriel suit les ID identiques à quatre octets DD près, en cas
   de correspondance unique par distance. Les 1 760 secteurs du dump HD
   `UZIX280.ctr` correspondent à son image de référence sur chacun des cinq tours.
+- **Images SCP (SuperCard Pro, `.scp`)** — `ScpImage` lit les intervalles entre transitions magnétiques, jusqu'à cinq tours
+  par piste, selon la spécification v2.5 de Jim Drew (11 février 2024, sha256 2381f92b…). Le séparateur de données du
+  WD1772 en tire les cellules : [D] MAME `wd_fdc.cpp` @ ce391499d37d, `digital_pll_t`, 4,8 millions de cellules identiques
+  à une transcription littérale. Le lecteur de `IpfImage` prend ensuite le relais, comme pour CT Raw. Chaque tour est ramené
+  à 200 ms, quels que soient la vitesse du lecteur de capture et son pas de mesure. Un secteur à cheval sur l'index lit sa
+  suite dans le tour suivant. Haute densité reconnue aux intervalles. Jusqu'à 192 Mo, aussi dans une archive.
+  Jugé sur les cinq disques de *Croisière pour un cadavre*, capturés en SCP et en STX : 7 840 secteurs, trois tours chacun,
+  tous identiques sauf une lecture, au CRC faux sur un tour. Le séparateur ne réagit pas au moment où une commande commence.
+  Le mode étendu (disques durs, bandes) est refusé.
+  - Décodage sur quatre fils au plus en natif, séquentiel en WebAssembly. Assemblage dans l'ordre des pistes et
+    CRC-32 optimisé de NeoST. Les 15 CRC des flux STX décodés sur ces cinq disques sont inchangés.
+  - Un seul tour, SCP ou STREAM [F] — faute de comparaison entre tours, le lecteur applique la convention CTR aux
+    secteurs dont le CRC de données est faux. Entre deux transitions, 5 à 16 cellules sans transition rendent les bits
+    de données correspondants variables à chaque lecture de secteur et de piste. Les trous plus longs restent intacts.
+    Il faudrait relire la même piste physique plusieurs fois pour vérifier cette estimation. Si plusieurs tours sont
+    disponibles, le lecteur conserve leurs différences sans ajouter de variations.
+  - *Croisière pour un cadavre*, ST 1 Mo, TOS 1.04 fr, copies SCP. En headless, deux réponses à la souris avec la
+    [roue numérisée](https://www.oldgames.sk/en/codewheel/cruise-for-a-corpse) (tirages C9 et O7), générique, passage
+    au disque 2 dans A puis ouverture du menu du gourdin dans la cabine. Suite de l'enquête non vérifiée.
+  Gardes : `tests/scp_image_logic.cpp`, `neost-fuzz-disk`, cas libretro `scp_floppy`.
+- **KryoFlux STREAM** — ouvrir `préfixe00.0.raw` sur le bureau ou avec `--disk`. Le lecteur cherche les fichiers de même
+  préfixe et extension dans le dossier, cylindres 00 à 83, faces 0 et 1. Une archive ZIP ou 7z présente une seule
+  disquette par série. Les écritures vont dans `préfixe00.0.raw.wd1772`. Une piste manque si son fichier est absent.
+  `KryoFlux.cpp` lit les transitions, débordements et blocs hors bande selon
+  [KryoFlux Stream File Documentation, J. Louis-Guérin, v1.1, p. 5–10](https://kryoflux.com/download/kryoflux_stream_protocol_rev1.1.pdf).
+  Deux index au minimum par fichier, au plus cinq tours complets. Les dates relatives aux index sont converties
+  en intervalles SCP de 25 ns en mémoire. Limites de 2 Mio par piste et 192 Mio par disque.
+  Vérifié sur des pistes synthétiques et sur 166 pistes réencodées depuis le premier SCP, en dossier et en ZIP.
+  Les fichiers HxC Stream (`.hxcstream`) sont un autre format.
 - **Images STX (Pasti)** — port d'`extern/hatari/src/floppies/stx.c` (`StxImage` +
   chemin `_STX` du FDC). Parse le conteneur Pasti (en-tête RSY, blocs piste/secteur) en
   structures bas niveau avec **champs ID RÉELS** (piste/face/secteur/taille/CRC,

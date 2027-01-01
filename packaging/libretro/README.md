@@ -96,7 +96,7 @@ empty, and with run-ahead each step is heard once.
 
 | File | What happens |
 |---|---|
-| `.st`, `.msa`, `.dim`, `.stt`, `.stx` (Pasti), `.ipf`, `.ctr` (CT Raw) | Inserted in drive A. Other disks of the same game in the same folder (`Disk 1 of 3`, `_a`/`_b`) join a playlist. |
+| `.st`, `.msa`, `.dim`, `.stt`, `.stx` (Pasti), `.ipf`, `.ctr` (CT Raw), `.scp` (SuperCard Pro) | Inserted in drive A. Other disks of the same game in the same folder (`Disk 1 of 3`, `_a`/`_b`) join a playlist. |
 | `.m3u`, `.m3u8` | A playlist, one media entry per line. Use `disk.st | Label` to name a floppy or CD in Disc Control. Hard disks mount on successive targets of their bus. |
 | `.prg`, `.tos`, `.app`, `.gtp`, `.ttp` | Its folder becomes drive C:, and the program starts by itself. NeoST copies the folder once to `saves/neost/programs/` and mounts the copy, so your folder is never written; **Media → Program folder writes** can use the original folder instead. A folder over 256 MiB or 4096 files is not copied and C: is read-only. |
 | `.hd`, `.vhd`, `.raw`, `.acsi`, `.ahd`, `.scsi`, `.shd`, `.ide` | A raw sector image. TT and Falcon use SCSI by default, and the ST models use ACSI. The extensions `.acsi` or `.ahd` (ACSI images), `.scsi` or `.shd` (SCSI images) and `.ide` select the bus explicitly. Automatic machine selection chooses a TT for `.scsi` and a Falcon for `.ide`. Writes stay in save states and reach the private copy in `saves/neost/harddisks/` when you close the content. |

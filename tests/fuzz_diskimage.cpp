@@ -58,6 +58,7 @@
 #include "io/DiskImageCodec.hpp"
 #include "io/Fdc.hpp"
 #include "io/IpfImage.hpp"
+#include "io/ScpImage.hpp"
 #include "io/Mfp.hpp"
 #include "io/StxImage.hpp"
 #include "util/Archive.hpp"
@@ -148,6 +149,17 @@ const char* fuzzIpf(const std::vector<uint8_t>& raw) {
     return nullptr;
 }
 
+// Même contrat pour une SCP : chaque tour accepté doit se monter.
+const char* fuzzScp(const std::vector<uint8_t>& raw) {
+    std::vector<scp::Turn> turns;
+    if (!scp::toTurns(raw, turns)) return turns.empty() ? nullptr : "SCP refusée, tours laissés derrière elle";
+    for (auto& turn : turns) {
+        StxImage stx;
+        if (!stx.parse(std::move(turn.stx)))             return "SCP convertie en STX que parse() refuse";
+    }
+    return nullptr;
+}
+
 const char* fuzzOne(const uint8_t* data, std::size_t len) {
     const std::vector<uint8_t> raw(data, data + len);
 
@@ -186,6 +198,7 @@ const char* fuzzOne(const uint8_t* data, std::size_t len) {
     // refusée dès le premier bloc. On teste donc AUSSI la variante « CRC
     // réparés », qui atteint les descriptions de blocs et de gaps.
     if (const char* why = fuzzIpf(raw)) return why;
+    if (const char* why = fuzzScp(raw)) return why;
     if (raw.size() >= 12 && raw[0] == 'C' && raw[1] == 'A' && raw[2] == 'P' && raw[3] == 'S') {
         std::vector<uint8_t> fixed = raw;
         repairIpfCrcs(fixed);
@@ -210,6 +223,27 @@ std::vector<uint8_t> readBytes(const std::string& path) {
 
 // STX minimale VALIDE : une piste (0, face 0), un secteur de 512 o — parse() l'accepte,
 // contrairement à la graine « approximative » du corpus.
+// SCP valide : deux tours d'une piste de 2 000 intervalles de 4, 6 et 8 µs.
+std::vector<uint8_t> validScp() {
+    std::vector<uint8_t> v(16 + 4 * 168, 0);
+    v[0] = 'S'; v[1] = 'C'; v[2] = 'P'; v[3] = 0x25; v[5] = 2; v[8] = 1;
+    v[16] = uint8_t(v.size()); v[17] = uint8_t(v.size() >> 8);
+    const std::size_t at = v.size();
+    v.insert(v.end(), {'T', 'R', 'K', 0});
+    auto put = [&](std::size_t where, uint32_t x) { for (int k = 0; k < 4; ++k) v[where + std::size_t(k)] = uint8_t(x >> (8 * k)); };
+    v.resize(at + 4 + 24);
+    for (unsigned turn = 0; turn < 2; ++turn) {
+        put(at + 4 + 12 * turn, 8000000);
+        put(at + 8 + 12 * turn, 2000);
+        put(at + 12 + 12 * turn, uint32_t(v.size() - at));
+        for (unsigned i = 0; i < 2000; ++i) {
+            const unsigned ticks = 160 + 80 * ((i * 7 + i / 5) % 3);
+            v.push_back(uint8_t(ticks >> 8)); v.push_back(uint8_t(ticks));
+        }
+    }
+    return v;
+}
+
 std::vector<uint8_t> validStx() {
     std::vector<uint8_t> image = {'R','S','Y',0,3,0,0,0,0,0,1,0,0,0,0,0};
     auto le16 = [&](unsigned value) { image.push_back(uint8_t(value)); image.push_back(uint8_t(value >> 8)); };
@@ -294,6 +328,7 @@ const char* fuzzFdc(const std::vector<uint8_t>& img, const std::vector<uint8_t>*
     const char* ext = ".st";
     if (img.size() >= 4 && img[0] == 'R' && img[1] == 'S' && img[2] == 'Y' && img[3] == 0) ext = ".stx";
     else if (img.size() >= 4 && img[0] == 'C' && img[1] == 'A' && img[2] == 'P' && img[3] == 'S') ext = ".ipf";
+    else if (scp::hasHeader(img.data(), img.size())) ext = ".scp";
     else if (img.size() >= 2 && img[0] == 0x0E && img[1] == 0x0F) ext = ".msa";
     else if (img.size() >= 2 && img[0] == 0x42 && img[1] == 0x42) ext = ".dim";
     const std::string path = dir + "/img" + ext;
@@ -461,6 +496,8 @@ std::vector<std::vector<uint8_t>> seedCorpus() {
         }
         corpus.push_back(std::move(ipfImg));
     }
+
+    corpus.push_back(validScp());
 
     // STX valide : sans elle, l'étage FDC ne verrait presque jamais de STX montée.
     corpus.push_back(validStx());

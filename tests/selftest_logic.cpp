@@ -153,6 +153,7 @@ int testStxSectorDam(); // WRITE SECTOR A8/A9 et marque persistante FB/F8
 int testStxRawTrackOverlay(); // fusion locale des overlays dans une image de piste décodée
 int testStxRawTrackWrap(); // champs STX traversant l’index, fusion circulaire bornée
 int testStxReadAddressCrc(); // CRC ID signalé après les six octets READ ADDRESS
+int testScpImage();         // SCP forgée : flux, séparateur du WD1772, tours, refus
 int testIpfImage();         // IPF forgée : blocs, CRC32, flux de cellules, lecture WD1772 → STX, montage
 int testSpectrum512();      // convertisseur Spectrum 512 : règle du format, .SPU, qualité aux bascules
 int testIkbdAciaInit(); // sorties firmware rejetées avant initialisation du diviseur
@@ -7634,6 +7635,7 @@ int main() {
     if (const int failures = testStxRawTrackWrap()) g_fail += failures; else ++g_ok;
     if (const int failures = testStxReadAddressCrc()) g_fail += failures; else ++g_ok;
     if (const int failures = testIpfImage()) g_fail += failures; else ++g_ok;
+    if (const int failures = testScpImage()) g_fail += failures; else ++g_ok;
     if (const int failures = testSpectrum512()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdAciaInit()) g_fail += failures; else ++g_ok;
     if (const int failures = testIkbdAciaReset()) g_fail += failures; else ++g_ok;

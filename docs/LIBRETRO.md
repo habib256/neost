@@ -262,6 +262,10 @@ dans les champs de données au CRC déjà faux et où tous les tours concordent.
 Les longues zones sans flux sont conservées.
 [Analyse matérielle des protections Atari ST](https://info-coach.fr/atari/documents/_mydoc/Atari-Copy-Protection.pdf#page=37)
 
+Une SCP (SuperCard Pro) suit le même chemin après séparation du flux ([détail](IMPLEMENTED.md#formats-dimage-st-msa-dim-stx-ipf-ctr-scp-stt)).
+Le module annonce `.scp`, aussi dans une archive ; les écritures vont au compagnon, jamais dans la capture. Un disque de
+39 Mo à trois tours se charge depuis un zip en 2,4 s sur un MacBook Air M1. Garde : cas `scp_floppy`.
+
 ### Démarrage automatique (machine, TOS, mémoire, autorun, accélération)
 
 - **La machine automatique.** Un programme qui lit un registre absent du modèle (son DMA
