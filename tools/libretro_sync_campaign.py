@@ -36,7 +36,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
-EXTS = {".st", ".msa", ".stx", ".ipf", ".dim", ".m3u"}
+EXTS = {".st", ".msa", ".stx", ".ipf", ".scp", ".dim", ".m3u"}
 
 
 def inputs(f, osk=False):

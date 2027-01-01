@@ -40,7 +40,7 @@ std::vector<std::string> gameDisks(const std::string& path, std::size_t& index);
 // Bibliothèque déjà triée. Un chemin vide reste seul. Aucun parcours du disque hôte.
 std::vector<std::vector<std::size_t>> groupLibraryDisks(const std::vector<std::string>& paths);
 
-// Images montables (.st/.msa/.dim/.stx/.ipf) trouvées récursivement dans `dirs`
+// Images montables (.st/.msa/.dim/.stx/.ipf/.scp) trouvées récursivement dans `dirs`
 // (dédupliquées), triées par proximité au chemin `mounted` (vide = alphabétique).
 // `archiveCache` non vide : les archives (.zip, .7z, .st.gz) sont listées aussi, par
 // leurs disquettes déjà extraites sous ce dossier (util/ArchiveDisks), sinon par

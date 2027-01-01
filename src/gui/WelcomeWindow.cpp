@@ -73,7 +73,7 @@ void drawWelcomeWindow(App& A, ConfigUi& ui) {
     if (ImGui::Button(ICON_FA_FOLDER_OPEN " Open a file...", ImVec2(em * 14, 0))) { A.openFileReq = 1; A.showWelcome = false; }
     ImGui::SameLine();
     if (ImGui::Button(ICON_FA_COMPACT_DISC " Disk library", ImVec2(em * 14, 0))) { showPanel(A, "library"); A.showWelcome = false; }
-    theme::dimWrapped("Floppies (.st .msa .stx .dim), archives, hard disks, cartridges and TOS images. Dropping a file on the window "
+    theme::dimWrapped("Floppies (.st .msa .stx .dim .ipf .scp), archives, hard disks, cartridges and TOS images. Dropping a file on the window "
                       "works too.");
 
     theme::heading("Which Atari?");

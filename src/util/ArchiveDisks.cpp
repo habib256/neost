@@ -143,8 +143,11 @@ void UnpackedDates::folders(const fs::path& root) const {
     }
 }
 
-// Borne de Fdc::loadImage (kMaxImage) : les plus grosses STX font environ 3 Mo.
-static constexpr uint64_t kMaxFloppyBytes = 8u << 20;
+// Bornes de Fdc::loadImage : les plus grosses STX font environ 3 Mo, une capture de flux des dizaines.
+static uint64_t maxFloppyBytes(const std::string& name) {
+    const std::string ext = extOf(name);
+    return ext == ".scp" ? 192u << 20 : ext == ".ctr" ? 64u << 20 : 8u << 20;
+}
 
 bool isMacMetadata(const fs::path& rel) {
     return rel.filename().string().rfind("._", 0) == 0 ||
@@ -319,7 +322,7 @@ bool unpackArchive(const std::string& archive, const std::string& cacheRoot, Arc
         if (rel.empty() || isMacMetadata(rel)) continue;
         if (!forceGemdos && !m.directory && romprobe::isFloppyImageName(rel)) {
             hasFloppy = true;
-            if (m.size <= kMaxFloppyBytes) found.push_back({lowerOf(rel), rel, i});
+            if (m.size <= maxFloppyBytes(rel)) found.push_back({lowerOf(rel), rel, i});
         }
         if (allowGemdos && rel.find(':') == std::string::npos && fs::path(rel).filename() != ".DS_Store") {
 #ifdef _WIN32

@@ -100,7 +100,7 @@ const LevelEntry* levelEntries(std::size_t& count) {
      "The serial port is the Atari's; AT commands open TCP connections.", "No telephone line."},
     // --- stockage ---
     {"fdc", "Storage", "WD1772 and floppy DMA", L::L1, P::AccurateFloppy,
-     "Commands, head steps, rotation, sync and CRC at the byte; raw tracks of STX and IPF images.",
+     "Commands, head steps, rotation, sync and CRC at the byte; raw tracks of STX, IPF and SCP images.",
      "Weak bits follow what the image records."},
     {"fdc_fast", "Storage", "WD1772, delays divided by ten", L::H1, P::FastFloppy,
      "The same commands and data; motor, rotation and head steps are shortened.",

@@ -8,7 +8,7 @@
 // par tools/run_server_equiv.py (docs/SERVER.md § Équivalence avec la boucle
 // `--frames`, vérifiée en CI).
 // Protocole : docs/SERVER.md § Spécification du protocole (pour écrire un client)
-// et § Commandes de débogage. « insert » accepte .st/.msa/.dim/.stx/.ipf.
+// et § Commandes de débogage. « insert » accepte .st/.msa/.dim/.stx/.ipf/.scp.
 //
 // (c) 2026 VERHILLE Arnaud — projet NeoST.
 #include "headless/Server.hpp"

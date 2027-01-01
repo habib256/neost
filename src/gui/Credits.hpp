@@ -52,7 +52,7 @@ inline constexpr CreditLine kCredits[] = {
     {CreditLine::Name,  "the ARAnyM team|DSP56001 core"},
     {CreditLine::Name,  "Russell and Anthony Hayward|Steem"},
     {CreditLine::Name,  "Steven Seagal|Steem SSE, the commented keyboard ROM"},
-    {CreditLine::Name,  "Olivier Galibert and the MAME team|IPF images, chip references"},
+    {CreditLine::Name,  "Olivier Galibert and the MAME team|IPF and SCP images, chip references"},
     {CreditLine::Space, ""}, {CreditLine::Space, ""},
 
     {CreditLine::Title, "Silicon, read and rebuilt"},

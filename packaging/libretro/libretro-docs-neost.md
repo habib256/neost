@@ -75,7 +75,7 @@ A real Atari TOS runs more games than EmuTOS. A US TOS starts the colour ST mode
 
 Content that can be loaded by the NeoST core have the following file extensions:
 
-- Floppy disks: `.st`, `.msa`, `.dim`, `.stt`, `.stx`, `.ipf`, `.ctr`
+- Floppy disks: `.st`, `.msa`, `.dim`, `.stt`, `.stx`, `.ipf`, `.ctr`, `.scp`
 - Playlists: `.m3u`, `.m3u8`
 - Programs: `.prg`, `.tos`, `.ttp`, `.app`, `.gtp`
 - Hard disks: `.hd`, `.vhd`, `.raw`, `.acsi`, `.ahd`, `.scsi`, `.shd`, `.ide`, `.gem` and `.gemdos` (host folder, or the ZIP of a hard disk for `.gemdos`)

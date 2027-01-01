@@ -3263,7 +3263,7 @@ static void handleOpenFile(App& A, Frame& F) {
     const std::string start = fs::absolute(mounted.empty() ? fs::path(A.disksDir) : fs::path(mounted).parent_path(), ec).string();
     std::string path;
     const auto answer = neost::filedialog::open(mode == 1 ? "Open and start" : "Insert without restarting",
-                                                "st,msa,stx,stt,dim,ipf,ctr,zip,7z,gz,stc,img,rom,bin,hd,acsi,vhd,raw,scsi", start, path);
+                                                "st,msa,stx,stt,dim,ipf,ctr,scp,zip,7z,gz,stc,img,rom,bin,hd,acsi,vhd,raw,scsi", start, path);
     A.emuNext = std::chrono::steady_clock::now();        // la boîte a duré : ne rien rattraper
     if (answer == neost::filedialog::Result::Unavailable) {
         A.stateMsg = "No file chooser on this system (install zenity or kdialog). Drop the file on the window instead.";

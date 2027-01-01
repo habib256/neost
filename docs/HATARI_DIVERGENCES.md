@@ -72,8 +72,8 @@ révisions ; une citation sans révision date des passes de juin à août 2026 (
 puis `981f291`) et peut avoir glissé de quelques lignes. Épingle courante :
 [Installer et épingler l'oracle](HATARI_AUTOMATION.md#installer-et-épingler-loracle--toolssetup_hatarish).
 
-**Hors périmètre** (non comptés comme écarts) : moteur FDC `_MFM`/DPLL (SCP/KFS ; l'IPF est
-lue par un décodeur libre, § FDC), VME, FPU « not found » sur Mega STE (correct :
+**Hors périmètre** (non comptés comme écarts) : moteur FDC `_MFM`/DPLL (KFS ; l'IPF et la SCP sont
+converties au montage par un décodeur libre, § FDC), VME, FPU « not found » sur Mega STE (correct :
 Hatari n'émule pas le VME), USART relayée vers un tty hôte, son en mode headless. Mega STE :
 schéma rév. 2 là où il est cité, Hatari ailleurs.
 

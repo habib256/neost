@@ -154,7 +154,7 @@ public:
     void persistDisk(int drive);
     bool fastFdc() const { return fastFloppy_; }
 
-    // Monte/éjecte une image (.st, .msa, .dim, .stx, .ipf) dans le lecteur `drive`
+    // Monte/éjecte une image (.st, .msa, .dim, .stx, .ipf, .scp) dans le lecteur `drive`
     // (0 = A, 1 = B). Refuse l'image déjà montée dans l'AUTRE lecteur (cf. sameHostFile) :
     // la garde vit ici, et non dans chaque frontal, pour couvrir GUI, headless
     // (--disk X --diskb X), serveur, web et Android d'un coup.

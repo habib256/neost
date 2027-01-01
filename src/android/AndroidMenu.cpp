@@ -577,7 +577,7 @@ void AndroidMenu::draw(float uiScale) {
     // Toujours affiché, en fin de liste.
     ImGui::Spacing();
     if (!importDir.empty()) {
-        ImGui::TextDisabled("Add games: copy .st/.msa/.dim/.stt/.stx/.ipf files over USB to");
+        ImGui::TextDisabled("Add games: copy .st/.msa/.dim/.stt/.stx/.ipf/.scp files over USB to");
         ImGui::TextDisabled("  %s", importDir.c_str());
         ImGui::TextDisabled("then tap RESCAN.");
     } else {

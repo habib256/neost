@@ -1467,12 +1467,12 @@ Lignes du modèle de l'USART et du MFP établies sur les manuels Motorola et sur
   → [UltraSatan](EXTENSIONS.md#ultrasatan--interface-sdmmc-sur-le-bus-acsi---ultrasatan-gui-hard-disks),
   [tests](EXTENSIONS.md#tests-ultrasatan--netusbee)
 
-### Formats d'image (ST, MSA, DIM, STX, IPF, CTR, STT)
+### Formats d'image (ST, MSA, DIM, STX, IPF, CTR, SCP, STT)
 
 - Formats : `.st` (brut), `.msa` (décompression RLE), `.dim` (en-tête 32 o retiré, port
-  `floppies/dim.c` : ID 'BB', non compressé), `.stx` (Pasti) et `.ipf` (SPS/CAPS).
+  `floppies/dim.c` : ID 'BB', non compressé), `.stx` (Pasti), `.ipf` (SPS/CAPS) et `.scp` (SuperCard Pro).
   Détection par CONTENU (indépendante de l'extension). Écritures recopiées dans le `.st`,
-  le `.msa` et le `.dim` (ré-encodés) ; `.stx`/`.ipf` en overlay `.wd1772`, protégées si le
+  le `.msa` et le `.dim` (ré-encodés) ; `.stx`/`.ipf`/`.ctr`/`.scp` en overlay `.wd1772`, protégées si le
   fichier hôte est en lecture seule. Un `.dim` à en-tête non standard (extension `.dim`,
   signature `BB`) perd son en-tête et se monte en lecture seule. Une image n'entre que dans
   un lecteur à la fois. Au montage, NeoST détermine par le contenu si l'image a un compagnon.
@@ -1560,6 +1560,16 @@ Lignes du modèle de l'USART et du MFP établies sur les manuels Motorola et sur
   Le calque sectoriel suit les ID identiques à quatre octets DD près, en cas
   de correspondance unique par distance. Les 1 760 secteurs du dump HD
   `UZIX280.ctr` correspondent à son image de référence sur chacun des cinq tours.
+- **Images SCP (SuperCard Pro, `.scp`)** — `ScpImage` lit les intervalles entre transitions magnétiques, jusqu'à cinq tours
+  par piste, selon la spécification v2.5 de Jim Drew (11 février 2024, sha256 2381f92b…). Le séparateur de données du
+  WD1772 en tire les cellules : [D] MAME `wd_fdc.cpp` @ ce391499d37d, `digital_pll_t`, 4,8 millions de cellules identiques
+  à une transcription littérale. Le lecteur de `IpfImage` prend ensuite le relais, comme pour CT Raw. Chaque tour est ramené
+  à 200 ms, quels que soient la vitesse du lecteur de capture et son pas de mesure. Un secteur à cheval sur l'index lit sa
+  suite dans le tour suivant. Haute densité reconnue aux intervalles. Jusqu'à 192 Mo, aussi dans une archive.
+  Jugé sur les cinq disques de *Croisière pour un cadavre*, capturés en SCP et en STX : 7 840 secteurs, trois tours chacun,
+  tous identiques sauf une lecture, au CRC faux sur un tour. Limites : une capture d'un seul tour relit toujours les mêmes bits faibles, et le
+  séparateur ne réagit pas au moment où une commande commence. Le mode étendu (disques durs, bandes) est refusé.
+  Gardes : `tests/scp_image_logic.cpp`, `neost-fuzz-disk`, cas libretro `scp_floppy`.
 - **Images STX (Pasti)** — port d'`extern/hatari/src/floppies/stx.c` (`StxImage` +
   chemin `_STX` du FDC). Parse le conteneur Pasti (en-tête RSY, blocs piste/secteur) en
   structures bas niveau avec **champs ID RÉELS** (piste/face/secteur/taille/CRC,

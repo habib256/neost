@@ -185,7 +185,7 @@ leur justification sont dans [`HATARI_DIVERGENCES.md`](HATARI_DIVERGENCES.md), c
 | hdc.c:1109/1253 (Acsi_DmaTransfer) | `Fdc::acsiDmaTransfer/onAcsiIrq`, `Acsi::markDmaRangeError` | porté avec limite | IRQ différée 1000 cycles CPU ; hors RAM, drapeau DMA et statut ERROR en READ, sense disque conservé. WRITE conserve son statut ; source ROM inaccessible avec RAM supportée ≤4 Mo (masque DMA $3FFFFE). |
 | hdc.c:627, 188-620 (HDC_Cmd_*) | Acsi.cpp:467-503, 222-465 | porté | Jeu SCSI complet, INQUIRY corrigé 3ᵉ passe. |
 | hdc.c:742 (PartitionCount) | Acsi.cpp:550-574 | partiel | Manque la détection byte-swap (cosmétique) : TODO « ACSI : image aux octets inversés non détectée ». |
-| fdc.c:6360-7500 (flux MFM/DPLL) | — | volontaire | Hors périmètre (exclusion assumée : SCP/KFS). |
+| fdc.c:6360-7500 (flux MFM/DPLL) | — | volontaire | Hors périmètre : pas de flux lu pendant l'émulation. La SCP est convertie au montage (`ScpImage`) ; KFS absent. |
 | ipf.c (IPF via libcapsimage) | `IpfImage.cpp` (`ipf::decode`/`ipf::toStx`) → chemin STX | réécrit (2026-10-22) | Décodeur libre adapté de MAME `ipf_dsk.cpp` ; lecture WD1772 figée au montage, pas de DPLL. Cf. HATARI_DIVERGENCES § 3, FDC. |
 | fdc.c:1569, 4724/4799 (FDC_UpdateAll avant chaque accès) | `Fdc::onFdcEvent`, `Fdc::read8/write8` (`indexCheckUpdate`) | porté (2026-10-18) | indexCheckUpdate en tête de onFdcEvent et avant tout accès WD1772, en lecture comme en écriture (cf. ligne DiskControllerStatus). |
 

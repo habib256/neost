@@ -720,6 +720,7 @@ const char* decodeCtRawTrack(const TrackInfo& track, CellTrack& out) {
     const auto firstSize = sizes.front();
     out.cylinder = int(track.cylinder);
     out.head = int(track.head);
+    out.ctRaw = true;
     // Un tour DD de 200 ms contient environ 100 000 cellules, soit 12 500 octets.
     out.capturedDensity = firstSize > 37500 ? 4 : firstSize > 18750 ? 2 : 1;
     if (!expandCapture(data.data(), firstSize, out.sampleDensity, out))
@@ -740,16 +741,24 @@ struct Stream {
     std::vector<uint64_t> start;                    // start[i] = ns cumulés avant la cellule i
 
     Stream(const CellTrack& tr, const CellTrack& captureBase) : t(tr), base(captureBase), n(int64_t(tr.cells.size())) {
-        start.resize(std::size_t(n) + 1);
+        start.reserve(tr.cells.size() + tr.tail.size() + 1);
         uint64_t s = 0;
-        for (int64_t i = 0; i < n; ++i) { start[std::size_t(i)] = s; s += tr.timeNs[std::size_t(i)]; }
-        start[std::size_t(n)] = s;
+        for (const auto* times : {&tr.timeNs, &tr.tailNs})
+            for (uint16_t ns : *times) { start.push_back(s); s += ns; }
+        start.push_back(s);
     }
-    int64_t wrap(int64_t i) const { i %= n; return i < 0 ? i + n : i; }
+    int64_t wrap(int64_t i) const {
+        if (i >= 0 && i < n) return i;
+        i %= n;
+        return i < 0 ? i + n : i;
+    }
     // Une cellule faible ne porte pas de transition fiable : 0 pour la recherche
     // de synchro ; signalée à part pour les octets de données (masque fuzzy).
-    int cell(int64_t i) const { return t.cells[std::size_t(wrap(i))] == CELL_1; }
-    bool weak(int64_t i) const { return t.cells[std::size_t(wrap(i))] == CELL_WEAK; }
+    bool inTail(int64_t i) const { return i >= n && std::size_t(i - n) < t.tail.size(); }
+    uint8_t level(int64_t i) const { return inTail(i) ? t.tail[std::size_t(i - n)] : t.cells[std::size_t(wrap(i))]; }
+    uint64_t turnNs() const { return start[std::size_t(n)]; }
+    int cell(int64_t i) const { return level(i) == CELL_1; }
+    bool weak(int64_t i) const { return level(i) == CELL_WEAK; }
     uint16_t raw16(int64_t first) const {
         uint16_t v = 0;
         for (int k = 0; k < 16; ++k) v = uint16_t((v << 1) | cell(first + k));
@@ -769,6 +778,7 @@ struct Stream {
     }
     // Instant (ns depuis l'index) du DÉBUT de la cellule i (i peut dépasser n).
     uint64_t timeAt(int64_t i) const {
+        if (inTail(i) || i == n) return start[std::size_t(i)];
         const int64_t w = wrap(i);
         const int64_t turns = (i - w) / n;
         return start[std::size_t(w)] + uint64_t(turns) * start[std::size_t(n)];
@@ -793,7 +803,7 @@ constexpr int kSyncA1 = 0x4489, kSyncC2 = 0x5224;
 // (Guérin, Atari Floppy Disk Copy Protection §4.9) et conserve ses zéros.
 // Restreint aux données d'un secteur dont le CRC est déjà faux.
 static bool maskShortCaptureGaps(const Stream& s, int64_t first, std::vector<uint8_t>& stable) {
-    if (std::size_t(s.n) != s.base.cells.size()
+    if (!s.base.ctRaw || std::size_t(s.n) != s.base.cells.size()
         || std::any_of(s.base.otherTurns.begin(), s.base.otherTurns.end(),
                        [&](const auto& turn) { return turn.size() * 8 != std::size_t(s.n); })) return false;
     auto repeats = [&](int64_t left, int64_t right) {
@@ -930,7 +940,7 @@ std::vector<uint8_t> readTrackDump(const Stream& s, std::vector<uint16_t>* timin
         }
     }
     if (timing && !timing->empty()) {
-        const auto last = timing->back() + (s.start.back() + 62) / 125 - previousCycles;
+        const auto last = timing->back() + (s.turnNs() + 62) / 125 - previousCycles;
         if (last <= UINT16_MAX) timing->back() = uint16_t(last);
         else timing->clear();
     }
@@ -1061,7 +1071,7 @@ bool toStx(const std::vector<CellTrack>& tracks, std::vector<uint8_t>& stx,
         if (ct.cells.size() != ct.timeNs.size() || ct.cylinder < 0 || ct.cylinder > 127
             || ct.head < 0 || ct.head > 1) return false;
         Stream s(ct, base);
-        const uint64_t revNs = ct.noise && ct.capturedDensity ? 200000000 : s.start.back();
+        const uint64_t revNs = ct.noise && ct.capturedDensity ? 200000000 : s.turnNs();
         const unsigned density = ct.capturedDensity ? ct.capturedDensity : 1;
         const uint32_t revBytes = uint32_t(std::min<uint64_t>((revNs * density + 16000) / 32000, 0xFFFF));
         if (revs) revs->push_back({ ct.cylinder, ct.head, revBytes, ct.capturedDensity, {}, {}, {} });
