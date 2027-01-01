@@ -49,7 +49,7 @@ SCRIPT = "R*10 [DF]*5 .*8 [$88]*4 F*3 [UL]"
 SCRIPT_FRAMES = 10 + 5 + 8 + 4 + 3 + 1
 TOTAL_FRAMES = 200
 
-COMMON = ["--machine", "st", "--mem", "512k", "--disk", DISK, "--fastfdc"]
+COMMON = ["--machine", "st", "--mem", "512k", "--fastfdc"]
 # Fenêtre de hachage LARGE, $0-$8000 : elle couvre les vecteurs d'exception, ceux
 # de l'IKBD/ACIA et la page de variables système du TOS (hz_200, frclock, vbclock)
 # EN PLUS de la zone où le passage du joystick laisse sa trace.
@@ -215,6 +215,69 @@ def debug_checks(tmp):
         check("shot .png : signature PNG", f.read(8), b"\x89PNG\r\n\x1a\n")
 
 
+def adversarial_checks(tmp):
+    """90 refus sans mutation observable et 10 commandes valides aux limites."""
+    nm = os.path.join(tmp, "debug symbols.nm")
+    with open(nm, "w", encoding="ascii") as f:
+        f.write("00001234 T fade\n00002346 T tick\n")
+    shot = os.path.join(tmp, "unexpected.ppm")
+    groups = [
+        ["run -1", "run 1e2", "run 10000001", "run 999999999999999999999", "run 0 1",
+         "cont 0", "cont 10000001", "step -1", "step 1000001", "next 2"],
+        ["joy 100", "joy 80 -1", "joy 0x", "joy 80 00 01", "key make 00",
+         "key break 80", "key down 39", "mouse -32769 0 0", "mouse 0 32768 0", "mouse 1 1 4"],
+        ["play F[", "play R[]", "play U[$100]", "play L[0x]", "play [U.]",
+         "play F*", "play D*-2", "play R*10000001", "play F*5000001D*5000000", "play U*2?"],
+        ["peek 100000000 1", "peek 0 0", "peek 0 4097", "peek 0 0x10", "poke 100 A",
+         "poke 100 01GG", "poke 100 11$F", "poke 100 " + "AA"*4097, "poke FC0000 AB", "poke FF8200 00"],
+        ["watch 100:", "watch tick:", "watch 100::r", "watch 1-2:x", "watch 1-:w",
+         "watch FFFFFF-1000001", "watch 0-1000000:r", "watch 10-2000011:w",
+         "watch 1000000-FFFFFF:rw", "watch 0-FFFFFFFF"],
+        ["delete 4294967297", "delete -1", "delete 0", "delete all now", "break 0x",
+         "break tick extra", "breaks all", "disasm 0 257", "disasm 0 0", "finish 1"],
+        ["probe " + name + "=100" for name in ("stop", "id", "addr", "pc", "sym", "access")]
+        + ["probe frclock=1", "probe x=1:3", "probe " + "z"*65 + "=0", "probe a b=1"],
+        ["save -1", "save 64", "load 63", "load 0x0", "import 0", "export 0",
+         "insert A", "eject A extra", "insert C absent.st", "slots 0"],
+        ["shot " + shot + "\0.png", "symbols " + nm + "\0junk", "run \v1", "step \f1",
+         "joy 0\r1", "probe a\vb=0", "heat top 0", "heat top 1001", "heat top 1 q", "heat on extra"],
+    ]
+    # Après chaque commande, relire les mêmes témoins. Comparer à l'état juste
+    # précédent pour qu'une mutation ne fasse pas échouer tout le reste du lot.
+    setup = ["symbols " + nm, "break tick", "save 0", "heat on"]
+    witnesses = ["observe", "regs", "breaks", "slots", "hello"]
+    for group in groups:
+        commands = setup + witnesses
+        for cmd in group:
+            commands.extend([cmd] + witnesses)
+        replies = run_server(commands)
+        if len(replies) != len(commands) + 1 or replies[-1] != "ok bye" or any(
+                not line.startswith("ok ") for line in replies[:len(setup)]):
+            raise EmulatorFailed("session adversariale incomplète : " + repr(replies[:5]))
+        i = len(setup) + len(witnesses)
+        for cmd in group:
+            before = replies[i-len(witnesses):i]
+            after = replies[i+1:i+1+len(witnesses)]
+            wrote_file = cmd.startswith("shot ") and os.path.exists(shot)
+            check(repr(cmd[:72]), (replies[i].startswith("err "), before == after, wrote_file),
+                  (True, True, False))
+            i += 1 + len(witnesses)
+
+    valid = [
+        ("watch fade:w", "ok id=2 kind=write lo=001234 hi=001234"),
+        ("watch fade", "ok id=3 kind=access lo=001234 hi=001234"),
+        ("break $fade", "ok id=4 kind=exec addr=00FADE sym=tick+55192"),
+        ("watch 1000000-1000001", "ok id=5 kind=readwrite lo=000000 hi=000001"),
+        ("watch 1-0", "ok id=5 kind=readwrite lo=000000 hi=000001"),
+        ("delete 2", "ok count=4"), ("break tick", "ok id=1 kind=exec addr=002346 sym=tick"),
+        ("poke fade 00aB", "ok bytes=2"), ("peek 0x1234 2", "ok 00AB"),
+        ("mouse -32768 32767 3\r", "ok"),
+    ]
+    replies = run_server(setup + [cmd for cmd, _ in valid])
+    for i, (cmd, expected) in enumerate(valid, len(setup)):
+        check(repr(cmd), replies[i], expected)
+
+
 def fuzz_checks():
     """Lignes mal formées : une réponse ok/err par ligne, et le serveur survit."""
     print("Fuzz des commandes de débogage")
@@ -255,6 +318,10 @@ def main():
             return 1
 
     tmp = tempfile.mkdtemp(prefix="neost-srv-")
+    disk_copy = shutil.copyfile(DISK, os.path.join(tmp, "diskA.st"))
+    # Même chemin dans toutes les sessions, y compris les relectures d’état.
+    COMMON.extend(["--disk", disk_copy])
+    adversarial_checks(tmp)
     cli_shot = os.path.join(tmp, "cli.ppm")
     srv_shot = os.path.join(tmp, "srv.ppm")
     exported = os.path.join(tmp, "cell.state")
@@ -409,12 +476,18 @@ def main():
 
     for name in ("frame", "screen", "ram"):
         spec = name + "=0:1"
-        result = subprocess.run([HEADLESS, ROM, "--frames", "1", "--probe", spec],
+        result = subprocess.run([HEADLESS, ROM, "--no-disk", "--frames", "1", "--probe", spec],
                                 capture_output=True, text=True)
         check("CLI refuse la sonde " + name,
               result.returncode == 2 and "reserved probe name" in result.stderr, True)
         check("serveur refuse la sonde " + name,
               "err reserved probe name '" + name + "'" in run_server(["probe " + spec]), True)
+
+    for args in (["--server", "--probe", "pc=100"], ["--probe", "pc=100", "--server"]):
+        result = subprocess.run([HEADLESS, ROM, "--no-disk"] + args, input="", capture_output=True, text=True)
+        check("nom de sonde réservé " + " ".join(args),
+              result.returncode == 2 and "reserved probe name" in result.stderr, True)
+    run_bin([HEADLESS, ROM, "--no-disk", "--probe", "pc=100", "--frames", "0"])
 
     debug_checks(tmp)
     fuzz_checks()

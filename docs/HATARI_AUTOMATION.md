@@ -274,6 +274,30 @@ puis, sur la FIFO de commandes : `hatari-event keydown f` … `hatari-event keyu
 Le chemin est `Keymap_SimulateCharacter → Keymap_KeyDown → Joy_KeyDown`
 ([D] Hatari `src/sdl/keymap.c:836/904` @ `36a8acf0`). La règle d'égalisation de la durée d'appui ci-dessus s'applique.
 
+### Vérifier les commandes de comparaison
+
+`compare_titles.py` vérifie les dates avant de lancer les émulateurs. Une commande
+invalide sort avec le code 2. Dans une même passe, donner des noms de fichiers
+distincts aux disquettes principales, car ces noms identifient les captures.
+
+- `--frames` prend des numéros distincts de 1 à 99 999 999, séparés par des virgules.
+  NeoST exécute une trame de plus. Le pas et le nombre de tâches doivent être
+  positifs. Une fenêtre de largeur nulle est admise. Après `--offset`, chaque
+  fenêtre doit encore contenir au moins une VBL à partir de 1.
+- `--key`, `--mouse` et `--swap` commencent à la trame 1 au plus tôt.
+  Un seul `--joy TRAME:FICHIER` est admis et il peut commencer à 0.
+  La dernière date de départ acceptée par le headless est 100 000 000.
+- Le scancode de `--key` est décimal (0 à 255). Deux touches différentes peuvent
+  partir ensemble. Pour répéter la même touche, laisser passer la trame de
+  relâchement. Avec la durée par défaut de huit trames, un appui à 5 se termine
+  à 13 et le suivant peut commencer à 14. La durée admise va de 1 à 216 000.
+- Le banc vérifie les deux calendriers. Par exemple, deux échanges de disquettes
+  à 3 et 8 se confondent sous Hatari avec `--hatari-delay-from 8 --hatari-delay -5`.
+  La commande est refusée pour éviter de perdre le premier échange.
+
+Lancer `python3 tools/check_title_cases.py` pour les 100 cas synthétiques sans
+média. Ils font aussi partie de `python3 tools/run_all.py --tier fast --step check-compare-titles`.
+
 ### Souris : `compare_titles.py --mouse` et `scene_hashes`
 
 `compare_titles.py --mouse 5200:D --mouse 5280:11111111111111111111
@@ -295,6 +319,32 @@ des pixels RGB NeoST, publié sous `neost_rgb_sha256` dans le résumé.
 C'est une garde **snapshot**, distincte de la référence **hatari** : deux
 menus identiques ne doivent pas valider une course. Ne pas renouveler ces
 empreintes sans inspecter les scènes et justifier le changement.
+
+## Comparaison des enveloppes sonores
+
+```sh
+python3 tools/check_sound_cases.py
+python3 tools/compare_sound.py /tmp/neost-son disks/diskA.st --frames 600 --launch
+```
+
+Le premier banc exécute 100 cas synthétiques en six groupes, sans émulateur.
+Le second demande ffmpeg, NeoST headless et Hatari. Il donne à chaque émulateur sa
+propre copie temporaire de la disquette et écrit les verdicts dans `summary.json`.
+Avec `--launch`, le comparateur cherche le plus gros PRG, TOS ou APP à la racine
+d’une image ST ou MSA. Il vérifie la longueur des pistes MSA, le nom, le premier
+cluster et la taille des candidats, sans parcourir leur chaîne FAT. Le verdict
+`no-program` peut donc aussi indiquer une image illisible par ce sélecteur.
+
+Le comparateur mesure le niveau RMS par fenêtres de 40 ms après retrait de la
+composante continue de chaque canal. Il cherche la meilleure corrélation sur au
+moins une seconde commune, dans les deux sens, borne `--window` incluse. Ainsi
+`--window 8.04` admet un décalage de 201 fenêtres. À corrélation égale, il préfère
+le recouvrement le plus long, puis le décalage le plus court. Les valeurs à moins
+de 10⁻¹⁴ de ±1 sont ramenées à la borne pour départager les motifs périodiques.
+
+Un verdict `silent` signifie que les deux captures ont moins de 2 % de fenêtres
+au-dessus du seuil RMS de 30. Il ne valide pas le rendu d’un son audible.
+Voir aussi [la portée de la comparaison avec Hatari](REFERENCE_LADDER.md).
 
 ## Comparaison temporelle des IRQ
 

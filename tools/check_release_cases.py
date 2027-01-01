@@ -6,6 +6,7 @@ en-têtes des archives docs/archive/CHANGELOG_*.md nomment les mêmes versions."
 import unittest
 
 import check_release as cr
+from check_version_cases import VersionCases  # noqa: F401
 
 SECTION = "# Changelog\n\n## Numéros de version sautés\n\nLa 0.5.3 n'a jamais été publiée.\n\n## 0.5.2 — x\n"
 

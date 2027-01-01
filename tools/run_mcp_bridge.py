@@ -22,6 +22,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -98,6 +99,74 @@ def text_of(r):
     return "\n".join(c.get("text", "") for c in r["result"]["content"] if c["type"] == "text")
 
 
+def adversarial_checks(b, work):
+    """100 cas au tuyau, avec des attentes indépendantes du schéma publié."""
+    # Chaque outil refuse un champ inconnu, même si les autres champs sont valides.
+    required = {
+        "set_breakpoint": {"location": "100"}, "set_watchpoint": {"spec": "100:w"},
+        "delete_breakpoint": {"id": "all"}, "run_frames": {"frames": 0},
+        "read_memory": {"location": "100"}, "write_memory": {"location": "100", "hex": "01"},
+        "load_symbols": {"path": "absent.nm"}, "lookup_symbol": {"name_or_address": "abc"},
+        "heatmap": {"action": "top"}, "press_key": {"action": "make", "scancode": "39"},
+        "save_state": {"slot": 0}, "load_state": {"slot": 0},
+    }
+
+    def invalid(name, args):
+        response = b.request("tools/call", {"name": name, "arguments": args})
+        check(f"{name} {args!r}", response.get("error", {}).get("code"), -32602)
+
+    for name in sorted(EXPECTED_TOOLS):
+        args = required.get(name, {})
+        invalid(name, dict(args, unexpected=True))
+        for key in args:
+            invalid(name, {k: v for k, v in args.items() if k != key})
+
+    # Python accepte int(True) et tronque les flottants. Ni l'un ni l'autre
+    # ne doit devenir une commande, même quand aucune machine ne tourne.
+    for name, key, lo, hi in [
+        ("start_machine", "boot_frames", 25, 100000), ("continue", "max_frames", 1, 10000000),
+        ("run_frames", "frames", 0, 10000000), ("step", "count", 1, 1000000),
+        ("read_memory", "length", 1, 4096), ("disassemble", "count", 1, 256),
+        ("heatmap", "count", 1, 1000), ("save_state", "slot", 0, 63), ("load_state", "slot", 0, 63),
+    ]:
+        for value in (lo - 1, hi + 1, True, lo + 0.5):
+            invalid(name, {**required.get(name, {}), key: value})
+
+    for name, key, value in [
+        ("start_machine", "disk", False), ("start_machine", "rom", []),
+        ("set_breakpoint", "location", 123), ("set_watchpoint", "spec", None),
+        ("delete_breakpoint", "id", 1), ("write_memory", "hex", 10),
+        ("load_symbols", "path", {}), ("press_key", "scancode", 39),
+        ("start_machine", "machine", "unknown"), ("heatmap", "action", "reset"),
+        ("heatmap", "kind", "rw"), ("press_key", "action", "down"),
+    ]:
+        invalid(name, {**required.get(name, {}), key: value})
+    for value in (False, 0, "", []):
+        invalid("machine_info", value)
+        check(f"params {value!r}", b.request("tools/list", value).get("error", {}).get("code"), -32602)
+    for value in ([], {}):
+        invalid(value, {})
+
+    # Une machine témoin par cas : un échec ne doit pas contaminer le suivant.
+    for key in ("rom", "disk", "gemdos_dir", "program"):
+        b.call("start_machine")
+        b.call("write_memory", location="1234", hex="CAFE")
+        result = b.call("start_machine", **{key: str(work / "absent")})
+        read = b.call("read_memory", location="1234", length=2)
+        check("remplacement refusé, RAM préservée : " + key,
+              (result["result"]["isError"], "CAFE" in text_of(read)), (True, True))
+
+    # L'adresse déjà résolue peut elle-même être le nom d'un autre symbole.
+    symbols = work / "double.nm"
+    symbols.write_text("00001234 T counter\n00002346 T 001234\n", encoding="ascii")
+    b.call("start_machine", symbols=str(symbols))
+    b.call("write_memory", location="counter", hex="ABCD")
+    b.call("write_memory", location="$2346", hex="FFFF")
+    read = json.loads(text_of(b.call("read_memory", location="counter", length=2)))
+    check("lecture sans seconde résolution", (read["address"], read["hex"]), ("001234", "ABCD"))
+    b.call("stop_machine")
+
+
 def main() -> int:
     if not HEADLESS.exists():
         print("  ÉCHEC : %s absent (compiler d'abord)" % HEADLESS)
@@ -105,7 +174,8 @@ def main() -> int:
     work = Path(tempfile.mkdtemp(prefix="neost-mcp-bench-"))
     prg = work / "dbgtest.prg"
     prg.write_bytes(build_prg())
-    env = dict(os.environ, XDG_CONFIG_HOME=str(work / "config"))
+    env = dict(os.environ, XDG_CONFIG_HOME=str(work / "config"), TMPDIR=str(work),
+               TEMP=str(work), TMP=str(work))
     b = Bridge(env)
     print("Pont MCP : scénario d'un agent")
     try:
@@ -121,10 +191,25 @@ def main() -> int:
         check("tools/list : chaque outil a une description et un schéma objet",
               all(t.get("description") and t["inputSchema"].get("type") == "object" for t in tools), True)
 
+        adversarial_checks(b, work)
         r = b.call("start_machine", program=str(prg))
         check("start_machine : programme lancé, symboles chargés",
               (r["result"]["isError"], "5 symbols loaded" in text_of(r)), (False, True))
         base = int(text_of(r).split("TEXT at $")[1].split(",")[0], 16)
+
+        # Mesurer le premier sondage réussi, sans figer la durée de boot
+        # d'EmuTOS. Le même budget doit suffire, dernière trame comprise.
+        status = text_of(b.call("run_frames", frames=0))
+        budget = int(re.search(r"\bframe=(\d+)", status)[1])
+        r = b.call("start_machine", program=str(prg), boot_frames=budget)
+        check("programme reconnu à la borne du budget", r["result"]["isError"], False)
+        b.call("save_state", slot=63)
+        copies = set(work.glob("neost-mcp-*"))
+        r = b.call("start_machine", program=str(prg), boot_frames=26)
+        check("délai dépassé, ancien emplacement conservé",
+              (r["result"]["isError"], b.call("load_state", slot=63)["result"]["isError"]), (True, False))
+        check("seule la copie active reste après échec",
+              (len(copies), set(work.glob("neost-mcp-*")) == copies), (1, True))
 
         r = b.call("set_breakpoint", location="tick")
         check("set_breakpoint sur un symbole", r["result"]["isError"], False)
@@ -167,6 +252,7 @@ def main() -> int:
         check("ping", b.request("ping").get("result"), {})
         r = b.call("stop_machine")
         check("stop_machine", text_of(r), "machine stopped")
+        check("copies supprimées à l’arrêt", list(work.glob("neost-mcp-*")), [])
         r = b.call("read_registers")
         check("sans machine : isError explicite", (r["result"]["isError"], "start_machine" in text_of(r)), (True, True))
         check("le pont sort proprement à la fin de stdin", b.close(), 0)

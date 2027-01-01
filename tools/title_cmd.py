@@ -24,6 +24,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HEADLESS = ROOT / "build" / "neost-headless"
 
+MAX_FRAME = 100_000_000         # argFrame et --frames de neost-headless
+MAX_VBL = 2**31 - 1             # compteur signé de la ligne de commande
 KEY_HOLD = 8                    # défaut en trames d'appui, le même des deux côtés
 
 
@@ -68,21 +70,72 @@ def parse_mem(text: str) -> str:
     return label
 
 
+def dated(text: str, minimum: int = 1) -> tuple[int, str]:
+    at, _, value = text.partition(":")
+    if not value or not at.isdecimal() or not minimum <= int(at) <= MAX_FRAME:
+        raise argparse.ArgumentTypeError(f"expected FRAME:VALUE with FRAME in {minimum}..{MAX_FRAME}")
+    return int(at), value
+
+
 def parse_key(text: str) -> tuple[int, int]:
-    at, _, code = text.partition(":")
-    return int(at), int(code)
+    at, code = dated(text)
+    if not code.isdecimal() or int(code) > 255:
+        raise argparse.ArgumentTypeError("expected decimal scancode in 0..255")
+    return at, int(code)
 
 
 def parse_mouse(text: str) -> tuple[int, str]:
-    at, sep, script = text.partition(":")
-    if not sep or not at.isdecimal() or int(at) < 1 or not script or set(script) - set(".LRUDlrud123"):
-        raise argparse.ArgumentTypeError("mouse input must be FRAME:SCRIPT (FRAME >= 1; .LRUDlrud123, one character per frame)")
-    return int(at), script
+    at, script = dated(text)
+    if set(script) - set(".LRUDlrud123"):
+        raise argparse.ArgumentTypeError("expected mouse tokens .LRUDlrud123")
+    return at, script
 
 
 def parse_swap(text: str) -> tuple[int, Path]:
-    at, _, path = text.partition(":")
-    return int(at), Path(path)
+    at, path = dated(text)
+    return at, Path(path)
+
+
+def parse_joy(text: str) -> tuple[int, Path]:
+    # Le joystick est lu directement, sans arrêt du débogueur à la VBL.
+    at, path = dated(text, 0)
+    return at, Path(path).resolve()
+
+
+def hatari_frame(args: argparse.Namespace, at: int) -> int:
+    return at + args.hatari_delay if at >= args.hatari_delay_from else at
+
+
+def validate_events(args: argparse.Namespace, hatari: bool) -> None:
+    """Contrôler chaque calendrier, car le décalage peut créer un conflit."""
+    def frame(at: int, duration: int = 0, minimum: int = 1) -> int:
+        start = hatari_frame(args, at) if hatari else at
+        if start < minimum or start + duration > MAX_VBL:
+            raise ValueError(f"event at frame {at} outside the supported timeline")
+        return start
+
+    if args.joy:
+        frame(args.joy[0], minimum=0)
+    swaps = [frame(at) for at, _ in args.swap]
+    if len(set(swaps)) != len(swaps):
+        raise ValueError("two disk swaps at the same frame")
+    releases = {}
+    for start, code in sorted((frame(at, args.key_hold), code) for at, code in args.key):
+        if start <= releases.get(code, -1):
+            raise ValueError(f"overlapping presses of scancode {code} (including release)")
+        releases[code] = start + args.key_hold
+    mouse_intervals((frame(at, len(script)), script) for at, script in args.mouse)
+
+
+def mouse_intervals(scripts):
+    """Réserver la trame du relâchement sans développer tous les mouvements."""
+    previous_end = -1
+    ordered = sorted(scripts)
+    for start, script in ordered:
+        if start <= previous_end:
+            raise ValueError("mouse scripts overlap (including the final release frame)")
+        previous_end = start + len(script)
+    return ordered
 
 
 def mouse_events(scripts, step=8) -> list[tuple[int, str]]:
@@ -92,11 +145,7 @@ def mouse_events(scripts, step=8) -> list[tuple[int, str]]:
     un bouton encore tenu par le script précédent dans un seul des deux témoins.
     """
     events = []
-    previous_end = -1
-    for start, script in sorted(scripts):
-        if start <= previous_end:
-            raise ValueError("mouse scripts overlap (including the final release frame)")
-        previous_end = start + len(script)
+    for start, script in mouse_intervals(scripts):
         buttons = 0
         for offset, char in enumerate(script + "."):
             # l/r/u/d : déplacement bouton gauche tenu (glisser), comme le headless.
@@ -144,7 +193,7 @@ def build_parser(description: str | None = None) -> argparse.ArgumentParser:
                     help="TRAME:SCANCODE, touche tenue à cette trame (répétable)")
     ap.add_argument("--key-hold", type=int, default=KEY_HOLD,
                     help="durée d'appui en trames, identique dans les deux émulateurs (défaut : 8)")
-    ap.add_argument("--joy", help="TRAME:FICHIER, script joystick du port 1 à partir de cette trame")
+    ap.add_argument("--joy", type=parse_joy, action="append", help="TRAME:FICHIER, script joystick du port 1 à partir de cette trame")
     ap.add_argument("--mouse", type=parse_mouse, action="append", default=[],
                     help="TRAME:SCRIPT, souris .LRUDlrud123 comme --mouse-at (lrud : bouton gauche tenu) (répétable, sans chevauchement)")
     ap.add_argument("--mouse-step", type=int, default=8, help="déplacement par pas L/R/U/D (1..127, défaut : 8)")
@@ -156,18 +205,35 @@ def build_parser(description: str | None = None) -> argparse.ArgumentParser:
 
 def finish_args(ap: argparse.ArgumentParser, args: argparse.Namespace) -> argparse.Namespace:
     """Validation commune ; --joy devient (trame, chemin absolu), sans compilation."""
-    if args.key_hold < 1:
-        ap.error("--key-hold must be at least 1 frame")
+    if not 1 <= args.key_hold <= 216000:
+        ap.error("--key-hold must be between 1 and 216000 frames")
     if not 1 <= args.mouse_step <= 127:
         ap.error("--mouse-step must be between 1 and 127")
+    if args.jobs < 1 or args.step < 1 or args.window < 0:
+        ap.error("--jobs and --step must be positive and --window non-negative")
+    if args.hatari_delay_from < 0:
+        ap.error("--hatari-delay-from must be non-negative")
+    if len({disk.name for disk in args.disks}) != len(args.disks):
+        ap.error("disk names must be distinct for separate capture files")
     try:
-        mouse_events(args.mouse)
-    except ValueError as exc:
-        ap.error(str(exc))
-    args.frames = sorted(int(x) for x in args.frames.split(","))
+        args.frames = sorted(int(x) for x in args.frames.split(","))
+    except ValueError:
+        ap.error("--frames expects comma-separated integers")
+    # neost_cmd demande une trame de plus et Hatari deux après la fenêtre.
+    if args.frames[0] < 1 or args.frames[-1] >= MAX_FRAME or len(set(args.frames)) != len(args.frames):
+        ap.error(f"--frames requires distinct frame numbers in 1..{MAX_FRAME - 1}")
+    if (args.frames[0] + args.offset + args.window < 1 or
+            args.frames[-1] + args.offset + args.window + 2 > MAX_VBL):
+        ap.error("capture window outside Hatari's VBL range")
     if args.joy:
-        at, _, path = args.joy.partition(":")
-        args.joy = (int(at), Path(path).resolve())
+        if len(args.joy) != 1:
+            ap.error("--joy may only be specified once")
+        args.joy = args.joy[0]
+    for hatari in (False, True):
+        try:
+            validate_events(args, hatari)
+        except ValueError as exc:
+            ap.error(f"{'Hatari' if hatari else 'NeoST'}: {exc}")
     return args
 
 

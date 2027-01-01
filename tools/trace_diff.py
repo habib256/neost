@@ -35,12 +35,12 @@ RE_NEOST  = re.compile(r'^(?:cyc=(\d+)\s+)?([0-9A-Fa-f]{5,8}):\s+(.*)$')   # [cy
 RE_HATARI = re.compile(
     r'^(?:cpu video_cyc=\s*-?\d+\s+-?\d+@\s*-?\d+\s+(?P<cyc>\d+)\s*:\s*)?'
     r'(?:\((?P<logical>[0-9A-Fa-f]{8})\)\s+)?'
-    r'\$?(?P<address>[0-9A-Fa-f]{6,8})(?:\s*:\s*|\s+)[0-9A-Fa-f]{2,4}\s+.*$')
+    r'\$?(?P<address>[0-9A-Fa-f]{6,8})(?:\s*:\s*|\s+)(?:[0-9A-Fa-f]{2}){1,2}\s+.*$')
 
 # Registres, tolérant aux deux notations ("D0=12345678" ou "D0 12345678").
 # La largeur évite de lire « D0 D0=... » comme un registre valant $D0.
-RE_REG = re.compile(r'\b([DA][0-7])\s*[= ]\s*([0-9A-Fa-f]{8})\b')
-RE_SR  = re.compile(r'\bSR\s*[= ]\s*([0-9A-Fa-f]{4})\b')
+RE_REG = re.compile(r'\b([DA][0-7])(?:\s*=\s*|\s+)([0-9A-Fa-f]{8})\b')
+RE_SR  = re.compile(r'\bSR(?:\s*=\s*|\s+)([0-9A-Fa-f]{4})\b')
 
 
 class Insn:
@@ -66,10 +66,17 @@ class Insn:
 def detect_format(lines):
     """Devine le format (neost/hatari) en regardant les premières lignes."""
     for ln in lines:
-        if RE_NEOST.match(ln):       # NeoST d'abord ('adresse:' sans ambiguïté)
+        # L'ancien format Hatari accepte aussi « adresse: opcode ». Un mnémonique
+        # NeoST comme ADD ou BCC n'est pas un opcode de deux ou quatre chiffres.
+        neo = RE_NEOST.match(ln)
+        # ABCD est aussi une instruction 68000. Ses opérandes commencent par
+        # un registre ou un prédécrément, contrairement au désassemblage Hatari.
+        if neo and re.match(r'abcd\s+(?:d[0-7]\s*,|-\()', neo[3], re.I):
             return 'neost'
         if RE_HATARI.match(ln):
             return 'hatari'
+        if neo:
+            return 'neost'
     return None
 
 
@@ -77,7 +84,7 @@ def parse(path, fmt=None):
     """Lit un fichier de trace → liste d'Insn avec état avant exécution.
     Hatari a un lecteur distinct : ses dumps suivent l'exécution précédente.
     """
-    with open(path, 'r', errors='replace') as f:
+    with open(path, 'r', encoding='utf-8-sig', errors='replace') as f:
         lines = f.read().splitlines()
     if fmt is None:
         fmt = detect_format(lines)
@@ -116,23 +123,28 @@ def parse_hatari(lines):
     """
     events, dump, preview = [], None, None
     for line in lines:
-        if re.match(r'^\s+D0\s+[0-9A-Fa-f]{8}\b', line):
+        if re.match(r'^\s*D0(?:\s*=\s*|\s+)[0-9A-Fa-f]{8}\b', line):
             dump, preview = [line], None
             continue
+        match = RE_HATARI.match(line)
         if dump is not None:
-            if line.startswith('Next PC:'):
+            if line.lstrip().startswith('Next PC:'):
                 if preview is not None:
                     preview.parse_regs(' '.join(dump))
                     events.append(('dump', preview))
                 dump, preview = None, None
-            else:
-                match = RE_HATARI.match(line)
-                if match:
-                    preview = hatari_instruction(match, line)
-                else:
-                    dump.append(line)
-            continue
-        match = RE_HATARI.match(line)
+                continue
+            if not match:
+                dump.append(line)
+                continue
+            if match['cyc'] is None:
+                preview = hatari_instruction(match, line)
+                continue
+            # Une ligne horodatée est une exécution, même si le dump précédent
+            # a perdu son terminateur. Ne pas lui prêter un état plus ancien.
+            dump, preview = None, None
+            if events and events[-1][0] == 'dump':
+                events.pop()
         if match:
             events.append(('exec', hatari_instruction(match, line)))
     if not any(kind == 'exec' for kind, _ in events):
@@ -164,7 +176,7 @@ def trim_to_pc(insns, pc):
     return []
 
 
-def cycle_periods(insns, pc):
+def cycle_periods(insns, pc, *, strict=False):
     """Deltas de l'horloge absolue entre passages CONSÉCUTIFS au même PC.
     = cycles par itération d'une boucle dont `pc` est un point fixe (p.ex. la
     boucle de poll, ou le handler HBL revu une fois par scanline). Nécessite une
@@ -172,6 +184,8 @@ def cycle_periods(insns, pc):
     last, deltas = None, []
     for ins in insns:
         if ins.pc == pc:
+            if strict and (ins.cyc is None or (last is not None and ins.cyc <= last)):
+                raise ValueError("missing or non-increasing clock")
             if last is not None and ins.cyc is not None:
                 deltas.append(ins.cyc - last)
             last = ins.cyc
@@ -199,13 +213,26 @@ def report_periods(a, b, pcs, col):
     rc = 0
     for pc_hex in pcs:
         pc = int(pc_hex, 16)
-        na, hb = histo(cycle_periods(a, pc)), histo(cycle_periods(b, pc))
+        try:
+            side = "NeoST"
+            na = histo(cycle_periods(a, pc, strict=True))
+            side = "Hatari"
+            hb = histo(cycle_periods(b, pc, strict=True))
+        except ValueError as exc:
+            print(f"{pc:>8X} | INVALID ({side}: {exc})")
+            rc = 1
+            continue
         nmode = na[0][0] if na else None
         hmode = hb[0][0] if hb else None
         nstr = ' '.join(f"{d}×{n}" for d, n in na[:3]) or '—'
         hstr = ' '.join(f"{d}×{n}" for d, n in hb[:3]) or '—'
         if nmode is None or hmode is None:
             verdict, c = 'ABSENT', '1;33'
+            rc = 1
+        elif any(len(h) > 1 and h[0][1] == h[1][1] for h in (na, hb)):
+            # Counter départage les ex æquo par ordre de rencontre, sans
+            # qu'une période domine réellement les autres.
+            verdict, c = 'TIE', '1;33'
             rc = 1
         elif nmode == hmode:
             verdict, c = f'OK ({nmode})', '1;32'
@@ -234,17 +261,25 @@ def show_window(a, b, idx, ctx, col):
         print(color(line, '1;31', col) if i == idx else line)
 
 
+def pc_hex(text):
+    """Normaliser les adresses de la ligne de commande avant de lire les traces."""
+    match = re.fullmatch(r'(?:0[xX]|\$)?([0-9a-fA-F]{1,8})', text)
+    if not match:
+        raise argparse.ArgumentTypeError("expected a hexadecimal 32-bit PC")
+    return match[1]
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Localise la première divergence entre une trace NeoST et "
                     "une trace Hatari (flux PC + registres).")
     ap.add_argument('neost', help="trace NeoST (neost-headless --trace)")
     ap.add_argument('hatari', help="trace Hatari (--trace cpu_disasm[,cpu_regs])")
-    ap.add_argument('--align-pc', metavar='HEX',
+    ap.add_argument('--align-pc', type=pc_hex, metavar='HEX',
                     help="aligne les deux traces sur la 1re occurrence de ce PC")
     ap.add_argument('--regs', action='store_true',
                     help="compare aussi D0-D7/A0-A7/SR (si présents des deux côtés)")
-    ap.add_argument('--periods', nargs='+', metavar='PC',
+    ap.add_argument('--periods', type=pc_hex, nargs='+', metavar='PC',
                     help="HARNAIS TIMING : pour chaque PC-repère (hex), compare la "
                          "période (cycles/itér) Moira vs WinUAE. Exige les colonnes "
                          "cycle (NEOST_TRACE_CYC=1 ; Hatari cpu_video_cycles).")
@@ -257,10 +292,17 @@ def main():
     ap.add_argument('--neost-format', choices=['neost', 'hatari'])
     ap.add_argument('--hatari-format', choices=['neost', 'hatari'])
     args = ap.parse_args()
+    if args.context < 0:
+        ap.error("--context must be non-negative")
+    if args.periods and (args.regs or args.allow_prefix):
+        ap.error("--regs and --allow-prefix compare instruction streams, not periods")
     col = sys.stdout.isatty() and not args.no_color
 
-    a, fa = parse(args.neost, args.neost_format)
-    b, fb = parse(args.hatari, args.hatari_format)
+    try:
+        a, fa = parse(args.neost, args.neost_format)
+        b, fb = parse(args.hatari, args.hatari_format)
+    except OSError as exc:
+        ap.error(str(exc))
     print(f"[trace_diff] NeoST  : {len(a):>7} insn ({fa})  ←  {args.neost}")
     print(f"[trace_diff] Hatari : {len(b):>7} insn ({fb})  ←  {args.hatari}")
 

@@ -21,6 +21,10 @@ from compare_titles import Image, mouse_events, parse_mouse, pixel_difference, r
 import compare_titles
 import compare_sound
 import compare_screenshot
+from check_screenshot_cases import ScreenshotCases
+from check_sound_cases import SoundCases
+from check_title_cases import TitleCases
+from check_midi_cases import MidiCases
 from check_ppm_nonuniform import parse_p6
 import midi_compare
 import midi_simplify
@@ -123,6 +127,33 @@ class MeasurementCases(unittest.TestCase):
         Image.new("RGB", (416, 276), (10, 20, 30)).save(self.work / "000001.png")
         ref.paste((0, 0, 0), (0, 273, 416, 274))
         self.assertEqual(compare_titles.best_match(self.work, 1, args, ref)[0], 100 / 276)
+
+    def test_replay_pal_snapshot_dimensions(self):
+        # Les neuf lignes supérieures appartiennent aux nouvelles références.
+        # La première et la dernière ligne graphique restent comparées dans les deux cas.
+        frame = Image.new("RGB", (416, 285), "green")
+        frame.paste("red", (0, 0, 416, 9))
+        shot = self.work / "native.ppm"
+        for height in (276, 285):
+            expected = frame.crop((0, 285 - height, 416, 285))
+            spec = dict(args=["tos.img"], size=[416, height], media_sha256={},
+                        rgb_sha256=hashlib.sha256(expected.tobytes()).hexdigest())
+            for y in (None, 0, 8, 9, 284):
+                def capture(cmd, **kwargs):
+                    self.assertIn("--no-disk", cmd)
+                    image = frame.copy()
+                    if y is not None:
+                        image.putpixel((0, y), (0, 0, 255))
+                    image.save(shot)
+                    return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+                with self.subTest(height=height, y=y), patch.object(run_game_replay.subprocess, "run",
+                                                                  side_effect=capture):
+                    code, notes = run_game_replay.play_snapshot(spec, self.work)
+                    self.assertEqual(code, int(height != 285 or y is not None))
+                    if height == 276:
+                        state = "matches" if y is None or y < 9 else "differs"
+                        self.assertIn("historical PAL area " + state, notes[0])
 
     def test_replay_requires_measurable_frames(self):
         for frames, metrics, limit in (([], {}, 0), ([1], {"1": {"diff": float("nan")}}, 0),
@@ -399,6 +430,7 @@ class MeasurementCases(unittest.TestCase):
 
     def test_audio_halt_with_exit_zero_is_a_capture_error(self):
         path = self.work / "d.st"
+        path.touch()
         args = SimpleNamespace(launch=False, auto=None, machine="st", rom="r", mem="1m", frames=50)
         def hatari(_disk, _args, _work, wav):
             wav.touch()
@@ -479,6 +511,10 @@ def check_midi_performance() -> None:
 
 def main() -> int:
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(MeasurementCases)
+    suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(ScreenshotCases))
+    suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(SoundCases))
+    suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(TitleCases))
+    suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(MidiCases))
     if not unittest.TextTestRunner().run(suite).wasSuccessful():
         return 1
     check_midi_performance()
@@ -503,19 +539,27 @@ def main() -> int:
         root = Path(tmp)
         (root / "disk.st").write_bytes(b"source")
         scene = Image.new("RGB", (2, 1), "green")
-        scene.save(root / "native.ppm")
-        spec = dict(args=[], size=[2, 1],
+        shot = root / "native.ppm"
+        scene.save(shot)
+        spec = dict(args=["tos.img", "--disk", "disk.st", "--diskb", "disk.st",
+                          "--disk-at", "12", "disk.st"], size=[2, 1],
                     media_sha256={"disk.st": hashlib.sha256(b"source").hexdigest()},
                     rgb_sha256=hashlib.sha256(scene.tobytes()).hexdigest())
         with patch.object(run_game_replay, "ROOT", root):
-            for stderr, expected in (("", 0), ("CPU halted", 1)):
-                with patch.object(run_game_replay.subprocess, "run",
-                                  return_value=SimpleNamespace(returncode=0, stdout="", stderr=stderr)):
-                    assert run_game_replay.play_snapshot(spec, root)[0] == expected
-            Image.new("RGB", (2, 1), "red").save(root / "native.ppm")
+            # Une capture laissée par un passage précédent ne prouve rien.
             with patch.object(run_game_replay.subprocess, "run",
                               return_value=SimpleNamespace(returncode=0, stdout="", stderr="")):
                 assert run_game_replay.play_snapshot(spec, root)[0] == 1
+            for color, stderr, expected in (("green", "", 0), ("green", "CPU halted", 1), ("red", "", 1)):
+                def capture(cmd, **kwargs):
+                    for flag, offset in (("--disk", 1), ("--diskb", 1), ("--disk-at", 2)):
+                        mounted = root / cmd[cmd.index(flag) + offset]
+                        assert not mounted.samefile(root / "disk.st") and mounted.read_bytes() == b"source"
+                    Image.new("RGB", (2, 1), color).save(shot)
+                    return SimpleNamespace(returncode=0, stdout="", stderr=stderr)
+
+                with patch.object(run_game_replay.subprocess, "run", side_effect=capture):
+                    assert run_game_replay.play_snapshot(spec, root)[0] == expected
     # Une capture identique ne doit jamais valider une double faute masquée par exit 0.
     with TemporaryDirectory() as tmp:
         out = Path(tmp) / "capture.ppm"

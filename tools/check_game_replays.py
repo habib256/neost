@@ -8,6 +8,8 @@ import contextlib
 import io
 import json
 import sys
+import unittest
+from check_replay_cases import ReplayCases
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -17,6 +19,9 @@ from suite_result import parse_counts
 
 
 def main() -> int:
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(ReplayCases)
+    if not unittest.TextTestRunner().run(suite).wasSuccessful():
+        return 1
     case = {"id": "game", "frames": [100, 200], "max_diff": 0.5}
     good = {"frames": {"100": {"diff": 0.0}, "200": {"diff": 0.1}}}
     checks = [
@@ -28,10 +33,10 @@ def main() -> int:
         ("comparison error with captures", case, dict(good, error="timeout"), 1),
         ("pixel mismatch", case, {"frames": {"100": {"diff": 0.0}, "200": {"diff": 1.0}}}, 1),
         ("explicit diagnostic can observe a halt", dict(case, diagnostic=True), dict(good, neost_halted=True), 0),
-        ("matching emulators at the wrong scene", dict(case, scene_hashes={"200": "race"}), good, 1),
-        ("missing scene checkpoint", dict(case, scene_hashes={"300": "race"}), good, 1),
-        ("inspected scene checkpoint", dict(case, scene_hashes={"200": "race"}),
-         {"frames": {"100": {"diff": 0.0}, "200": {"diff": 0.1, "neost_rgb_sha256": "race"}}}, 0),
+        ("matching emulators at the wrong scene", dict(case, scene_hashes={"200": "a" * 64}), good, 1),
+        ("missing scene checkpoint", dict(case, scene_hashes={"300": "a" * 64}), good, 1),
+        ("inspected scene checkpoint", dict(case, scene_hashes={"200": "a" * 64}),
+         {"frames": {"100": {"diff": 0.0}, "200": {"diff": 0.1, "neost_rgb_sha256": "a" * 64}}}, 0),
     ]
     for name, spec, result, expected in checks:
         code, notes = replay.assess(spec, result)

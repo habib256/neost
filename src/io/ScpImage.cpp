@@ -22,7 +22,7 @@
 namespace scp {
 namespace {
 
-constexpr std::size_t kTableOffset = 0x10, kTableEntries = 168, kHeaderSize = kTableOffset + 4 * kTableEntries;
+constexpr std::size_t kTableOffset = 0x10, kTableEntries = 168;
 constexpr unsigned kMaxTurns = 5;                  // « typically, a maximum of five » ; au-delà, ignorés
 constexpr uint64_t kTurnPs = 200'000'000'000;      // un tour à 300 tr/min, en picosecondes
 constexpr uint64_t kSlotPs = 125'000;              // horloge du WD1772 : 8 MHz
@@ -200,9 +200,15 @@ std::vector<uint8_t> fingerprint(const std::vector<uint8_t>& raw) {
 bool toTurns(const std::vector<uint8_t>& raw, std::vector<Turn>& out, ipf::StxStats* stats, std::string* err,
              std::string* warning) {
     out.clear();
+    if (err) err->clear();
+    if (warning) warning->clear();
     if (stats) *stats = ipf::StxStats{};
     auto fail = [&](const char* what) { out.clear(); if (err) *err = what; return false; };
-    if (!hasHeader(raw.data(), raw.size()) || raw.size() < kHeaderSize) return fail("truncated SCP header");
+    if (!hasHeader(raw.data(), raw.size())) return fail("truncated SCP header");
+    if (raw[6] > raw[7] || raw[7] >= kTableEntries) return fail("invalid track range");
+    // HxC arrête sa table à la dernière piste annoncée (166 entrées sur les captures locales).
+    const std::size_t tableEnd = kTableOffset + 4 * (raw[7] + 1u);
+    if (raw.size() < tableEnd) return fail("truncated track table");
     const unsigned stored = raw[5], flags = raw[8], width = raw[9], resolution = raw[11] + 1u;
     if (!stored) return fail("no revolution");
     if (width && width != 16) return fail("unsupported flux width");
@@ -216,12 +222,15 @@ bool toTurns(const std::vector<uint8_t>& raw, std::vector<Turn>& out, ipf::StxSt
 
     struct Track { unsigned index; std::vector<Revolution> revs; };
     std::vector<Track> tracks;
+    std::vector<std::pair<std::size_t, std::size_t>> ranges;
+    const std::size_t headerBytes = 4 + 12 * stored;
     // Les entrées après la dernière piste annoncée ne valent rien : HxC y laisse d'autres octets.
-    for (unsigned index = raw[6]; index <= std::min<unsigned>(raw[7], kTableEntries - 1); ++index) {
+    for (unsigned index = raw[6]; index <= raw[7]; ++index) {
         const std::size_t at = le32(&raw[kTableOffset + 4 * index]);
         if (!at) continue;                         // piste absente, ou face non capturée
-        if (at > raw.size() || raw.size() - at < 4 + 12 * std::size_t(stored)) return fail("track header outside the file");
+        if (at < tableEnd || at > raw.size() || raw.size() - at < headerBytes) return fail("invalid track header offset");
         if (std::memcmp(&raw[at], "TRK", 3) != 0 || raw[at + 3] != index) return fail("bad track header");
+        ranges.emplace_back(at, at + headerBytes);
         Track track{index, {}};
         for (unsigned i = 0; i < std::min(stored, kMaxTurns); ++i) {
             const uint8_t* entry = &raw[at + 4 + 12 * i];
@@ -232,12 +241,18 @@ bool toTurns(const std::vector<uint8_t>& raw, std::vector<Turn>& out, ipf::StxSt
             if (rev.duration < 4'000'000 || rev.duration > 16'000'000) return fail("revolution time out of range");
             if (offset > raw.size() - at || rev.count > (raw.size() - at - offset) / 2) return fail("flux data outside the file");
             if (rev.count > rev.duration / 20) return fail("too many flux transitions");
+            if (rev.count) ranges.emplace_back(at + offset, at + offset + 2 * rev.count);
             rev.flux = raw.data() + at + offset;
             track.revs.push_back(rev);
         }
         if (!track.revs.empty()) tracks.push_back(std::move(track));
     }
     if (tracks.empty()) return fail("no track");
+    // Comparer les intervalles en octets, même si les pistes ne sont pas rangées
+    // par numéro. Les tours sans transition n'occupent aucun octet.
+    std::sort(ranges.begin(), ranges.end());
+    for (std::size_t i = 1; i < ranges.size(); ++i)
+        if (ranges[i].first < ranges[i - 1].second) return fail("overlapping SCP headers or flux data");
 
     std::size_t high = 0;
     for (const auto& track : tracks) high += looksHighDensity(track.revs, resolution);

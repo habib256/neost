@@ -26,6 +26,7 @@ Le départ absolu est libre (Play a été pressé « quand on a pu ») : on alig
 première note.
 """
 import argparse
+import math
 import re
 import struct
 import sys
@@ -42,6 +43,12 @@ CPU_HZ = 8021248.0
 # ---------------------------------------------------------------------------
 def read_log(path: str):
     """[(secondes, octets du message)] — canal, SysEx complets, temps réel."""
+    return read_capture(path)[0]
+
+
+def read_capture(path: str):
+    """Le dernier octet date la capture, même si son message est incomplet."""
+    clock_seen = False
     msgs, running, pending, t0, sysex = [], 0, bytearray(), 0.0, None
     need = 0
     hz = CPU_HZ
@@ -51,19 +58,22 @@ def read_log(path: str):
             ln = line.strip()
             if not ln or ln.startswith('#'):
                 # Le producteur annonce l'horloge de sa session.
-                m = re.search(r"cpu_hz=(-?\d+)", ln)
-                if m:
-                    hz = int(m[1])
-                    if hz <= 0 or last_cycle >= 0:
-                        raise ValueError(f"{path}:{lineno}: horloge MIDI invalide ou tardive")
+                for field in ln.lstrip('#').split():
+                    if not field.startswith("cpu_hz="):
+                        continue
+                    value = field[len("cpu_hz="):]
+                    if (clock_seen or last_cycle >= 0 or not re.fullmatch(r"[0-9]+", value)
+                            or not 1 <= int(value) < 2**63):
+                        raise ValueError(f"{path}:{lineno}: invalid, duplicate or late MIDI clock")
+                    hz = int(value)
+                    clock_seen = True
                 continue
-            try:
-                cyc, hx = ln.split()
-                cycle, b = int(cyc), int(hx, 16)
-            except ValueError as exc:
-                raise ValueError(f"{path}:{lineno}: ligne MIDI invalide") from exc
-            if cycle < 0 or cycle < last_cycle or not 0 <= b <= 255:
-                raise ValueError(f"{path}:{lineno}: cycle MIDI hors ordre ou octet invalide")
+            match = re.fullmatch(r"([0-9]+)\s+([0-9a-fA-F]{1,2})", ln)
+            if not match:
+                raise ValueError(f"{path}:{lineno}: invalid MIDI log entry")
+            cycle, b = int(match[1]), int(match[2], 16)
+            if cycle < last_cycle or cycle >= 2**63:
+                raise ValueError(f"{path}:{lineno}: invalid or decreasing MIDI cycle")
             last_cycle = cycle
             t = cycle / hz
             if b >= 0xF8:                                   # temps réel : hors-bande
@@ -104,7 +114,9 @@ def read_log(path: str):
             if len(pending) == 1 + need:
                 msgs.append((t0, bytes(pending)))
                 pending.clear()
-    return msgs
+    # Un octet temps réel peut s'intercaler dans un message daté de son début.
+    msgs.sort(key=lambda event: event[0])
+    return msgs, max(0, last_cycle) / hz
 
 
 # ---------------------------------------------------------------------------
@@ -136,6 +148,8 @@ def smf_track_events(track: bytes):
             if meta and j + 1 >= len(track):
                 raise ValueError("méta-événement MIDI tronqué")
             kind = track[j + 1] if meta else None
+            if meta and kind >= 0x80:
+                raise ValueError("invalid MIDI meta-event type")
             # La spec SMF § 2 annule aussi le statut après un méta-événement.
             # Le corpus livré (blues/sweetho2.mid, piste 2) le réutilise après
             # ses textes FF 01 « Tambourn » ; conserver cette lecture historique.
@@ -299,8 +313,34 @@ def linfit(xs, ys):
     return slope, icpt, (sum(r * r for r in res) / n) ** 0.5
 
 
+def pedal_changes(events, start, end):
+    """Comparer les changements d'état CC64 par canal, pas les renvois à l'identique."""
+    held = set()
+    changes = []
+    initial = None
+    for t, channel, value in events:
+        if t >= start - .001 and initial is None:
+            initial = held.copy()
+        if t > end + .001:
+            break
+        if (channel in held) == bool(value):
+            continue
+        if value:
+            held.add(channel)
+        else:
+            held.discard(channel)
+        if t >= start - .001:
+            changes.append((channel, value))
+    return held if initial is None else initial, changes
+
+
 def compare(log_path, smf_path, tol_ms, min_notes, max_notes, dur_tol_ms):
-    got_msgs, want_msgs = read_log(log_path), read_smf(smf_path)
+    if not all(math.isfinite(v) and v >= 0 for v in (tol_ms, dur_tol_ms)):
+        raise ValueError("MIDI tolerances must be finite and non-negative")
+    if min_notes < 1 or max_notes < 0 or (max_notes and min_notes > max_notes):
+        raise ValueError("expected 1 <= min-notes <= max-notes (0 for unlimited max-notes)")
+    got_msgs, last_time = read_capture(log_path)
+    want_msgs = read_smf(smf_path)
     got, got_ped = notes_of(got_msgs)
     want, want_ped = notes_of(want_msgs)
     if max_notes:
@@ -324,19 +364,23 @@ def compare(log_path, smf_path, tol_ms, min_notes, max_notes, dur_tol_ms):
     if n >= 2:
         slope, _icpt, jitter = linfit([w[0] for w in want[:n]], [g[0] for g in got[:n]])
         print(f"tempo  : pente {slope:.5f} (1 = exact), gigue σ {jitter * 1000:.2f} ms")
-        if abs(slope - 1.0) > 0.005:
+        # Une origine tardive perd quelques bits lors du centrage des dates.
+        span = want[n - 1][0] - want[0][0]
+        epsilon = 4 * math.ulp(max(want[n - 1][0], got[n - 1][0])) / span if span else 0
+        if not 0.995 - epsilon <= slope <= 1.005 + epsilon:
             fails.append(f"pente de tempo {slope:.4f} (tolérance ±0,5 %)")
         if jitter * 1000 > tol_ms:
             fails.append(f"gigue σ {jitter * 1000:.2f} ms > {tol_ms} ms")
     # Durées : Cubase Lite avance ses note-off d'un tick (−1,6 à −5 ms mesurés).
     # Une seule note suffit à mesurer sa durée. En mode préfixe, une dernière
     # note tenue peut dépasser la capture ; le journal date chaque message émis.
-    last_time = max((t for t, _ in got_msgs), default=0.0)
     dur_bad = []
     for w, g in zip(want, got):
         if w[4] is None:
             continue
-        tolerance = dur_tol_ms / 1000 + .002 * w[4]
+        # Quelques ULP des dates absolues se perdent en soustrayant les départs.
+        rounding = 4 * math.ulp(max(1.0, w[0] + w[4], g[0] + (g[4] or 0)))
+        tolerance = dur_tol_ms / 1000 + .002 * w[4] + rounding
         if g[4] is None:
             if not max_notes or last_time - g[0] > w[4] + tolerance:
                 dur_bad.append((w, g))
@@ -356,8 +400,10 @@ def compare(log_path, smf_path, tol_ms, min_notes, max_notes, dur_tol_ms):
         if not max_notes:
             w1 = max(note[0] + (note[4] or 0) for note in want[:n])
             g1 = max(note[0] + (note[4] or 0) for note in got[:n])
-        wp = [(c, v) for t, c, v in want_ped if w0 - 1e-3 <= t <= w1 + 1e-3]
-        gp = [(c, v) for t, c, v in got_ped if g0 - 1e-3 <= t <= g1 + 1e-3]
+        w_initial, wp = pedal_changes(want_ped, w0, w1)
+        g_initial, gp = pedal_changes(got_ped, g0, g1)
+        if w_initial != g_initial:
+            fails.append("CC64: different pedal states at the first note")
         if wp != gp:
             k = next((i for i, (a, b) in enumerate(zip(wp, gp)) if a != b), min(len(wp), len(gp)))
             fails.append(f"pédale CC64 : {len(wp)} transitions attendues, {len(gp)} émises, "

@@ -21,6 +21,7 @@ regarder la capture.
 Usage : run_midi_sequencer.py [--song SMF] [--frames N] [--max-notes N] [--keep]
 """
 import argparse
+import math
 import shutil
 import struct
 import subprocess
@@ -96,6 +97,10 @@ def main() -> int:
     ap.add_argument("--tol-ms", type=float, default=5.0)
     ap.add_argument("--keep", action="store_true", help="garde le répertoire de travail")
     a = ap.parse_args()
+    if a.max_notes < 0:
+        ap.error("--max-notes must be non-negative (0 compares the entire file)")
+    if not math.isfinite(a.tol_ms) or a.tol_ms < 0:
+        ap.error("--tol-ms must be finite and non-negative")
 
     if not HEADLESS.exists():
         print(f"Build requis : cmake --build build  ({HEADLESS} absent)", file=sys.stderr)
@@ -135,9 +140,10 @@ def main() -> int:
         log, shot = work / "midi.log", work / "end.ppm"
         # --disk explicite : les dates de --mouse-at et --keys-at ont été calées avec la
         # disquette publique dans A, que le headless montait d'office jusqu'au 2026-11-11.
-        # --disk-ro : l'invité n'y voit aucune différence, le fichier livré reste intact.
+        disk = work / "diskA.st"
+        shutil.copyfile(ROOT / "disks" / "diskA.st", disk)
         cmd = [str(HEADLESS), str(ROM), "--machine", "megast", "--mem", "1m", "--mono",
-               "--disk", str(ROOT / "disks" / "diskA.st"), "--disk-ro",
+               "--disk", str(disk), "--disk-ro",
                "--gemdos", str(hd), "--frames", str(a.frames), "--azerty",
                "--mouse-at", str(MOUSE_AT), MOUSE,
                "--keys-at", str(CONFIRM_AT), "\n",
@@ -158,7 +164,7 @@ def main() -> int:
             return 1
         rc = subprocess.run([sys.executable, str(ROOT / "tools" / "midi_compare.py"), str(log),
                              str(a.song), "--max-notes", str(a.max_notes),
-                             "--min-notes", str(a.max_notes), "--tol-ms", str(a.tol_ms)],
+                             "--min-notes", str(a.max_notes or 1), "--tol-ms", str(a.tol_ms)],
                             cwd=ROOT).returncode
         if rc != 0 or a.keep:
             print(f"répertoire de travail : {work}  (journal midi.log, capture end.ppm)")

@@ -877,24 +877,37 @@ FC0030: bra     $fc004e
 - **`tools/trace_diff.py`** : aligne une trace NeoST et une trace Hatari du même ROM/disquette
   sur un PC commun et localise la première divergence (flux PC + registres) :
   ```sh
-  ./build/neost-headless --frames 200 --trace neost.txt --regs --irq
-  SDL_VIDEODRIVER=dummy hatari --trace cpu_disasm,cpu_regs --trace-file hatari.txt --tos ... --disk-a ...
+  ./build/neost-headless <TOS> --machine st --no-disk --frames 200 --trace neost.txt --regs --irq
+  SDL_VIDEODRIVER=dummy hatari --machine st --trace cpu_disasm,cpu_regs --trace-file hatari.txt --tos <TOS> --run-vbls 200
   python3 tools/trace_diff.py neost.txt hatari.txt --align-pc FC0030 --regs
   ```
-  Même comparaison sur un jeu, N trames des deux côtés, puis périodes par PC-repère :
+  Même comparaison sur un jeu, N trames des deux côtés, avec deux copies du même disque :
   ```sh
   # Hatari (référence) headless — cf. docs/HATARI_AUTOMATION.md
   SDL_VIDEODRIVER=dummy hatari --machine st --monitor rgb --sound off \
-    --tos <TOS> --disk-a <jeu.st> --trace cpu_disasm --trace-file hatari.txt --run-vbls N
+    --tos <TOS> --disk-a <copie-hatari.st> --trace cpu_disasm,cpu_regs --trace-file hatari.txt --run-vbls N
   # NeoST
-  ./build/neost-headless <TOS> --frames N --disk <jeu.st> --trace neost.txt --regs --irq
-  # Diff : première divergence (PC + registres), ou périodes par PC-landmark
+  ./build/neost-headless <TOS> --machine st --frames N --disk <copie-neost.st> --trace neost.txt --regs --irq
+  # Première divergence du flux et des registres
   python3 tools/trace_diff.py neost.txt hatari.txt --align-pc FC0030 --regs
-  python3 tools/trace_diff.py neost.txt hatari.txt --periods 173C 1742   # convergence cycle
   ```
-  `--periods PC…` donne, pour chaque PC, la période dominante (delta d'horloge entre deux visites) côté NeoST et
-  côté Hatari, et le verdict `OK`/`DIFF` ; il échoue si un PC-repère est absent. Lecture du résultat face à Hatari
-  (pas face au matériel) : [précision cycle](docs/CYCLE_ACCURACY.md), « Indicateur de progrès ».
+  Les PC de `--align-pc` et `--periods` acceptent un à huit chiffres hexadécimaux,
+  avec ou sans préfixe `0x` ou `$`. L’alignement précède les deux modes de comparaison.
+  `--regs` et `--allow-prefix` concernent le flux d’instructions et sont refusés avec
+  `--periods`. Une erreur d’option renvoie le code 2.
+
+  `--periods PC…` compare la période dominante entre visites consécutives du même PC.
+  Pour chaque repère, il faut au moins deux visites de chaque côté, toutes datées
+  dans un ordre strictement croissant. Le verdict vaut `ABSENT` si la période manque,
+  `INVALID` si l’horloge est incomplète ou incohérente, `TIE` si plusieurs périodes
+  arrivent en tête à égalité et `DIFF` si les deux modes diffèrent. Seul un `OK`
+  pour chaque repère rend le code 0. La période dominante peut masquer une IRQ perdue.
+  Voir [la comparaison temporelle](docs/HATARI_AUTOMATION.md#comparaison-temporelle-des-irq)
+  pour le suivi de la phase cumulée et [la précision cycle](docs/CYCLE_ACCURACY.md)
+  pour l’interprétation des écarts face à Hatari.
+
+  Les 100 cas synthétiques de `python3 tools/check_trace_cases.py` se lancent sans ROM
+  et font partie de `python3 tools/run_all.py --tier full --step test-timing-oracle`.
 
   **Harnais différentiel de cycles** : même diff, avec une colonne de cycle absolue des deux côtés. L'oracle épinglé
   et la façon de le lancer sont dans [docs/HATARI_AUTOMATION.md](docs/HATARI_AUTOMATION.md) ; la commande d'origine

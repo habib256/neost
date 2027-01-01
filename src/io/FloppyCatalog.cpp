@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <bitset>
 #include <cctype>
+#include <string_view>
 
 namespace neost {
 namespace {
@@ -28,7 +29,13 @@ bool parseEntry(const uint8_t* e, FloppyEntry& out) {
     std::string base(reinterpret_cast<const char*>(e), 8), ext(reinterpret_cast<const char*>(e + 8), 3);
     while (!base.empty() && base.back() == ' ') base.pop_back();
     while (!ext.empty() && ext.back() == ' ') ext.pop_back();
-    out.name = ext.empty() ? base : base + "." + ext;
+    // Un octet de contrôle ou un séparateur dans le nom brut ne doit pas
+    // devenir une partie du chemin GEMDOS proposé au lancement.
+    const auto invalid = [](unsigned char c) {
+        return c < 32 || std::string_view("\"*/:<>?\\|.").find(char(c)) != std::string_view::npos;
+    };
+    if (base.empty() || std::any_of(e, e + 11, invalid)) return false;
+    out.name = upper(ext.empty() ? base : base + "." + ext);
     out.size = uint32_t(e[28] | (e[29] << 8) | (e[30] << 16) | (uint32_t(e[31]) << 24));
     return true;
 }
@@ -76,9 +83,14 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out) {
     std::vector<std::pair<int, uint32_t>> infs;          // DESKTOP.INF, NEWDESK.INF : cluster, taille
     uint8_t sec[512];
     for (int s = 0; s < rootSectors; ++s) {
-        if (!read(rootStart + s, sec)) return false;
+        if (!read(rootStart + s, sec)) {
+            out.root.clear();  // aucun candidat issu d'une racine incomplète
+            return false;
+        }
         bool end = false;
-        for (int i = 0; i < 512; i += 32) {
+        // Les octets de remplissage du dernier secteur ne sont pas des entrées.
+        const int bytes = std::min(512, rootEntries * 32 - s * 512);
+        for (int i = 0; i < bytes; i += 32) {
             if (sec[i] == 0x00) { end = true; break; }
             FloppyEntry e;
             if (!parseEntry(sec + i, e)) continue;
@@ -122,20 +134,32 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out) {
         // 16 Ko au plus : un DESKTOP.INF fait un demi-Ko, et une taille absurde vient d'une disquette abîmée.
         std::string text;
         const std::size_t want = std::min<std::size_t>(size, 16384);
-        for (int cluster = first, hops = 0; text.size() < want && cluster >= 2 && cluster < 0xFF0 && hops < 64; ++hops) {
+        std::bitset<0xFF0> visited;
+        int cluster = first;
+        while (text.size() < want && cluster >= 2 && cluster < 0xFF0 && !visited.test(cluster)) {
+            visited.set(cluster);
             bool ok = true;
-            for (int k = 0; k < spc && ok; ++k) {
-                ok = read(dataStart + (cluster - 2) * spc + k, sec);
-                if (ok) text.append(reinterpret_cast<const char*>(sec), 512);
+            for (int k = 0; k < spc && text.size() < want; ++k) {
+                if (!read(dataStart + (cluster - 2) * spc + k, sec)) { ok = false; break; }
+                text.append(reinterpret_cast<const char*>(sec), std::min<std::size_t>(512, want - text.size()));
             }
             if (!ok) break;
             cluster = next(cluster);
         }
-        text.resize(std::min(text.size(), want));
-        // « #Z 00 A:\GAME.TOS@ » : en début de ligne, type sur deux chiffres, chemin jusqu'au « @ ».
-        std::size_t at = text.rfind("#Z ", 0) == 0 ? 0 : text.find("\n#Z ");
-        if (at == std::string::npos) continue;
-        if (text[at] == '\n') ++at;
+        // Un fragment de fichier ne suffit pas pour décider quoi lancer.
+        if (text.size() != want) continue;
+        const auto nul = text.find('\0');
+        if (nul != std::string::npos) text.resize(nul);
+        // « #Z 00 A:\GAME.TOS@ » en début de ligne, y compris après un CR seul.
+        std::size_t at = 0;
+        while (text.compare(at, 3, "#Z ") != 0) {
+            at = text.find_first_of("\r\n", at);
+            if (at == std::string::npos) break;
+            ++at;
+        }
+        if (at == std::string::npos || text.size() - at < 6 ||
+            !std::isdigit(static_cast<unsigned char>(text[at+3])) ||
+            !std::isdigit(static_cast<unsigned char>(text[at+4])) || text[at+5] != ' ') continue;
         const std::size_t from = at + 6, end = text.find_first_of("@\r\n", from);
         if (end == std::string::npos || text[end] != '@') continue;
         const std::string prg = upper(text.substr(from, end - from));

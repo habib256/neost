@@ -24,6 +24,7 @@
 
 #include <algorithm>
 #include <cerrno>
+#include <climits>
 #include <csignal>
 #include <cstdio>
 #include <cstdlib>
@@ -306,6 +307,14 @@ int run(Machine& machine, const Options& opts) {
         std::string cmd, rest;
         splitFirst(line, cmd, rest);
         if (cmd.empty() || cmd[0] == '#') continue;      // ligne vide ou commentaire
+        // Un NUL tronquerait le chemin lors du passage à une API C. Les
+        // autres contrôles peuvent découper la réponse chez le client.
+        if (std::any_of(line.begin(), line.end(), [](unsigned char c) {
+                return (c < 32 && c != '\t') || c == 127;
+            })) {
+            if (!reply("err invalid control character")) return 1;
+            continue;
+        }
         const std::vector<std::string> a = words(rest);
 
         auto fields = [&]() { return observe::probeFields(frame, machine, set); };
@@ -549,7 +558,7 @@ int run(Machine& machine, const Options& opts) {
         if (cmd == "probe") {
             observe::ProbeSpec p;
             std::string err;
-            if (!observe::parseProbeSpec(rest, p, err) || !observe::addProbe(set, p, err)) {
+            if (!observe::parseProbeSpec(rest, p, err) || !observe::addProbe(set, p, err, true)) {
                 if (!reply("err " + err)) return 1;
                 continue;
             }
@@ -639,23 +648,27 @@ int run(Machine& machine, const Options& opts) {
             // SPEC : la grammaire de --watch (ADDR, LO-HI, suffixe :r|w|rw), et un
             // symbole à la place d'une adresse seule.
             neost::watchspec::Spec sp;
-            bool ok = a.size() == 1 && neost::watchspec::parse(a[0], sp);
-            if (a.size() == 1 && !ok) {
-                std::string where = a[0], type;
-                const std::size_t c = where.find(':');
-                if (c != std::string::npos) { type = where.substr(c + 1); where = where.substr(0, c); }
+            bool ok = false;
+            if (a.size() == 1) {
+                // Même priorité que pour break et peek, même si le nom se
+                // lit aussi en hexa. Conserver le suffixe, même vide (« : »).
+                std::string spec = a[0];
+                const auto colon = spec.find(':');
+                const auto where = spec.substr(0, colon);
                 uint32_t addr = 0;
-                if (where.find('-') == std::string::npos && dbg.resolve(machine, where, addr)) {
-                    ok = neost::watchspec::parse(hexN(addr, 8) + (type.empty() ? std::string() : ":" + type), sp);
-                }
+                if (where.find('-') == std::string::npos && dbg.syms.lookup(where, addr))
+                    spec.replace(0, where.size(), hexN(addr, 8));
+                ok = neost::watchspec::parse(spec, sp);
             }
             if (!ok) {
                 if (!err("watch expects ADDR|SYMBOL[:r|w|rw] or LO-HI[:r|w|rw] (hex)")) return 1;
                 continue;
             }
             const Kind k = !sp.range ? Kind::Access : sp.kind == 1 ? Kind::Read : sp.kind == 2 ? Kind::Write : Kind::ReadWrite;
-            const uint32_t m = machine.bus.addressMask();
-            const int id = dbg.add(machine, k, sp.lo & m, sp.hi & m);
+            // normalizeWatchRange doit voir la distance originale entre
+            // bornes pour détecter un franchissement de l'espace adressable.
+            if (!sp.range) sp.lo &= machine.bus.addressMask();
+            const int id = dbg.add(machine, k, sp.lo, sp.hi);
             if (id < 0) {
                 if (!err("watch: range wraps around or leaves the address space; split it")) return 1;
                 continue;
@@ -689,7 +702,8 @@ int run(Machine& machine, const Options& opts) {
             if (a.size() == 1 && a[0] == "all") {
                 dbg.breaks.clear(machine.cpu);
                 dbg.ids.clear();
-            } else if (a.size() == 1 && parseLong(a[0], id) && id > 0 && dbg.indexOf(int(id)) >= 0) {
+            } else if (a.size() == 1 && parseLong(a[0], id) && id > 0 && id <= INT_MAX
+                       && dbg.indexOf(int(id)) >= 0) {
                 const int i = dbg.indexOf(int(id));
                 dbg.breaks.remove(machine.cpu, i);
                 dbg.ids.erase(dbg.ids.begin() + i);

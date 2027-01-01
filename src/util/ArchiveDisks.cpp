@@ -5,13 +5,11 @@
 // =============================================================================
 #include "util/ArchiveDisks.hpp"
 #include "io/KryoFlux.hpp"
-#include <unordered_set>
 #include "util/Utf8Io.hpp"
 
 #include "util/Archive.hpp"
 #include "util/ImageKey.hpp"
 #include "util/RomProbe.hpp"
-#include "util/Utf8Io.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -20,6 +18,8 @@
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <unordered_map>
+#include <unordered_set>
 #include <utility>
 
 namespace fs = std::filesystem;
@@ -147,6 +147,7 @@ void UnpackedDates::folders(const fs::path& root) const {
 
 // Bornes de Fdc::loadImage : les plus grosses STX font environ 3 Mo, une capture de flux des dizaines.
 static uint64_t maxFloppyBytes(const std::string& name) {
+    if (kryoflux::isFirstTrack(name)) return kryoflux::kMaxTrack;
     const std::string ext = extOf(name);
     return ext == ".scp" ? 192u << 20 : ext == ".ctr" ? 64u << 20 : 8u << 20;
 }
@@ -287,6 +288,7 @@ enum class ArchiveUse { Floppies, DetectMedia, GemdosZip };
 bool unpackArchive(const std::string& archive, const std::string& cacheRoot, ArchiveUse use,
                    std::vector<std::string>& disks, std::string* gemdosDir, std::string* err) {
     disks.clear();
+    if (err) err->clear();
     auto fail = [&](const std::string& why) { if (err) *err = why; return false; };
     std::vector<uint8_t> raw;
     std::string why;
@@ -305,6 +307,7 @@ bool unpackArchive(const std::string& archive, const std::string& cacheRoot, Arc
         name = safeMemberPath(fs::path(name).filename().string());
         if (!romprobe::isFloppyImageName(name)) name = fs::path(archive).stem().string();
         if (!romprobe::isFloppyImageName(name)) return fail("not a floppy image: " + name);
+        if (out.empty() || out.size() > maxFloppyBytes(name)) return fail("invalid floppy size: " + name);
         const fs::path dst = root / name;
         if (!writeIfAbsent(dst, out)) return fail("cannot write " + dst.string());
         disks.push_back(dst.string());
@@ -315,6 +318,9 @@ bool unpackArchive(const std::string& archive, const std::string& cacheRoot, Arc
     if (!reader.open(raw, &e)) return fail(e);
     struct Found { std::string key, rel; std::size_t index; };
     std::vector<Found> found;
+    // Deux membres homonymes auraient le même fichier dans le cache. Détecter
+    // l'ambiguïté avant la première écriture, y compris pour les pistes annexes.
+    std::unordered_set<std::string> paths;
     std::vector<ArchiveEntry> entries;
     const bool allowGemdos = use != ArchiveUse::Floppies && zip;
     bool hasFloppy = false, hasProgram = false;
@@ -324,7 +330,8 @@ bool unpackArchive(const std::string& archive, const std::string& cacheRoot, Arc
         if (rel.empty() || isMacMetadata(rel)) continue;
         if (!forceGemdos && !m.directory && romprobe::isFloppyImageName(rel)) {
             hasFloppy = true;
-            if (m.size <= maxFloppyBytes(rel)) found.push_back({lowerOf(rel), rel, i});
+            if (!paths.insert(rel).second) return fail("duplicate floppy image: " + rel);
+            if (m.size && m.size <= maxFloppyBytes(rel)) found.push_back({lowerOf(rel), rel, i});
         }
         if (allowGemdos && rel.find(':') == std::string::npos && fs::path(rel).filename() != ".DS_Store") {
 #ifdef _WIN32
@@ -346,9 +353,9 @@ bool unpackArchive(const std::string& archive, const std::string& cacheRoot, Arc
         ? "no floppy image or PRG/TOS program in the archive" : "no floppy image in the archive");
     // Une capture STREAM forme une seule disquette. Extraire ses pistes annexes
     // avant de publier la première dans le cache, sans y ajouter les .raw de disques durs.
-    std::unordered_set<std::string> streams;
+    std::unordered_map<std::string, uint64_t> streams;
     for (const auto& f : found)
-        if (kryoflux::isFirstTrack(f.rel)) streams.insert(f.rel);
+        if (kryoflux::isFirstTrack(f.rel)) streams.emplace(f.rel, reader.members()[f.index].size);
     if (!streams.empty()) {
         uint64_t total = 0;
         for (const auto& f : found) total += reader.members()[f.index].size;
@@ -358,9 +365,14 @@ bool unpackArchive(const std::string& archive, const std::string& cacheRoot, Arc
             if (member.directory) continue;
             const auto rel = safeMemberPath(member.name);
             const auto first = kryoflux::firstTrack(rel);
-            if (first == rel || !streams.count(first)) continue;
+            const auto group = streams.find(first);
+            if (first == rel || group == streams.end()) continue;
+            if (!paths.insert(rel).second) return fail("duplicate KryoFlux track: " + rel);
+            if (!member.size || member.size > kryoflux::kMaxTrack)
+                return fail("invalid KryoFlux track size: " + rel);
             total += member.size;
-            if (member.size > (2u << 20) || total > Reader::kMaxUnpacked)
+            group->second += member.size;
+            if (group->second > kryoflux::kMaxDisk || total > Reader::kMaxUnpacked)
                 return fail("KryoFlux archive too large");
             siblings.push_back({{}, rel, i});
         }

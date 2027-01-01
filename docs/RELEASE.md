@@ -7,15 +7,27 @@ huit étapes, le renvoi aux dossiers des versions passées, l'état de la signat
 notarisation, et la table des contrôles automatiques. `tools/check_release.py` (palier `fast`) garde ce qui est vérifiable par une machine ;
 le reste est ci-dessous.
 
+## Vérification locale
+
+Lancer `python3 tools/check_release.py --verbose` sur le dépôt et
+`python3 tools/check_release_cases.py` pour tester le contrôle lui-même.
+Les 100 cas de `tools/check_version_cases.py` créent des dépôts temporaires.
+Ils vérifient notamment les dates, les annonces contradictoires, les déclarations Android
+commentées et les titres d’archives. Le README et les notes doivent annoncer le même
+format de sauvegarde. Lorsque la section « Après la x.y.z » est ouverte, le code
+peut déjà écrire un format plus récent.
+
 ## La procédure
 
 1. **Décider le numéro.** `MAJOR.MINOR.PATCH`. Un correctif de paquet qui ne change pas
    l'émulation → PATCH ; une fonctionnalité → MINOR. Ne pas sauter de numéro ; si un
    numéro est brûlé malgré tout, l'écrire au § *Numéros de version sautés* du
    `CHANGELOG.md` — le contrôle échoue tant que ce n'est pas fait.
-2. **Bumper les DEUX endroits, ensemble** : `project(NeoST VERSION x.y.z)` dans
+2. **Synchroniser les versions** : `project(NeoST VERSION x.y.z)` dans
    `CMakeLists.txt` et « Version courante : **x.y.z** » en tête du `CHANGELOG.md`.
-   `check_release.py` exige qu'ils soient égaux **et** égaux à la dernière en-tête
+   Mettre aussi à jour `versionName` et `versionCode` dans `packaging/android/app/build.gradle`.
+   Le code vaut majeur × 10 000 + mineur × 100 + correctif.
+   `check_release.py` exige que les numéros de CMake et du CHANGELOG soient égaux **et** égaux à la dernière en-tête
    `## x.y.z — …`.
 3. ⚠ **Reconfigurer, puis contrôler `--version`.** `NEOST_VERSION_STR` est une variable de
    **cache** CMake. `CMakeLists.txt` la ré-ensemence tout seul quand

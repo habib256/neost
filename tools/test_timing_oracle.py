@@ -13,6 +13,7 @@ from unittest.mock import patch
 
 import run_timing_oracle as timing
 import trace_diff as td
+from check_trace_cases import TraceCases  # noqa: F401
 from make_timing_probe import build
 from run_mfp_iack_probe import check_output as check_iack_probe
 

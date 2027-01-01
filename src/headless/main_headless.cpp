@@ -2864,6 +2864,13 @@ int main(int argc, char** argv) {
     // plutôt qu'option ignorée en silence, AVANT de bâtir la machine : une faute de
     // recette ne coûte pas un boot.
     if (serverMode) {
+        // --server peut suivre les --probe sur la ligne de commande.
+        for (const auto& p : probeSet.probes) {
+            if (observe::stopField(p.name)) {
+                std::fprintf(stderr, "[server] reserved probe name '%s'\n", p.name.c_str());
+                return 2;
+            }
+        }
         if (tracePath == "-") {
             std::fprintf(stderr, "[server] --trace - would corrupt the protocol on stdout; "
                                  "trace to a file instead\n");
