@@ -1,44 +1,32 @@
 # Community 579
 
-> 13 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Builds spécialisés** (7 connections) — `DEV.md`
-- **pickBootRom()** (6 connections) — `src/web/main_web.cpp`
-- **presetAt()** (6 connections) — `src/web/main_web.cpp`
-- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
-- **neost_pick_boot_rom()** (5 connections) — `src/web/main_web.cpp`
-- **neost_preset_query()** (4 connections) — `src/web/main_web.cpp`
-- **0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)** (4 connections) — `CHANGELOG.md`
-- **neost_midi_ready()** (3 connections) — `src/web/main_web.cpp`
-- **neost_preset_id()** (3 connections) — `src/web/main_web.cpp`
-- **neost_preset_label()** (3 connections) — `src/web/main_web.cpp`
-- **neost_preset_note()** (3 connections) — `src/web/main_web.cpp`
-- **MachinePreset** (3 connections)
-- **string** (2 connections)
+- **NfClipboard.hpp** (8 connections) — `src/gui/NfClipboard.hpp`
+- **connectNfClipboard()** (4 connections) — `src/gui/NfClipboard.hpp`
+- **appkit** (3 connections)
+- **GLFWwindow** (2 connections) — `src/gui/NfClipboard.hpp`
+- **NfClipboard_mac.mm** (2 connections) — `src/gui/NfClipboard_mac.mm`
+- **NSPasteboard** (1 connections) — `src/gui/NfClipboard.hpp`
+- **NatFeats** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (16 shared connections)
-- [Community 61](Community_61.md) (4 shared connections)
-- [Community 173](Community_173.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 666](Community_666.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 693](Community_693.md) (1 shared connections)
-- [Community 668](Community_668.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `src/web/main_web.cpp`
+- `src/gui/NfClipboard.hpp`
+- `src/gui/NfClipboard_mac.mm`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (71%)
-- INFERRED: 12 (29%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

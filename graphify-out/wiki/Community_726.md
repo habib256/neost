@@ -17,7 +17,7 @@
 
 - [Community 497](Community_497.md) (3 shared connections)
 - [Community 645](Community_645.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 504](Community_504.md) (1 shared connections)
 - [Community 181](Community_181.md) (1 shared connections)
 

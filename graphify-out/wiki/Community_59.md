@@ -1,63 +1,63 @@
 # Community 59
 
-> 76 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Core** (61 connections) — `tools/libretro_frontend.py`
-- **.load()** (25 connections) — `tools/libretro_frontend.py`
-- **.run()** (24 connections) — `tools/libretro_frontend.py`
-- **sandbox()** (24 connections) — `tools/run_libretro.py`
-- **case_ikbd_real_keyboard()** (17 connections) — `tools/run_libretro.py`
-- **.close()** (15 connections) — `tools/libretro_frontend.py`
-- **steem()** (15 connections) — `tools/run_steem.py`
-- **case_gemdos_second_instance()** (14 connections) — `tools/run_libretro.py`
-- **joy_core()** (14 connections) — `tools/run_libretro.py`
-- **.load_state()** (13 connections) — `tools/libretro_frontend.py`
-- **.save_state()** (13 connections) — `tools/libretro_frontend.py`
-- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
-- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
-- **case_autostart_state_new_instance()** (12 connections) — `tools/run_libretro.py`
-- **case_gemdos_manual_load_keeps()** (12 connections) — `tools/run_libretro.py`
-- **case_ikbd_real_joystick()** (12 connections) — `tools/run_libretro.py`
-- **case_second_instance_media()** (12 connections) — `tools/run_libretro.py`
-- **run_one()** (10 connections) — `tools/libretro_corpus.py`
-- **append_prg()** (10 connections) — `tools/run_libretro.py`
-- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
-- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
-- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
-- **case_gemdos_state_other_player()** (9 connections) — `tools/run_libretro.py`
-- **case_state_other_tos()** (9 connections) — `tools/run_libretro.py`
-- **case_tt_state_size()** (9 connections) — `tools/run_libretro.py`
-- *... and 51 more nodes in this community*
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
+- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
+- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
+- **.mbit()** (4 connections) — `src/core/Bus.hpp`
+- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
+- **size_t** (4 connections)
+- **vector** (3 connections)
+- **Le Bus** (3 connections) — `DEV.md`
+- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **longName** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 222](Community_222.md) (33 shared connections)
-- [Community 71](Community_71.md) (19 shared connections)
-- [Community 234](Community_234.md) (11 shared connections)
-- [Community 39](Community_39.md) (10 shared connections)
-- [Community 546](Community_546.md) (9 shared connections)
-- [Community 113](Community_113.md) (8 shared connections)
-- [Community 252](Community_252.md) (6 shared connections)
-- [Community 413](Community_413.md) (6 shared connections)
-- [Community 143](Community_143.md) (5 shared connections)
-- [Community 197](Community_197.md) (4 shared connections)
-- [Community 478](Community_478.md) (3 shared connections)
-- [Community 728](Community_728.md) (2 shared connections)
+- [Community 14](Community_14.md) (13 shared connections)
+- [Community 752](Community_752.md) (10 shared connections)
+- [Community 802](Community_802.md) (3 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 818](Community_818.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 666](Community_666.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
-- `tools/libretro_frontend.py`
-- `tools/libretro_fuzz.py`
-- `tools/run_libretro.py`
-- `tools/run_steem.py`
+- `CHANGELOG.md`
+- `DEV.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 212 (68%)
-- INFERRED: 100 (32%)
+- EXTRACTED: 55 (75%)
+- INFERRED: 18 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

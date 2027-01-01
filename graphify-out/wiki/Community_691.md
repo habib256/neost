@@ -4,27 +4,24 @@
 
 ## Key Concepts
 
-- **installDroppedTos()** (5 connections) — `src/gui/TosInstall.cpp`
-- **userRomsDir()** (5 connections) — `src/gui/TosInstall.cpp`
-- **userRomsDirPath()** (5 connections) — `src/gui/TosInstall.cpp`
-- **string** (4 connections)
-- **App** (4 connections)
+- **Synth** (4 connections) — `tests/disasm_nav_logic.cpp`
+- **.operator()()** (2 connections) — `tests/disasm_nav_logic.cpp`
+- **map** (1 connections)
+- **Insn** (1 connections)
+- **starts** (1 connections) — `tests/disasm_nav_logic.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/TosInstall.cpp`
+- `tests/disasm_nav_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (87%)
-- INFERRED: 2 (13%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

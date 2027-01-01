@@ -1,52 +1,39 @@
 # Community 464
 
-> 20 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.journalRestore()** (13 connections) — `src/io/GemdosHd.hpp`
-- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
-- **.extraAttrOf()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.hostJournalSettle()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.journalTouch()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.setExtraAttr()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.hostJournalRollback()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.journalRename()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.renameHostEntry()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.journalTrim()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- **GemdosHd::hostJournalMark()** (4 connections) — `src/io/GemdosHd.cpp`
-- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- **Machine::diskSettle()** (3 connections) — `src/core/Machine.cpp`
-- **hostAttrRead()** (3 connections) — `src/io/GemdosHd.cpp`
-- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
-- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **StKeysSymbolic.cpp** (10 connections) — `src/gui/StKeysSymbolic.cpp`
+- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
+- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
+- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
+- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
+- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
+- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
+- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
+- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 264](Community_264.md) (17 shared connections)
-- [Community 17](Community_17.md) (16 shared connections)
-- [Community 233](Community_233.md) (8 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
-- [Community 714](Community_714.md) (2 shared connections)
-- [Community 710](Community_710.md) (1 shared connections)
-- [Community 702](Community_702.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 802](Community_802.md) (3 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `src/gui/StKeys.cpp`
+- `src/gui/StKeys.hpp`
+- `src/gui/StKeysSymbolic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (67%)
-- INFERRED: 25 (33%)
+- EXTRACTED: 21 (81%)
+- INFERRED: 5 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

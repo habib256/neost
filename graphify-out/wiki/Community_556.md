@@ -1,39 +1,31 @@
 # Community 556
 
-> 14 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **PixelMap** (20 connections) — `src/core/BeamInspect.hpp`
-- **bytesPer16Pixels** (1 connections) — `src/core/BeamInspect.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/BeamInspect.hpp`
-- **deEndCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **deStartCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **displayLines** (1 connections) — `src/core/BeamInspect.hpp`
-- **firstLine** (1 connections) — `src/core/BeamInspect.hpp`
-- **height** (1 connections) — `src/core/BeamInspect.hpp`
-- **linesPerFrame** (1 connections) — `src/core/BeamInspect.hpp`
-- **pixelsPerCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **topRow** (1 connections) — `src/core/BeamInspect.hpp`
-- **valid** (1 connections) — `src/core/BeamInspect.hpp`
-- **visFirstCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **width** (1 connections) — `src/core/BeamInspect.hpp`
+- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
+- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
+- **string** (2 connections)
+- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **vector** (1 connections)
+- **path** (1 connections)
+- **dir** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 189](Community_189.md) (2 shared connections)
-- [Community 552](Community_552.md) (2 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.hpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -23,7 +23,7 @@
 ## Relationships
 
 - [Community 18](Community_18.md) (3 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
 
 ## Source Files

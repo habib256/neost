@@ -4,15 +4,17 @@
 
 ## Key Concepts
 
-- **StatePath.hpp** (4 connections) — `src/util/StatePath.hpp`
+- **StatePath.hpp** (6 connections) — `src/util/StatePath.hpp`
 - **statePath()** (2 connections) — `src/util/StatePath.hpp`
 - **string** (1 connections)
 
 ## Relationships
 
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
 - [Community 264](Community_264.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
 
 ## Source Files
 
@@ -20,7 +22,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

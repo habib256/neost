@@ -1,32 +1,29 @@
 # Community 657
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **StxStats** (12 connections) — `src/io/IpfImage.hpp`
-- **dataCrcErrors** (1 connections) — `src/io/IpfImage.hpp`
-- **deleted** (1 connections) — `src/io/IpfImage.hpp`
-- **fuzzySectors** (1 connections) — `src/io/IpfImage.hpp`
-- **idCrcErrors** (1 connections) — `src/io/IpfImage.hpp`
-- **noData** (1 connections) — `src/io/IpfImage.hpp`
-- **sectors** (1 connections) — `src/io/IpfImage.hpp`
-- **timedSectors** (1 connections) — `src/io/IpfImage.hpp`
-- **tracks** (1 connections) — `src/io/IpfImage.hpp`
+- **Rafales vidéo en ST-RAM** (5 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Dates des demandes** (3 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Essai discriminant sur la base vidéo** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Onze demandes pour dix chargements** (1 connections) — `docs/BUS_FALCON_MESURES.md`
+- **Position des coupures** (1 connections) — `docs/BUS_FALCON_MESURES.md`
 
 ## Relationships
 
-- [Community 610](Community_610.md) (3 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 629](Community_629.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.hpp`
+- `docs/BUS_FALCON_MESURES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

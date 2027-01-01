@@ -1,27 +1,25 @@
 # Community 751
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **end** (1 connections) — `src/core/Shifter.hpp`
-- **lineStart** (1 connections) — `src/core/Shifter.hpp`
-- **mask** (1 connections) — `src/core/Shifter.hpp`
-- **start** (1 connections) — `src/core/Shifter.hpp`
+- **Clip** (4 connections) — `src/core/NatFeats.hpp`
+- **Closed** (1 connections) — `src/core/NatFeats.hpp`
+- **Read** (1 connections) — `src/core/NatFeats.hpp`
+- **Write** (1 connections) — `src/core/NatFeats.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (2 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/core/NatFeats.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

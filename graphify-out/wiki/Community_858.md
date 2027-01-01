@@ -1,28 +1,24 @@
 # Community 858
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **retro_game_geometry** (7 connections) — `src/libretro/libretro.h`
-- **aspect_ratio** (1 connections) — `src/libretro/libretro.h`
-- **base_height** (1 connections) — `src/libretro/libretro.h`
-- **base_width** (1 connections) — `src/libretro/libretro.h`
-- **max_height** (1 connections) — `src/libretro/libretro.h`
-- **max_width** (1 connections) — `src/libretro/libretro.h`
+- **Step** (3 connections) — `src/core/DisasmNav.hpp`
+- **addr** (1 connections) — `src/core/DisasmNav.hpp`
+- **sure** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 377](Community_377.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

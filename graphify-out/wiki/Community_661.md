@@ -1,36 +1,28 @@
 # Community 661
 
-> 12 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
-- **writesInLine()** (5 connections) — `src/core/BeamInspect.cpp`
-- **paletteAtLineStart()** (4 connections) — `src/core/BeamInspect.cpp`
-- **sortedByCycle()** (3 connections) — `src/core/BeamInspect.cpp`
-- **vector** (3 connections)
-- **array** (1 connections)
-- **pair** (1 connections)
-- **size_t** (1 connections)
-- **addr** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **frameCycle** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **pc** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **value** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **KnownTos** (8 connections) — `src/core/FirmwareCatalog.hpp`
+- **country** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **crc** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **kib** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **version** (1 connections) — `src/core/FirmwareCatalog.hpp`
 
 ## Relationships
 
-- [Community 552](Community_552.md) (3 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/VideoWriteLog.hpp`
+- `src/core/FirmwareCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

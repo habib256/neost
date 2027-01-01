@@ -35,10 +35,11 @@
 
 - [Community 133](Community_133.md) (4 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 

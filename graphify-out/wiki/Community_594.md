@@ -1,38 +1,31 @@
 # Community 594
 
-> 14 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Image** (10 connections) — `src/util/WorkstationStarter.hpp`
-- **Index** (9 connections) — `src/util/WorkstationStarter.hpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **crc32** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **fvdiSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **mintSha256** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **offset** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **resolution** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **size** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **theme** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **archive** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **archiveSize** (1 connections) — `src/util/WorkstationStarter.hpp`
-- **images** (1 connections) — `src/util/WorkstationStarter.hpp`
+- **PixelFeed** (6 connections) — `src/core/Shifter.hpp`
+- **array** (4 connections)
+- **.frameStartPaletteView()** (3 connections) — `src/core/Shifter.hpp`
+- **bytes** (1 connections) — `src/core/Shifter.hpp`
+- **count** (1 connections) — `src/core/Shifter.hpp`
+- **off** (1 connections) — `src/core/Shifter.hpp`
+- **on** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/WorkstationStarter.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

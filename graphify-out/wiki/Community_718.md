@@ -1,30 +1,35 @@
 # Community 718
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **.cmd()** (4 connections) — `tools/drive_explore.py`
-- **.fields()** (3 connections) — `tools/drive_explore.py`
-- **.close()** (2 connections) — `tools/drive_explore.py`
-- **.tail()** (2 connections) — `tools/drive_explore.py`
-- **.__init__()** (1 connections) — `tools/drive_explore.py`
-- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
-- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
+- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (9 connections) — `docs/HATARI_MAPPING.md`
+- **.serialize()** (4 connections) — `src/io/GemdosHd.hpp`
+- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- **IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
 
 ## Relationships
 
-- [Community 49](Community_49.md) (2 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 818](Community_818.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
+- [Community 666](Community_666.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 434](Community_434.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_explore.py`
+- `docs/HATARI_MAPPING.md`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (50%)
+- INFERRED: 6 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

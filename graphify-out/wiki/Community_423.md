@@ -1,54 +1,35 @@
 # Community 423
 
-> 19 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
-- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
-- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
-- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
-- **.serializeIdentity()** (6 connections) — `src/io/CdRom.hpp`
-- **.writeOverlay()** (3 connections) — `src/io/Acsi.hpp`
-- **.totalBytes()** (3 connections) — `src/io/CdImage.hpp`
-- **.acsiImageFingerprint()** (3 connections) — `src/io/Fdc.hpp`
-- **.imageFingerprint()** (2 connections) — `src/io/FalconIde.hpp`
-- **.imageFingerprint()** (2 connections) — `src/io/Ncr5380.hpp`
-- **StateArchive** (2 connections)
-- **StateArchive** (2 connections)
-- **access** (1 connections) — `src/io/Ncr5380.hpp`
-- **bounds** (1 connections) — `src/io/Ncr5380.hpp`
-- **changed** (1 connections) — `src/io/Ncr5380.hpp`
-- **media** (1 connections) — `src/io/Ncr5380.hpp`
-- **protocol** (1 connections) — `src/io/Ncr5380.hpp`
-- **size** (1 connections) — `src/io/Ncr5380.hpp`
-- **writeMode** (1 connections) — `src/io/Ncr5380.hpp`
+- **VideoGeometry** (9 connections) — `src/core/Shifter.hpp`
+- **Frame** (6 connections) — `src/core/Shifter.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
+- **displayLines** (1 connections) — `src/core/Shifter.hpp`
+- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
+- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
+- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **geo** (1 connections) — `src/core/Shifter.hpp`
+- **mode** (1 connections) — `src/core/Shifter.hpp`
+- **startRes** (1 connections) — `src/core/Shifter.hpp`
+- **sync** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 103](Community_103.md) (3 shared connections)
-- [Community 53](Community_53.md) (3 shared connections)
-- [Community 64](Community_64.md) (3 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Acsi.hpp`
-- `src/io/CdImage.hpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ncr5380.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (62%)
-- INFERRED: 18 (38%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 176
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **VideoRecorder::stop()** (3 connections) — `src/gui/VideoRecorder.cpp`
 - **.stop()** (2 connections) — `src/gui/VideoRecorder.hpp`
 - **.bytes()** (2 connections) — `src/gui/VideoRecorder.hpp`
+- **.repeated()** (2 connections) — `src/gui/VideoRecorder.hpp`
 - **.~VideoRecorder()** (2 connections) — `src/gui/VideoRecorder.hpp`
 - **string** (2 connections)
 - **.run()** (1 connections) — `src/gui/VideoRecorder.hpp`
@@ -28,18 +29,17 @@
 - **quit_** (1 connections) — `src/gui/VideoRecorder.hpp`
 - **rate_** (1 connections) — `src/gui/VideoRecorder.hpp`
 - **samples_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- **thread_** (1 connections) — `src/gui/VideoRecorder.hpp`
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (8 shared connections)
+- [Community 177](Community_177.md) (5 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 - [Community 914](Community_914.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
 - [Community 746](Community_746.md) (1 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 40 (91%)
-- INFERRED: 4 (9%)
+- EXTRACTED: 40 (89%)
+- INFERRED: 5 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

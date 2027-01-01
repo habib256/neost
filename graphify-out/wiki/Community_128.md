@@ -1,50 +1,58 @@
 # Community 128
 
-> 41 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
-- **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
-- **M68** (17 connections) — `tools/run_falcon_dsp.py`
-- **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
-- **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
-- **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
-- **.emit()** (11 connections) — `tools/run_falcon_dsp.py`
-- **program_burst()** (9 connections) — `tools/run_falcon_dsp.py`
-- **m68_epilogue()** (8 connections) — `tools/run_falcon_dsp.py`
-- **m68_prologue()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.rel()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.label()** (7 connections) — `tools/run_falcon_dsp.py`
-- **.push_l()** (7 connections) — `tools/run_falcon_dsp.py`
-- **.xbios()** (7 connections) — `tools/run_falcon_dsp.py`
-- **m68_exec_lod()** (6 connections) — `tools/run_falcon_dsp.py`
-- **.l()** (6 connections) — `tools/run_falcon_dsp.py`
-- **m68_name()** (6 connections) — `tools/run_falcon_dsp.py`
-- **m68_wait_until()** (6 connections) — `tools/run_falcon_dsp.py`
-- **.words()** (2 connections) — `tools/run_falcon_dsp.py`
-- **exec_lod()** (2 connections) — `tools/run_falcon_dsp.py`
-- **wait_until()** (2 connections) — `tools/run_falcon_dsp.py`
-- **.__init__()** (1 connections) — `tools/run_falcon_dsp.py`
-- **cond3()** (1 connections) — `tools/run_falcon_dsp.py`
-- **cond4()** (1 connections) — `tools/run_falcon_dsp.py`
-- **cond5()** (1 connections) — `tools/run_falcon_dsp.py`
-- *... and 16 more nodes in this community*
+- **Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)** (21 connections) — `DEV.md`
+- **ShownLine** (11 connections) — `src/gui/PaintEditor.cpp`
+- **.inspectLine()** (8 connections) — `src/core/Shifter.hpp`
+- **loggedLines()** (8 connections) — `src/gui/PaintEditor.cpp`
+- **.timeline()** (5 connections) — `src/core/Machine.hpp`
+- **.pixelMap()** (3 connections) — `src/core/Shifter.hpp`
+- **.shownFrameBase()** (3 connections) — `src/core/Shifter.hpp`
+- **vector** (3 connections)
+- **.flushCache()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.paletteChangedInDisplay()** (2 connections) — `src/core/Shifter.hpp`
+- **.frameBase()** (2 connections) — `src/core/Videl.hpp`
+- **Import et export** (2 connections) — `DEV.md`
+- **Shifter** (1 connections)
+- **base** (1 connections) — `src/gui/PaintEditor.cpp`
+- **bytes** (1 connections) — `src/gui/PaintEditor.cpp`
+- **exact** (1 connections) — `src/gui/PaintEditor.cpp`
+- **row** (1 connections) — `src/gui/PaintEditor.cpp`
+- **winL** (1 connections) — `src/gui/PaintEditor.cpp`
+- **winR** (1 connections) — `src/gui/PaintEditor.cpp`
+- **x0** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 87](Community_87.md) (15 shared connections)
-- [Community 172](Community_172.md) (10 shared connections)
+- [Community 182](Community_182.md) (11 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 259](Community_259.md) (2 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
+- [Community 551](Community_551.md) (2 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `DEV.md`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/Videl.hpp`
+- `src/gui/PaintEditor.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (69%)
-- INFERRED: 37 (31%)
+- EXTRACTED: 28 (48%)
+- INFERRED: 30 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

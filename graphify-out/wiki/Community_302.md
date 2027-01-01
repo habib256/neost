@@ -1,6 +1,6 @@
 # Community 302
 
-> 33 nodes
+> 32 nodes
 
 ## Key Concepts
 
@@ -28,23 +28,22 @@
 - **mediaArchiveCases()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **noDiskCases()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **size_t** (2 connections)
-- *... and 8 more nodes in this community*
+- **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (9 shared connections)
-- [Community 593](Community_593.md) (6 shared connections)
+- [Community 899](Community_899.md) (15 shared connections)
+- [Community 593](Community_593.md) (7 shared connections)
 - [Community 683](Community_683.md) (5 shared connections)
-- [Community 664](Community_664.md) (4 shared connections)
 - [Community 292](Community_292.md) (3 shared connections)
 - [Community 12](Community_12.md) (2 shared connections)
-- [Community 158](Community_158.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
+- [Community 140](Community_140.md) (2 shared connections)
+- [Community 152](Community_152.md) (2 shared connections)
 - [Community 36](Community_36.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
+- [Community 690](Community_690.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 129 (97%)
+- EXTRACTED: 128 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

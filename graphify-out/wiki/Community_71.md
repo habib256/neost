@@ -1,60 +1,66 @@
 # Community 71
 
-> 77 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **write_prg()** (100 connections) — `tools/run_libretro.py`
-- **write_floppy()** (53 connections) — `tools/run_libretro.py`
-- **case_drive_overlay()** (12 connections) — `tools/run_libretro.py`
-- **sandbox()** (8 connections) — `tools/libretro_bench.py`
-- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
-- **case_ikbd_real_mouse()** (8 connections) — `tools/run_libretro.py`
-- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
-- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_writes_conflict()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
-- **free_program()** (7 connections) — `tools/run_libretro.py`
-- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
-- **case_disk_control_state()** (6 connections) — `tools/run_libretro.py`
-- **case_state_touch_framing()** (6 connections) — `tools/run_libretro.py`
-- **case_autorun()** (5 connections) — `tools/run_libretro.py`
-- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_restart_clock()** (5 connections) — `tools/run_libretro.py`
-- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
-- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
-- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
-- **case_touch_pointer()** (5 connections) — `tools/run_libretro.py`
-- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
-- *... and 52 more nodes in this community*
+- **.addBusWaitCycles()** (16 connections) — `src/core/Cpu68k.hpp`
+- **.read8()** (16 connections) — `src/core/Shifter.hpp`
+- **Vidéo (Shifter)** (15 connections) — `docs/IMPLEMENTED.md`
+- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.videoCounter()** (9 connections) — `src/core/Shifter.hpp`
+- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
+- **.updateGlueRes()** (7 connections) — `src/core/Shifter.hpp`
+- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
+- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
+- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
+- **.commitScanline()** (5 connections) — `src/core/Shifter.hpp`
+- **Fdc::registerWait()** (5 connections) — `src/io/Fdc.cpp`
+- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.syncCpuBus()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::commitLinesBeforeBeam()** (4 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::lineLenEnv()** (4 connections) — `src/core/Shifter.cpp`
+- **Shifter::syncCpuBus()** (4 connections) — `src/core/Shifter.cpp`
+- **Écarts voulus — ne pas réaligner** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.rdShifter()** (3 connections) — `src/core/Bus.hpp`
+- **.lineStoppedOver()** (3 connections) — `src/core/Shifter.hpp`
+- **A32 : l'état du compteur vidéo n'est plus écrit que par ses méthodes (2026-11-11)** (3 connections) — `CHANGELOG.md`
+- **.glueSelfTest()** (2 connections) — `src/core/Shifter.hpp`
+- **Passe de cohérence doc ↔ code, 3ᵉ tour (2026-08-19)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 222](Community_222.md) (78 shared connections)
-- [Community 59](Community_59.md) (19 shared connections)
-- [Community 546](Community_546.md) (13 shared connections)
-- [Community 143](Community_143.md) (13 shared connections)
-- [Community 140](Community_140.md) (8 shared connections)
-- [Community 39](Community_39.md) (6 shared connections)
-- [Community 268](Community_268.md) (6 shared connections)
-- [Community 413](Community_413.md) (5 shared connections)
-- [Community 113](Community_113.md) (4 shared connections)
-- [Community 37](Community_37.md) (4 shared connections)
-- [Community 204](Community_204.md) (4 shared connections)
-- [Community 172](Community_172.md) (4 shared connections)
+- [Community 95](Community_95.md) (13 shared connections)
+- [Community 5](Community_5.md) (10 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 24](Community_24.md) (7 shared connections)
+- [Community 244](Community_244.md) (5 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 396](Community_396.md) (5 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 752](Community_752.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/libretro_bench.py`
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/io/Fdc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 278 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 39 (32%)
+- INFERRED: 83 (68%)
 - AMBIGUOUS: 0 (0%)
 
 ---

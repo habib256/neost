@@ -1,60 +1,46 @@
 # Community 87
 
-> 41 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **run_falcon_dsp.py** (41 connections) — `tools/run_falcon_dsp.py`
-- **D56** (30 connections) — `tools/run_falcon_dsp.py`
-- **main()** (20 connections) — `tools/run_falcon_dsp.py`
-- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
-- **.jmp()** (12 connections) — `tools/run_falcon_dsp.py`
-- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
-- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
-- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.alu()** (10 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
-- **program()** (9 connections) — `tools/make_falcon_sci_probe.py`
-- **.movei()** (9 connections) — `tools/run_falcon_dsp.py`
-- **.to_htx()** (9 connections) — `tools/run_falcon_dsp.py`
-- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
-- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
-- **.here()** (5 connections) — `tools/run_falcon_dsp.py`
-- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
-- *... and 16 more nodes in this community*
+- **undocumented()** (9 connections) — `tools/check_release.py`
+- **check_release.py** (9 connections) — `tools/check_release.py`
+- **readme_errors()** (8 connections) — `tools/check_release.py`
+- **HoleCases** (6 connections) — `tools/check_release_cases.py`
+- **main()** (6 connections) — `tools/check_release.py`
+- **ReadmeCases** (5 connections) — `tools/check_release_cases.py`
+- **check_release_cases.py** (5 connections) — `tools/check_release_cases.py`
+- **state_errors()** (4 connections) — `tools/check_release.py`
+- **.test_longer_number_is_not_a_mention()** (2 connections) — `tools/check_release_cases.py`
+- **.test_mention_outside_the_section_does_not_count()** (2 connections) — `tools/check_release_cases.py`
+- **.test_named_hole_is_documented()** (2 connections) — `tools/check_release_cases.py`
+- **.test_other_hole_is_not_excused_by_the_section()** (2 connections) — `tools/check_release_cases.py`
+- **.test_without_section_every_hole_is_missing()** (2 connections) — `tools/check_release_cases.py`
+- **.test_banner_follows_the_last_release()** (2 connections) — `tools/check_release_cases.py`
+- **.test_missing_notes_and_wrong_date()** (2 connections) — `tools/check_release_cases.py`
+- **.test_no_banner()** (2 connections) — `tools/check_release_cases.py`
+- **.test_stale_banner_is_reported()** (2 connections) — `tools/check_release_cases.py`
+- **parts()** (2 connections) — `tools/check_release.py`
+- **Régressions de check_release.py : un numéro de version sauté doit être NOMMÉ…** (1 connections) — `tools/check_release_cases.py`
+- **Trous de numérotation que la section « Numéros de version sautés » ne nomme…** (1 connections) — `tools/check_release.py`
+- **Écarts du bandeau du README avec la dernière release du CHANGELOG. `date` est…** (1 connections) — `tools/check_release.py`
+- **Le format d'état annoncé (README, notes) est celui que le code écrit. Une fois…** (1 connections) — `tools/check_release.py`
 
 ## Relationships
 
-- [Community 128](Community_128.md) (15 shared connections)
-- [Community 100](Community_100.md) (11 shared connections)
-- [Community 735](Community_735.md) (8 shared connections)
-- [Community 172](Community_172.md) (6 shared connections)
-- [Community 546](Community_546.md) (3 shared connections)
-- [Community 895](Community_895.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 140](Community_140.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/make_falcon_sci_probe.py`
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `tools/check_release.py`
+- `tools/check_release_cases.py`
 
 ## Audit Trail
 
-- EXTRACTED: 104 (54%)
-- INFERRED: 90 (46%)
+- EXTRACTED: 42 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

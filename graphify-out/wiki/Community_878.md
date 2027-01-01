@@ -4,18 +4,17 @@
 
 ## Key Concepts
 
-- **LLE ou HLE : à quel niveau NeoST émule chaque partie** (4 connections) — `docs/LLE_HLE.md`
-- **Classer une partie** (1 connections) — `docs/LLE_HLE.md`
-- **L'échelle** (1 connections) — `docs/LLE_HLE.md`
+- **root()** (5 connections) — `tests/TestTemp.hpp`
+- **error_code** (1 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LLE_HLE.md`
+- `tests/TestTemp.hpp`
 
 ## Audit Trail
 

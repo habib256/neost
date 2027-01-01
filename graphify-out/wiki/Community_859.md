@@ -1,25 +1,25 @@
 # Community 859
 
-> 2 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **onWindowClose()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **GLFWwindow** (1 connections)
+- **toHost()** (3 connections) — `src/core/NfCharset.hpp`
+- **string** (1 connections)
+- **string_view** (1 connections)
 
 ## Relationships
 
 - [Community 67](Community_67.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/WorkstationSession.cpp`
+- `src/core/NfCharset.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

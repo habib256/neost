@@ -1,51 +1,47 @@
 # Community 405
 
-> 25 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **drawBeamInspector()** (20 connections) — `src/gui/BeamInspector.cpp`
+- **.resumeFromBreak()** (7 connections) — `src/io/Dsp56001.hpp`
+- **startRun()** (6 connections) — `src/gui/BeamInspector.cpp`
+- **.frameInProgress()** (4 connections) — `src/core/Machine.hpp`
+- **crosshair()** (4 connections) — `src/gui/BeamInspector.cpp`
+- **stColour()** (4 connections) — `src/gui/BeamInspector.cpp`
+- **App** (3 connections)
+- **resName()** (2 connections) — `src/gui/BeamInspector.cpp`
+- **ImDrawList** (1 connections)
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
+- **Target** (1 connections)
 
 ## Relationships
 
-- [Community 158](Community_158.md) (5 shared connections)
-- [Community 593](Community_593.md) (5 shared connections)
-- [Community 34](Community_34.md) (3 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 177](Community_177.md) (4 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `src/core/Machine.hpp`
+- `src/gui/BeamInspector.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 20 (49%)
+- INFERRED: 21 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

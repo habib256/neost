@@ -1,30 +1,25 @@
 # Community 774
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **CIR** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **COMMAND** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CONDITION** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CONTROL** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **OPERATION** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **RESPONSE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **RESTORE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **SAVE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **KioskKey** (4 connections) — `src/gui/KioskMenu.hpp`
+- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
+- **label** (1 connections) — `src/gui/KioskMenu.hpp`
+- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
 
 ## Relationships
 
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 411](Community_411.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraTypes.h`
+- `src/gui/KioskMenu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

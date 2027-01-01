@@ -1,34 +1,25 @@
 # Community 864
 
-> 8 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **stx_writetrack_test.cpp** (16 connections) — `tests/stx_writetrack_test.cpp`
-- **main()** (8 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeFlux()** (6 connections) — `tests/stx_writetrack_test.cpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **checkLongTrack()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
+- **Point** (3 connections) — `src/core/PaintModel.hpp`
+- **x** (1 connections) — `src/core/PaintModel.hpp`
+- **y** (1 connections) — `src/core/PaintModel.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 664](Community_664.md) (3 shared connections)
-- [Community 349](Community_349.md) (3 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_writetrack_test.cpp`
+- `src/core/PaintModel.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

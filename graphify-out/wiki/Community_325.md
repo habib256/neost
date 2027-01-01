@@ -1,57 +1,49 @@
 # Community 325
 
-> 22 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **convertKeyboardForState()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **size** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **applyKeyboardProcessor()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_init()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **systemNeostDir()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **readRuntimeOptions()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.setFrameFiberDefault()** (6 connections) — `src/core/Machine.hpp`
-- **orderOptions()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **readIkbdRom()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **keyboardOptionRead()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_data()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **performanceEnabled()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **Comparer les images** (3 connections) — `docs/STEEM_DIVERGENCES.md`
-- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **Mire de timing** (2 connections) — `docs/STEEM_DIVERGENCES.md`
-- **retro_environment_t** (1 connections)
+- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (12 connections) — `docs/IMPLEMENTED.md`
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
+- **.noteRamWrite()** (3 connections) — `src/core/Shifter.hpp`
+- **.readAnalog()** (3 connections) — `src/io/StePads.hpp`
+- **3.1 GLUE, MMU, Shifter — vidéo et bus** (3 connections) — `TODO.md`
+- **3.3 Blitter** (3 connections) — `TODO.md`
+- **3.4 Son — YM2149, DMA STE, Microwire** (3 connections) — `TODO.md`
+- **Écriture en RAM pendant la ligne** (2 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **3.2 MFP 68901** (2 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (2 connections) — `TODO.md`
+- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (1 connections) — `TODO.md`
+- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (23 shared connections)
-- [Community 314](Community_314.md) (20 shared connections)
-- [Community 808](Community_808.md) (6 shared connections)
-- [Community 834](Community_834.md) (4 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
-- [Community 906](Community_906.md) (3 shared connections)
-- [Community 428](Community_428.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 329](Community_329.md) (1 shared connections)
+- [Community 106](Community_106.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 752](Community_752.md) (2 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 624](Community_624.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/STEEM_DIVERGENCES.md`
-- `src/core/Machine.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `TODO.md`
+- `docs/ATARI_FORUM_MESURES.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Shifter.hpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (88%)
-- INFERRED: 13 (12%)
+- EXTRACTED: 12 (38%)
+- INFERRED: 20 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

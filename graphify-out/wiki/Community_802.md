@@ -1,66 +1,78 @@
 # Community 802
 
-> 114 nodes
+> 206 nodes
 
 ## Key Concepts
 
+- **selftest_logic.cpp** (141 connections) — `tests/selftest_logic.cpp`
 - **YM2149** (114 connections) — `src/core/YM2149.hpp`
+- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
+- **.hardReset()** (58 connections) — `src/core/Machine.hpp`
+- **checkBool()** (58 connections) — `tests/selftest_logic.cpp`
+- **.write8()** (45 connections) — `src/core/YM2149.hpp`
+- **.run()** (37 connections) — `src/core/Cpu68k.hpp`
+- **checkStr()** (27 connections) — `tests/selftest_logic.cpp`
+- **.saveState()** (25 connections) — `src/core/Machine.hpp`
+- **.loadState()** (24 connections) — `src/core/Machine.hpp`
+- **checkHex()** (24 connections) — `tests/selftest_logic.cpp`
+- **checkInt()** (23 connections) — `tests/selftest_logic.cpp`
+- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
+- **Audio** (22 connections) — `docs/IMPLEMENTED.md`
+- **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
+- **.setDateTime()** (20 connections) — `src/io/Rtc.hpp`
+- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
+- **testMidiZones()** (18 connections) — `tests/selftest_logic.cpp`
 - **.synthesizeFrame()** (17 connections) — `src/core/YM2149.hpp`
-- **.ym250Hz()** (11 connections) — `src/core/YM2149.hpp`
-- **ym_c10_noise_logic.cpp** (11 connections) — `tests/ym_c10_noise_logic.cpp`
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
-- **render()** (10 connections) — `tests/ym_c10_noise_logic.cpp`
-- **steStepResponse()** (10 connections) — `tests/ym_c10_noise_logic.cpp`
-- **.doSamples250()** (9 connections) — `src/core/YM2149.hpp`
-- **.renderHost()** (8 connections) — `src/core/YM2149.hpp`
-- **function** (8 connections)
-- **parallelPulse()** (7 connections) — `tests/ym_c10_noise_logic.cpp`
-- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
-- **.synthBlock()** (6 connections) — `src/core/YM2149.hpp`
-- **.PsgBusRig()** (6 connections) — `tests/psg_odd_write_logic.cpp`
-- **.dacRaw()** (6 connections) — `src/core/YM2149.hpp`
-- **setReg()** (6 connections) — `tests/ym_c10_noise_logic.cpp`
-- **testYmC10Noise()** (6 connections) — `tests/ym_c10_noise_logic.cpp`
-- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
-- **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
-- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
-- **.PsgResetRig()** (5 connections) — `tests/psg_reset_logic.cpp`
-- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
-- **.notifyPortA()** (5 connections) — `src/core/YM2149.hpp`
-- **.setStfLowPass()** (5 connections) — `src/core/YM2149.hpp`
-- *... and 89 more nodes in this community*
+- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
+- **testYmDacContinuity()** (13 connections) — `tests/selftest_logic.cpp`
+- **testTtCback()** (13 connections) — `tests/tt_ciin_logic.cpp`
+- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
+- *... and 181 more nodes in this community*
 
 ## Relationships
 
-- [Community 9](Community_9.md) (30 shared connections)
-- [Community 899](Community_899.md) (24 shared connections)
-- [Community 505](Community_505.md) (11 shared connections)
-- [Community 61](Community_61.md) (8 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 752](Community_752.md) (3 shared connections)
-- [Community 290](Community_290.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 533](Community_533.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 593](Community_593.md) (90 shared connections)
+- [Community 10](Community_10.md) (35 shared connections)
+- [Community 899](Community_899.md) (33 shared connections)
+- [Community 505](Community_505.md) (33 shared connections)
+- [Community 67](Community_67.md) (31 shared connections)
+- [Community 20](Community_20.md) (29 shared connections)
+- [Community 61](Community_61.md) (27 shared connections)
+- [Community 27](Community_27.md) (23 shared connections)
+- [Community 757](Community_757.md) (22 shared connections)
+- [Community 6](Community_6.md) (20 shared connections)
+- [Community 292](Community_292.md) (18 shared connections)
+- [Community 13](Community_13.md) (18 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/EXTENSIONS.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/IMPLEMENTED.md`
+- `docs/REFERENCE_LADDER.md`
+- `src/audio/MidiInHost.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
 - `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
+- `src/gui/StKeysSymbolic.cpp`
 - `src/io/Mfp.hpp`
+- `src/io/Rtc.hpp`
+- `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
+- `tests/crossbar_logic.cpp`
+- `tests/dio_ste_logic.cpp`
 - `tests/psg_odd_write_logic.cpp`
-- `tests/psg_reset_logic.cpp`
-- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 189 (69%)
-- INFERRED: 84 (31%)
+- EXTRACTED: 576 (50%)
+- INFERRED: 570 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

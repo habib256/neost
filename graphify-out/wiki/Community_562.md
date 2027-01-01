@@ -1,6 +1,6 @@
 # Community 562
 
-> 18 nodes
+> 20 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **fromDecimalRaw()** (13 connections) — `src/io/SoftFloatDecimal.hpp`
 - **Status** (11 connections)
 - **div128by128()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
+- **getDecimalExponent()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
 - **mul128by128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
 - **tentoint128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
 - **mul128by128round()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
@@ -18,6 +19,7 @@
 - **toDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
 - **float128toint64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
 - **round128to64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
+- **shift128RightJamming()** (4 connections) — `src/io/SoftFloatX80.hpp`
 - **mul128To256()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
 - **setRoundingMode()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
 - **mul128By64To192()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
@@ -25,18 +27,19 @@
 
 ## Relationships
 
-- [Community 15](Community_15.md) (34 shared connections)
+- [Community 15](Community_15.md) (37 shared connections)
 - [Community 153](Community_153.md) (1 shared connections)
 - [Community 663](Community_663.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/SoftFloatDecimal.hpp`
+- `src/io/SoftFloatX80.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (71%)
-- INFERRED: 24 (29%)
+- EXTRACTED: 61 (67%)
+- INFERRED: 30 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

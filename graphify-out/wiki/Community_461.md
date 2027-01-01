@@ -1,42 +1,33 @@
 # Community 461
 
-> 16 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Timing** (21 connections) — `src/core/Videl.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
-- **dbl** (1 connections) — `src/core/Videl.hpp`
-- **displayLines** (1 connections) — `src/core/Videl.hpp`
-- **dispStartLine** (1 connections) — `src/core/Videl.hpp`
-- **fieldHz** (1 connections) — `src/core/Videl.hpp`
-- **halfLines** (1 connections) — `src/core/Videl.hpp`
-- **interlace** (1 connections) — `src/core/Videl.hpp`
-- **lineEndCycle** (1 connections) — `src/core/Videl.hpp`
-- **lineHz** (1 connections) — `src/core/Videl.hpp`
-- **linesPerFrame** (1 connections) — `src/core/Videl.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Videl.hpp`
-- **unitCycles** (1 connections) — `src/core/Videl.hpp`
-- **unitsPerLine** (1 connections) — `src/core/Videl.hpp`
-- **valid** (1 connections) — `src/core/Videl.hpp`
-- **Timing** (1 connections)
+- **MemEditUi** (11 connections) — `src/gui/App.hpp`
+- **active** (1 connections) — `src/gui/App.hpp`
+- **addr** (1 connections) — `src/gui/App.hpp`
+- **ascii** (1 connections) — `src/gui/App.hpp`
+- **buf** (1 connections) — `src/gui/App.hpp`
+- **cursor** (1 connections) — `src/gui/App.hpp`
+- **focusReq** (1 connections) — `src/gui/App.hpp`
+- **hasCursor** (1 connections) — `src/gui/App.hpp`
+- **status** (1 connections) — `src/gui/App.hpp`
+- **statusError** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 539](Community_539.md) (2 shared connections)
-- [Community 316](Community_316.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

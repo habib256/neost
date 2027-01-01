@@ -1,29 +1,25 @@
 # Community 826
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Syntax** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GNU** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GNU_MIT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MOIRA** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MOIRA_MIT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MUSASHI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **UAE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **retro_vfs_volume** (4 connections) — `src/libretro/libretro.h`
+- **flags** (1 connections) — `src/libretro/libretro.h`
+- **kind** (1 connections) — `src/libretro/libretro.h`
+- **mount** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 411](Community_411.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraTypes.h`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

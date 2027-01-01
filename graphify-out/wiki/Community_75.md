@@ -1,12 +1,11 @@
 # Community 75
 
-> 39 nodes
+> 38 nodes
 
 ## Key Concepts
 
 - **HostPath.cpp** (20 connections) — `src/util/HostPath.cpp`
 - **Style** (16 connections) — `src/util/HostPath.hpp`
-- **ConfigPath.cpp** (12 connections) — `src/util/ConfigPath.cpp`
 - **string** (12 connections)
 - **Probe** (9 connections) — `src/util/ConfigPath.hpp`
 - **lexicalAbsolute()** (9 connections) — `src/util/HostPath.cpp`
@@ -29,17 +28,16 @@
 - **A36 — `neost.cfg` sait où il habite, y compris installé dans `/usr` (2026-08-28)** (3 connections) — `CHANGELOG.md`
 - **direct** (3 connections)
 - **neost::hostpath::atariToUtf8()** (2 connections) — `src/util/HostPath.cpp`
-- *... and 14 more nodes in this community*
+- **neost::hostpath::precomposeUtf8()** (2 connections) — `src/util/HostPath.cpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 664](Community_664.md) (3 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 593](Community_593.md) (1 shared connections)
+- [Community 142](Community_142.md) (7 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
+- [Community 802](Community_802.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 233](Community_233.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 154](Community_154.md) (1 shared connections)
 - [Community 264](Community_264.md) (1 shared connections)
@@ -55,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 99 (95%)
+- EXTRACTED: 94 (95%)
 - INFERRED: 5 (5%)
 - AMBIGUOUS: 0 (0%)
 

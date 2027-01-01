@@ -1,14 +1,12 @@
 # Community 147
 
-> 39 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **ImageUndo** (24 connections) — `src/io/ImageUndo.hpp`
-- **Keep** (15 connections) — `src/io/ImageUndo.hpp`
 - **ImageUndo.cpp** (11 connections) — `src/io/ImageUndo.cpp`
 - **testImageUndo()** (10 connections) — `tests/debugger_tools_logic.cpp`
-- **Interval** (9 connections) — `src/io/ImageUndo.hpp`
 - **.rollback()** (9 connections) — `src/io/ImageUndo.hpp`
 - **.touch()** (8 connections) — `src/io/ImageUndo.hpp`
 - **.restore()** (7 connections) — `src/io/ImageUndo.hpp`
@@ -19,29 +17,28 @@
 - **FILE** (5 connections)
 - **.mark()** (4 connections) — `src/io/ImageUndo.hpp`
 - **.intervals()** (3 connections) — `src/io/ImageUndo.hpp`
-- **.undoRestore()** (3 connections) — `src/io/UsbDevice.hpp`
-- **.undoRollback()** (3 connections) — `src/io/UsbDevice.hpp`
 - **types** (3 connections)
 - **.bytes()** (2 connections) — `src/io/ImageUndo.hpp`
 - **ImageUndo::trim()** (2 connections) — `src/io/ImageUndo.cpp`
 - **.undoCan()** (2 connections) — `src/io/UsbDevice.hpp`
 - **.undoMark()** (2 connections) — `src/io/UsbDevice.hpp`
 - **vector** (2 connections)
-- **deque** (2 connections)
-- **map** (2 connections)
-- *... and 14 more nodes in this community*
+- **.trim()** (1 connections) — `src/io/ImageUndo.hpp`
+- **.on()** (1 connections) — `src/io/ImageUndo.hpp`
+- **kBlock** (1 connections) — `src/io/ImageUndo.hpp`
+- **kMaxBytes** (1 connections) — `src/io/ImageUndo.hpp`
+- **kMaxIntervals** (1 connections) — `src/io/ImageUndo.hpp`
 
 ## Relationships
 
-- [Community 22](Community_22.md) (5 shared connections)
-- [Community 349](Community_349.md) (3 shared connections)
+- [Community 189](Community_189.md) (9 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 22](Community_22.md) (3 shared connections)
 - [Community 842](Community_842.md) (3 shared connections)
 - [Community 103](Community_103.md) (2 shared connections)
 - [Community 228](Community_228.md) (2 shared connections)
 - [Community 157](Community_157.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
 - [Community 499](Community_499.md) (1 shared connections)
-- [Community 664](Community_664.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
 
@@ -54,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 74 (80%)
-- INFERRED: 19 (20%)
+- EXTRACTED: 55 (74%)
+- INFERRED: 19 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

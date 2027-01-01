@@ -1,55 +1,47 @@
 # Community 143
 
-> 48 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **write_hard_disk()** (20 connections) — `tools/run_libretro.py`
-- **hd_writer_prg()** (12 connections) — `tools/run_libretro.py`
-- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
-- **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
-- **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
-- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
-- **case_load_unload_cycles()** (7 connections) — `tools/run_libretro.py`
-- **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
-- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
-- **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
-- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
-- **drvmap()** (4 connections) — `tools/run_libretro.py`
-- **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
-- **_live_heap_kb()** (3 connections) — `tools/run_libretro.py`
-- **alloc()** (2 connections) — `tools/run_libretro.py`
-- **fat()** (2 connections) — `tools/run_libretro.py`
-- **_fd_count()** (2 connections) — `tools/run_libretro.py`
-- **swap_pairs()** (2 connections) — `tools/run_libretro.py`
-- **copy_of()** (1 connections) — `tools/run_libretro.py`
-- *... and 23 more nodes in this community*
+- **HayesModem::poll()** (16 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (13 connections) — `src/net/HayesModem.hpp`
+- **.out()** (8 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (7 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (6 connections) — `src/net/HayesModem.hpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::resetProfile()** (4 connections) — `src/net/HayesModem.cpp`
+- **.dtrDropped()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.guardPolls()** (3 connections) — `src/net/HayesModem.hpp`
+- **.factorySRegs()** (2 connections) — `src/net/HayesModem.hpp`
+- **.pollRing()** (2 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
+- **.dtr()** (2 connections) — `src/net/HayesModem.cpp`
+- **toSt_** (2 connections) — `src/net/HayesModem.hpp`
 
 ## Relationships
 
-- [Community 222](Community_222.md) (32 shared connections)
-- [Community 71](Community_71.md) (13 shared connections)
-- [Community 59](Community_59.md) (5 shared connections)
-- [Community 145](Community_145.md) (3 shared connections)
-- [Community 546](Community_546.md) (2 shared connections)
-- [Community 197](Community_197.md) (2 shared connections)
-- [Community 728](Community_728.md) (2 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
+- [Community 56](Community_56.md) (14 shared connections)
+- [Community 120](Community_120.md) (14 shared connections)
+- [Community 67](Community_67.md) (7 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 435](Community_435.md) (3 shared connections)
+- [Community 334](Community_334.md) (2 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 118 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 43 (66%)
+- INFERRED: 22 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

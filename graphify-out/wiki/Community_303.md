@@ -1,52 +1,40 @@
 # Community 303
 
-> 26 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **BareMoira** (28 connections) — `tools/moira_bare_bench.cpp`
-- **.read16()** (9 connections) — `tools/moira_bare_bench.cpp`
-- **.write16()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **.emit()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **.read8()** (7 connections) — `tools/moira_bare_bench.cpp`
-- **.write8()** (7 connections) — `tools/moira_bare_bench.cpp`
-- **.berrWindow()** (6 connections) — `tools/moira_bare_bench.cpp`
-- **.busError()** (6 connections) — `tools/moira_bare_bench.cpp`
-- **.fc()** (5 connections) — `tools/moira_bare_bench.cpp`
-- **IrqEv** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
+- **drawRomsWindow()** (13 connections) — `src/gui/RomsWindow.cpp`
+- **Scan** (8 connections) — `src/gui/RomsWindow.cpp`
+- **rescan()** (4 connections) — `src/gui/RomsWindow.cpp`
+- **verdictChip()** (4 connections) — `src/gui/RomsWindow.cpp`
+- **firmwareRow()** (2 connections) — `src/gui/RomsWindow.cpp`
+- **string** (2 connections)
 - **vector** (1 connections)
-- **done** (1 connections) — `tools/moira_bare_bench.cpp`
-- **level** (1 connections) — `tools/moira_bare_bench.cpp`
-- **t** (1 connections) — `tools/moira_bare_bench.cpp`
-- **irqIdx** (1 connections) — `tools/moira_bare_bench.cpp`
-- **irqs** (1 connections) — `tools/moira_bare_bench.cpp`
-- **nEmit** (1 connections) — `tools/moira_bare_bench.cpp`
-- **out** (1 connections) — `tools/moira_bare_bench.cpp`
-- **ram** (1 connections) — `tools/moira_bare_bench.cpp`
-- **tOrigin** (1 connections) — `tools/moira_bare_bench.cpp`
-- **FILE** (1 connections)
-- *... and 1 more nodes in this community*
+- **App** (1 connections)
+- **ConfigUi** (1 connections)
+- **dir** (1 connections) — `src/gui/RomsWindow.cpp`
+- **done** (1 connections) — `src/gui/RomsWindow.cpp`
+- **keyboard** (1 connections) — `src/gui/RomsWindow.cpp`
+- **roms** (1 connections) — `src/gui/RomsWindow.cpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (14 shared connections)
-- [Community 28](Community_28.md) (4 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
+- [Community 389](Community_389.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 334](Community_334.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/moira_bare_bench.cpp`
+- `src/gui/RomsWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (71%)
+- INFERRED: 8 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

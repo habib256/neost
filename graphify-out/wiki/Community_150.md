@@ -1,6 +1,6 @@
 # Community 150
 
-> 88 nodes
+> 78 nodes
 
 ## Key Concepts
 
@@ -17,42 +17,41 @@
 - **Point** (9 connections) — `src/util/Spectrum512.cpp`
 - **encodeSpc()** (9 connections) — `src/util/Spectrum512.cpp`
 - **render()** (9 connections) — `src/util/Spectrum512.cpp`
-- **makeDisk()** (9 connections) — `src/util/SpectrumDisk.cpp`
 - **vector** (9 connections)
 - **decodeSpc()** (8 connections) — `src/util/Spectrum512.cpp`
 - **encodeSpu()** (8 connections) — `src/util/Spectrum512.cpp`
 - **refineIndices()** (8 connections) — `src/util/Spectrum512.cpp`
-- **SpectrumDisk.cpp** (8 connections) — `src/util/SpectrumDisk.cpp`
 - **assign()** (7 connections) — `src/util/Spectrum512.cpp`
 - **decodeSpu()** (7 connections) — `src/util/Spectrum512.cpp`
 - **latticePoints()** (7 connections) — `src/util/Spectrum512.cpp`
 - **refineRegisters()** (7 connections) — `src/util/Spectrum512.cpp`
 - **main()** (7 connections) — `tools/spectrum512.cpp`
 - **quantize()** (6 connections) — `src/util/Spectrum512.cpp`
-- *... and 63 more nodes in this community*
+- **toWord()** (6 connections) — `src/util/Spectrum512.cpp`
+- **checkSpc()** (6 connections) — `tests/spectrum512_logic.cpp`
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (11 shared connections)
-- [Community 349](Community_349.md) (6 shared connections)
+- [Community 899](Community_899.md) (8 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 596](Community_596.md) (2 shared connections)
 - [Community 802](Community_802.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 664](Community_664.md) (1 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
 - `src/util/Spectrum512.cpp`
 - `src/util/Spectrum512.hpp`
-- `src/util/SpectrumDisk.cpp`
 - `tests/spectrum512_logic.cpp`
-- `tools/paint512/make_disk.cpp`
 - `tools/spectrum512.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 207 (89%)
-- INFERRED: 26 (11%)
+- EXTRACTED: 190 (88%)
+- INFERRED: 25 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

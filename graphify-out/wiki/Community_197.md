@@ -1,53 +1,50 @@
 # Community 197
 
-> 47 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **osk_typed()** (18 connections) — `tools/run_libretro.py`
-- **osk_core()** (17 connections) — `tools/run_libretro.py`
-- **osk_parts()** (13 connections) — `tools/run_libretro.py`
-- **play()** (11 connections) — `tools/run_libretro.py`
-- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
-- **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
-- **osk_script()** (8 connections) — `tools/run_libretro.py`
-- **case_osk_help_release()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_one_shot()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_state()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_timing()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_type()** (6 connections) — `tools/run_libretro.py`
-- **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_pointer()** (5 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
-- **case_mouse_released_after_state()** (4 connections) — `tools/run_libretro.py`
-- **case_osk_layout()** (4 connections) — `tools/run_libretro.py`
-- **show_and_type()** (4 connections) — `tools/run_libretro.py`
-- **case_mouse_held_across_reset()** (3 connections) — `tools/run_libretro.py`
-- **after()** (2 connections) — `tools/run_libretro.py`
-- **block()** (2 connections) — `tools/run_libretro.py`
-- **hold()** (2 connections) — `tools/run_libretro.py`
-- *... and 22 more nodes in this community*
+- **mixEmulatedFrame()** (21 connections) — `src/core/AudioMix.cpp`
+- **.render()** (11 connections) — `src/core/Crossbar.hpp`
+- **Output** (7 connections) — `src/core/Crossbar.hpp`
+- **.applyHeadphoneResponse()** (5 connections) — `src/core/Crossbar.hpp`
+- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
+- **.codecMuted()** (3 connections) — `src/core/Crossbar.hpp`
+- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `CHANGELOG.md`
+- **Page Sound : mixeur par source + choix MT-32 / CM-32L (2026-08-21)** (2 connections) — `CHANGELOG.md`
+- **Matériel et limites du jalon** (2 connections) — `docs/FALCON_BRINGUP.md`
+- **DmaSound** (1 connections)
+- **YM2149** (1 connections)
+- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
+- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
+- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 222](Community_222.md) (26 shared connections)
-- [Community 234](Community_234.md) (6 shared connections)
-- [Community 59](Community_59.md) (4 shared connections)
-- [Community 113](Community_113.md) (3 shared connections)
-- [Community 143](Community_143.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
+- [Community 133](Community_133.md) (11 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 177](Community_177.md) (2 shared connections)
+- [Community 834](Community_834.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
+- `src/core/AudioMix.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 115 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (48%)
+- INFERRED: 25 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

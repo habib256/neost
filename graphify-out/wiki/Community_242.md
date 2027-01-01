@@ -4,40 +4,41 @@
 
 ## Key Concepts
 
-- **KeyboardWindow.cpp** (18 connections) — `src/gui/KeyboardWindow.cpp`
-- **drawKeyboardWindow()** (9 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **Machine** (4 connections)
-- **refreshLegends()** (3 connections) — `src/gui/KeyboardWindow.cpp`
-- **isArrow()** (2 connections) — `src/gui/KeyboardWindow.cpp`
-- **Machine** (1 connections)
-- **ImDrawList** (1 connections)
-- **ImU32** (1 connections)
-- **ImVec2** (1 connections)
+- **testList()** (12 connections) — `tests/breaklist_logic.cpp`
+- **runUntilStop()** (8 connections) — `tests/breaklist_logic.cpp`
+- **testBeamRun()** (8 connections) — `tests/breaklist_logic.cpp`
+- **testBreakList()** (7 connections) — `tests/breaklist_logic.cpp`
+- **boot()** (5 connections) — `tests/breaklist_logic.cpp`
+- **check()** (5 connections) — `tests/breaklist_logic.cpp`
+- **.setWatchpoint()** (4 connections) — `src/core/Cpu68k.hpp`
+- **testOperands()** (3 connections) — `tests/breaklist_logic.cpp`
+- **testWatchList()** (3 connections) — `tests/breaklist_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
+- **List** (1 connections)
+- **Stop** (1 connections)
 
 ## Relationships
 
-- [Community 349](Community_349.md) (4 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 357](Community_357.md) (3 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 729](Community_729.md) (1 shared connections)
+- [Community 899](Community_899.md) (8 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 259](Community_259.md) (2 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
+- `src/core/Cpu68k.hpp`
+- `tests/breaklist_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (80%)
-- INFERRED: 8 (20%)
+- EXTRACTED: 27 (64%)
+- INFERRED: 15 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---
