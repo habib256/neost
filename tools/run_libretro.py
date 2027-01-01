@@ -1353,8 +1353,8 @@ def case_memory_map_after_restart(module, work):
 def case_netplay_join_after_restart(module, work):
     """Netplay : l'hôte a redémarré seul en STE ; un invité qui rejoint ensuite (contenu
     chargé de neuf, donc ST) reçoit son état. En contexte netplay, l'invité reconstruit
-    la machine de l'hôte et le suit trame pour trame ; hors netplay, l'état étranger
-    reste refusé et la session de l'invité intacte."""
+    la machine de l'hôte et le suit trame pour trame. Un réglage explicite qui contredit
+    l'état le fait refuser, sans toucher à la session de l'invité."""
     import hashlib
     def floppy(media):
         # Disquette à un programme (lancé seul) : pas de dossier GEMDOS, dont l'état nomme
@@ -1380,8 +1380,12 @@ def case_netplay_join_after_restart(module, work):
     assert guest.load(floppy(gmedia))
     guest.run(30)
     before = guest.save_state()
+    guest.set_option("neost_ram", "auto")
+    guest.set_option("neost_machine", "st")
     guest.savestate_context = 0                       # chargement ordinaire
-    assert not guest.load_state(blob), "a foreign state was accepted outside netplay"
+    assert not guest.load_state(blob), "a state of another machine was accepted against the Machine option"
+    assert any("needs Atari STE" in m for m in guest.messages), guest.messages
+    guest.set_option("neost_machine", "auto")
     assert guest.save_state() == before, "a refused state changed the guest's session"
     guest.savestate_context = 3                       # RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY
     assert guest.load_state(blob), "the guest refused the host's state after its automatic restart"
@@ -1389,6 +1393,50 @@ def case_netplay_join_after_restart(module, work):
         guest.run(1)
         assert hashlib.sha1(guest.ram()).hexdigest() == h, f"guest diverged from the host at frame {i}"
     return f"guest rebuilt the host's machine after its restart and matched it for {len(ahead)} frames"
+
+
+def case_state_after_auto_restart(module, work):
+    """Un jeu que le module passe seul en STE : sauvegarder, quitter, relancer et recharger
+    aussitôt (ou l'état automatique de RetroArch à l'ouverture). Refusé avant le 2027-01-01.
+    Un état abîmé, ou celui d'un autre contenu, est refusé et la partie en cours revient intacte."""
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    write_prg(media / "NEEDSTE.PRG", SUPER + READ_DMA_SOUND + LOOP)
+    write_floppy(media / "Sound game.st", {"NEEDSTE.PRG": (media / "NEEDSTE.PRG").read_bytes()})
+    c.savestate_context = 0
+    assert c.load(media / "Sound game.st")
+    c.run(1500)
+    assert any("restarted as Atari STE" in m for m in c.messages), c.messages
+    blob, ram = c.save_state(), c.ram()
+    c.run(60)
+    later = c.ram()
+    for frames in (0, 40):                             # dès l'ouverture, puis en cours de démarrage
+        c.lib.retro_unload_game()
+        assert c.load(media / "Sound game.st")
+        if frames:
+            c.run(frames)
+        assert c.load_state(blob), f"refused {frames} frames after loading: {c.messages[-1:]}"
+        assert c.ram() == ram, "not the saved RAM"
+        c.run(60)
+        assert c.ram() == later, "diverged after the state"
+    # État du même programme lancé depuis C: : la machine STE se reconstruit, puis l'état est refusé
+    # (cette session n'a pas de C:). La partie ST en cours doit revenir.
+    c.lib.retro_unload_game()
+    assert c.load(media / "NEEDSTE.PRG")
+    c.run(1500)
+    foreign = c.save_state()
+    assert foreign
+    c.lib.retro_unload_game()
+    assert c.load(media / "Sound game.st")
+    c.run(200)
+    before = c.ram()
+    broken = bytearray(blob)
+    broken[len(broken) // 3] ^= 0xFF
+    assert not c.load_state(bytes(broken)), "a damaged state was accepted"
+    assert c.ram() == before, "the refused state changed the session"
+    assert not c.load_state(foreign), "a state of another content was accepted"
+    assert c.ram() == before, "the session was lost with the refused state"
+    c.run(5)
+    return "the state of an automatically restarted game loads right after launch"
 
 
 def case_blitter_ste(module, work):
@@ -1871,6 +1919,41 @@ def case_fast_floppy_idle(module, work):
               if raw[(y * w + x) * 4] < 40 and raw[(y * w + x) * 4 + 1] < 40)
     assert 0 < ink < 30, f"{ink} ink pixels in the echo line: the key repeated"
     return f"one echoed character ({ink} ink pixels), drive empty, motor on"
+
+
+def case_fast_floppy_music(module, work):
+    """Chargement accéléré : une lecture muette avance plusieurs trames de l'Atari par trame de
+    l'hôte ; derrière un son du YM, une seule (une musique garderait son tempo). La cloche du
+    TOS (enveloppe finie) ne ralentit rien, et le compte se rejoue après une reprise d'état."""
+    ym = lambda reg, val: [0x11FC, reg, 0x8800, 0x11FC, val, 0x8802]          # move.b #n,$FF8800/02.w
+    # Floprd(tampon $60000, lecteur A, piste 1, secteurs 1 à 9) sans fin.
+    read = [0x3F3C, 9, 0x4267, 0x3F3C, 1, 0x3F3C, 1, 0x4267, 0x42A7, 0x2F3C, 6, 0,
+            0x3F3C, 8, 0x4E4E, 0x4FEF, 0x0014, 0x60DC]
+    setups = {
+        "silent": ym(7, 0xFF) + ym(8, 0),
+        "bell": ym(7, 0xFE) + ym(8, 0x10) + ym(13, 9),
+        "tone": ym(7, 0xFE) + ym(8, 15),
+        "buzzer": ym(7, 0xFE) + ym(8, 0x10) + ym(13, 10),
+    }
+    speeds = {}
+    for name, setup in setups.items():
+        c, media = core(module, work / name, {"neost_clock": "fixed"})
+        prg = media / "TUNE.PRG"
+        write_prg(prg, SUPER + [0x46FC, 0x2700] + setup + [0x46FC, 0x2300] + read)
+        write_floppy(media / "Tune.st", {"TUNE.PRG": prg.read_bytes()})
+        assert c.load(media / "Tune.st")
+        c.run(1200)
+        vbl = lambda: int.from_bytes(c.ram()[0x462:0x466], "big")
+        blob, start = c.save_state(), vbl()
+        c.run(100)
+        speeds[name], after = (vbl() - start) / 100, c.ram()
+        assert c.load_state(blob)
+        c.run(100)
+        assert c.ram() == after, f"{name}: the replay differs"
+        c.close()
+    assert speeds["silent"] > 3 and speeds["bell"] > 3, speeds
+    assert 0.9 < speeds["tone"] < 1.1 and 0.9 < speeds["buzzer"] < 1.1, speeds
+    return "Atari frames per host frame while reading: " + ", ".join(f"{k} {v:.1f}" for k, v in speeds.items())
 
 
 def case_hard_disk(module, work):
@@ -2735,7 +2818,10 @@ def case_netplay_state_identical(module, work):
                     seen.append(c.save_state())
             c.pad[0] = set()
             assert all(seen), "serialize refused"
-            assert str(own).encode() not in b"".join(seen), "a host folder is written in the state"
+            # Sous Windows, le même dossier s'écrit avec « / » ou « \\ » : chercher sans les distinguer.
+            blobs = b"".join(seen).replace(b"\\", b"/")
+            at = blobs.find(str(own).encode().replace(b"\\", b"/"))
+            assert at < 0, f"{kind}: a host folder is written in the state: {b''.join(seen)[at:at + 200]!r}"
             states.append(seen)
             c.lib.retro_unload_game()
         assert sizes[0] == sizes[1], f"{kind}: state sizes differ: {sizes}"
@@ -6084,18 +6170,26 @@ def case_content_folder_updated(module, work):
 
 def case_state_other_tos(module, work):
     """État pris avec un autre EmuTOS (le français intégré à la 0.7.8 : mêmes octets
-    qu'etos192fr.img) : refusé, et l'écran dit quel fichier installé le relirait."""
+    qu'etos192fr.img). TOS en automatique : la machine de l'état se reconstruit avec ce fichier.
+    TOS choisi : refusé, et l'écran dit lequel le relirait. Fichier absent : refusé."""
     from libretro_frontend import Core
     system, saves, media = sandbox(work)
     c = Core(module, system, saves, {"neost_tos": "etos192fr.img", "neost_clock": "fixed"})
     assert c.load(media / "diskA.st"), c.messages
     c.run(300)
-    blob = c.save_state()
+    blob, ram = c.save_state(), c.ram()
     c.close()
     c = Core(module, system, saves, {"neost_clock": "fixed"})
     assert c.load(media / "diskA.st") and "EmuTOS UK" in c.messages[-1], c.messages
     c.run(5)
-    assert not c.load_state(blob)
+    assert c.load_state(blob) and c.ram() == ram, c.messages
+    c.run(5)
+    c.close()
+    c = Core(module, system, saves, {"neost_tos": "etos192uk.img", "neost_clock": "fixed"})
+    assert c.load(media / "diskA.st") and "EmuTOS UK" in c.messages[-1], c.messages
+    c.run(5)
+    before = c.ram()
+    assert not c.load_state(blob) and c.ram() == before
     assert c.messages[-1] == "State saved with etos192fr.img: choose it in the TOS option", c.messages
     c.close()
     (system / "neost" / "etos192fr.img").unlink()
@@ -6104,7 +6198,7 @@ def case_state_other_tos(module, work):
     c.run(5)
     assert not c.load_state(blob)
     assert c.messages[-1] == "State refused: it was saved with another TOS ROM", c.messages
-    return "etos192fr.img named; another ROM when none matches"
+    return "loaded with the TOS option on automatic; etos192fr.img named otherwise; another ROM when none matches"
 
 
 def case_archive_empty_dir(module, work):

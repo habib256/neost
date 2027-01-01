@@ -630,6 +630,12 @@ void Shifter::renderLine(int y) {
     // de la ligne courante est consultée EN DIRECT. Le re-rendu hors séquence
     // (spec512/renderFrame) n'avance jamais le compteur (y ≤ vc_.lineY).
     while (vc_.lineY < y) endVideoLine();
+    // Palette écrite dans la trame : renderGlueFrame() repeindra toutes les lignes en fin de trame
+    // (finishFrame). Dessiner celle-ci serait perdu ; seul le latch du bord gauche fait partie de l'état.
+    if (spec512Active_ && frameMode_ != Mode::High) {
+        if (bordered()) leftBorderPal0_ = palette[0];
+        return;
+    }
     const int lead = (steBorderFlag_ && bordered()) ? 16 : 0;
     const int  W   = rasterWidth() + lead;
     const bool hi  = (frameMode_ == Mode::High);

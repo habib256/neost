@@ -13,7 +13,6 @@
 
 #include <algorithm>
 #include <cctype>
-#include <chrono>
 #include <cstdint>
 #include <ctime>
 #include <filesystem>
@@ -119,12 +118,7 @@ void UnpackedDates::folder(const fs::path& path, const Member& m) {
 
 void UnpackedDates::folders(const fs::path& root) const {
     if (files_.empty()) return;
-    // C++17 ne convertit pas time_t en date de fichier, et utime ne date pas un dossier sous
-    // Windows : un fichier déjà daté sert d'origine, les autres dates s'en déduisent.
     std::error_code ec;
-    const auto& [refPath, refStamp] = *files_.begin();
-    const auto refTime = fs::last_write_time(refPath, ec);
-    if (ec) return;
     std::vector<fs::path> dirs{root};
     for (auto it = fs::recursive_directory_iterator(root, ec); !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
         std::error_code e2;
@@ -142,8 +136,10 @@ void UnpackedDates::folders(const fs::path& root) const {
         if (const auto own = folders_.find(dir); own != folders_.end()) stamp = own->second;
         else if (const auto inside = newest.find(dir); inside != newest.end()) stamp = inside->second;
         const std::time_t when = hostTime(stamp);
-        if (when != std::time_t(-1))
-            fs::last_write_time(dir, refTime + std::chrono::seconds(int64_t(when) - int64_t(hostTime(refStamp))), ec);
+        if (when == std::time_t(-1)) continue;
+        struct utimbuf tb{};
+        tb.actime = tb.modtime = when;
+        neost::u8::utime(neost::u8::string(dir).c_str(), &tb);
     }
 }
 

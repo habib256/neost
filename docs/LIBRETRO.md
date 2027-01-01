@@ -150,7 +150,10 @@ Ce qu'il ajoute aux règles plus bas, et que les cœurs Hatari n'ont pas :
   de 2 190. ⚠ La première version (même jour) suivait le **moteur** : lecteur vide, le
   WD1772 ne voit aucune impulsion d'index et ne coupe jamais le moteur, si bien qu'un
   programme sur C: tournait huit fois trop vite et que le TOS répétait chaque touche.
-  Gardé par le cas `fast_floppy_idle`.
+  Gardé par le cas `fast_floppy_idle`. Depuis le 2027-01-01, seules les attentes **muettes** sont raccourcies
+  (`machineSounds`) : une démo qui charge derrière sa musique la jouait huit fois trop vite, son animation avec. Un son
+  du YM, du DMA ou du crossbar rend la vitesse exacte, jusqu'à une seconde de silence ; ce compte voyage dans l'état
+  (bloc `LRHOST1`, octet jusque-là nul). Cas `fast_floppy_music`.
 - **Les archives** (`util/Archive` : deflate de stb_image, 7z du SDK LZMA) : `.zip`, `.7z`
   et `.gz` décompressés une fois dans `saves/neost/archives/<empreinte>/<nom>/`, jamais réécrits ; la liste `.m3u` de
   l'archive, sinon ses disquettes en liste, sinon son programme sur C: (jeu GEMDOS zippé),
@@ -564,8 +567,10 @@ Lots du 2026-12-02 et du 2026-12-03 (banc `tools/run_libretro.py` : 86 cas) :
     `tos_fallback_runahead`). Les compteurs du `Bus`
     qui décident de ces redémarrages se comptent depuis un repère pris à chaque reprise ;
   - un invité du netplay qui rejoint après le redémarrage de l'hôte reconstruit la machine
-    de l'hôte (contexte d'état netplay de RetroArch, machine, TOS et RAM automatiques
-    seulement ; cas `netplay_join_after_restart`, `netplay_join_after_tos_fallback`) —
+    de l'hôte (ce qui diffère doit être en automatique : machine, TOS ou RAM ; cas
+    `netplay_join_after_restart`, `netplay_join_after_tos_fallback`). Depuis le 2027-01-01, un joueur seul aussi : il
+    relance un jeu passé en STE et recharge aussitôt son état, ou RetroArch le fait à l'ouverture ; l'état était refusé
+    (cas `state_after_auto_restart`). Si l'état est refusé quand même, la partie en cours revient —
     après contrôle du CRC de l'état, de la taille de RAM et de la ROM, sans quoi rien n'est
     touché ;
   - `Machine::desktopMousePosition` ne garde plus de cache : fonction pure de la RAM (cas
