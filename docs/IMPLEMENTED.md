@@ -1495,11 +1495,18 @@ Lignes du modèle de l'USART et du MFP établies sur les manuels Motorola et sur
   `Fdc::readLogicalSector`, test `testFloppyCatalog` de `neost-selftest`). Secteur de boot
   exécutable (somme des 256 mots = `$1234`), BPB, racine FAT12 et dossier `\AUTO` (chaîne
   FAT suivie), sur `.st/.msa/.dim` comme sur STX/IPF (secteur trouvé par son champ ID).
-  `pickAutoStartProgram` : l'unique programme de jeu de la racine (`.PRG/.TOS/.APP`,
-  utilitaires écartés, nom de l'image en départage), à défaut l'unique programme d'un unique
-  dossier ; un boot exécutable ou un `\AUTO` n'y font plus obstacle (le démarrage
-  automatique part du bureau, qu'un boot qui lance le jeu n'atteint jamais). Sert
-  l'autorun du cœur libretro.
+  La lecture s’arrête au nombre d’entrées du BPB, même en milieu de secteur. Si un secteur nécessaire
+  de la racine manque, la lecture échoue et ne laisse aucun candidat. Le catalogue met les noms courts en
+  majuscules et écarte les noms vides ou contenant des caractères de contrôle ou des séparateurs de chemin.
+  `pickAutoStartProgram` privilégie le programme existant indiqué par une ligne `#Z` de `DESKTOP.INF` ou
+  `NEWDESK.INF` [selon les règles de lancement](LIBRETRO.md). Sinon, il cherche un programme de jeu
+  à la racine (`.PRG`, `.TOS`, `.APP`, utilitaires exclus). Le nom de l’image peut départager les candidats.
+  En leur absence, il choisit l’unique programme d’un unique dossier. Le cœur libretro lance ce programme
+  depuis le bureau. Si le secteur de démarrage ou un programme de `\AUTO` lance déjà le jeu, la machine
+  n’atteint pas le bureau.
+  Les 100 cas de `tests/catalog_boundaries_logic.cpp` couvrent le BPB et la racine (1–25), les noms et
+  attributs (26–50), les lignes `#Z` (51–75), les chaînes FAT12 et les choix ambigus (76–100).
+  `./build/neost-selftest` affiche `[catalog] 100 cases, 0 FAIL` quand ils passent.
 - **Catalogue des disquettes STX, IPF et CTR**. Pour lire un secteur logique de
   512 octets, `Fdc::readLogicalSector` consulte les écritures de secteur avant les données
   de la piste active. Cette règle vaut aussi pour le secteur de démarrage dont le BPB
@@ -1568,7 +1575,9 @@ Lignes du modèle de l'USART et du MFP établies sur les manuels Motorola et sur
   suite dans le tour suivant. Haute densité reconnue aux intervalles. Jusqu'à 192 Mo, aussi dans une archive.
   Jugé sur les cinq disques de *Croisière pour un cadavre*, capturés en SCP et en STX : 7 840 secteurs, trois tours chacun,
   tous identiques sauf une lecture, au CRC faux sur un tour. Le séparateur ne réagit pas au moment où une commande commence.
-  Le mode étendu (disques durs, bandes) est refusé.
+  La table doit couvrir la dernière piste annoncée, sans exiger les 168 entrées si la capture s’arrête avant.
+  NeoST refuse les numéros hors de 0 à 167, les plages inversées et les chevauchements entre les en-têtes
+  et les flux lus. Le mode étendu (disques durs, bandes) est refusé.
   - Décodage sur quatre fils au plus en natif, séquentiel en WebAssembly. Assemblage dans l'ordre des pistes et
     CRC-32 optimisé de NeoST. Les 15 CRC des flux STX décodés sur ces cinq disques sont inchangés.
   - Un seul tour, SCP ou STREAM [F] — faute de comparaison entre tours, le lecteur applique la convention CTR aux
@@ -1587,8 +1596,18 @@ Lignes du modèle de l'USART et du MFP établies sur les manuels Motorola et sur
   [KryoFlux Stream File Documentation, J. Louis-Guérin, v1.1, p. 5–10](https://kryoflux.com/download/kryoflux_stream_protocol_rev1.1.pdf).
   Deux index au minimum par fichier, au plus cinq tours complets. Les dates relatives aux index sont converties
   en intervalles SCP de 25 ns en mémoire. Limites de 2 Mio par piste et 192 Mio par disque.
+  Un index ne peut pas dépasser la transition suivante. Le lecteur refuse les blocs de type zéro, les marqueurs
+  de fin de fichier mal formés et les fins de flux en double.
   Vérifié sur des pistes synthétiques et sur 166 pistes réencodées depuis le premier SCP, en dossier et en ZIP.
   Les fichiers HxC Stream (`.hxcstream`) sont un autre format.
+- **Archives de disquettes** — NeoST écarte les images vides ou trop grandes. Dans un ZIP ou un 7z,
+  deux entrées de disquette de même chemin normalisé rendent l’extraction ambiguë et la font échouer avant
+  l’écriture dans le cache. Pour une série STREAM retenue, une piste annexe vide ou trop grande fait aussi
+  échouer l’extraction. Les limites s’appliquent à chaque piste et à la somme des pistes de chaque disque.
+- **Tests de régression des médias locaux** — `tests/media_boundaries_logic.cpp` génère 100 cas sans image
+  commerciale. Les cas 1 à 25 portent sur SCP, 26 à 50 sur STREAM, 51 à 75 sur les archives et 76 à 100 sur
+  les tables de roues. Lancer `cmake --build build --target neost-selftest -j4` puis `./build/neost-selftest`.
+  La ligne attendue est `[media] 100 cases, 0 FAIL`.
 - **Images STX (Pasti)** — port d'`extern/hatari/src/floppies/stx.c` (`StxImage` +
   chemin `_STX` du FDC). Parse le conteneur Pasti (en-tête RSY, blocs piste/secteur) en
   structures bas niveau avec **champs ID RÉELS** (piste/face/secteur/taille/CRC,

@@ -1,20 +1,23 @@
 # Community 101
 
-> 35 nodes
+> 44 nodes
 
 ## Key Concepts
 
 - **Precomp.h** (18 connections) — `extern/lzma/Precomp.h`
 - **CpuArch.h** (11 connections) — `extern/lzma/CpuArch.h`
+- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
 - **Bra.c** (8 connections) — `extern/lzma/Bra.c`
 - **Z7_BRANCH_FUNC_MAIN()** (7 connections) — `extern/lzma/Bra.c`
 - **Delta.c** (5 connections) — `extern/lzma/Delta.c`
 - **Z7_BRANCH_CONV_ST()** (4 connections) — `extern/lzma/Bra86.c`
 - **Z7_BRANCH_CONV_ENC()** (4 connections) — `extern/lzma/Bra.c`
+- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
 - **Bra86.c** (4 connections) — `extern/lzma/Bra86.c`
 - **Bra.h** (4 connections) — `extern/lzma/Bra.h`
 - **stdlib** (4 connections)
 - **Z7_CRC_NUM_TABLES_USE()** (3 connections) — `extern/lzma/7zCrcOpt.c`
+- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
 - **Delta_Decode()** (3 connections) — `extern/lzma/Delta.c`
 - **Delta_Encode()** (3 connections) — `extern/lzma/Delta.c`
 - **7zCrcOpt.c** (3 connections) — `extern/lzma/7zCrcOpt.c`
@@ -25,17 +28,14 @@
 - **BranchConv_SPARC()** (2 connections) — `extern/lzma/Bra.c`
 - **Delta_Init()** (2 connections) — `extern/lzma/Delta.c`
 - **typedef()** (2 connections) — `extern/lzma/Ppmd.h`
-- **RotateDefs.h** (2 connections) — `extern/lzma/RotateDefs.h`
-- **BranchConv_ARM** (1 connections)
-- **BranchConv_ARMT** (1 connections)
-- **BranchConv_IA64** (1 connections)
-- *... and 10 more nodes in this community*
+- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 74](Community_74.md) (6 shared connections)
 - [Community 356](Community_356.md) (6 shared connections)
-- [Community 164](Community_164.md) (4 shared connections)
+- [Community 74](Community_74.md) (6 shared connections)
+- [Community 164](Community_164.md) (5 shared connections)
 - [Community 123](Community_123.md) (3 shared connections)
 - [Community 305](Community_305.md) (3 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
@@ -46,6 +46,8 @@
 ## Source Files
 
 - `extern/lzma/7zCrcOpt.c`
+- `extern/lzma/Bcj2.c`
+- `extern/lzma/Bcj2.h`
 - `extern/lzma/Bra.c`
 - `extern/lzma/Bra.h`
 - `extern/lzma/Bra86.c`
@@ -60,8 +62,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 71 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 82 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

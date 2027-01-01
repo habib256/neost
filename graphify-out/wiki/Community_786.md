@@ -1,26 +1,29 @@
 # Community 786
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Box** (7 connections) — `src/libretro/Osk.cpp`
-- **x0** (1 connections) — `src/libretro/Osk.cpp`
-- **x1** (1 connections) — `src/libretro/Osk.cpp`
-- **y0** (1 connections) — `src/libretro/Osk.cpp`
-- **y1** (1 connections) — `src/libretro/Osk.cpp`
+- **DateTime** (8 connections) — `src/io/Rtc.hpp`
+- **day** (1 connections) — `src/io/Rtc.hpp`
+- **hour** (1 connections) — `src/io/Rtc.hpp`
+- **min** (1 connections) — `src/io/Rtc.hpp`
+- **month** (1 connections) — `src/io/Rtc.hpp`
+- **sec** (1 connections) — `src/io/Rtc.hpp`
+- **wday** (1 connections) — `src/io/Rtc.hpp`
+- **year** (1 connections) — `src/io/Rtc.hpp`
 
 ## Relationships
 
-- [Community 586](Community_586.md) (3 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/Osk.cpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

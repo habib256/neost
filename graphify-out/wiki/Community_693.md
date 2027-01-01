@@ -1,31 +1,41 @@
 # Community 693
 
-> 7 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **LanguageChoice** (10 connections) — `src/core/TosLanguage.hpp`
-- **country** (1 connections) — `src/core/TosLanguage.hpp`
-- **emuTos** (1 connections) — `src/core/TosLanguage.hpp`
-- **image** (1 connections) — `src/core/TosLanguage.hpp`
-- **keyboard** (1 connections) — `src/core/TosLanguage.hpp`
-- **keyboardOnly** (1 connections) — `src/core/TosLanguage.hpp`
-- **nvram** (1 connections) — `src/core/TosLanguage.hpp`
+- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
+- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
+- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
+- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
+- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **OptionGetter** (1 connections)
+- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 368](Community_368.md) (2 shared connections)
+- [Community 83](Community_83.md) (2 shared connections)
+- [Community 329](Community_329.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/TosLanguage.hpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/PlayerOptions.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

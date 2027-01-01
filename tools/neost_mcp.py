@@ -80,7 +80,19 @@ class Machine:
         return self.proc is not None and self.proc.poll() is None
 
     def start(self, args: dict) -> str:
+        # Conserver la session et ses emplacements tant que le remplaçant
+        # n'a pas répondu et, le cas échéant, chargé le programme demandé.
+        candidate = Machine(self.headless)
+        try:
+            description = candidate._boot(args)
+        except Exception:
+            candidate.stop()
+            raise
         self.stop()
+        self.proc, self.work = candidate.proc, candidate.work
+        return description
+
+    def _boot(self, args: dict) -> str:
         machine = str(args.get("machine", "st")).lower()
         if machine not in DEFAULT_ROMS:
             raise ToolError("machine must be one of " + ", ".join(sorted(DEFAULT_ROMS)))
@@ -138,15 +150,18 @@ class Machine:
             # Attendre que le programme tourne, puis charger ses symboles à sa vraie
             # adresse (« symbols FICHIER auto » lit la page de base du processus courant).
             budget = int(args.get("boot_frames", 3000))
-            ran, last = 0, ""
-            while ran < budget:
-                last = self.cmd("symbols %s auto" % (gemdos / src.name.upper()), check=False)
+            # Vérifier aussi la dernière trame, sans dépasser un budget
+            # qui ne serait pas un multiple de 25.
+            remaining = budget
+            while True:
+                last = self.cmd("symbols %s auto" % (gemdos / name), check=False)
                 if last.startswith("ok "):
                     break
-                self.cmd("run 25")
-                ran += 25
-            if not last.startswith("ok "):
-                raise ToolError("the program did not start within %d frames (%s)" % (budget, last))
+                if remaining == 0:
+                    raise ToolError("the program did not start within %d frames (%s)" % (budget, last))
+                step = min(25, remaining)
+                self.cmd("run %d" % step)
+                remaining -= step
             f = parse_fields(last)
             text += "\nprogram %s running: TEXT at $%s, %s symbols loaded" % (
                 name, f.get("base", "?"), f.get("count", "?"))
@@ -286,7 +301,29 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {"slot": {"type": "integer", "minimum": 0, "maximum": 63}},
                      "required": ["slot"], "additionalProperties": False}},
 ]
-TOOL_NAMES = {t["name"] for t in TOOLS}
+SCHEMAS = {t["name"]: t["inputSchema"] for t in TOOLS}
+
+
+def argument_error(schema: dict, args: dict) -> str | None:
+    """Contrôler le sous-ensemble de JSON Schema publié par les outils."""
+    for key in schema.get("required", []):
+        if key not in args:
+            return f"Missing argument '{key}'"
+    for key, value in args.items():
+        spec = schema["properties"].get(key)
+        if spec is None:
+            return f"Unknown argument '{key}'"
+        if spec["type"] == "integer":
+            # JSON Schema admet 1.0, mais pas true (sous-classe de int en Python).
+            if type(value) is not int and not (isinstance(value, float) and value.is_integer()):
+                return f"Argument '{key}' must be an integer"
+            if not spec["minimum"] <= value <= spec["maximum"]:
+                return f"Argument '{key}' must be in {spec['minimum']}..{spec['maximum']}"
+        elif not isinstance(value, str):
+            return f"Argument '{key}' must be a string"
+        if "enum" in spec and value not in spec["enum"]:
+            return f"Invalid value for '{key}', expected one of " + ", ".join(spec["enum"])
+    return None
 
 
 def one_word(value, what: str) -> str:
@@ -350,7 +387,9 @@ def call_tool(m: Machine, name: str, a: dict) -> list:
         loc = one_word(a["location"], "location")
         n = int(a.get("length", 16))
         target = parse_fields(m.cmd("sym " + loc))["addr"]      # symbole ou hexadécimal
-        hexs = m.cmd("peek %s %d" % (target, n))[3:]
+        # peek résout déjà les symboles. Lui redonner le jeton initial évite
+        # de réinterpréter une adresse formatée comme un autre nom.
+        hexs = m.cmd("peek %s %d" % (loc, n))[3:]
         out = {"address": target, "length": n, "hex": hexs}
         if n in (1, 2, 4):
             out["value"] = "0x" + hexs
@@ -418,7 +457,7 @@ def handle(m: Machine, msg: dict, state: dict):
 
     if msg.get("jsonrpc") != "2.0" or not isinstance(method, str):
         return error(-32600, "Invalid Request")
-    params = msg.get("params") or {}
+    params = msg.get("params", {})
     if not isinstance(params, dict):
         return error(-32602, "params must be an object")
     if method == "initialize":
@@ -440,18 +479,17 @@ def handle(m: Machine, msg: dict, state: dict):
         return result({"tools": TOOLS})
     if method == "tools/call":
         name = params.get("name")
-        args = params.get("arguments") or {}
-        if name not in TOOL_NAMES:
+        args = params.get("arguments", {})
+        if not isinstance(name, str) or name not in SCHEMAS:
             return error(-32602, "Unknown tool: %s" % name)
         if not isinstance(args, dict):
             return error(-32602, "arguments must be an object")
-        tool = next(t for t in TOOLS if t["name"] == name)
-        for req in tool["inputSchema"].get("required", []):
-            if req not in args:
-                return error(-32602, "Missing argument '%s' for %s" % (req, name))
+        problem = argument_error(SCHEMAS[name], args)
+        if problem:
+            return error(-32602, f"{name}: {problem}")
         try:
             return result({"content": call_tool(m, name, args), "isError": False})
-        except ToolError as e:
+        except (ToolError, OSError) as e:
             return result({"content": text(str(e)), "isError": True})
         except (ValueError, TypeError, KeyError) as e:
             return result({"content": text("bad arguments: %s" % e), "isError": True})

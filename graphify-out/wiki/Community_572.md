@@ -1,38 +1,50 @@
 # Community 572
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Layout** (15 connections) — `src/core/Videl.hpp`
-- **Layout** (15 connections) — `src/core/Videl.hpp`
-- **bottom** (2 connections) — `src/core/Videl.hpp`
-- **bpp** (2 connections) — `src/core/Videl.hpp`
-- **dbl** (2 connections) — `src/core/Videl.hpp`
-- **height** (2 connections) — `src/core/Videl.hpp`
-- **interlace** (2 connections) — `src/core/Videl.hpp`
-- **left** (2 connections) — `src/core/Videl.hpp`
-- **right** (2 connections) — `src/core/Videl.hpp`
-- **top** (2 connections) — `src/core/Videl.hpp`
-- **valid** (2 connections) — `src/core/Videl.hpp`
-- **width** (2 connections) — `src/core/Videl.hpp`
-- **xsize** (2 connections) — `src/core/Videl.hpp`
-- **ysize** (2 connections) — `src/core/Videl.hpp`
+- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
+- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
+- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
 
 ## Relationships
 
-- [Community 316](Community_316.md) (2 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
+- [Community 392](Community_392.md) (7 shared connections)
+- [Community 63](Community_63.md) (6 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
+- [Community 411](Community_411.md) (4 shared connections)
+- [Community 202](Community_202.md) (4 shared connections)
+- [Community 109](Community_109.md) (3 shared connections)
+- [Community 418](Community_418.md) (3 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `extern/moira/Moira/FPU/FPU.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 51 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

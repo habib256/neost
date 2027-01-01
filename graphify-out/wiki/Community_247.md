@@ -1,16 +1,20 @@
 # Community 247
 
-> 29 nodes
+> 38 nodes
 
 ## Key Concepts
 
 - **Tt** (15 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
 - **testTtScsiOverlay()** (9 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.reg()** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **Bytes** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
 - **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.read()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
 - **.command()** (6 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.setOverlayStandalone()** (5 connections) — `src/io/Acsi.hpp`
 - **.write()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.finish()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
@@ -22,41 +26,39 @@
 - **.setWriteOverlay()** (4 connections) — `src/io/Ncr5380.hpp`
 - **readAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **writeAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **Bus** (4 connections)
 - **.setOverlayStandalone()** (3 connections) — `src/io/Ncr5380.hpp`
 - **sector()** (3 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **path** (3 connections)
-- **.setAcsiOverlayStandalone()** (2 connections) — `src/io/Fdc.hpp`
-- **check()** (2 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **string** (2 connections)
-- **initializer_list** (1 connections)
-- *... and 4 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (7 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
-- [Community 103](Community_103.md) (2 shared connections)
-- [Community 793](Community_793.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 727](Community_727.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 548](Community_548.md) (6 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 103](Community_103.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
 - [Community 48](Community_48.md) (2 shared connections)
 - [Community 505](Community_505.md) (2 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/HATARI_DIVERGENCES.md`
 - `src/io/Acsi.hpp`
 - `src/io/Fdc.hpp`
 - `src/io/Ncr5380.hpp`
+- `src/io/TtScsi.hpp`
 - `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (79%)
-- INFERRED: 16 (21%)
+- EXTRACTED: 76 (72%)
+- INFERRED: 29 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -54,7 +54,9 @@ import math
 import os
 import platform
 import re
+import shutil
 import subprocess
+import tempfile
 import sys
 import time
 from pathlib import Path
@@ -125,7 +127,7 @@ BUDGET_CONFORT = 2.0
 
 # Le balayage est annoncé par la machine émulée (« video: 416x276 @ 50 Hz ») et
 # dépend de la ROM : le LIRE, jamais le supposer (cf. CLAUDE.md).
-_HZ_RE = re.compile(r"video:.*@\s*(\d+)\s*Hz")
+_HZ_RE = re.compile(r"\[headless\] video: [1-9][0-9]*x[1-9][0-9]* @ ([1-9][0-9]*) Hz")
 
 # Garde-fou A18 (audit 2026-08-27) : AUCUN appel à l'émulateur n'avait de timeout —
 # un 68000 qui boucle (la régression même que ces tests cherchent) consommait les
@@ -152,18 +154,27 @@ def measure_load(args) -> tuple:
     """
     ts, hz = [], None
     for _ in range(REPS):
-        t0 = time.perf_counter()
-        pr = run_timed([str(HEADLESS)] + args + ["--frames", str(FRAMES)],
-                       300, cwd=ROOT, capture_output=True)
-        elapsed = time.perf_counter() - t0
-        out = (getattr(pr, "stdout", None) or b"") + (getattr(pr, "stderr", None) or b"")
+        # Chaque répétition repart d’une copie neuve. La copie et son
+        # nettoyage ne font pas partie du temps mesuré.
+        with tempfile.TemporaryDirectory(prefix="neost-perf-") as tmp:
+            cmd = [str(HEADLESS)] + args + ["--frames", str(FRAMES)]
+            if "--disk" in cmd:
+                i = cmd.index("--disk") + 1
+                source = ROOT / cmd[i]
+                cmd[i] = str(shutil.copyfile(source, Path(tmp) / source.name))
+            t0 = time.perf_counter()
+            pr = run_timed(cmd, 300, cwd=ROOT, capture_output=True)
+            elapsed = time.perf_counter() - t0
+        if not 0 < elapsed < math.inf or not math.isfinite(FRAMES / elapsed):
+            raise ValueError(f"{args[0]}: durée de mesure invalide ({elapsed})")
+        out = (pr.stdout or b"") + b"\n" + (pr.stderr or b"")
         log = out.decode("utf-8", "replace")
         if pr.returncode or "[headless] CPU halted" in log:
             raise ValueError(f"{args[0]}: headless rc={pr.returncode}, mesure interrompue\n{log[-1000:]}")
-        m = _HZ_RE.search(log)
-        if not m or int(m.group(1)) == 0:
-            raise ValueError(f"{args[0]}: fréquence de balayage absente ou nulle")
-        refresh = int(m.group(1))
+        rates = [int(m.group(1)) for line in log.splitlines() if (m := _HZ_RE.fullmatch(line))]
+        if len(rates) != 1:
+            raise ValueError(f"{args[0]}: bilan vidéo absent ou ambigu")
+        refresh = rates[0]
         if hz is not None and hz != refresh:
             raise ValueError(f"{args[0]}: balayage passé de {hz} à {refresh} Hz")
         hz = refresh
@@ -192,9 +203,12 @@ def compare(measured: dict, ref: dict) -> list:
     bad = []
     for k, v in measured.items():
         drift = (v - ref[k]) / ref[k]
-        mark = "OK  " if abs(drift) <= TOLERANCE else "✗   "
+        # Comparer directement aux bornes incluses. La division peut
+        # transformer un écart exact de 25 % en 0,25000000000000006.
+        inside = ref[k] * (1 - TOLERANCE) <= v <= ref[k] * (1 + TOLERANCE)
+        mark = "OK  " if inside else "✗   "
         print(f"  {mark}{k}/boot = {v:.3f} (réf {ref[k]:.3f}, {drift:+.1%})")
-        if abs(drift) > TOLERANCE:
+        if not inside:
             bad.append(k)
     return bad
 
@@ -203,9 +217,10 @@ def _cpu_name() -> str:
     """Nom du processeur, par la voie qui existe sur CHAQUE cible livrée."""
     try:
         if sys.platform == "darwin":
-            return subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"],
-                                  capture_output=True, text=True,
-                                  timeout=10).stdout.strip()
+            name = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"],
+                                  capture_output=True, text=True, timeout=10).stdout.strip()
+            if name:
+                return name
         if sys.platform.startswith("linux"):
             # Le Raspberry Pi ne met RIEN d'utile dans « model name » de
             # /proc/cpuinfo (souvent absent en ARM) : son identité est dans
@@ -286,6 +301,14 @@ def host_info() -> dict:
     }
 
 
+def factor_text(value: float) -> str:
+    """Ne pas afficher ×1,00 ou ×2,00 quand la cible reste sous le seuil."""
+    rounded = f"{value:.2f}"
+    if any(value < limit <= float(rounded) for limit in (BUDGET_TENU, BUDGET_CONFORT)):
+        return str(value)
+    return rounded
+
+
 def budget(as_json: bool) -> int:
     """Passe de validation d'une CIBLE : facteur temps réel absolu par charge."""
     info = host_info()
@@ -303,24 +326,24 @@ def budget(as_json: bool) -> int:
                   file=sys.stderr)
             return 2
         factor = fps / hz
-        rows.append({"charge": key, "libelle": label, "trames_s": round(fps, 1),
-                     "balayage_hz": hz, "facteur_temps_reel": round(factor, 2)})
+        rows.append({"charge": key, "libelle": label, "trames_s": fps,
+                     "balayage_hz": hz, "facteur_temps_reel": factor})
         worst = factor if worst is None else min(worst, factor)
         if not as_json:
             mark = "OK  " if factor >= BUDGET_CONFORT else (
                    "◐   " if factor >= BUDGET_TENU else "✗   ")
             print(f"  {mark}{label:44s} {fps:7.0f} tr/s @ {hz} Hz = "
-                  f"×{factor:.2f} temps réel")
+                  f"×{factor_text(factor)} temps réel")
 
     verdict = ("confort" if worst >= BUDGET_CONFORT else
                "tenu-sans-marge" if worst >= BUDGET_TENU else "insuffisant")
     if as_json:
         print(json.dumps({"cible": info, "charges": rows,
-                          "pire_facteur": round(worst, 2), "verdict": verdict},
+                          "pire_facteur": worst, "verdict": verdict},
                          indent=2, ensure_ascii=False))
         return 0
 
-    print(f"\nPire charge : ×{worst:.2f} temps réel → {verdict.upper()}")
+    print(f"\nPire charge : ×{factor_text(worst)} temps réel → {verdict.upper()}")
     if verdict == "confort":
         print("La cible porte le headless avec marge. L'interface et l'audio "
               "restent à confirmer en GUI — ce banc ne les mesure pas.")
@@ -354,6 +377,27 @@ def main() -> int:
         return 2
 
 
+def unique_ratios(pairs):
+    ratios = {}
+    for key, value in pairs:
+        if key in ratios:
+            raise ValueError(f"{RATIOS}: ratio {key} en double")
+        ratios[key] = value
+    return ratios
+
+
+def validate_ratios(ratios):
+    """Même contrat pour les mesures et la référence avant comparaison ou remplacement."""
+    if not isinstance(ratios, dict):
+        raise ValueError(f"{RATIOS}: objet JSON attendu")
+    for key, _, _ in LOADS:
+        value = ratios.get(key)
+        if type(value) not in (float, int) or not 0 < value <= sys.float_info.max:
+            raise ValueError(f"{RATIOS}: ratio {key} absent ou invalide")
+    if ratios["boot"] != 1:
+        raise ValueError(f"{RATIOS}: boot/boot doit valoir 1")
+
+
 def run(args) -> int:
     if not HEADLESS.exists():
         print(f"neost-headless absent ({HEADLESS}) — bâtir d'abord.")
@@ -364,20 +408,21 @@ def run(args) -> int:
         return budget(args.json)
     if args.update_ratios:
         measured = measure_all()
-        RATIOS.write_text(json.dumps(measured, indent=2) + "\n", encoding="utf-8")
+        validate_ratios(measured)
+        # Fermer le fichier voisin avant remplacement, y compris sous Windows.
+        with tempfile.TemporaryDirectory(dir=RATIOS.parent, prefix=".perfbench-") as tmp:
+            staging = Path(tmp) / RATIOS.name
+            staging.write_text(json.dumps(measured, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+            staging.replace(RATIOS)
         print(f"\nRatios de référence écrits dans {RATIOS.name} :")
         for k, v in measured.items():
             print(f"  {k}/boot = {v:.3f}")
         return 0
 
-    ref = json.loads(RATIOS.read_text(encoding="utf-8"))
-    if not isinstance(ref, dict):
-        raise ValueError(f"{RATIOS}: objet JSON attendu")
-    for key, _, _ in LOADS:
-        value = ref.get(key)
-        if type(value) not in (float, int) or not 0 < value < math.inf:
-            raise ValueError(f"{RATIOS}: ratio {key} absent ou invalide")
+    ref = json.loads(RATIOS.read_text(encoding="utf-8"), object_pairs_hook=unique_ratios)
+    validate_ratios(ref)
     measured = measure_all()
+    validate_ratios(measured)
     bad = compare(measured, ref)
 
     # SECONDE PASSE avant de rougir (2026-08-28). Le message d'échec disait déjà
@@ -396,6 +441,7 @@ def run(args) -> int:
         print(f"\n⚠ hors tolérance au 1ᵉʳ passage : {', '.join(bad)} — SECONDE PASSE "
               "(une bouffée de charge fausse un ratio ; un vrai surcoût, non).")
         measured2 = measure_all()
+        validate_ratios(measured2)
         bad2 = compare(measured2, ref)
         confirmed = [k for k in bad if k in bad2 and
                      (measured[k] < ref[k]) == (measured2[k] < ref[k])]

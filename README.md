@@ -344,7 +344,8 @@ NeoST reads up to five complete revolutions per track and saves writes to
 
 **Code wheels.** Open **Cheats → Code wheel** to try the example or load a local
 UTF-8 TSV file. Enter an outer label, an inner label, and an answer on each row.
-Each combination can appear once. The rings follow the order in which the labels
+Keep the file at or below 256 KiB. Every field must contain text and must be
+free of control characters. Each combination can appear once. The rings follow the order in which the labels
 first appear. Each selector supports up to 64 positions.
 
 ```tsv

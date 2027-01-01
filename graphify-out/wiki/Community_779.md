@@ -1,28 +1,31 @@
 # Community 779
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
-- **CPpmd7_Context_Ref** (1 connections)
-- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
-- **UInt16** (1 connections)
+- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
+- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
+- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
+- **dev** (1 connections) — `src/io/GemdosContent.hpp`
+- **ino** (1 connections) — `src/io/GemdosContent.hpp`
+- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
+- **ok** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 518](Community_518.md) (1 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
+- [Community 539](Community_539.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/Ppmd7.h`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

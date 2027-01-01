@@ -262,7 +262,7 @@ arrêt au milieu d'une trame se relit comme celui du bureau.
 | commande | réponse | sémantique et bornes |
 |---|---|---|
 | `break ADR\|SYM` | `ok id=<n> kind=exec addr=<hexa> [sym=…]` | arrêt **avant** l'instruction. `ADR` hexadécimal (`$`/`0x` facultatifs) ; un symbole chargé l'emporte (`fade` est un symbole s'il existe, sinon `$FADE`) |
-| `watch SPEC` | `ok id=<n> kind=access\|read\|write\|readwrite lo=… hi=…` | arrêt **après** l'accès. `SPEC` = grammaire de `--watch` : `ADR` (un octet, tout accès, prélectures comprises), `ADR:r\|w\|rw`, `LO-HI[:r\|w\|rw]` ; un symbole à la place d'`ADR` seul. Une plage qui reboucle est refusée |
+| `watch SPEC` | `ok id=<n> kind=access\|read\|write\|readwrite lo=… hi=…` | arrêt **après** l'accès. `SPEC` = grammaire de `--watch` : `ADR` (un octet, tout accès, prélectures comprises), `ADR:r\|w\|rw`, `LO-HI[:r\|w\|rw]`. Pour une adresse seule, un symbole chargé l'emporte sur l'hexa, même avec un type (`fade:w`). Utiliser `$fade:w` pour la valeur littérale. Après `:`, le type est obligatoire. Une plage qui reboucle est refusée avant masquage des bornes |
 | `breaks` | `ok count=<n> <id>=<type>:<lo>[-<hi>]:hits=<n> …` | les identifiants sont **stables** : retirer l'un ne renumérote pas les autres |
 | `delete ID\|all` | `ok count=<restants>` | |
 | `cont [N]` | `ok stop=… <champs>` | court jusqu'à un arrêt, **N trames finies** au plus (3000 par défaut, 10 M au plus) |
@@ -282,8 +282,8 @@ arrêt au milieu d'une trame se relit comme celui du bureau.
 `cont`, `step`, `next` et `finish` répondent toujours par des jetons
 d'arrêt **suivis** des champs d'observation ; `run` et `play` aussi, mais **seulement** si un
 arrêt les a interrompus — sans point d'arrêt armé, leur réponse est celle d'avant, octet
-pour octet. Les jetons d'arrêt précèdent `frame=` (un nom de sonde ne peut donc pas les
-masquer) :
+pour octet. Les jetons d'arrêt précèdent `frame=`. Le serveur réserve leurs noms pour éviter
+qu'une sonde ne les masque dans un dictionnaire :
 
 | `stop=` | autres jetons | cause |
 |---|---|---|
@@ -329,7 +329,9 @@ ok bye
 #### Transport
 
 Un processus `neost-headless … --server`. Commandes sur **stdin**, une par
-ligne (terminée par `\n` ; un `\r` final est toléré). Réponses sur **stdout**, une par
+ligne (terminée par `\n` ; un `\r` final est toléré). Dans une commande, la tabulation
+est le seul caractère de contrôle ASCII accepté. Un octet nul dans un chemin fait
+refuser la commande entière avant tout accès au fichier. Réponses sur **stdout**, une par
 commande, vidées immédiatement. **Tout journal va sur stderr** — stdout ne porte que des
 réponses. Aucune sortie sur stdout avant la première commande.
 
@@ -345,7 +347,9 @@ Rendus par `run`, `play`, `load` et `observe` : jetons `clé=valeur` séparés
 par une espace, dans cet ordre : `frame=<entier>` `screen=<16 chiffres hexa>`
 `[ram=<16 chiffres hexa>]` puis une paire par sonde, `nom=0x<hexa>` (2, 4 ou 8 chiffres
 selon la longueur). Les noms de sonde ne contiennent ni espace ni `=` (refusés sinon) et
-sont uniques. `screen`/`ram` sont des FNV-1a 64 bits ; `ram` n'apparaît qu'avec `--hash-ram`.
+sont uniques. Les noms `frame`, `screen` et `ram` sont réservés. En mode serveur,
+`stop`, `id`, `addr`, `pc`, `sym` et `access` le sont aussi, pour la commande `probe` comme
+pour `--probe`, quel que soit l'ordre des options. `screen`/`ram` sont des FNV-1a 64 bits ; `ram` n'apparaît qu'avec `--hash-ram`.
 
 #### Nombres
 
@@ -353,6 +357,13 @@ Masques joystick, adresses et longueurs de `--hash-ram` : **hexadécimal**, pré
 `$` ou `0x` facultatif (`80`, `$80`, `0x80` = feu). Comptes de trames, indices d'emplacement,
 longueur de `peek`, `mouse` : **décimal strict** (le jeton entier doit être un nombre).
 Arité stricte : un argument de trop est une erreur.
+
+Le banc `python3 tools/run_server_equiv.py` vérifie notamment 100 cas limites sur ST.
+Pour 90 commandes invalides, il exige `err` et compare avant et après les réponses de
+`observe`, `regs`, `breaks`, `slots` et `hello`. Ces témoins couvrent une partie de
+l'état observable, dont le hachage RAM de `$0000` à `$7FFF`. Dix commandes valides
+vérifient entre autres la priorité des symboles, les identifiants stables et les
+bornes inclusives de la souris. Le banc monte une copie temporaire de la disquette.
 
 #### Commandes
 
@@ -662,6 +673,19 @@ la version que le client annonce si elle est l'une de 2024-11-05, 2025-03-26, 20
 2025-11-25, et répond 2025-06-18 sinon. Non pris en charge : pagination de `tools/list`
 (une seule page), `outputSchema` et `structuredContent`, annulation et progression.
 
+**Arguments.** Le pont contrôle les arguments des 23 outils avant d'envoyer une commande.
+Il refuse avec le code JSON-RPC −32602 un champ inconnu ou manquant, un type incorrect,
+une valeur hors limites ou absente de la liste annoncée par `tools/list`. Un compteur
+accepte `1.0` comme `1`, mais refuse `true`, `1.5` et `"1"`. Les adresses, les codes de
+touche et les identifiants de point d'arrêt restent des chaînes. Une commande valide
+qui échoue pendant l'exécution, par exemple faute de fichier, renvoie `isError: true`.
+
+**Remplacement de la machine.** La machine précédente et ses états en mémoire restent
+disponibles si `start_machine` échoue. Les deux processus coexistent le temps du démarrage.
+Avec `program`, le pont teste la présence du programme au départ, puis toutes les
+25 trames et à la dernière trame du budget `boot_frames` (25 à 100 000, par défaut 3 000).
+En cas d'échec, il arrête le nouveau processus et efface ses copies temporaires.
+
 **Médias.** `start_machine` copie toute image disquette et tout dossier GEMDOS dans un
 dossier temporaire avant de les monter (l'émulateur écrit dans l'image montée) ; le
 programme donné par `program` est copié dans un lecteur C: privé et lancé par `--auto`, puis
@@ -702,3 +726,6 @@ Puis, côté agent : `start_machine {"program": "/chemin/MONPROG.PRG"}` →
 **Vérifié au palier `fast`** par `tools/run_mcp_bridge.py` : ce scénario complet, sur un
 programme fabriqué par le banc, plus les erreurs (outil inconnu, adresse refusée, écriture
 en ROM, méthode inconnue, ligne qui n'est pas du JSON) et la sortie propre en fin de stdin.
+Le banc comprend 100 cas adversariaux supplémentaires. Il vérifie 95 requêtes invalides,
+quatre échecs de remplacement avec relecture de la RAM et une lecture où l'adresse
+formatée d'un symbole est aussi le nom d'un autre symbole.

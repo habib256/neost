@@ -1,48 +1,42 @@
 # Community 470
 
-> 22 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/ipf_image_logic.cpp`
-- **.reg()** (7 connections) — `tests/ipf_image_logic.cpp`
-- **.dma()** (7 connections) — `tests/ipf_image_logic.cpp`
-- **.mode()** (6 connections) — `tests/ipf_image_logic.cpp`
-- **.data()** (6 connections) — `tests/ipf_image_logic.cpp`
-- **.writeSector()** (5 connections) — `tests/ipf_image_logic.cpp`
-- **.readSector()** (4 connections) — `tests/ipf_image_logic.cpp`
-- **.finish()** (4 connections) — `tests/ipf_image_logic.cpp`
-- **.irq()** (3 connections) — `tests/ipf_image_logic.cpp`
-- **.readTrack()** (3 connections) — `tests/ipf_image_logic.cpp`
-- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
-- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
-- **live** (1 connections) — `tests/ipf_image_logic.cpp`
-- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
-- **psg** (1 connections) — `tests/ipf_image_logic.cpp`
-- **sched** (1 connections) — `tests/ipf_image_logic.cpp`
+- **FatImage** (18 connections) — `tests/FatImage.hpp`
+- **.fat()** (4 connections) — `tests/FatImage.hpp`
+- **.file()** (4 connections) — `tests/FatImage.hpp`
+- **.folder()** (4 connections) — `tests/FatImage.hpp`
+- **.catalog()** (4 connections) — `tests/FatImage.hpp`
+- **.entry()** (3 connections) — `tests/FatImage.hpp`
+- **.text()** (3 connections) — `tests/FatImage.hpp`
+- **.pick()** (3 connections) — `tests/FatImage.hpp`
+- **.netDriver()** (3 connections) — `tests/FatImage.hpp`
+- **string** (3 connections)
+- **.FatImage()** (2 connections) — `tests/FatImage.hpp`
+- **.autoFolder()** (2 connections) — `tests/FatImage.hpp`
+- **.bootable()** (1 connections) — `tests/FatImage.hpp`
+- **vector** (1 connections)
+- **img** (1 connections) — `tests/FatImage.hpp`
+- **kData** (1 connections) — `tests/FatImage.hpp`
+- **kRoot** (1 connections) — `tests/FatImage.hpp`
+- **next** (1 connections) — `tests/FatImage.hpp`
+- **slot** (1 connections) — `tests/FatImage.hpp`
 
 ## Relationships
 
-- [Community 158](Community_158.md) (4 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
-- [Community 78](Community_78.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 727](Community_727.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ipf_image_logic.cpp`
+- `tests/FatImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (83%)
-- INFERRED: 8 (17%)
+- EXTRACTED: 31 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

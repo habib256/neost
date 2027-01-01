@@ -1,41 +1,37 @@
 # Community 664
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **FloppyCatalog.cpp** (13 connections) — `src/io/FloppyCatalog.cpp`
-- **pickAutoStartProgram()** (7 connections) — `src/io/FloppyCatalog.cpp`
-- **readFloppyCatalog()** (6 connections) — `src/io/FloppyCatalog.cpp`
-- **upper()** (6 connections) — `src/io/FloppyCatalog.cpp`
-- **string** (5 connections)
-- **etherNecDriverOnFloppy()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
-- **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
-- **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
-- **bitset** (1 connections)
+- **Cases** (8 connections) — `tests/media_boundaries_logic.cpp`
+- **streamCases()** (6 connections) — `tests/media_boundaries_logic.cpp`
+- **testMediaBoundaries()** (6 connections) — `tests/media_boundaries_logic.cpp`
+- **put()** (5 connections) — `tests/media_boundaries_logic.cpp`
+- **writeBytes()** (5 connections) — `tests/media_boundaries_logic.cpp`
+- **scpCases()** (4 connections) — `tests/media_boundaries_logic.cpp`
+- **wheelCases()** (3 connections) — `tests/media_boundaries_logic.cpp`
+- **Bytes** (3 connections) — `tests/media_boundaries_logic.cpp`
+- **path** (3 connections)
+- **.check()** (1 connections) — `tests/media_boundaries_logic.cpp`
+- **size_t** (1 connections)
+- **count** (1 connections) — `tests/media_boundaries_logic.cpp`
+- **failures** (1 connections) — `tests/media_boundaries_logic.cpp`
 
 ## Relationships
 
-- [Community 545](Community_545.md) (4 shared connections)
-- [Community 727](Community_727.md) (2 shared connections)
-- [Community 325](Community_325.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 643](Community_643.md) (1 shared connections)
+- [Community 727](Community_727.md) (8 shared connections)
+- [Community 169](Community_169.md) (4 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FloppyCatalog.cpp`
-- `src/io/FloppyCatalog.hpp`
+- `tests/media_boundaries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 29 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

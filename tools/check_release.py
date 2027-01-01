@@ -39,6 +39,7 @@
 # =============================================================================
 from __future__ import annotations
 
+import datetime
 import re
 import sys
 from pathlib import Path
@@ -49,7 +50,7 @@ CHANGELOG = ROOT / "CHANGELOG.md"
 README = ROOT / "README.md"
 NOTES = ROOT / "docs" / "release-notes"
 
-REL_HEADING = re.compile(r"^## (\d+\.\d+(?:\.\d+)?)\b", re.M)
+REL_HEADING = re.compile(r"^## (\d+\.\d+(?:\.\d+)?)(?=\s|$)", re.M)
 
 # Versions closes, archivées hors de CHANGELOG.md (une série par fichier).
 ARCHIVES = ROOT / "docs" / "archive"
@@ -70,19 +71,24 @@ def undocumented(holes: list[str], chlog: str) -> list[str]:
 
     La seule PRÉSENCE de la section suffisait : créée pour 0.5.3, elle excusait ensuite
     tout numéro sauté, et ce contrôle ne pouvait plus échouer. Chaque trou doit y figurer."""
-    start = chlog.find(SKIPPED_TITLE)
-    if start < 0:
-        return list(holes)
-    end = chlog.find("\n## ", start + len(SKIPPED_TITLE))
-    section = chlog[start:end if end >= 0 else len(chlog)]
-    return [h for h in holes if not re.search(r"(?<![\d.])" + re.escape(h) + r"(?![\d])", section)]
+    section = section_body(chlog, SKIPPED_TITLE)
+    return [h for h in holes if not re.search(r"(?<![\w.])" + re.escape(h) + r"(?!\w|\.\d)", section)]
+
+
+def visible(text: str) -> str:
+    return re.sub(r"<!--.*?-->", "", text, flags=re.S)
+
+
+def section_body(text: str, title: str) -> str:
+    match = re.search(r"^" + re.escape(title) + r"[ \t]*$", visible(text), re.M)
+    return re.split(r"^## ", match.string[match.end():], maxsplit=1, flags=re.M)[0] if match else ""
 
 
 def archived_releases() -> dict[str, list[str]]:
     """En-têtes « ## x.y.z » de chaque archive docs/archive/CHANGELOG_*.md, par nom de fichier."""
     if not ARCHIVES.is_dir():
         return {}
-    return {p.name: REL_HEADING.findall(p.read_text(encoding="utf-8"))
+    return {p.name: REL_HEADING.findall(visible(p.read_text(encoding="utf-8")))
             for p in sorted(ARCHIVES.glob(ARCHIVE_GLOB))}
 
 
@@ -94,11 +100,7 @@ def archive_errors(chlog: str, live: list[str], archived: dict[str, list[str]]) 
     les trous qu'elles bornent : tant que tout tenait dans un fichier, ce risque n'existait pas. L'index,
     resté dans CHANGELOG.md, nomme donc chaque version archivée et son fichier ; les deux listes doivent
     coïncider, et une version ne vit qu'à un endroit."""
-    start = chlog.find(INDEX_TITLE)
-    section = ""
-    if start >= 0:
-        end = chlog.find("\n## ", start + len(INDEX_TITLE))
-        section = chlog[start:end if end >= 0 else len(chlog)]
+    section = section_body(chlog, INDEX_TITLE)
     errors, indexed, found = [], {}, {}
     for ver, name in INDEX_LINK.findall(section):
         if ver in indexed:
@@ -133,24 +135,33 @@ def readme_errors(readme: str, top: str, date: str | None, notes: set[str]) -> l
     `date` est la date ISO de l'en-tête du CHANGELOG (None si elle n'en porte pas) ;
     `notes` les noms de fichiers de docs/release-notes/."""
     errors = []
-    m = re.search(r"Latest release \*\*(\d+\.\d+(?:\.\d+)?)\*\*(?: \(([^)]*)\))?", readme)
-    if not m:
-        return ["README.md : bandeau « Latest release **x.y.z** » INTROUVABLE"]
+    readme = visible(readme)
+    banners = list(re.finditer(r"^> Latest release \*\*(\d+\.\d+(?:\.\d+)?)\*\*(?: \(([^)\n]*)\))?", readme, re.M))
+    if len(banners) != 1:
+        return ["README.md: expected one Latest release banner"]
+    m = banners[0]
+    title = re.search(r"^# NeoST ([\d.]+)", readme, re.M)
+    if title and title[1] != top:
+        errors.append("README.md: outdated title")
     if m.group(1) != top:
         errors.append(f"README.md annonce la release {m.group(1)}, la dernière du CHANGELOG est {top}")
-    if date and m.group(2) is not None:
-        y, mo, d = (int(x) for x in date.split("-"))
-        want = f"{d} {MONTHS[mo - 1]} {y}"
+    try:
+        day = datetime.date.fromisoformat(date or "")
+    except ValueError:
+        errors.append("CHANGELOG.md: missing or invalid release date")
+    else:
+        want = f"{day.day} {MONTHS[day.month - 1]} {day.year}"
         if m.group(2) != want:
-            errors.append(f"README.md date la release du « {m.group(2)} », le CHANGELOG du {want}")
-    link = re.search(r"\]\(docs/release-notes/([^)]+)\.md\)", readme[m.end():m.end() + 400])
+            errors.append(f"README.md: expected release date {want}")
+    banner = readme[m.end():].split("\n\n", 1)[0]
+    link = re.search(r"\]\(docs/release-notes/([^)]+)\.md\)", banner)
     if not link or link.group(1) != top:
         errors.append(f"README.md : le bandeau doit renvoyer à docs/release-notes/{top}.md")
     if f"{top}.md" not in notes:
         errors.append(f"docs/release-notes/{top}.md MANQUE (notes de la release, en anglais)")
-    states = re.search(r"^- (\d+\.\d+(?:\.\d+)?) writes \*\*v\d+ save states\*\*", readme, re.M)
-    if states and states.group(1) != top:
-        errors.append(f"README.md : « {states.group(1)} writes … save states » ne nomme pas {top}")
+    states = re.findall(r"^- (\d+\.\d+(?:\.\d+)?) writes \*\*v\d+ save states\*\*", readme, re.M)
+    if states != [top]:
+        errors.append(f"README.md: expected one save-state entry for {top}")
     return errors
 
 
@@ -160,7 +171,7 @@ def state_errors(version: str) -> list[str]:
     Une fois la version publiée (section « Après la X » en tête du CHANGELOG), ces deux textes décrivent le
     paquet publié : le code peut alors écrire un format plus récent, jamais plus ancien."""
     machine = (ROOT / "src/core/Machine.cpp").read_text(encoding="utf-8")
-    m = re.search(r"kStateVersion\s*=\s*(\d+)", machine)
+    m = re.search(r"\bkStateVersion\s*=\s*([1-9]\d*)\s*;", machine)
     if not m:
         return ["src/core/Machine.cpp : kStateVersion INTROUVABLE"]
     code, errors = m.group(1), []
@@ -169,31 +180,44 @@ def state_errors(version: str) -> list[str]:
     after = bool(first and re.match(rf"Après la {re.escape(version)}\s*$", first.group(1)))
     wrong = lambda announced: int(announced) > int(code) if after else announced != code
     readme = re.search(r"writes \*\*v(\d+) save states\*\*", README.read_text(encoding="utf-8")) if README.exists() else None
-    if readme and wrong(readme.group(1)):
+    if readme and (not int(readme[1]) or wrong(readme.group(1))):
         errors.append(f"README.md annonce des états v{readme.group(1)}, le code écrit v{code}")
     path = NOTES / f"{version}.md"
     notes = re.search(r"[Ss]aved states now use format (\d+)", path.read_text(encoding="utf-8")) if path.exists() else None
+    if not notes:
+        errors.append(f"{path.name}: missing save-state format")
+    elif readme and notes[1] != readme[1]:
+        errors.append("README.md and release notes disagree on the save-state format")
     if notes and wrong(notes.group(1)):
         errors.append(f"docs/release-notes/{version}.md annonce le format {notes.group(1)}, le code écrit {code}")
     return errors
 
 
 def main() -> int:
+    try:
+        return check()
+    except (OSError, UnicodeError) as exc:
+        print(f"Release files: {exc}", file=sys.stderr)
+        return 2
+
+
+def check() -> int:
     verbose = "--verbose" in sys.argv
     cmake = CMAKE.read_text(encoding="utf-8")
     chlog = CHANGELOG.read_text(encoding="utf-8")
 
-    m = re.search(r"project\s*\(\s*NeoST\s+VERSION\s+(\d+\.\d+(?:\.\d+)?)", cmake, re.S)
+    chlog = visible(chlog)
+    m = re.search(r"^[ \t]*project\s*\(\s*NeoST\s+VERSION\s+(\d+\.\d+(?:\.\d+)?)(?=\s|\))", cmake, re.M)
     if not m:
         print("✗ CMakeLists.txt : project(NeoST VERSION …) INTROUVABLE", file=sys.stderr)
         return 2
     cmake_ver = m.group(1)
 
-    m = re.search(r"Version courante\s*:\s*\*\*(\d+\.\d+(?:\.\d+)?)\*\*", chlog)
-    if not m:
+    versions = re.findall(r"Version courante\s*:\s*\*\*(\d+\.\d+(?:\.\d+)?)\*\*", chlog)
+    if len(versions) != 1:
         print("✗ CHANGELOG.md : « Version courante : **x.y.z** » INTROUVABLE", file=sys.stderr)
         return 2
-    chlog_cur = m.group(1)
+    chlog_cur = versions[0]
 
     # « ## x.y.z — En préparation » : la prochaine version, ouverte au-dessus de la courante
     # avant son bump. Elle n'est pas une release : écartée des comparaisons, mais elle doit
@@ -211,6 +235,11 @@ def main() -> int:
     releases = live + [ver for versions in archived.values() for ver in versions]
 
     errors = state_errors(cmake_ver)
+    after = re.findall(r"^## Après la (.+)$", chlog, re.M)
+    if after and after != [top]:
+        errors.append("CHANGELOG.md: inconsistent development heading")
+    if len(live) != len(set(live)) or any(parts(v) > parts(top) for v in releases):
+        errors.append("CHANGELOG.md: duplicate release or newer version below the current one")
     errors += archive_errors(chlog, live, archived)
     if len(pending) > 1:
         errors.append(f"plusieurs sections « En préparation » : {', '.join(pending)}")
@@ -226,7 +255,9 @@ def main() -> int:
         errors.append(f"CMakeLists dit {cmake_ver}, la dernière release du CHANGELOG est {top}")
 
     head = re.search(r"^## " + re.escape(top) + r" — .*\((\d{4}-\d{2}-\d{2})\)\s*$", chlog, re.M)
-    if README.exists():
+    if not README.is_file():
+        errors.append("README.md missing")
+    else:
         notes = {p.name for p in NOTES.glob("*.md")} if NOTES.is_dir() else set()
         errors += readme_errors(README.read_text(encoding="utf-8"), top,
                                 head.group(1) if head else None, notes)
@@ -234,17 +265,18 @@ def main() -> int:
     # L'APK Android annonce sa version à part (packaging/android/app/build.gradle) : elle
     # était restée à 0.6 pendant quatre releases, sans que rien ne le signale.
     gradle = ROOT / "packaging" / "android" / "app" / "build.gradle"
-    if gradle.exists():
+    if not gradle.is_file():
+        errors.append("Android build.gradle missing")
+    else:
         text = gradle.read_text(encoding="utf-8")
-        name = re.search(r"versionName\s+'([^']+)'", text)
-        code = re.search(r"versionCode\s+(\d+)", text)
+        names = re.findall(r"^[ \t]*versionName[ \t]+'([^'\n]+)'[ \t]*(?://.*)?$", text, re.M)
+        codes = re.findall(r"^[ \t]*versionCode[ \t]+(\d+)[ \t]*(?://.*)?$", text, re.M)
         p = parts(cmake_ver) + (0,) * (3 - len(parts(cmake_ver)))
-        if not name or name.group(1) != cmake_ver:
-            errors.append(f"CMakeLists dit {cmake_ver}, l'APK Android annonce versionName "
-                          f"{name.group(1) if name else 'INTROUVABLE'} (packaging/android/app/build.gradle)")
-        if not code or int(code.group(1)) != p[0] * 10000 + p[1] * 100 + p[2]:
-            errors.append(f"versionCode de l'APK Android : {code.group(1) if code else 'INTROUVABLE'}, "
-                          f"attendu {p[0] * 10000 + p[1] * 100 + p[2]} pour {cmake_ver}")
+        expected = p[0] * 10000 + p[1] * 100 + p[2]
+        if names != [cmake_ver]:
+            errors.append(f"Android: expected one versionName '{cmake_ver}', got {names}")
+        if codes != [str(expected)]:
+            errors.append(f"Android: expected one versionCode {expected}, got {codes}")
 
     # Trous de numérotation : 0.5.2 → 0.5.4 est LÉGITIME s'il est expliqué, et une
     # faute s'il ne l'est pas. C'est le cas exact relevé par l'audit.
@@ -254,7 +286,7 @@ def main() -> int:
     for a, b in zip(ordered, ordered[1:]):
         pa, pb = parts(a), parts(b)
         if len(pa) == 3 and len(pb) == 3 and pa[:2] == pb[:2] and pb[2] - pa[2] > 1:
-            holes += [f"{a}.{n}" if False else f"{pa[0]}.{pa[1]}.{n}"
+            holes += [f"{pa[0]}.{pa[1]}.{n}"
                       for n in range(pa[2] + 1, pb[2])]
     missing = undocumented(holes, chlog)
     if missing:

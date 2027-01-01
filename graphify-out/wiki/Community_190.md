@@ -30,10 +30,10 @@
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
 - [Community 727](Community_727.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 

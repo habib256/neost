@@ -1,6 +1,6 @@
 # Community 588
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **.weak()** (3 connections) — `src/io/IpfImage.cpp`
 - **.byte()** (3 connections) — `src/io/IpfImage.cpp`
 - **.timeAt()** (3 connections) — `src/io/IpfImage.cpp`
-- **.Stream()** (2 connections) — `src/io/IpfImage.cpp`
 - **.raw16()** (2 connections) — `src/io/IpfImage.cpp`
 - **.turnNs()** (1 connections) — `src/io/IpfImage.cpp`
 - **inferredWeak** (1 connections) — `src/io/IpfImage.cpp`
@@ -30,7 +29,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
+- EXTRACTED: 29 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

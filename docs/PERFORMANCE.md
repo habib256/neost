@@ -19,6 +19,16 @@ de 6801 et 29500 trames.
 
 ---
 
+### Vérifier le banc de débit
+
+`python3 tools/check_perfbench.py` rejoue notamment 100 cas limites avec mesures simulées.
+`python3 tools/run_perfbench.py` chronomètre les trois charges ST et STE. Les bornes de
+±25 % sont incluses. Une dérive doit se reproduire sur la même charge et dans le même
+sens au second passage. L’étalon `boot/boot` vaut 1. Les ratios doivent être positifs,
+finis et déclarés une seule fois. Avec `--update-ratios`, seule une passe validée
+remplace le fichier de référence, après fermeture du fichier temporaire.
+Le [budget absolu](HW_VALIDATION.md#relecture-du-budget) se mesure séparément.
+
 ## 1. Refaire le profil
 
 ```sh

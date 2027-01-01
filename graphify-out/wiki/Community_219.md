@@ -1,17 +1,11 @@
 # Community 219
 
-> 43 nodes
+> 37 nodes
 
 ## Key Concepts
 
 - **Falcon** (51 connections) — `tools/combel_sim.cpp`
-- **.bus()** (7 connections) — `tools/combel_sim.cpp`
-- **.step()** (4 connections) — `tools/combel_sim.cpp`
 - **.Falcon()** (3 connections) — `tools/combel_sim.cpp`
-- **.edge()** (3 connections) — `tools/combel_sim.cpp`
-- **.read()** (3 connections) — `tools/combel_sim.cpp`
-- **.control()** (3 connections) — `tools/combel_sim.cpp`
-- **.combine()** (3 connections) — `tools/combel_sim.cpp`
 - **.pin()** (2 connections) — `tools/combel_sim.cpp`
 - **.clocks()** (2 connections) — `tools/combel_sim.cpp`
 - **array** (1 connections)
@@ -29,13 +23,21 @@
 - **dsack** (1 connections) — `tools/combel_sim.cpp`
 - **DTACK** (1 connections) — `tools/combel_sim.cpp`
 - **FC** (1 connections) — `tools/combel_sim.cpp`
-- *... and 18 more nodes in this community*
+- **halves** (1 connections) — `tools/combel_sim.cpp`
+- **LDS** (1 connections) — `tools/combel_sim.cpp`
+- **limit** (1 connections) — `tools/combel_sim.cpp`
+- **n** (1 connections) — `tools/combel_sim.cpp`
+- **p12** (1 connections) — `tools/combel_sim.cpp`
+- **p16** (1 connections) — `tools/combel_sim.cpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 778](Community_778.md) (7 shared connections)
-- [Community 876](Community_876.md) (2 shared connections)
+- [Community 778](Community_778.md) (6 shared connections)
+- [Community 862](Community_862.md) (6 shared connections)
 - [Community 406](Community_406.md) (1 shared connections)
+- [Community 727](Community_727.md) (1 shared connections)
+- [Community 876](Community_876.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 62 (100%)
+- EXTRACTED: 53 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

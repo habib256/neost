@@ -1,11 +1,12 @@
 # Community 235
 
-> 43 nodes
+> 54 nodes
 
 ## Key Concepts
 
 - **Archive.cpp** (33 connections) — `src/util/Archive.cpp`
 - **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
+- **ZipMember** (14 connections) — `src/util/Archive.hpp`
 - **.open()** (14 connections) — `src/util/Archive.hpp`
 - **.extract()** (12 connections) — `src/util/Archive.hpp`
 - **vector** (12 connections)
@@ -28,23 +29,22 @@
 - **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
 - **decodePng()** (3 connections) — `src/util/Archive.cpp`
 - **is7z()** (3 connections) — `src/util/Archive.cpp`
-- **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- *... and 18 more nodes in this community*
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 169](Community_169.md) (7 shared connections)
+- [Community 169](Community_169.md) (11 shared connections)
 - [Community 164](Community_164.md) (6 shared connections)
-- [Community 230](Community_230.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
+- [Community 727](Community_727.md) (4 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
 - [Community 122](Community_122.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 683](Community_683.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 - [Community 19](Community_19.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 718](Community_718.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 - [Community 123](Community_123.md) (1 shared connections)
+- [Community 282](Community_282.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 109 (86%)
-- INFERRED: 18 (14%)
+- EXTRACTED: 122 (87%)
+- INFERRED: 18 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

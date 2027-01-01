@@ -55,7 +55,7 @@ HEADLESS = ROOT / "build" / "neost-headless"
 HATARI = ROOT / "extern" / "hatari" / "build" / "src" / "hatari"
 
 
-from title_cmd import (KEY_HOLD, MEM_KB, build_parser, hatari_memsize, finish_args, mouse_events, neost_cmd,  # noqa: E402,F401
+from title_cmd import (KEY_HOLD, MEM_KB, build_parser, hatari_memsize, finish_args, hatari_frame, mouse_events, neost_cmd,  # noqa: E402,F401
                        parse_key, parse_mouse, parse_seed, parse_swap, swap_copy)
 
 
@@ -160,7 +160,9 @@ def hatari_shots(disk: Path, args, work: Path) -> Path:
     # --hatari-delay : l'angle de disquette tiré par chaque émulateur change la durée du
     # chargement ; décaler les entrées d'Hatari du même nombre de trames lui donne les mêmes
     # commandes au même instant du JEU. NeoST n'est pas touché.
-    shift = lambda at: at + args.hatari_delay if at >= args.hatari_delay_from else at
+    def shift(at):
+        return hatari_frame(args, at)
+
     swaps = {shift(at): swap_copy(other, work, f"hs{i}") for i, (at, other) in enumerate(args.swap)}
     wanted = sorted(set(wanted) | set(swaps))
     shoot = {v for f in args.frames

@@ -1,20 +1,11 @@
 # Community 197
 
-> 37 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **archive_errors()** (12 connections) — `tools/check_release.py`
+- **archive_errors()** (13 connections) — `tools/check_release.py`
 - **ArchiveCases** (11 connections) — `tools/check_release_cases.py`
-- **check_release.py** (11 connections) — `tools/check_release.py`
-- **undocumented()** (9 connections) — `tools/check_release.py`
-- **main()** (8 connections) — `tools/check_release.py`
-- **readme_errors()** (8 connections) — `tools/check_release.py`
-- **HoleCases** (6 connections) — `tools/check_release_cases.py`
-- **check_release_cases.py** (6 connections) — `tools/check_release_cases.py`
-- **ReadmeCases** (5 connections) — `tools/check_release_cases.py`
-- **state_errors()** (4 connections) — `tools/check_release.py`
-- **archived_releases()** (3 connections) — `tools/check_release.py`
 - **.test_archived_version_missing_from_the_index()** (2 connections) — `tools/check_release_cases.py`
 - **.test_index_and_archives_agree()** (2 connections) — `tools/check_release_cases.py`
 - **.test_index_pointing_at_the_wrong_file()** (2 connections) — `tools/check_release_cases.py`
@@ -24,17 +15,13 @@
 - **.test_version_indexed_twice()** (2 connections) — `tools/check_release_cases.py`
 - **.test_version_lives_in_one_place_only()** (2 connections) — `tools/check_release_cases.py`
 - **.test_without_index_every_archived_version_is_reported()** (2 connections) — `tools/check_release_cases.py`
-- **.test_longer_number_is_not_a_mention()** (2 connections) — `tools/check_release_cases.py`
-- **.test_mention_outside_the_section_does_not_count()** (2 connections) — `tools/check_release_cases.py`
-- **.test_named_hole_is_documented()** (2 connections) — `tools/check_release_cases.py`
-- **.test_other_hole_is_not_excused_by_the_section()** (2 connections) — `tools/check_release_cases.py`
-- **.test_without_section_every_hole_is_missing()** (2 connections) — `tools/check_release_cases.py`
-- *... and 12 more nodes in this community*
+- **archive_errors : une archive retirée, renommée ou tronquée ne doit pas sortir…** (1 connections) — `tools/check_release_cases.py`
+- **Écarts entre l'index « Versions archivées » du CHANGELOG et les en-têtes des…** (1 connections) — `tools/check_release.py`
 
 ## Relationships
 
-- [Community 565](Community_565.md) (5 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,7 +30,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 68 (100%)
+- EXTRACTED: 24 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

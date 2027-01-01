@@ -1,41 +1,41 @@
 # Community 764
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **namedRanges()** (15 connections) — `src/core/HeatMapView.cpp`
-- **NamedRange** (11 connections) — `src/core/HeatMapView.hpp`
-- **chipLongName()** (2 connections) — `src/core/HeatMapView.cpp`
-- **Bus** (2 connections)
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **tag** (1 connections) — `src/core/HeatMapView.hpp`
+- **main()** (16 connections) — `tests/hayes_modem_logic.cpp`
+- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
+- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
+- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
+- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
+- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
+- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
+- **Connector** (1 connections)
 
 ## Relationships
 
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 636](Community_636.md) (2 shared connections)
-- [Community 855](Community_855.md) (2 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 763](Community_763.md) (1 shared connections)
+- [Community 56](Community_56.md) (5 shared connections)
+- [Community 196](Community_196.md) (4 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 656](Community_656.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 555](Community_555.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/net/HayesModem.hpp`
+- `tests/hayes_modem_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (70%)
-- INFERRED: 8 (30%)
+- EXTRACTED: 14 (56%)
+- INFERRED: 11 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

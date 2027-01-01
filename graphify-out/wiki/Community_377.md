@@ -4,44 +4,43 @@
 
 ## Key Concepts
 
-- **state_diff()** (16 connections) — `tools/run_libretro.py`
-- **case_state_touch_framing()** (6 connections) — `tools/run_libretro.py`
-- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
-- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
-- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
-- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
-- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
-- **state_tail()** (3 connections) — `tools/run_libretro.py`
-- **next_blocks()** (1 connections) — `tools/run_libretro.py`
-- **press()** (1 connections) — `tools/run_libretro.py`
-- **touched()** (1 connections) — `tools/run_libretro.py`
-- **replay()** (1 connections) — `tools/run_libretro.py`
-- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
-- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
-- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
-- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
-- **Un toucher vise le même point dans la session et chez qui reprend l'état sans…** (1 connections) — `tools/run_libretro.py`
-- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
-- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
-- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
+- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
+- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (14 shared connections)
-- [Community 222](Community_222.md) (3 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 185](Community_185.md) (3 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 373](Community_373.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/fdc_acsi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

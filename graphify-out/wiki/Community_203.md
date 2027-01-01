@@ -16,7 +16,8 @@
 
 ## Relationships
 
-- [Community 264](Community_264.md) (2 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
 
 ## Source Files
 

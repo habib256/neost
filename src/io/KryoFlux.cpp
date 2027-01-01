@@ -5,6 +5,7 @@
 #include "io/KryoFlux.hpp"
 #include "util/Utf8Io.hpp"
 
+#include <algorithm>
 #include <filesystem>
 #include <fstream>
 
@@ -12,7 +13,6 @@ namespace kryoflux {
 namespace {
 using Bytes = std::vector<uint8_t>;
 constexpr unsigned kTracks = 168, kTurns = 5;
-constexpr std::size_t kMaxDisk = 192u << 20;
 uint32_t le32(const uint8_t* p) {
     return p[0] | uint32_t(p[1]) << 8 | uint32_t(p[2]) << 16 | uint32_t(p[3]) << 24;
 }
@@ -36,12 +36,12 @@ bool appendTrack(const Bytes& data, unsigned track, Bytes& out) {
             const unsigned type = data[i], n = data[i + 1] + 256u * data[i + 2];
             i += 3;
             if (type == 13 && n == 0x0d0d) break;
-            if (n > data.size() - i) return false;
+            if (type == 0 || type == 13 || n > data.size() - i) return false;
             const auto* p = data.data() + i;
             if (type == 1 || type == 3) {
                 if (n != 8 || le32(p) != times.size()) return false;
                 if (type == 3) {
-                    if (le32(p + 4)) return false;
+                    if (ended || le32(p + 4)) return false;
                     ended = true;
                 }
             } else if (type == 2) {
@@ -70,6 +70,10 @@ bool appendTrack(const Bytes& data, unsigned track, Bytes& out) {
     for (auto index : indexes) {
         if (index.pos >= times.size() || times[index.pos] == UINT64_MAX) return false;
         const auto at = times[index.pos] + index.sample;
+        // STREAM v1.1 p. 8 : la position est celle de la transition qui suit
+        // l'index. Le compteur ne peut pas situer l'index au-delà de celle-ci.
+        const auto next = std::upper_bound(transitions.begin(), transitions.end(), index.pos);
+        if (next != transitions.end() && at > times[*next]) return false;
         if (at > ticks + 65535 || (!pulses.empty() && at <= pulses.back())) return false;
         pulses.push_back(at);
     }
@@ -141,7 +145,7 @@ bool load(const std::string& path, Bytes& scp, std::string& error) {
         if (!std::filesystem::is_regular_file(file, ec)) return false;
         std::ifstream f(file, std::ios::binary | std::ios::ate);
         const std::streamsize size = f.tellg();
-        if (size <= 0 || size > (2 << 20) || (total += std::size_t(size)) > kMaxDisk) return false;
+        if (size <= 0 || std::size_t(size) > kMaxTrack || (total += std::size_t(size)) > kMaxDisk) return false;
         Bytes data(static_cast<std::size_t>(size));
         f.seekg(0);
         if (!f.read(reinterpret_cast<char*>(data.data()), size) || !appendTrack(data, track, out)) return false;

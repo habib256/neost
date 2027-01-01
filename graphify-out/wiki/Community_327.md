@@ -1,52 +1,44 @@
 # Community 327
 
-> 53 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **trace_diff.py** (18 connections) — `tools/trace_diff.py`
-- **TimingComparison** (16 connections) — `tools/test_timing_oracle.py`
-- **parse()** (12 connections) — `tools/trace_diff.py`
-- **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
-- **Insn** (10 connections) — `tools/trace_diff.py`
-- **parse_hatari()** (10 connections) — `tools/trace_diff.py`
-- **compare()** (9 connections) — `tools/run_timing_oracle.py`
-- **main()** (9 connections) — `tools/trace_diff.py`
-- **report_periods()** (9 connections) — `tools/trace_diff.py`
-- **.check()** (8 connections) — `tools/test_timing_oracle.py`
-- **fdc_fixture()** (5 connections) — `tools/test_timing_oracle.py`
-- **detect_format()** (5 connections) — `tools/trace_diff.py`
-- **color()** (4 connections) — `tools/trace_diff.py`
-- **cycle_periods()** (4 connections) — `tools/trace_diff.py`
-- **show_window()** (4 connections) — `tools/trace_diff.py`
-- **.test_absent_pc_fails_periods()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_fdc_write_preserves_cpu_stall_independently_of_disk_cadence()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_transfer_mutations_and_strict_blitter()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_cycle_trace_can_start_after_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_hatari_old_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_missing_timestamp_breaks_consecutive_passages()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_neost_operand_does_not_consume_register_dump()** (3 connections) — `tools/test_timing_oracle.py`
-- **hatari_instruction()** (3 connections) — `tools/trace_diff.py`
-- **histo()** (3 connections) — `tools/trace_diff.py`
-- **trim_to_pc()** (3 connections) — `tools/trace_diff.py`
-- *... and 28 more nodes in this community*
+- **Sector** (22 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **sttDataLength** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (11 shared connections)
-- [Community 614](Community_614.md) (11 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_timing_oracle.py`
-- `tools/test_timing_oracle.py`
-- `tools/trace_diff.py`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 115 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

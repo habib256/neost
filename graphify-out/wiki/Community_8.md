@@ -1,6 +1,6 @@
 # Community 8
 
-> 106 nodes
+> 103 nodes
 
 ## Key Concepts
 
@@ -11,12 +11,11 @@
 - **MoiraInit_cpp.h** (16 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
 - **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Syntax** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CIR** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **PrefetchQueue** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Moira::readRteFrame68010()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **CycleBudget** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Compatibility** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LetterCase** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **supportsFrameFormat()** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Core** (4 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **CpuSpaceType** (4 connections) — `extern/moira/Moira/MoiraTypes.h`
@@ -29,22 +28,23 @@
 - **Moira::createJumpTable3()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
 - **Moira::createJumpTable4()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
 - **Moira::createJumpTable5()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- *... and 81 more nodes in this community*
+- **Moira::createJumpTable6()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- *... and 78 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (22 shared connections)
-- [Community 2](Community_2.md) (13 shared connections)
-- [Community 112](Community_112.md) (12 shared connections)
+- [Community 16](Community_16.md) (18 shared connections)
+- [Community 112](Community_112.md) (14 shared connections)
+- [Community 2](Community_2.md) (12 shared connections)
+- [Community 757](Community_757.md) (7 shared connections)
 - [Community 28](Community_28.md) (5 shared connections)
-- [Community 391](Community_391.md) (5 shared connections)
 - [Community 118](Community_118.md) (5 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
 - [Community 67](Community_67.md) (4 shared connections)
-- [Community 503](Community_503.md) (3 shared connections)
+- [Community 391](Community_391.md) (3 shared connections)
 - [Community 47](Community_47.md) (3 shared connections)
-- [Community 26](Community_26.md) (3 shared connections)
-- [Community 411](Community_411.md) (3 shared connections)
-- [Community 134](Community_134.md) (3 shared connections)
+- [Community 765](Community_765.md) (3 shared connections)
+- [Community 258](Community_258.md) (2 shared connections)
 
 ## Source Files
 
@@ -56,7 +56,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 219 (96%)
+- EXTRACTED: 216 (96%)
 - INFERRED: 9 (4%)
 - AMBIGUOUS: 0 (0%)
 

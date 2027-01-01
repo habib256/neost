@@ -707,7 +707,7 @@ Un pilote visuel externe poursuit ensuite la course à partir de la trame
 10001, par les seules commandes joystick, et franchit **Lap 1**. Ses
 entrées figées sont rejouées **depuis reset sur 18 001 trames**, sans
 chargement d'état ; l'image finale est identique à celle du pilotage.
-`vroom_elite_tos206_ste_lap`, dans `tests/replays/vroom_laps.json`, garde
+Le manifeste de novembre `tests/replays/archive/vroom_laps_2026-11.json` garde
 ce résultat à l'échelon **snapshot**, avec les empreintes des médias.
 Il complète le tour Elite sous 1.62, sans valider toutes les issues du jeu.
 
@@ -848,12 +848,23 @@ Le parcours `vroom_tos206_ste_race` de l'image sans suffixe (TOS 2.06 UK, graine
 12,35 %) est archivé, comme `vroom_tos206_ste`, `vroom_tos206_megaste` et le tour `vroom_tos206_ste_lap` :
 `--manifest tests/replays/archive/vroom_retired.json`, détail dans l'[archive](archive/VROOM_IMAGE_RETIREE_2026-11.md).
 
-**Parcours longs natifs** : `tests/replays/vroom_laps.json` rejoue deux tours de l'image Elite, `vroom_elite_ste_lap`
-(TOS 1.62 UK, graine FDC 1, 15 401 trames) et `vroom_elite_tos206_ste_lap` (TOS 2.06 UK, graine FDC 1, 18 001 trames,
-décrit plus haut). Un pilote externe a dirigé le joystick d'après les captures (virages, tunnel, collisions et reprise
-de vitesse). Ses entrées ont été figées, puis rejouées **depuis le reset**, sans chargement d'état, jusqu'à **Lap 1**
-et au-delà. Les images finales sont exactement celles des parcours pilotés, et le CPU reste vivant. STE 1 Mo, FDC
-normal, médias inchangés.
+**Parcours longs natifs (2027-01-01)**. Les deux captures de novembre sont reproductibles
+avec le cœur `c9c16f53a` et les commandes de `tests/replays/archive/vroom_laps_2026-11.json`.
+Sur le cœur actuel, ces mêmes commandes donnent « Lap 0 » sous 1.62 et le tableau des scores
+sous 2.06. Retirer les neuf lignes ajoutées en haut du cadre PAL ne suffit donc pas.
+
+Depuis novembre, la cadence du WD1772 et la transmission du joystick par l’IKBD ont changé
+(voir les étalons du 2026-12-28 dans le journal des changements). Sous 1.62, le premier
+Espace à la trame 2004 comme dans le parcours court permet de reprendre la main.
+Avec les anciennes directions, le premier écart de score observé après accélération
+(lecture de `$74B8` toutes les dix trames) survient à 7300 sous 1.62, 73 contre 71,
+et à 9270 sous 2.06, 0 contre 1. Ce relevé ne date pas la première divergence CPU.
+
+Pour enregistrer les nouveaux braquages, un pilote externe a lu la position latérale
+(`$CF28` sur cette image) toutes les cinq trames et envoyé uniquement des commandes joystick.
+Les fichiers `.joy` figent ces commandes. Le [rejeu](TEST_SOFTWARE.md#vroom-ste--parcours-de-jeu-couverts)
+repart du reset sans état sauvegardé ni sonde, sur STE 1 Mo, FDC normal, graine 1.
+Les captures finales des deux TOS montrent **Lap 1** et la poursuite de la course.
 
 ```sh
 python3 tools/run_game_replay.py --manifest tests/replays/vroom_laps.json

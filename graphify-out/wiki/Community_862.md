@@ -1,26 +1,28 @@
 # Community 862
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **Aperture** (1 connections) — `src/gui/CrtParams.h`
-- **Dot** (1 connections) — `src/gui/CrtParams.h`
-- **Off** (1 connections) — `src/gui/CrtParams.h`
-- **Triad** (1 connections) — `src/gui/CrtParams.h`
+- **.bus()** (7 connections) — `tools/combel_sim.cpp`
+- **.step()** (4 connections) — `tools/combel_sim.cpp`
+- **.edge()** (3 connections) — `tools/combel_sim.cpp`
+- **.read()** (3 connections) — `tools/combel_sim.cpp`
+- **.control()** (3 connections) — `tools/combel_sim.cpp`
+- **.combine()** (3 connections) — `tools/combel_sim.cpp`
 
 ## Relationships
 
-- [Community 256](Community_256.md) (1 shared connections)
+- [Community 219](Community_219.md) (6 shared connections)
+- [Community 876](Community_876.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtParams.h`
+- `tools/combel_sim.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

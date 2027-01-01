@@ -103,8 +103,14 @@ inline bool parseProbeSpec(const std::string& arg, ProbeSpec& p, std::string& er
 
 // Ajout dans un jeu de sondes : deux sondes de même nom rendraient deux clés
 // identiques sur la même ligne — un dictionnaire en perd une en silence.
-inline bool addProbe(ProbeSet& set, const ProbeSpec& p, std::string& err) {
-    if (p.name == "frame" || p.name == "screen" || p.name == "ram") {
+// En mode serveur les champs d'arrêt partagent la ligne des sondes.
+inline bool stopField(const std::string& name) {
+    return name == "stop" || name == "id" || name == "addr" || name == "pc"
+        || name == "sym" || name == "access";
+}
+
+inline bool addProbe(ProbeSet& set, const ProbeSpec& p, std::string& err, bool server = false) {
+    if (p.name == "frame" || p.name == "screen" || p.name == "ram" || (server && stopField(p.name))) {
         err = "reserved probe name '" + p.name + "'";
         return false;
     }

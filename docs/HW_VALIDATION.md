@@ -55,6 +55,30 @@ runner de CI est exactement le piège que l'en-tête de `run_perfbench.py` décr
 lance à la main, sur une cible, et son résultat se consigne ici. La **charge** de la
 machine est capturée avec la mesure — une durée sans sa charge n'est pas une mesure.
 
+### Relecture du budget
+
+Chaque répétition monte une nouvelle copie de la disquette. La copie et son nettoyage
+restent hors chronométrage. Une mesure exige un unique bilan vidéo complet du headless,
+une fréquence stable entre répétitions et une durée positive et finie. Le JSON conserve
+les débits et facteurs sans arrondi décimal pour retrouver le verdict aux seuils ×1 et ×2.
+
+Le 2027-01-01, sur Apple M1, 8 cœurs, 8 Gio, Darwin 24.6.0 arm64, charge à une minute
+de 5,05, headless Release 0.8.0 `074cd024f944+2856d6ae` (compilé à 22 h 30),
+le meilleur de trois passages de 600 trames donne les résultats suivants.
+Le modèle CPU et la RAM ont été relevés séparément par `sysctl`, inaccessible au banc
+dans son environnement restreint.
+
+| Charge | Trames/s | Balayage (Hz) | Facteur temps réel |
+|---|---:|---:|---:|
+| Démarrage ST | 899,4 | 50 | ×17,99 |
+| Blitter STE | 800,2 | 50 | ×16,00 |
+| MFP | 805,4 | 50 | ×16,11 |
+| TT030 | 207,1 | 60 | ×3,45 |
+| Falcon030 | 328,9 | 60 | ×5,48 |
+
+Ces chiffres portent sur le headless local. Ils ne mesurent ni le coût de l’interface
+ni celui de la sortie audio.
+
 ## Le protocole d'une passe
 
 Cinq pas. Une passe partielle se consigne comme partielle.

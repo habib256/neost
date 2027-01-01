@@ -21,10 +21,12 @@
 
 ## Relationships
 
-- [Community 594](Community_594.md) (3 shared connections)
-- [Community 394](Community_394.md) (2 shared connections)
 - [Community 564](Community_564.md) (2 shared connections)
-- [Community 691](Community_691.md) (1 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
+- [Community 394](Community_394.md) (1 shared connections)
+- [Community 845](Community_845.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 709](Community_709.md) (1 shared connections)
 
 ## Source Files
 

@@ -4,7 +4,7 @@
     {
       "id": "vroom_elite_ste_lap",
       "ref_kind": "snapshot",
-      "note": "Depuis reset, STE 1 Mo, FDC normal, 15401 trames. Capture inspectée : Lap 1, conduite poursuivie. Ne résout pas les collisions de démarrage et ne prouve pas le matériel.",
+      "note": "STE 1 Mo, FDC normal, 15401 trames depuis le reset. Commandes hôte figées, sans chargement d’état. Capture inspectée le 2027-01-01, Stage 1 Lap 1. Ne valide ni le matériel ni les autres issues du jeu.",
       "disk": "disks/st/Vroom (1991)(Lankhor)[cr Elite].st",
       "rom": "roms/tos162uk.img",
       "args": [
@@ -23,14 +23,14 @@
         "--key-hold",
         "8",
         "--scancode-at",
-        "2000",
+        "2004",
         "39",
         "--scancode-at",
         "3008",
         "39",
         "--joy-script-file",
         "3816",
-        "tests/replays/vroom_elite_ste_lap.joy",
+        "tests/replays/vroom_elite_ste_lap_2027-01.joy",
         "--mouse-at",
         "4636",
         "11111111111111111111",
@@ -63,9 +63,9 @@
       ],
       "size": [
         416,
-        276
+        285
       ],
-      "rgb_sha256": "e8341f82bb9abf8c117a911f1e3177805e9ec31aeb6a7d316d1628cf8745cb9b",
+      "rgb_sha256": "2c741e7a48bd0b660c07f7a4110e1f4c2f6f951ba48221cb1a49cbe662f6049b",
       "media_sha256": {
         "disks/st/Vroom (1991)(Lankhor)[cr Elite].st": "4c2f63befd89e4a55b5867dbc744a93bc2210504889ce48f18736de6635461a2",
         "roms/tos162uk.img": "7f8148b382c75aa4877324dac0efa030c213f5e7de07217d3f840abb4c60c8f4"
@@ -74,7 +74,7 @@
     {
       "id": "vroom_elite_tos206_ste_lap",
       "ref_kind": "snapshot",
-      "note": "Depuis reset, TOS 2.06 UK, STE 1 Mo, FDC normal, 18001 trames. Capture inspectée : Lap 1, conduite poursuivie. Commandes hôte du pilote visuel figées puis rejouées, sans chargement d’état. Ne valide pas le silicium ni le chemin Game Over.",
+      "note": "STE 1 Mo, FDC normal, 18001 trames depuis le reset. Commandes hôte figées, sans chargement d’état. Capture inspectée le 2027-01-01, Stage 1 Lap 1. Ne valide ni le matériel ni les autres issues du jeu.",
       "disk": "disks/st/Vroom (1991)(Lankhor)[cr Elite].st",
       "rom": "roms/tos206uk.img",
       "args": [
@@ -94,7 +94,7 @@
         "8",
         "--joy-script-file",
         "6040",
-        "tests/replays/vroom_elite_tos206_ste_lap.joy",
+        "tests/replays/vroom_elite_tos206_ste_lap_2027-01.joy",
         "--mouse-step",
         "60",
         "--scancode-at",
@@ -133,9 +133,9 @@
       ],
       "size": [
         416,
-        276
+        285
       ],
-      "rgb_sha256": "66859c80c8d23507404e786c3b97ee04233b3d35036915233756d3d1f00819d2",
+      "rgb_sha256": "31eed03d57dd764629dfa9780b7c1b473c2a82c937603784cba6eacfe0654e8a",
       "media_sha256": {
         "disks/st/Vroom (1991)(Lankhor)[cr Elite].st": "4c2f63befd89e4a55b5867dbc744a93bc2210504889ce48f18736de6635461a2",
         "roms/tos206uk.img": "b776d5ade5ace0d09cb9f13a85ac07f6d492ab69fcac1b56995573f620f74e6c"

@@ -6,7 +6,7 @@
 #  faux, trop lentement ou plus du tout y reste vert. Outil de repérage, hors paliers : il
 #  compare à Hatari (grade D) et ne prouve aucune fidélité.
 #
-#  COMMENT. Chaque émulateur écrit son WAV sur le même disque. Hatari tire au hasard la
+#  COMMENT. Chaque émulateur reçoit sa propre copie de la même disquette. Hatari tire au hasard la
 #  position angulaire de la disquette et filtre son mix (HPF sous-sonique, IIR LMC,
 #  docs/HATARI_AUTOMATION.md) : une comparaison d'échantillons ne voudrait rien dire. On
 #  compare donc l'ENVELOPPE, RMS par fenêtres de 40 ms sans composante continue, au meilleur
@@ -35,6 +35,7 @@ import json
 import math
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -90,14 +91,21 @@ def correlation(a: list[float], b: list[float]) -> float | None:
     vb = sum((x - mb) ** 2 for x in b)
     if va == 0 or vb == 0:
         return None
-    return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / math.sqrt(va * vb)
+    c = sum((x - ma) * (y - mb) for x, y in zip(a, b)) / math.sqrt(va * vb)
+    # Près de ±1, l'arrondi ne doit ni franchir la borne ni départager
+    # deux périodes identiques au détriment du plus long recouvrement.
+    return math.copysign(1., c) if abs(c) >= 1. - 1e-14 else c
 
 
 def best_shift(a: list[float], b: list[float], window_s: float) -> tuple[float, float] | None:
     """Meilleure corrélation de a et b, b décalé d'au plus window_s secondes."""
     if min(len(a), len(b)) < 25:
         return None
-    limit = int(min(max(len(a), len(b)), window_s * RATE / WINDOW))
+    # 8,04 s × 8000 / 320 donne 200,999… : inclure le candidat voisin
+    # puis le comparer en secondes, dans la même unité que le résultat.
+    limit = math.ceil(min(max(len(a), len(b)), window_s * RATE / WINDOW))
+    if limit * WINDOW / RATE > window_s:
+        limit -= 1
     best = None
     for shift in range(-min(limit, len(b) - 25), min(limit, len(a) - 25) + 1):
         c = correlation(a[shift:], b) if shift >= 0 else correlation(a, b[-shift:])
@@ -115,24 +123,42 @@ def floppy_bytes(disk: Path) -> bytes | None:
     data = disk.read_bytes()
     if disk.suffix.lower() == ".st":
         return data
-    if disk.suffix.lower() != ".msa" or data[:2] != b"\x0e\x0f":
+    if disk.suffix.lower() != ".msa" or len(data) < 10:
+        return None
+    magic, sectors, side, first, last = struct.unpack_from(">5H", data)
+    # Bornes de decodeMsa (src/io/Fdc.cpp). Pour --launch, ne pas
+    # interpréter une piste partielle comme un secteur de démarrage.
+    if magic != 0x0E0F or not 1 <= sectors <= 56 or side > 1 or not first <= last <= 86:
         return None
     out, at = bytearray(), 10
-    while at + 2 <= len(data):
+    length = sectors * 512
+    for _ in range((last - first + 1) * (side + 1)):
+        if at + 2 > len(data):
+            return None
         size = int.from_bytes(data[at:at + 2], "big")
-        track, at = data[at + 2:at + 2 + size], at + 2 + size
-        length = int.from_bytes(data[2:4], "big") * 512
+        at += 2
+        end = at + size
+        if end > len(data):
+            return None
         if size == length:
-            out += track
+            out += data[at:end]
+            at = end
             continue
-        i = 0
-        while i < len(track):
-            if track[i] == 0xE5 and i + 3 < len(track):
-                out += track[i + 1:i + 2] * int.from_bytes(track[i + 2:i + 4], "big")
-                i += 4
-            else:
-                out.append(track[i])
-                i += 1
+        target = len(out) + length
+        while at < end:
+            value = data[at]
+            at += 1
+            count = 1
+            if value == 0xE5:
+                if at + 3 > end:
+                    return None
+                value, count = struct.unpack_from(">BH", data, at)
+                at += 3
+            if not count or len(out) + count > target:
+                return None
+            out.extend(bytes([value]) * count)
+        if len(out) != target:
+            return None
     return bytes(out)
 
 
@@ -141,25 +167,42 @@ def main_program(disk: Path) -> str | None:
     image = floppy_bytes(disk)
     if not image or len(image) < 1024:
         return None
-    sector = int.from_bytes(image[11:13], "little") or 512
-    root = (int.from_bytes(image[14:16], "little") + image[16] * int.from_bytes(image[22:24], "little")) * sector
+    sector, spc, reserved, fats, entries, total = struct.unpack_from("<HBHBHH", image, 11)
+    spf = int.from_bytes(image[22:24], "little")
+    if sector not in (512, 1024, 2048, 4096) or not spc or not reserved or not fats or not spf or not entries:
+        return None
+    root = (reserved + fats * spf) * sector
+    end = root + entries * 32
+    data = (end + sector - 1) // sector * sector
+    capacity = min(len(image), total * sector) - data
+    clusters = capacity // (sector * spc)
+    if clusters <= 0:
+        return None
     best, size = None, 0
-    for offset in range(root, root + int.from_bytes(image[17:19], "little") * 32, 32):
+    for offset in range(root, end, 32):
         entry = image[offset:offset + 32]
         if len(entry) < 32 or entry[0] == 0:
             break
         if entry[0] == 0xE5 or entry[11] & 0x18:
             continue
-        name, ext = entry[:8].decode("latin1").strip(), entry[8:11].decode("latin1").strip()
-        length = int.from_bytes(entry[28:32], "little")
+        name, ext = entry[:8].decode("latin1").rstrip(" "), entry[8:11].decode("latin1")
+        cluster, length = struct.unpack_from("<HI", entry, 26)
+        # Écarter les entrées impossibles avant de classer par taille.
+        if not 2 <= cluster < clusters + 2 or length > clusters * sector * spc:
+            continue
+        if not name or any(ord(c) < 32 or c in "/\\:" for c in name):
+            continue
         if ext.upper() in ("PRG", "TOS", "APP") and length > size:
             best, size = f"A:\\{name}.{ext}", length
     return best
 
 
 def run_neost(disk: Path, args, wav: Path) -> None:
+    # Le lecteur reçoit une copie même si les écritures sont désactivées.
+    copy = wav.parent / ("neost" + disk.suffix)
+    shutil.copyfile(disk, copy)
     proc = subprocess.run([str(HEADLESS), args.rom, "--machine", args.machine, "--mem", args.mem,
-                           "--disk", str(disk), "--disk-ro", "--frames", str(args.frames), "--sound-dump", str(wav),
+                           "--disk", str(copy), "--disk-ro", "--frames", str(args.frames), "--sound-dump", str(wav),
                            *(["--auto", args.auto] if args.auto else [])],
                           cwd=ROOT, capture_output=True, timeout=900, check=True)
     if b"CPU halted" in proc.stderr:

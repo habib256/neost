@@ -1,12 +1,13 @@
 # Community 254
 
-> 32 nodes
+> 33 nodes
 
 ## Key Concepts
 
 - **Logiciels étalons — cas limites d'émulation** (23 connections) — `docs/TEST_SOFTWARE.md`
 - **Suite headless NeoST (`tools/run_etalons.py`)** (5 connections) — `docs/TEST_SOFTWARE.md`
 - **Démos Falcon et TT (2026-12-04)** (3 connections) — `docs/TEST_SOFTWARE.md`
+- **Compatibilité : TOS et disquettes sources inchangés** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **Démos ST/STE en étalon : portée de chaque verdict** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **Falcon — DSP56001 et Crossbar** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **Réseau — installer STinG (EtherNEC + NAT, modem)** (2 connections) — `docs/TEST_SOFTWARE.md`
@@ -15,7 +16,7 @@
 - **Auto-tests logique pure (P0 — ms, sans boot ni oracle)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Auto-tests à verdict série (P1 — s, déterministe, sans oracle)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Catalogue Demozoo TT et Falcon** (1 connections) — `docs/TEST_SOFTWARE.md`
-- **Compatibilité : TOS et disquettes sources inchangés** (1 connections) — `docs/TEST_SOFTWARE.md`
+- **Contrôler les verdicts de rejeu** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Contrôleur disquette WD1772 et protections** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Couverture de la suite par machine** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **`--disk-ro` : images disquette en lecture seule pendant un essai** (1 connections) — `docs/TEST_SOFTWARE.md`
@@ -28,13 +29,12 @@
 - **Pont config GUI↔headless (P3)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Provenance des références & diff par ligne (P2)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Quirk connu — PAS un bug d'émulation** (1 connections) — `docs/TEST_SOFTWARE.md`
-- **Rejouer The Overscan Demos sur ST et STE** (1 connections) — `docs/TEST_SOFTWARE.md`
-- *... and 7 more nodes in this community*
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 436](Community_436.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 546](Community_546.md) (1 shared connections)
 
 ## Source Files
@@ -43,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (97%)
+- EXTRACTED: 34 (97%)
 - INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,32 +1,32 @@
 # Community 784
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **Geometry** (11 connections) — `src/io/Nova.hpp`
+- **Geometry** (1 connections)
+- **height** (1 connections) — `src/io/Nova.hpp`
+- **hiColor** (1 connections) — `src/io/Nova.hpp`
+- **planar** (1 connections) — `src/io/Nova.hpp`
+- **start** (1 connections) — `src/io/Nova.hpp`
+- **stride** (1 connections) — `src/io/Nova.hpp`
+- **width** (1 connections) — `src/io/Nova.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 763](Community_763.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_odd_write_logic.cpp`
+- `src/io/Nova.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (82%)
+- INFERRED: 2 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

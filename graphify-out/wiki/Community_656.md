@@ -1,43 +1,43 @@
 # Community 656
 
-> 16 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.precision()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.serialize()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.Scope()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.operator=()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **restoreFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedLimits** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedMode** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedPrecision** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **DOUBLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **EXTENDED** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **SINGLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.execute()** (12 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (7 connections) — `src/net/HayesModem.hpp`
+- **string** (7 connections)
+- **dial_** (6 connections) — `src/net/HayesModem.hpp`
+- **.sendInfo()** (6 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::dtrDropped()** (6 connections) — `src/net/HayesModem.cpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::resetProfile()** (4 connections) — `src/net/HayesModem.cpp`
+- **.hangUp()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- **.factorySRegs()** (2 connections) — `src/net/HayesModem.hpp`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (7 shared connections)
-- [Community 392](Community_392.md) (5 shared connections)
-- [Community 411](Community_411.md) (3 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 765](Community_765.md) (1 shared connections)
+- [Community 120](Community_120.md) (16 shared connections)
+- [Community 56](Community_56.md) (12 shared connections)
+- [Community 67](Community_67.md) (9 shared connections)
+- [Community 436](Community_436.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 764](Community_764.md) (1 shared connections)
+- [Community 777](Community_777.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/FPU/FpuEnv.h`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (81%)
-- INFERRED: 6 (19%)
+- EXTRACTED: 42 (68%)
+- INFERRED: 20 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,72 @@
 # Community 32
 
-> 68 nodes
+> 99 nodes
 
 ## Key Concepts
 
-- **zipfile** (61 connections)
+- **subprocess** (319 connections)
 - **check_headless_options.py** (31 connections) — `tools/check_headless_options.py`
 - **main()** (19 connections) — `tools/check_headless_options.py`
-- **run_gembench.py** (19 connections) — `tools/run_gembench.py`
+- **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
 - **rc_of()** (18 connections) — `tools/check_headless_options.py`
 - **check()** (17 connections) — `tools/check_headless_options.py`
-- **run_coremark.py** (17 connections) — `tools/run_coremark.py`
-- **run_nembench.py** (14 connections) — `tools/run_nembench.py`
+- **grade_census.py** (15 connections) — `tools/grade_census.py`
+- **run_linux.py** (15 connections) — `tools/run_linux.py`
 - **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
-- **run_dspbench.py** (11 connections) — `tools/run_dspbench.py`
-- **run()** (10 connections) — `tools/run_gembench.py`
-- **check_blitbug.py** (10 connections) — `tools/check_blitbug.py`
+- **run_determinism.py** (11 connections) — `tools/run_determinism.py`
+- **test_fpu_transcendental_oracle.py** (11 connections) — `tools/test_fpu_transcendental_oracle.py`
+- **run_net()** (10 connections) — `tools/run_linux.py`
+- **main()** (9 connections) — `tools/run_tt_boot.py`
+- **test_fpu_arithmetic_oracle.py** (9 connections) — `tools/test_fpu_arithmetic_oracle.py`
+- **test_fpu_next_oracle.py** (9 connections) — `tools/test_fpu_next_oracle.py`
+- **test_fpu_unary_oracle.py** (9 connections) — `tools/test_fpu_unary_oracle.py`
+- **run_ssh()** (8 connections) — `tools/run_linux.py`
 - **check_floppy_companion_destinations()** (8 connections) — `tools/check_headless_options.py`
 - **check_output_errors()** (8 connections) — `tools/check_headless_options.py`
 - **lot_2026_12_03()** (8 connections) — `tools/check_headless_options.py`
-- **launcher()** (8 connections) — `tools/run_coremark.py`
-- **write_tt_placement_disks()** (8 connections) — `tools/run_coremark.py`
-- **main()** (8 connections) — `tools/run_dspbench.py`
+- **gen_prg.py** (8 connections) — `tools/paint512/gen_prg.py`
+- **make_disk()** (7 connections) — `tools/run_linux.py`
 - **check_media_destinations()** (7 connections) — `tools/check_headless_options.py`
 - **check_state_file_writes()** (7 connections) — `tools/check_headless_options.py`
 - **lot_2026_12_04_debug()** (7 connections) — `tools/check_headless_options.py`
-- **check_cli_edge_cases()** (6 connections) — `tools/check_headless_options.py`
-- **check_debugger_completion()** (6 connections) — `tools/check_headless_options.py`
-- **check_input_scripts()** (6 connections) — `tools/check_headless_options.py`
-- **check_libretro_runner()** (6 connections) — `tools/check_headless_options.py`
-- *... and 43 more nodes in this community*
+- *... and 74 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (60 shared connections)
-- [Community 614](Community_614.md) (19 shared connections)
-- [Community 565](Community_565.md) (17 shared connections)
-- [Community 37](Community_37.md) (9 shared connections)
-- [Community 125](Community_125.md) (7 shared connections)
-- [Community 96](Community_96.md) (7 shared connections)
-- [Community 435](Community_435.md) (7 shared connections)
-- [Community 86](Community_86.md) (4 shared connections)
-- [Community 415](Community_415.md) (3 shared connections)
-- [Community 189](Community_189.md) (2 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
+- [Community 24](Community_24.md) (111 shared connections)
+- [Community 37](Community_37.md) (64 shared connections)
+- [Community 565](Community_565.md) (35 shared connections)
+- [Community 614](Community_614.md) (28 shared connections)
+- [Community 86](Community_86.md) (22 shared connections)
+- [Community 735](Community_735.md) (18 shared connections)
+- [Community 125](Community_125.md) (14 shared connections)
+- [Community 268](Community_268.md) (14 shared connections)
+- [Community 435](Community_435.md) (13 shared connections)
+- [Community 204](Community_204.md) (12 shared connections)
+- [Community 96](Community_96.md) (11 shared connections)
+- [Community 549](Community_549.md) (9 shared connections)
 
 ## Source Files
 
-- `tools/check_blitbug.py`
+- `tools/check_frame_grid.py`
 - `tools/check_headless_options.py`
-- `tools/run_coremark.py`
-- `tools/run_dspbench.py`
-- `tools/run_gembench.py`
+- `tools/drive.py`
+- `tools/grade_census.py`
+- `tools/paint512/gen_prg.py`
+- `tools/run_determinism.py`
+- `tools/run_fpu_oracles.py`
 - `tools/run_libretro.py`
-- `tools/run_nembench.py`
+- `tools/run_linux.py`
+- `tools/run_tt_boot.py`
+- `tools/test_fpu_arithmetic_oracle.py`
+- `tools/test_fpu_next_oracle.py`
+- `tools/test_fpu_transcendental_oracle.py`
+- `tools/test_fpu_unary_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 290 (99%)
-- INFERRED: 4 (1%)
+- EXTRACTED: 631 (100%)
+- INFERRED: 3 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

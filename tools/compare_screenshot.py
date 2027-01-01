@@ -62,7 +62,7 @@ class UnsupportedPng(ValueError):
 
 def _read_png(path: Path) -> tuple[int, int, bytes]:
     """Décodeur PNG en Python pur (zlib seulement) : 8 bits, gris/RGB/RGBA (± alpha),
-    non entrelacé — ce que sont TOUTES les références (captures d'oracle Hatari).
+    non entrelacé. Certaines références sont indexées et nécessitent ffmpeg.
     Repli quand ffmpeg manque OU plante (2026-09-23 : un ffmpeg Homebrew dont la
     bibliothèque x265 avait disparu abattait deux étalons du palier fast avec un
     SIGABRT, et le palier accusait le rendu). UnsupportedPng permet le repli ffmpeg
@@ -78,9 +78,14 @@ def _read_png(path: Path) -> tuple[int, int, bytes]:
     w = h = 0
     ctype = depth = interlace = -1
     idat = bytearray()
+    palette = seen_data = data_ended = False
+    # Profondeurs permises selon le type de couleur (PNG, § 11.2.2).
+    depths = {0: (1, 2, 4, 8, 16), 2: (8, 16), 3: (1, 2, 4, 8), 4: (8, 16), 6: (8, 16)}
     while pos + 12 <= len(data):
         length, kind = struct.unpack_from(">I4s", data, pos)
         end = pos + 8 + length
+        if not kind.isalpha() or length > 0x7FFFFFFF:
+            raise ValueError(f"{path} : bloc PNG invalide ({kind!r})")
         if end + 4 > len(data):
             raise ValueError(f"{path} : chunk PNG tronqué ({kind!r})")
         body = data[pos + 8:end]
@@ -89,18 +94,33 @@ def _read_png(path: Path) -> tuple[int, int, bytes]:
             raise ValueError(f"{path} : CRC PNG invalide ({kind!r})")
         if pos == 8 and kind != b"IHDR":
             raise ValueError(f"{path} : IHDR doit ouvrir le PNG")
+        if seen_data and kind != b"IDAT":
+            data_ended = True
         if kind == b"IHDR":
             if pos != 8 or length != 13:
                 raise ValueError(f"{path} : IHDR PNG invalide")
             w, h, depth, ctype, compression, filtering, interlace = struct.unpack(">IIBBBBB", body)
-            if not w or not h or compression != 0 or filtering != 0 or interlace not in (0, 1):
+            if (not 1 <= w <= 0x7FFFFFFF or not 1 <= h <= 0x7FFFFFFF
+                    or depth not in depths.get(ctype, ()) or compression != 0
+                    or filtering != 0 or interlace not in (0, 1)):
                 raise ValueError(f"{path} : paramètres IHDR PNG invalides")
+        elif kind == b"PLTE":
+            if (palette or seen_data or ctype in (0, 4) or not 0 < length <= 768
+                    or length % 3 or (ctype == 3 and length // 3 > 1 << depth)):
+                raise ValueError(f"{path} : palette PNG invalide")
+            palette = True
         elif kind == b"IDAT":
+            if data_ended or (ctype == 3 and not palette):
+                raise ValueError(f"{path} : ordre des blocs PNG invalide")
+            seen_data = True
             idat += body
         elif kind == b"IEND":
-            if length or not idat:
+            # Une référence contient une seule capture, sans données après IEND.
+            if length or not idat or end + 4 != len(data):
                 raise ValueError(f"{path} : fin de PNG invalide")
             break
+        elif kind[:1].isupper():
+            raise ValueError(f"{path} : bloc critique PNG inconnu ({kind!r})")
         pos = end + 4
     else:
         raise ValueError(f"{path} : IEND PNG absent ou tronqué")
@@ -108,12 +128,18 @@ def _read_png(path: Path) -> tuple[int, int, bytes]:
     if channels is None or depth != 8 or interlace != 0:
         raise UnsupportedPng(f"{path} : PNG hors contrat (type {ctype}, {depth} bits, "
                              f"entrelacé={interlace})")
+    stride = w * channels
+    expected = h * (stride + 1)
+    if expected >= sys.maxsize:
+        raise ValueError(f"{path} : raster PNG trop grand")
+    # Un octet de marge suffit à détecter un excédent. Vérifier aussi la
+    # fin du flux : les pixels peuvent être complets mais la somme tronquée.
+    decoder = zlib.decompressobj()
     try:
-        raw = zlib.decompress(idat)
+        raw = decoder.decompress(idat, expected + 1)
     except zlib.error as exc:
         raise ValueError(f"{path} : données IDAT invalides") from exc
-    stride = w * channels
-    if len(raw) != h * (stride + 1):
+    if not decoder.eof or len(raw) != expected:
         raise ValueError(f"{path} : données IDAT incohérentes")
     prev = bytearray(stride)
     out = bytearray(w * h * 3)
@@ -303,15 +329,18 @@ def compare(a_path: Path, b_path: Path, crop: str = "active",
     if crop == "buffer_noled":
         lx, ly, lw, lh = HATARI_LED
         skip = (lx - x, ly - y, lw, lh)
+    # La validation et le comptage parcourent tous deux les rectangles.
+    # Un générateur consommé ici ferait disparaître les tolérances.
+    zones = tuple(zones)
     for zx, zy, zw, zh in zones:
-        if zx + zw > cw or zy + zh > ch:
+        if zx < 0 or zy < 0 or zw <= 0 or zh <= 0 or zx + zw > cw or zy + zh > ch:
             raise ValueError(f"zone {zx},{zy},{zw},{zh} hors de la zone comparée {cw}x{ch}")
     # Bords graphiques dont la limite mesurée précède celle d'Hatari.
     # Dans ces colonnes, l'attendu est le fond de la même ligne de la référence.
     if right_background:
         b = bytearray(b)
         for zx, zy, zw, zh in right_background:
-            if zx + zw >= cw or zy + zh > ch:
+            if zx < 0 or zy < 0 or zw <= 0 or zh <= 0 or zx + zw >= cw or zy + zh > ch:
                 raise ValueError(f"bande de fond {zx},{zy},{zw},{zh} hors cadre ou sans pixel témoin")
             for row in range(zy, zy + zh):
                 last = ((row + 1) * cw - 1) * 3

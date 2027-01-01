@@ -1,6 +1,6 @@
 # Community 480
 
-> 28 nodes
+> 29 nodes
 
 ## Key Concepts
 
@@ -14,6 +14,7 @@
 - **Dossier de mesure Falcon et STE** (2 connections) — `docs/HARDWARE_SOURCES.md`
 - **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/HARDWARE_SOURCES.md`
 - **Retrouver une preuve** (2 connections) — `docs/HARDWARE_SOURCES.md`
+- **Sources et usages dans NeoST** (2 connections) — `docs/HARDWARE_SOURCES.md`
 - **Vidéos de vrais Atari : VideoDB de DHS** (2 connections) — `docs/HARDWARE_SOURCES.md`
 - **Autres tests du blitter, relevés sur le fer** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Ce que vérifie le banc** (1 connections) — `docs/HARDWARE_SOURCES.md`
@@ -28,17 +29,16 @@
 - **Lignes 308 et 309 : noir ou fond** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Machines modifiées : réserve à garder sur un verdict hardware** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **NemBench 2.1 : débits ST-RAM du Falcon et du TT** (1 connections) — `docs/HARDWARE_SOURCES.md`
-- **Refaire les deux acquisitions sur STE** (1 connections) — `docs/HARDWARE_SOURCES.md`
-- *... and 3 more nodes in this community*
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
+- [Community 244](Community_244.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 - [Community 629](Community_629.md) (1 shared connections)
-- [Community 823](Community_823.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 752](Community_752.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (88%)
-- INFERRED: 4 (12%)
+- EXTRACTED: 29 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

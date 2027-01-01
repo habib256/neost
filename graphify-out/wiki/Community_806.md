@@ -1,34 +1,29 @@
 # Community 806
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **drawTosInstall()** (6 connections) — `src/gui/TosInstall.cpp`
-- **installDroppedTos()** (5 connections) — `src/gui/TosInstall.cpp`
-- **userRomsDir()** (5 connections) — `src/gui/TosInstall.cpp`
-- **userRomsDirPath()** (5 connections) — `src/gui/TosInstall.cpp`
-- **string** (4 connections)
-- **App** (4 connections)
-- **modelLabel()** (3 connections) — `src/gui/TosInstall.cpp`
-- **ConfigUi** (1 connections)
+- **Source** (8 connections) — `src/io/FpuTiming.hpp`
+- **Double** (1 connections) — `src/io/FpuTiming.hpp`
+- **Extended** (1 connections) — `src/io/FpuTiming.hpp`
+- **Integer** (1 connections) — `src/io/FpuTiming.hpp`
+- **Packed** (1 connections) — `src/io/FpuTiming.hpp`
+- **Register** (1 connections) — `src/io/FpuTiming.hpp`
+- **Single** (1 connections) — `src/io/FpuTiming.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 364](Community_364.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/TosInstall.cpp`
+- `src/io/FpuTiming.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (82%)
-- INFERRED: 4 (18%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

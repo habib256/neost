@@ -1,6 +1,6 @@
 # Community 288
 
-> 25 nodes
+> 24 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
@@ -32,9 +31,10 @@
 
 ## Relationships
 
-- [Community 158](Community_158.md) (5 shared connections)
 - [Community 505](Community_505.md) (5 shared connections)
 - [Community 34](Community_34.md) (3 shared connections)
+- [Community 185](Community_185.md) (3 shared connections)
+- [Community 373](Community_373.md) (2 shared connections)
 - [Community 52](Community_52.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
 
@@ -44,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 37 (79%)
+- INFERRED: 10 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -12,6 +12,68 @@ Sauter à une section : `grep -n '^##' CHANGELOG.md` ; à une version close : `g
 
 ## Après la 0.8.0
 
+### Préparation des versions
+
+- **Cohérence des versions (2027-01-01)**. Le contrôle vérifie la date, les fichiers obligatoires,
+  les déclarations Android, les versions archivées et le format des sauvegardes annoncé aux utilisateurs.
+  [100 cas synthétiques](docs/RELEASE.md#vérification-locale).
+
+### Traces CPU
+
+- **Comparaison NeoST et Hatari (2027-01-01)**. Un bloc de registres incomplet ne masque plus
+  les exécutions horodatées suivantes. Le comparateur signale les horloges incohérentes et
+  les périodes dominantes à égalité. [Options et 100 cas synthétiques](DEV.md#recettes--cartouches-de-diagnostic---loopback-trace_diff-oracles-hatari).
+
+### Comparaisons MIDI
+
+- **Séquenceur (2027-01-01)**. Le comparateur contrôle l’horloge et les tolérances,
+  accepte les valeurs aux bornes de tempo et de durée et distingue les transitions
+  de pédale des renvois identiques. Une capture partielle tient compte du dernier
+  octet reçu. [100 cas et essai Cubase Lite](docs/TEST_SOFTWARE.md#séquenceurs-midi--cubase-lite-joue-un-smf-2026-08-23).
+
+### Rejeux de parties
+
+- **Commandes NeoST et Hatari (2027-01-01)**. Le comparateur refuse les dates et les fenêtres
+  invalides, les noms de captures ambigus et les entrées qui se chevauchent après décalage.
+  [100 cas reproductibles](docs/HATARI_AUTOMATION.md#vérifier-les-commandes-de-comparaison).
+
+- **Vroom Elite (2027-01-01)**. Les deux [tours sur STE](docs/TEST_SOFTWARE.md#vroom-ste--parcours-de-jeu-couverts)
+  atteignent de nouveau « Lap 1 » depuis le reset sous TOS 1.62 et 2.06 UK. Les commandes ont été
+  réenregistrées et les captures vérifiées sur les 285 lignes PAL. Les parcours de novembre restent en archive.
+
+- **Verdicts (2027-01-01)**. Le banc refuse les résumés ambigus, les trames dupliquées et les empreintes de scène
+  absentes ou mal formées. Un résumé illisible ne bloque plus les autres parties. Les parcours natifs montent
+  des copies et exigent une capture neuve. [Banc de 100 cas](docs/TEST_SOFTWARE.md#contrôler-les-verdicts-de-rejeu).
+
+### Banc de débit
+
+- **Mesures (2027-01-01)**. Le banc monte des copies privées, vérifie les durées et le bilan vidéo et accepte les
+  deux bornes de tolérance. Il conserve les facteurs sans arrondi dans le JSON et protège l’étalonnage en cas
+  d’échec de la mise à jour. [Vérifications du banc](docs/PERFORMANCE.md#vérifier-le-banc-de-débit).
+
+### Comparaison des captures
+
+- **Son (2027-01-01)**. Le comparateur inclut le décalage maximal demandé et évite les faux décalages dus aux
+  arrondis près de ±1. Chaque émulateur reçoit une copie temporaire de la disquette. Le sélecteur `--launch`
+  écarte les pistes MSA incomplètes et les entrées de répertoire incohérentes.
+  [Banc de 100 cas](docs/HATARI_AUTOMATION.md#comparaison-des-enveloppes-sonores).
+
+- **Étalons pixel (2027-01-01)**. Le comparateur refuse les PNG concaténés, les palettes incohérentes et les blocs
+  critiques mal ordonnés. Il borne la décompression à la taille attendue, avec un octet pour détecter un excédent.
+  L’API Python refuse les rectangles vides ou négatifs et conserve les tolérances fournies par un générateur.
+  [Banc de 100 cas](docs/TEST_SOFTWARE.md#provenance-des-références--diff-par-ligne-p2).
+
+### Débogueur headless
+
+- **Pont MCP (2027-01-01)**. Le pont contrôle les arguments des 23 outils avant exécution. Un démarrage raté conserve
+  la machine précédente et ses états. Le délai de lancement inclut la dernière trame demandée. Une lecture mémoire
+  par symbole ne confond plus son adresse avec un second nom. [Banc et protocole](docs/SERVER.md#12-serveur-mcp--toolsneost_mcppy).
+
+- **Serveur (2027-01-01)**. `watch` donne priorité au symbole chargé, refuse un type vide et vérifie les plages avant
+  masquage. Un identifiant trop grand ne supprime plus un autre point d’arrêt. Le serveur refuse les caractères de
+  contrôle dans les commandes, sauf la tabulation et la fin de ligne, et réserve les noms des champs d’arrêt aux
+  réponses du débogueur. [Protocole et 100 cas limites](docs/SERVER.md#nombres).
+
 ### Falcon et TT
 
 - **Falcon et TT, cache de données du 68030 (2026-12-31)**. Le cache garde aussi les données lues relativement au PC et distingue leur code
@@ -38,6 +100,18 @@ Sauter à une section : `grep -n '^##' CHANGELOG.md` ; à une version close : `g
   sur les DMA du SCSI et du SCC. [Détail et sources](docs/TT_BRINGUP.md#registre-de-contrôle-du-dmac-et-cibles-multiples).
 
 ### Disquettes
+
+- **Catalogue et médias locaux (2027-01-01)**. Les entrées FAT incomplètes et les lignes de lancement
+  ambiguës sont écartées. Les captures SCP et STREAM, les archives et les tables de roues sont
+  vérifiées avant utilisation. [Contrôles des médias](docs/IMPLEMENTED.md).
+
+- **Lancement automatique (2027-01-01)**. Le catalogue FAT12 ignore le remplissage de la racine et
+  reconnaît aussi les noms écrits en minuscules. Une directive `#Z` mal formée ou lue dans un fichier
+  de configuration incomplet ne décide plus du programme à lancer.
+
+- **Chargement des captures et des roues (2027-01-01)**. NeoST accepte les tables SCP courtes et vérifie
+  que les données des tours ne se chevauchent pas. Il signale les index KryoFlux incohérents et les doublons
+  de disquettes dans une archive. Pour les roues, il indique la ligne des champs TSV mal encodés.
 
 - **Images SCP (2027-01-01)**. NeoST lit les captures de flux SuperCard Pro, sur le bureau, dans la page web, sous Android et dans le
   module libretro, seules ou dans une archive. Les disques protégés gardent leurs secteurs hors norme, et chaque tour capturé est

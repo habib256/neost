@@ -132,7 +132,10 @@ def capture(entry: dict, replays: dict, out: Path) -> dict:
     shutil.copy(disk, copy)
     hat = hatari_cmd(r, args, work, copy, h1 + 2)
     henv = dict(env, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy", HATARI_SEED=str(args.hatari_seed))
-    shift = lambda at: at + args.hatari_delay if at >= args.hatari_delay_from else at
+
+    def shift(at):
+        return T.hatari_frame(args, at)
+
     if args.joy:
         henv.update(NEOST_JOY_SCRIPT=str(args.joy[2]), NEOST_JOY_START=str(shift(args.joy[0])))
     if args.swap:

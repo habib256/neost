@@ -1,38 +1,45 @@
 # Community 508
 
-> 15 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Wheel** (24 connections) — `src/gui/CodeWheel.cpp`
-- **array** (1 connections)
-- **map** (1 connections)
-- **tuple** (1 connections)
-- **answers** (1 connections) — `src/gui/CodeWheel.cpp`
-- **aspect** (1 connections) — `src/gui/CodeWheel.cpp`
-- **background** (1 connections) — `src/gui/CodeWheel.cpp`
-- **document** (1 connections) — `src/gui/CodeWheel.cpp`
-- **name** (1 connections) — `src/gui/CodeWheel.cpp`
-- **page** (1 connections) — `src/gui/CodeWheel.cpp`
-- **pages** (1 connections) — `src/gui/CodeWheel.cpp`
-- **rings** (1 connections) — `src/gui/CodeWheel.cpp`
-- **scan** (1 connections) — `src/gui/CodeWheel.cpp`
-- **window** (1 connections) — `src/gui/CodeWheel.cpp`
-- **windows** (1 connections) — `src/gui/CodeWheel.cpp`
+- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
+- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
+- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
+- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **fdc** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **live** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **mfp** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **psg** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **sched** (1 connections) — `tests/fuzz_diskimage.cpp`
 
 ## Relationships
 
-- [Community 304](Community_304.md) (8 shared connections)
-- [Community 701](Community_701.md) (2 shared connections)
+- [Community 122](Community_122.md) (3 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 185](Community_185.md) (3 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CodeWheel.cpp`
+- `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

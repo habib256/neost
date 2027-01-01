@@ -1,13 +1,12 @@
 # Cpu68k
 
-> God node · 404 connections · `src/core/Cpu68k.hpp`
+> God node · 350 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 27](Community_27.md)
 
 ## Connections by Relation
 
 ### contains
-- Cpu68k.hpp `EXTRACTED`
 - Cpu68k.hpp `EXTRACTED`
 - AtcLine `EXTRACTED`
 - BreakCompare `EXTRACTED`
@@ -29,7 +28,6 @@
 ### method
 - .run() `EXTRACTED`
 - Regs030 `EXTRACTED`
-- Regs030 `EXTRACTED`
 - .reg() `EXTRACTED`
 - .setReg() `EXTRACTED`
 - .setSr() `EXTRACTED`
@@ -40,14 +38,15 @@
 - .addMfpWaitCycles() `EXTRACTED`
 - .serialize() `EXTRACTED`
 - .busClockNow() `EXTRACTED`
-- ArchState `EXTRACTED`
 - .setBreakpoint() `EXTRACTED`
 - .addPsgWaitCycles() `EXTRACTED`
 - .parseCore() `EXTRACTED`
 - .inRun() `EXTRACTED`
 - .setMegaSteSpeed() `EXTRACTED`
 - .rebaseQuantumAndSync() `EXTRACTED`
-- *…and 196 more `method` connection(s) not listed (lowest-degree first to go)*
+- .breakpointCondition() `EXTRACTED`
+- .normalizeWatchRange() `EXTRACTED`
+- *…and 143 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - appInit() `INFERRED`

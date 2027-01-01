@@ -1,6 +1,6 @@
 # Community 147
 
-> 39 nodes
+> 38 nodes
 
 ## Key Concepts
 
@@ -21,7 +21,6 @@
 - **.intervals()** (3 connections) — `src/io/ImageUndo.hpp`
 - **.undoRestore()** (3 connections) — `src/io/UsbDevice.hpp`
 - **.undoRollback()** (3 connections) — `src/io/UsbDevice.hpp`
-- **types** (3 connections)
 - **.bytes()** (2 connections) — `src/io/ImageUndo.hpp`
 - **ImageUndo::trim()** (2 connections) — `src/io/ImageUndo.cpp`
 - **.undoCan()** (2 connections) — `src/io/UsbDevice.hpp`
@@ -29,21 +28,20 @@
 - **vector** (2 connections)
 - **deque** (2 connections)
 - **map** (2 connections)
-- *... and 14 more nodes in this community*
+- **vector** (2 connections)
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
 - [Community 22](Community_22.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
+- [Community 727](Community_727.md) (4 shared connections)
 - [Community 705](Community_705.md) (3 shared connections)
 - [Community 103](Community_103.md) (2 shared connections)
 - [Community 228](Community_228.md) (2 shared connections)
 - [Community 157](Community_157.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 499](Community_499.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 74 (80%)
-- INFERRED: 19 (20%)
+- EXTRACTED: 72 (79%)
+- INFERRED: 19 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

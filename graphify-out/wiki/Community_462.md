@@ -11,13 +11,13 @@
 - **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
 - **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
 - **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
+- **build()** (5 connections) — `tools/cpu_swap_gate.py`
 - **run()** (5 connections) — `tools/cpu_swap_gate.py`
 - **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
 - **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
 - **build()** (4 connections) — `tools/cpu_swap_gate.py`
 - **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
 - **compare()** (3 connections) — `tools/cpu_swap_gate.py`
-- **build()** (3 connections) — `tools/cpu_swap_gate.py`
 - **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
 - **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
 - **build()** (1 connections) — `tools/cpu_swap_gate.py`
@@ -31,16 +31,16 @@
 
 ## Relationships
 
-- [Community 24](Community_24.md) (7 shared connections)
-- [Community 415](Community_415.md) (4 shared connections)
+- [Community 24](Community_24.md) (9 shared connections)
+- [Community 37](Community_37.md) (4 shared connections)
 - [Community 614](Community_614.md) (2 shared connections)
-- [Community 96](Community_96.md) (2 shared connections)
 - [Community 86](Community_86.md) (2 shared connections)
-- [Community 735](Community_735.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 549](Community_549.md) (2 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
 - [Community 565](Community_565.md) (1 shared connections)
 - [Community 145](Community_145.md) (1 shared connections)
 - [Community 449](Community_449.md) (1 shared connections)
-- [Community 549](Community_549.md) (1 shared connections)
 - [Community 546](Community_546.md) (1 shared connections)
 
 ## Source Files
@@ -49,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (87%)
-- INFERRED: 9 (13%)
+- EXTRACTED: 58 (84%)
+- INFERRED: 11 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

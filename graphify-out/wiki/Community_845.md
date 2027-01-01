@@ -4,28 +4,29 @@
 
 ## Key Concepts
 
-- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
-- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
-- **string** (3 connections)
-- **Png** (1 connections) — `src/core/HeatMapView.hpp`
-- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
-- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
+- **Borders** (7 connections) — `src/core/BeamInspect.hpp`
+- **bordersOf()** (4 connections) — `src/core/BeamInspect.cpp`
+- **bottom** (1 connections) — `src/core/BeamInspect.hpp`
+- **left** (1 connections) — `src/core/BeamInspect.hpp`
+- **right** (1 connections) — `src/core/BeamInspect.hpp`
+- **top** (1 connections) — `src/core/BeamInspect.hpp`
 
 ## Relationships
 
-- [Community 636](Community_636.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
+- [Community 394](Community_394.md) (1 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
+- [Community 564](Community_564.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/core/BeamInspect.cpp`
+- `src/core/BeamInspect.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

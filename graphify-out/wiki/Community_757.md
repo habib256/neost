@@ -1,73 +1,78 @@
 # Community 757
 
-> 72 nodes
+> 104 nodes
 
 ## Key Concepts
 
 - **cstdlib** (88 connections)
-- **Cpu68k.hpp** (40 connections) — `src/core/Cpu68k.hpp`
-- **Blitter.cpp** (33 connections) — `src/core/Blitter.cpp`
+- **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
+- **Cpu68k.hpp** (41 connections) — `src/core/Cpu68k.hpp`
+- **VideoGlue.cpp** (39 connections) — `src/core/VideoGlue.cpp`
 - **YM2149.cpp** (33 connections) — `src/core/YM2149.cpp`
 - **Env.hpp** (29 connections) — `src/util/Env.hpp`
-- **Cpu68k.hpp** (18 connections) — `src/core/Cpu68k.hpp`
-- **gemdos_directory_entries_logic.cpp** (13 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **gemdos_drive_mapping_logic.cpp** (12 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **VideoCounter.cpp** (27 connections) — `src/core/VideoCounter.cpp`
+- **Isp1160.cpp** (27 connections) — `src/io/Isp1160.cpp`
+- **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
+- **UltraSatan.cpp** (22 connections) — `src/io/UltraSatan.cpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **png_logic.cpp** (18 connections) — `tests/png_logic.cpp`
+- **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **MidiAlsa.hpp** (12 connections) — `src/audio/MidiAlsa.hpp`
 - **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
-- **FalconRam.hpp** (12 connections) — `src/core/FalconRam.hpp`
+- **ShifterMixed.cpp** (12 connections) — `src/core/ShifterMixed.cpp`
 - **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **ShifterInternal.hpp** (11 connections) — `src/core/ShifterInternal.hpp`
+- **spectrum512.cpp** (10 connections) — `tools/spectrum512.cpp`
 - **env_lookup_logic.cpp** (10 connections) — `tests/env_lookup_logic.cpp`
 - **Tracer.cpp** (9 connections) — `src/core/Tracer.cpp`
-- **Occupation** (5 connections) — `src/core/FalconRam.hpp`
-- **** (5 connections) — `src/core/YM2149.cpp`
-- **.nextResampleWeightedN()** (5 connections) — `src/core/YM2149.hpp`
-- **refreshAt()** (5 connections) — `src/core/FalconRam.hpp`
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
-- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **EnvGate.cpp** (4 connections) — `src/libretro/EnvGate.cpp`
-- **verilated** (4 connections)
-- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
-- *... and 47 more nodes in this community*
+- **Site** (7 connections) — `src/util/Unknowns.hpp`
+- **.setDateTime()** (7 connections) — `src/io/UltraSatan.hpp`
+- *... and 79 more nodes in this community*
 
 ## Relationships
 
 - [Community 899](Community_899.md) (55 shared connections)
-- [Community 67](Community_67.md) (22 shared connections)
-- [Community 200](Community_200.md) (21 shared connections)
-- [Community 244](Community_244.md) (18 shared connections)
-- [Community 727](Community_727.md) (15 shared connections)
-- [Community 27](Community_27.md) (8 shared connections)
-- [Community 95](Community_95.md) (8 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 196](Community_196.md) (5 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
-- [Community 19](Community_19.md) (3 shared connections)
-- [Community 691](Community_691.md) (3 shared connections)
+- [Community 67](Community_67.md) (48 shared connections)
+- [Community 5](Community_5.md) (45 shared connections)
+- [Community 727](Community_727.md) (29 shared connections)
+- [Community 200](Community_200.md) (20 shared connections)
+- [Community 16](Community_16.md) (20 shared connections)
+- [Community 45](Community_45.md) (18 shared connections)
+- [Community 134](Community_134.md) (16 shared connections)
+- [Community 509](Community_509.md) (10 shared connections)
+- [Community 29](Community_29.md) (9 shared connections)
+- [Community 28](Community_28.md) (9 shared connections)
+- [Community 27](Community_27.md) (9 shared connections)
 
 ## Source Files
 
-- `src/core/Blitter.cpp`
+- `extern/moira/Moira/Moira.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraConfig.h`
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
+- `extern/moira/Moira/MoiraDebugger.h`
+- `extern/moira/Moira/MoiraMacros.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `src/audio/MidiAlsa.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/FalconRam.hpp`
+- `src/core/Machine.cpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/ShifterMixed.cpp`
 - `src/core/Tracer.cpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
 - `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
-- `src/libretro/EnvGate.cpp`
-- `src/libretro/PlayerOptions.cpp`
-- `src/util/Env.cpp`
-- `src/util/Env.hpp`
-- `tests/env_lookup_logic.cpp`
-- `tests/gemdos_directory_entries_logic.cpp`
-- `tests/gemdos_drive_mapping_logic.cpp`
-- `tools/stblitter_bench.cpp`
-- `tools/stcpu_bench.cpp`
+- `src/io/Isp1160.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 356 (98%)
-- INFERRED: 6 (2%)
+- EXTRACTED: 598 (99%)
+- INFERRED: 9 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

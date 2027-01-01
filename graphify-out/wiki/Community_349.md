@@ -27,14 +27,14 @@
 
 ## Relationships
 
-- [Community 129](Community_129.md) (10 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
 - [Community 354](Community_354.md) (5 shared connections)
+- [Community 129](Community_129.md) (5 shared connections)
 - [Community 783](Community_783.md) (3 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
 - [Community 321](Community_321.md) (1 shared connections)
 - [Community 738](Community_738.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 

@@ -291,7 +291,11 @@ Le module annonce `.scp`, aussi dans une archive ; les écritures vont au compag
   (cas `autorun_other_disk`). Bubble Ghost, Pirates,
   Stormlords, Simulcra, Rick Dangerous (`RICK_DAN.GER\RICKLOAD.TOS`) démarrent ainsi.
 - **Le programme que la disquette nomme** : la ligne `#Z` de `DESKTOP.INF` ou `NEWDESK.INF`, lancée par le bureau d'un TOS ≥ 1.04
-  et ignorée par EmuTOS, passe avant les règles de choix (`io/FloppyCatalog`, 2027-01-01 ; James Pond II).
+  et ignorée par EmuTOS, passe avant les règles de choix (`io/FloppyCatalog`, James Pond II).
+  NeoST cherche une ligne telle que `#Z 00 A:\GAME.TOS@` avec deux chiffres et un espace avant le chemin.
+  Il accepte les fins de ligne CR, LF et CRLF et arrête le texte au premier octet nul. Si la chaîne FAT
+  est coupée ou boucle avant d’avoir fourni la taille annoncée (lecture limitée à 16 Kio), si la ligne
+  est mal formée ou si le programme est absent du catalogue, les règles de choix habituelles s’appliquent.
 - **Le repli de TOS** : une PREMIÈRE disquette qui devait démarrer seule (boot exécutable
   ou programme dans `\AUTO`) et n'offre rien d'autre à lancer, quand la machine reste au
   bureau GEM (tableau Line-A, stable une seconde, après 10 s, et programme courant du GEMDOS dont le code est en

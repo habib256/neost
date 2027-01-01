@@ -1,62 +1,59 @@
 # Community 170
 
-> 40 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **run_steem.py** (35 connections) — `tools/run_steem.py`
-- **steem()** (15 connections) — `tools/run_steem.py`
-- **main()** (11 connections) — `tools/run_steem.py`
-- **probe()** (9 connections) — `tools/run_steem.py`
-- **dismiss_dialogs()** (8 connections) — `tools/run_steem.py`
-- **scan()** (7 connections) — `tools/run_steem.py`
-- **windows_report()** (7 connections) — `tools/run_steem.py`
-- **hatari()** (6 connections) — `tools/run_steem.py`
-- **signature()** (6 connections) — `tools/steem_timing.py`
-- **bars_program()** (5 connections) — `tools/run_libretro.py`
-- **neost()** (5 connections) — `tools/run_steem.py`
-- **report_timing()** (5 connections) — `tools/run_steem.py`
-- **watchdog()** (5 connections) — `tools/run_steem.py`
-- **compare()** (4 connections) — `tools/run_steem.py`
-- **signature()** (4 connections) — `tools/run_steem.py`
-- **steem_capture()** (4 connections) — `tools/run_steem.py`
-- **child()** (4 connections) — `tools/run_steem.py`
-- **top()** (4 connections) — `tools/run_steem.py`
-- **compare()** (4 connections) — `tools/steem_timing.py`
-- **.test_steem_rejects_wrong_palette_and_blank()** (3 connections) — `tools/check_compare_titles.py`
-- **text()** (3 connections) — `tools/run_steem.py`
-- **rom_for()** (3 connections) — `tools/run_steem.py`
-- **text()** (3 connections) — `tools/run_steem.py`
-- **loop()** (2 connections) — `tools/run_steem.py`
-- **child()** (2 connections) — `tools/run_steem.py`
-- *... and 15 more nodes in this community*
+- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
+- **.firmwareEventTime()** (18 connections) — `src/io/Ikbd.hpp`
+- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::bootRom()** (11 connections) — `src/io/Ikbd.cpp`
+- **.pushRxDelayed()** (10 connections) — `src/io/Ikbd.hpp`
+- **.trace()** (9 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onRxDeliver()** (9 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::onResetResponse()** (8 connections) — `src/io/Ikbd.cpp`
+- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
+- **.raiseIfReady()** (6 connections) — `src/io/Ikbd.hpp`
+- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
+- **.statusReply()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::sciFramingError()** (5 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
+- **.resetJoyDebounce()** (4 connections) — `src/io/Ikbd.hpp`
+- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
+- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **.receiveMcu()** (3 connections) — `src/io/Ikbd.hpp`
+- **.startAutoSend()** (3 connections) — `src/io/Ikbd.hpp`
+- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
+- **.port0ToJoystick()** (3 connections) — `src/io/Ikbd.hpp`
+- **kbdTraceEnabled()** (3 connections) — `src/io/Ikbd.cpp`
+- **sciBits()** (3 connections) — `src/io/Ikbd.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 24](Community_24.md) (9 shared connections)
-- [Community 172](Community_172.md) (8 shared connections)
-- [Community 252](Community_252.md) (7 shared connections)
-- [Community 145](Community_145.md) (4 shared connections)
-- [Community 96](Community_96.md) (3 shared connections)
-- [Community 125](Community_125.md) (3 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 614](Community_614.md) (2 shared connections)
-- [Community 189](Community_189.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 735](Community_735.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 71](Community_71.md) (35 shared connections)
+- [Community 7](Community_7.md) (27 shared connections)
+- [Community 6](Community_6.md) (15 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
+- [Community 438](Community_438.md) (3 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/run_libretro.py`
-- `tools/run_steem.py`
-- `tools/steem_timing.py`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 103 (90%)
-- INFERRED: 11 (10%)
+- EXTRACTED: 104 (73%)
+- INFERRED: 39 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

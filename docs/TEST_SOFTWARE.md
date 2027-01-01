@@ -45,6 +45,27 @@ des sources avant/après et conserve les journaux ; les écritures du logiciel
 invalide un rejeu. Les entrées `diagnostic` sont exclues de la suite normale :
 un échec partagé avec Hatari est une observation, pas une compatibilité validée.
 
+### Contrôler les verdicts de rejeu
+
+`python3 tools/check_replay_cases.py` exécute 100 cas synthétiques en six groupes,
+sans ROM ni jeu. Le palier rapide les reprend dans `check-game-replays`.
+
+Dans un manifeste, chaque `id` est une chaîne non vide, unique et sans virgule
+(`--only` sépare les identifiants par des virgules). `diagnostic` est un booléen JSON.
+Le lecteur refuse les clés JSON en double. Une erreur de sélection rend le code 2.
+
+Pour une comparaison Hatari, `frames` énumère des entiers strictement positifs et
+distincts. Le résumé doit contenir un seul résultat au nom de la disquette demandée,
+les deux indicateurs d’arrêt CPU et exactement les trames demandées. Chaque différence
+doit être comprise entre 0 et 100 et ne pas dépasser `max_diff`. Les valeurs de
+`scene_hashes` sont des empreintes SHA-256 RGB de 64 chiffres hexadécimaux minuscules.
+Un résumé absent ou illisible fait échouer la partie concernée. Les autres continuent.
+
+Pour les instantanés natifs, chaque disquette fournie par `--disk`, `--diskb` ou
+`--disk-at` est copiée dans le dossier temporaire du parcours. Une réinsertion
+réutilise la même copie. Sans `--disk`, le lecteur A démarre vide.
+Le banc supprime toute capture précédente avant de demander la capture finale.
+
 ## Fréquence 50/60 Hz fixée par la ROM
 
 **C'est la ROM TOS qui fixe la fréquence de balayage au boot**, et cela change l'image
@@ -273,6 +294,21 @@ relative `--mouse-at` vers *File → Import…* ; `--azerty` pour taper `SONG.MI
 sélecteur (TOS FR = AZERTY, sinon le M se perd) ; `|` = Enter du pavé = Play ;
 `--midi-dump` journalise chaque octet MIDI OUT daté du cycle 68000 ;
 `tools/midi_compare.py` compare (ou convertit le journal en SMF : `--to-smf`).
+
+Le scénario monte une copie temporaire de `diskA.st`. Pour contrôler le comparateur
+seul, lancer `python3 tools/check_midi_cases.py`. Ces 100 cas synthétiques font aussi
+partie de `python3 tools/run_all.py --tier fast --step check-compare-titles`.
+
+- Le journal accepte un seul champ `cpu_hz=N` avant les données, avec N entier
+  strictement positif. Sans ce champ, il reprend 8 021 248 Hz. Chaque ligne de
+  données porte un cycle décimal non décroissant et un octet hexadécimal sans préfixe.
+- `--min-notes` vaut au moins 1. `--max-notes 0` compare le morceau entier.
+  En mode préfixe, la date du dernier octet reçu, même dans un message incomplet,
+  permet de savoir si le relâchement d’une note aurait déjà dû arriver.
+- Les tolérances sont finies et positives ou nulles. Les bornes de durée et de
+  pente sont incluses. La pédale CC64 est comparée par canal, depuis son état
+  initial jusqu’aux changements d’état dans la fenêtre. Un renvoi identique
+  ne compte pas comme un nouvel appui.
 
 Le scénario ne migre pas sur EmuTOS : il repose sur l'auto-lancement `#Z` de `DESKTOP.INF`
 (« Install Application » du TOS 1.04), qu'EmuTOS n'honore pas — il lit `EMUDESK.INF`. Mesuré le
@@ -805,10 +841,22 @@ python3 tools/compare_screenshot.py A.ppm B.png --crop active --report   # diff 
 python3 tools/compare_screenshot.py A.ppm B.png --crop buffer --tolerate 0,274,416,2   # zone tolérée
 ```
 
+Une référence PNG doit contenir une seule capture. Le comparateur vérifie les
+dimensions, le couple type de couleur/profondeur, la palette et l’ordre des blocs
+critiques selon la [spécification PNG du W3C](https://www.w3.org/TR/png-3/#11-critical-chunks).
+Il refuse les données après `IEND`. Une erreur de structure interrompt la comparaison
+(code 2). Les PNG 8 bits non entrelacés en gris ou RVB, avec ou sans alpha, sont
+décodés en Python. Les formats indexés, entrelacés ou d’une autre profondeur
+passent par ffmpeg. Pour rejouer les 100 cas synthétiques PNG, PPM et rectangles,
+lancer `python3 tools/check_screenshot_cases.py` (sept groupes de sous-tests).
+
 Un écart connu et accepté se déclare par sa **zone** (`"tolerated_zones": [[x, y, w, h], …]`
 dans `etalons.json`, coordonnées de la zone comparée), pas par un nombre : `max_diff_px`
 laissait passer n'importe quel autre jeu de pixels faux de même effectif. Hors zone, le
-seuil reste `max_diff_px` (0 pour `blitter_timer` et `rtl_low_pal`).
+seuil reste `max_diff_px` (0 pour `blitter_timer` et `rtl_low_pal`). Chaque rectangle
+doit être entièrement dans la zone comparée avec largeur et hauteur positives.
+Une bande `--right-background` doit aussi laisser libre le dernier pixel de la ligne,
+qui sert de témoin.
 
 `--report` affiche le 1ᵉʳ pixel divergent (x/y) et les pires scanlines — un décalage vertical spec512
 apparaît en bande contiguë, un décalage horizontal en petit compte réparti sur beaucoup de lignes.
@@ -855,11 +903,20 @@ et le braquage sous TOS 1.62, avec contrôle snapshot des scènes inspectées.
 `vroom_elite_tos206_ste_race` couvre ces mêmes étapes sous TOS 2.06 UK,
 avec des entrées souris/joystick décalées de 2224 trames ; ses quatre
 captures passent face à Hatari à 0,02–0,18 % (seuil 0,5 %).
-Les deux parcours natifs Elite de `tests/replays/vroom_laps.json`
-franchissent un tour complet (« Lap 1 »), puis continuent à rouler.
-Rejoués depuis le reset sur **15 401 trames sous 1.62** et **18 001 sous
-2.06**, ils retrouvent exactement leurs captures inspectées,
-sans halt ni modification des médias :
+
+Les deux parcours natifs Elite de `tests/replays/vroom_laps.json` partent du reset
+sur STE 1 Mo, avec le FDC normal et la graine 1. Les captures du 2027-01-01
+montrent toutes deux « Stage 1 Lap 1 », en pleine course.
+
+| TOS UK | Première pression sur Espace (trame) | Trames rejouées | Score final |
+|---|---:|---:|---:|
+| 1.62 | 2 004 | 15 401 | 2 060 |
+| 2.06 | 2 000 | 18 001 | 1 065 |
+
+Le banc exige la taille et l’empreinte RGB du cadre entier (416 × 285).
+La comparaison des 276 lignes communes aux anciens parcours
+reste un diagnostic. Pour reproduire les écarts de novembre avec le cœur actuel,
+remplacer le manifeste ci-dessous par `tests/replays/archive/vroom_laps_2026-11.json`.
 
 ```sh
 python3 tools/run_game_replay.py --manifest tests/replays/vroom_laps.json

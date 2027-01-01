@@ -1,6 +1,6 @@
 # Community 697
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **put_ikbd_rom()** (7 connections) — `tools/run_libretro.py`
 - **ikbd_rom()** (6 connections) — `tools/run_libretro.py`
 - **case_ikbd_netplay()** (5 connections) — `tools/run_libretro.py`
-- **moved()** (1 connections) — `tools/run_libretro.py`
 - **white()** (1 connections) — `tools/run_libretro.py`
 - **follow()** (1 connections) — `tools/run_libretro.py`
 - **Pose la ROM dans system/neost du bac à sable (créé par sandbox).** (1 connections) — `tools/run_libretro.py`
@@ -20,8 +19,10 @@
 ## Relationships
 
 - [Community 76](Community_76.md) (9 shared connections)
-- [Community 172](Community_172.md) (4 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 172](Community_172.md) (2 shared connections)
 - [Community 189](Community_189.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
 
 ## Source Files
 
