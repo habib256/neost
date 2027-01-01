@@ -1,6 +1,6 @@
 # Community 32
 
-> 102 nodes
+> 100 nodes
 
 ## Key Concepts
 
@@ -22,28 +22,27 @@
 - **capture()** (10 connections) — `tools/run_stcpu_shifter.py`
 - **main()** (9 connections) — `tools/run_stcpu_bench.py`
 - **main()** (9 connections) — `tools/run_stcpu_raster.py`
-- **test_stcpu_driver.py** (9 connections) — `tools/test_stcpu_driver.py`
 - **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
 - **build()** (8 connections) — `tools/make_stcpu_raster.py`
 - **verdict()** (8 connections) — `tools/run_stcpu_lines.py`
 - **read_ppm()** (8 connections) — `tools/run_stcpu_raster.py`
 - **build()** (7 connections) — `tools/build_stcpu_bench.py`
 - **one()** (7 connections) — `tools/run_stcpu_raster.py`
-- *... and 77 more nodes in this community*
+- **probe_frame()** (7 connections) — `tools/run_stcpu_raster.py`
+- *... and 75 more nodes in this community*
 
 ## Relationships
 
-- [Community 614](Community_614.md) (29 shared connections)
+- [Community 415](Community_415.md) (36 shared connections)
+- [Community 37](Community_37.md) (30 shared connections)
+- [Community 614](Community_614.md) (27 shared connections)
 - [Community 549](Community_549.md) (22 shared connections)
-- [Community 37](Community_37.md) (21 shared connections)
-- [Community 23](Community_23.md) (21 shared connections)
 - [Community 735](Community_735.md) (18 shared connections)
-- [Community 415](Community_415.md) (14 shared connections)
-- [Community 86](Community_86.md) (9 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
 - [Community 252](Community_252.md) (1 shared connections)
 - [Community 288](Community_288.md) (1 shared connections)
 - [Community 914](Community_914.md) (1 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
 
 ## Source Files
 
@@ -65,7 +64,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 347 (97%)
+- EXTRACTED: 342 (97%)
 - INFERRED: 10 (3%)
 - AMBIGUOUS: 0 (0%)
 

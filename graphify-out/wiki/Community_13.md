@@ -1,6 +1,6 @@
 # Community 13
 
-> 203 nodes
+> 200 nodes
 
 ## Key Concepts
 
@@ -8,8 +8,9 @@
 - **DmaSound.cpp** (54 connections) — `src/core/DmaSound.cpp`
 - **.write8()** (25 connections) — `src/core/DmaSound.hpp`
 - **Audio** (22 connections) — `docs/IMPLEMENTED.md`
+- **.serialize()** (15 connections) — `src/core/DmaSound.hpp`
 - **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setXsint()** (14 connections) — `src/core/DmaSound.hpp`
+- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
 - **SndRig** (11 connections) — `tests/selftest_logic.cpp`
 - **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
 - **.onHbl()** (11 connections) — `src/core/Machine.hpp`
@@ -17,40 +18,38 @@
 - **.fifoRefill()** (9 connections) — `src/core/DmaSound.hpp`
 - **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
 - **.read8()** (9 connections) — `src/core/DmaSound.hpp`
-- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
 - **Écarts voulus — ne pas réaligner** (9 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.addPsgWaitCycles()** (8 connections) — `src/core/Cpu68k.hpp`
 - **.liveCounter()** (8 connections) — `src/core/DmaSound.hpp`
 - **.mix()** (8 connections) — `src/core/DmaSound.hpp`
 - **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
-- **.setScheduler()** (8 connections) — `src/core/DmaSound.hpp`
 - **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
-- **.advanceMicrowire()** (7 connections) — `src/core/DmaSound.hpp`
+- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
+- **.peripheralReset()** (7 connections) — `src/core/Bus.hpp`
 - **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
 - **.armFrameEnd()** (7 connections) — `src/core/DmaSound.hpp`
 - **.updateDac()** (7 connections) — `src/core/DmaSound.hpp`
-- *... and 178 more nodes in this community*
+- *... and 175 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (23 shared connections)
-- [Community 505](Community_505.md) (18 shared connections)
-- [Community 899](Community_899.md) (13 shared connections)
-- [Community 242](Community_242.md) (10 shared connections)
-- [Community 802](Community_802.md) (9 shared connections)
-- [Community 325](Community_325.md) (8 shared connections)
-- [Community 200](Community_200.md) (8 shared connections)
-- [Community 61](Community_61.md) (7 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 593](Community_593.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
+- [Community 6](Community_6.md) (49 shared connections)
+- [Community 505](Community_505.md) (27 shared connections)
+- [Community 899](Community_899.md) (15 shared connections)
+- [Community 200](Community_200.md) (11 shared connections)
+- [Community 802](Community_802.md) (10 shared connections)
+- [Community 292](Community_292.md) (8 shared connections)
+- [Community 71](Community_71.md) (7 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 906](Community_906.md) (5 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 757](Community_757.md) (5 shared connections)
+- [Community 197](Community_197.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `TODO.md`
-- `docs/CYCLE_ACCURACY.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/IMPLEMENTED.md`
@@ -61,6 +60,7 @@
 - `src/core/DmaSound.cpp`
 - `src/core/DmaSound.hpp`
 - `src/core/Machine.hpp`
+- `src/core/Pacing.hpp`
 - `src/core/YM2149.hpp`
 - `src/io/Mfp.hpp`
 - `tests/dmasound_mono_logic.cpp`
@@ -69,8 +69,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 314 (61%)
-- INFERRED: 201 (39%)
+- EXTRACTED: 324 (63%)
+- INFERRED: 193 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

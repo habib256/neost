@@ -1,6 +1,6 @@
 # Community 404
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
@@ -11,10 +11,9 @@
 - **oskReset()** (7 connections) — `src/libretro/Osk.cpp`
 - **readLegends()** (7 connections) — `src/libretro/Osk.cpp`
 - **oskFollowTos()** (6 connections) — `src/libretro/Osk.cpp`
-- **oskSetHelpControls()** (5 connections) — `src/libretro/Osk.cpp`
+- **oskToggle()** (6 connections) — `src/libretro/Osk.cpp`
 - **looksLikeKeytbl()** (4 connections) — `src/libretro/Osk.cpp`
 - **oskSetLegends()** (4 connections) — `src/libretro/Osk.cpp`
-- **pair** (1 connections)
 - **fromRom** (1 connections) — `src/libretro/Osk.cpp`
 - **iso** (1 connections) — `src/libretro/Osk.cpp`
 - **norm** (1 connections) — `src/libretro/Osk.cpp`
@@ -23,11 +22,13 @@
 ## Relationships
 
 - [Community 586](Community_586.md) (15 shared connections)
-- [Community 328](Community_328.md) (8 shared connections)
+- [Community 328](Community_328.md) (7 shared connections)
 - [Community 226](Community_226.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 385](Community_385.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 41 (82%)
-- INFERRED: 9 (18%)
+- EXTRACTED: 40 (80%)
+- INFERRED: 10 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,30 +1,28 @@
 # Community 847
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
+- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 411](Community_411.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
+- [Community 906](Community_906.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.h`
+- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

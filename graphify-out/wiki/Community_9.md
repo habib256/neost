@@ -1,67 +1,54 @@
 # Community 9
 
-> 68 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **socket** (22 connections)
-- **threading** (18 connections)
-- **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
-- **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
-- **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **retroarch_netplay.py** (13 connections) — `tools/retroarch_netplay.py`
-- **modem_check()** (10 connections) — `tools/run_tt_serial.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **net_localdns.py** (9 connections) — `tools/net_localdns.py`
-- **handle()** (8 connections) — `tools/net_gateway80.py`
-- **main()** (8 connections) — `tools/retroarch_netplay.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **main()** (8 connections) — `tools/run_tt_lan.py`
-- **write_boot_rom()** (8 connections) — `tools/run_tt_probes.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **main()** (7 connections) — `tools/run_tt_serial.py`
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
-- **Relay** (5 connections) — `tools/retroarch_netplay.py`
-- **build_code()** (5 connections) — `tools/make_sting_test.py`
-- **main()** (5 connections) — `tools/make_sting_test.py`
-- **local_peer()** (5 connections) — `tools/net_gateway80.py`
-- **read_head()** (5 connections) — `tools/net_gateway80.py`
-- *... and 43 more nodes in this community*
+- **joy_core()** (14 connections) — `tools/run_libretro.py`
+- **press()** (14 connections) — `tools/run_libretro.py`
+- **case_ikbd_real_joystick()** (12 connections) — `tools/run_libretro.py`
+- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
+- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
+- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
+- **joy_log()** (7 connections) — `tools/run_libretro.py`
+- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
+- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
+- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
+- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
+- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
+- **osk_flags()** (6 connections) — `tools/run_libretro.py`
+- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
+- **descriptor()** (5 connections) — `tools/run_libretro.py`
+- **fire()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
+- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
+- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
+- **show_performance()** (2 connections) — `tools/run_libretro.py`
+- **shift()** (1 connections) — `tools/run_libretro.py`
+- **text_mask()** (1 connections) — `tools/run_libretro.py`
+- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
+- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 735](Community_735.md) (17 shared connections)
-- [Community 614](Community_614.md) (17 shared connections)
-- [Community 204](Community_204.md) (9 shared connections)
-- [Community 23](Community_23.md) (9 shared connections)
-- [Community 415](Community_415.md) (7 shared connections)
-- [Community 549](Community_549.md) (6 shared connections)
-- [Community 565](Community_565.md) (4 shared connections)
-- [Community 37](Community_37.md) (4 shared connections)
-- [Community 86](Community_86.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
-- [Community 252](Community_252.md) (3 shared connections)
+- [Community 76](Community_76.md) (23 shared connections)
+- [Community 172](Community_172.md) (9 shared connections)
+- [Community 222](Community_222.md) (6 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_net_helpers.py`
-- `tools/make_sting_test.py`
-- `tools/net_gateway80.py`
-- `tools/net_localdns.py`
-- `tools/retroarch_netplay.py`
-- `tools/run_nat_sting.py`
-- `tools/run_tt_lan.py`
-- `tools/run_tt_probes.py`
-- `tools/run_tt_serial.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 208 (97%)
-- INFERRED: 6 (3%)
+- EXTRACTED: 95 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

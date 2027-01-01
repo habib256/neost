@@ -1,44 +1,36 @@
 # Community 613
 
-> 20 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Sector** (22 connections) — `src/io/StxImage.hpp`
-- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
-- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
-- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
-- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **pData** (1 connections) — `src/io/StxImage.hpp`
-- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
-- **pTiming** (1 connections) — `src/io/StxImage.hpp`
-- **readTime** (1 connections) — `src/io/StxImage.hpp`
-- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
-- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
-- **sttDataLength** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
+- **NeoST 0.7.0 — migration du cœur 68000** (7 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Relevés du port sur le commit de code `ea55549d`** (6 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Actualisation du pin au 28 novembre 2026** (2 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Ordre de livraison** (2 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Contrats et témoins** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Doubles fautes déjà présentes dans les deux cœurs** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Débit sur le poste macOS arm64** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Parcours Pacemaker sur STE** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Recette d'acceptation** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Retours d'exception dans la collection** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Source et périmètre** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Verdict du comparatif avec le parent** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
 
 ## Relationships
 
-- [Community 302](Community_302.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `docs/MIGRATION_MOIRA_070.md`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (86%)
+- INFERRED: 2 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

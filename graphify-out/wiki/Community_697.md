@@ -1,29 +1,31 @@
 # Community 697
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- **hour** (1 connections) — `src/io/Rtc.hpp`
-- **min** (1 connections) — `src/io/Rtc.hpp`
-- **month** (1 connections) — `src/io/Rtc.hpp`
-- **sec** (1 connections) — `src/io/Rtc.hpp`
-- **wday** (1 connections) — `src/io/Rtc.hpp`
-- **year** (1 connections) — `src/io/Rtc.hpp`
+- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
+- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
+- **string** (2 connections)
+- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **vector** (1 connections)
+- **path** (1 connections)
+- **dir** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 283](Community_283.md) (1 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

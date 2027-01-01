@@ -1,26 +1,31 @@
 # Community 674
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Binding** (4 connections) — `src/gui/DebuggerKeys.hpp`
-- **bindings()** (3 connections) — `src/gui/DebuggerKeys.hpp`
-- **size_t** (1 connections)
-- **keys** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **what** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
+- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
+- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
+- **Rgb** (1 connections)
+- **bg** (1 connections) — `src/core/HeatMapView.cpp`
+- **bgOnly** (1 connections) — `src/core/HeatMapView.cpp`
+- **flash** (1 connections) — `src/core/HeatMapView.cpp`
+- **kind** (1 connections) — `src/core/HeatMapView.cpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (2 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebuggerKeys.hpp`
+- `src/core/HeatMapView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

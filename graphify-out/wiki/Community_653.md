@@ -1,33 +1,33 @@
 # Community 653
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Options** (13 connections) — `src/gui/PaintFiles.cpp`
-- **crop** (1 connections) — `src/gui/PaintFiles.cpp`
-- **dither** (1 connections) — `src/gui/PaintFiles.cpp`
-- **optimize** (1 connections) — `src/gui/PaintFiles.cpp`
-- **planes** (1 connections) — `src/gui/PaintFiles.cpp`
-- **spc** (1 connections) — `src/gui/PaintFiles.cpp`
-- **spectrum** (1 connections) — `src/gui/PaintFiles.cpp`
-- **ste** (1 connections) — `src/gui/PaintFiles.cpp`
-- **x** (1 connections) — `src/gui/PaintFiles.cpp`
-- **y** (1 connections) — `src/gui/PaintFiles.cpp`
-- **zoom** (1 connections) — `src/gui/PaintFiles.cpp`
+- **Why** (7 connections) — `src/core/BeamInspect.hpp`
+- **RunStop** (5 connections) — `src/core/BeamInspect.hpp`
+- **runStopName()** (2 connections) — `src/core/BeamInspect.cpp`
+- **string** (1 connections)
+- **reason** (1 connections) — `src/core/BeamInspect.hpp`
+- **Breakpoint** (1 connections) — `src/core/BeamInspect.hpp`
+- **DspBreakpoint** (1 connections) — `src/core/BeamInspect.hpp`
+- **None** (1 connections) — `src/core/BeamInspect.hpp`
+- **Parked** (1 connections) — `src/core/BeamInspect.hpp`
+- **Reached** (1 connections) — `src/core/BeamInspect.hpp`
 
 ## Relationships
 
-- [Community 289](Community_289.md) (2 shared connections)
-- [Community 664](Community_664.md) (1 shared connections)
+- [Community 454](Community_454.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/PaintFiles.cpp`
+- `src/core/BeamInspect.cpp`
+- `src/core/BeamInspect.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

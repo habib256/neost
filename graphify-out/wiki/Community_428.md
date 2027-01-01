@@ -1,11 +1,10 @@
 # Community 428
 
-> 61 nodes
+> 64 nodes
 
 ## Key Concepts
 
 - **main_android.cpp** (73 connections) — `src/android/main_android.cpp`
-- **.machineType()** (71 connections) — `src/core/Machine.hpp`
 - **main()** (65 connections) — `src/android/main_android.cpp`
 - **switchRom()** (16 connections) — `src/android/main_android.cpp`
 - **string** (15 connections)
@@ -16,35 +15,36 @@
 - **loadDongles()** (8 connections) — `src/android/main_android.cpp`
 - **Machine** (8 connections)
 - **.hasMcu()** (7 connections) — `src/io/Ikbd.hpp`
+- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
 - **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **Ikbd::isMcuRom()** (6 connections) — `src/io/IkbdMcu.cpp`
 - **applyKeyboard()** (6 connections) — `src/android/main_android.cpp`
 - **saveDongles()** (6 connections) — `src/android/main_android.cpp`
 - **takeIncomingKbdRom()** (6 connections) — `src/android/main_android.cpp`
+- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
 - **copyAsset()** (5 connections) — `src/android/main_android.cpp`
 - **fileSize()** (5 connections) — `src/android/main_android.cpp`
 - **injectClick()** (5 connections) — `src/android/main_android.cpp`
-- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
 - **readAsset()** (5 connections) — `src/android/main_android.cpp`
 - **readPad()** (5 connections) — `src/android/main_android.cpp`
 - **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
 - **DeferredKey** (4 connections) — `src/android/main_android.cpp`
-- **App::keyboardApply()** (4 connections) — `src/gui/App.cpp`
-- *... and 36 more nodes in this community*
+- *... and 39 more nodes in this community*
 
 ## Relationships
 
-- [Community 41](Community_41.md) (24 shared connections)
-- [Community 67](Community_67.md) (15 shared connections)
-- [Community 36](Community_36.md) (12 shared connections)
-- [Community 676](Community_676.md) (12 shared connections)
-- [Community 314](Community_314.md) (10 shared connections)
-- [Community 61](Community_61.md) (10 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 541](Community_541.md) (9 shared connections)
-- [Community 899](Community_899.md) (7 shared connections)
-- [Community 371](Community_371.md) (6 shared connections)
-- [Community 98](Community_98.md) (5 shared connections)
-- [Community 121](Community_121.md) (5 shared connections)
+- [Community 67](Community_67.md) (17 shared connections)
+- [Community 676](Community_676.md) (10 shared connections)
+- [Community 899](Community_899.md) (8 shared connections)
+- [Community 41](Community_41.md) (8 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 290](Community_290.md) (7 shared connections)
+- [Community 7](Community_7.md) (6 shared connections)
+- [Community 36](Community_36.md) (6 shared connections)
+- [Community 314](Community_314.md) (5 shared connections)
+- [Community 906](Community_906.md) (5 shared connections)
+- [Community 193](Community_193.md) (4 shared connections)
 
 ## Source Files
 
@@ -52,11 +52,12 @@
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
 - `src/io/Ikbd.hpp`
+- `src/io/IkbdMcu.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 174 (57%)
-- INFERRED: 133 (43%)
+- EXTRACTED: 183 (72%)
+- INFERRED: 72 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

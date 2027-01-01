@@ -1,6 +1,6 @@
 # Community 74
 
-> 43 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **Lzma2Decode()** (10 connections) — `extern/lzma/Lzma2Dec.c`
 - **LzmaDec_AllocateProbs()** (10 connections) — `extern/lzma/LzmaDec.c`
 - **LzmaDecode()** (10 connections) — `extern/lzma/LzmaDec.c`
-- **lzmaAloneRange()** (10 connections) — `src/util/WorkstationStarter.cpp`
 - **Byte** (9 connections)
 - **Lzma2Dec_AllocateProbs()** (8 connections) — `extern/lzma/Lzma2Dec.c`
 - **Lzma2Dec_DecodeToBuf()** (8 connections) — `extern/lzma/Lzma2Dec.c`
@@ -29,33 +28,33 @@
 - **LzmaDec_Free()** (6 connections) — `extern/lzma/LzmaDec.c`
 - **LzmaProps_Decode()** (6 connections) — `extern/lzma/LzmaDec.c`
 - **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- *... and 18 more nodes in this community*
+- **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
 - [Community 356](Community_356.md) (16 shared connections)
-- [Community 164](Community_164.md) (14 shared connections)
+- [Community 169](Community_169.md) (12 shared connections)
 - [Community 285](Community_285.md) (9 shared connections)
-- [Community 101](Community_101.md) (6 shared connections)
-- [Community 142](Community_142.md) (5 shared connections)
-- [Community 123](Community_123.md) (5 shared connections)
+- [Community 101](Community_101.md) (8 shared connections)
+- [Community 142](Community_142.md) (4 shared connections)
 - [Community 305](Community_305.md) (4 shared connections)
+- [Community 164](Community_164.md) (4 shared connections)
 - [Community 617](Community_617.md) (2 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
 - [Community 263](Community_263.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/lzma/7zTypes.h`
 - `extern/lzma/Lzma2Dec.c`
 - `extern/lzma/LzmaDec.c`
-- `src/util/WorkstationStarter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 177 (92%)
-- INFERRED: 15 (8%)
+- EXTRACTED: 172 (92%)
+- INFERRED: 14 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -13,26 +13,24 @@
 - **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
 - **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
 - **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
+- **2026-11-25 — Libretro : le cœur `neost_libretro`** (5 connections) — `CHANGELOG.md`
 - **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
 - **size_t** (4 connections)
 - **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
 - **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
 - **vector** (3 connections)
-- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 664](Community_664.md) (5 shared connections)
-- [Community 314](Community_314.md) (3 shared connections)
+- [Community 67](Community_67.md) (7 shared connections)
+- [Community 314](Community_314.md) (4 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
 - [Community 92](Community_92.md) (2 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 906](Community_906.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,8 +40,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 49 (83%)
-- INFERRED: 10 (17%)
+- EXTRACTED: 49 (80%)
+- INFERRED: 12 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

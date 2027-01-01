@@ -1,26 +1,25 @@
 # Community 905
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Entry** (5 connections) — `src/util/AviWriter.hpp`
-- **flags** (1 connections) — `src/util/AviWriter.hpp`
-- **id** (1 connections) — `src/util/AviWriter.hpp`
-- **offset** (1 connections) — `src/util/AviWriter.hpp`
-- **size** (1 connections) — `src/util/AviWriter.hpp`
+- **Checks** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **count** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_written_track_logic.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.hpp`
+- `tests/stx_written_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

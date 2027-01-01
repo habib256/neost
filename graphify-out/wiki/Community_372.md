@@ -1,22 +1,12 @@
 # Community 372
 
-> 21 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **NfVdiActivity** (10 connections) — `src/core/NfVdi.hpp`
 - **Station de travail NeoST** (8 connections) — `docs/WORKSTATION.md`
 - **Profil NeoST Workstation** (6 connections) — `docs/WORKSTATION.md`
-- **.vdiActivity()** (4 connections) — `src/core/NatFeats.hpp`
-- **.activity()** (3 connections) — `src/core/NfVdi.hpp`
-- **Démarrage accéléré, aide et arrêt propre** (3 connections) — `docs/WORKSTATION.md`
-- **.commandCount()** (2 connections) — `src/io/FalconIde.hpp`
-- **Ocean dans le navigateur** (2 connections) — `docs/WORKSTATION.md`
 - **Provenance et vérification** (2 connections) — `docs/WORKSTATION.md`
-- **calls** (1 connections) — `src/core/NfVdi.hpp`
-- **mouse** (1 connections) — `src/core/NfVdi.hpp`
-- **opens** (1 connections) — `src/core/NfVdi.hpp`
-- **texts** (1 connections) — `src/core/NfVdi.hpp`
 - **Bureau FreeMiNT avec XaAES** (1 connections) — `docs/WORKSTATION.md`
 - **Contrat et limites** (1 connections) — `docs/WORKSTATION.md`
 - **Depuis le menu des modèles** (1 connections) — `docs/WORKSTATION.md`
@@ -28,26 +18,19 @@
 
 ## Relationships
 
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 504](Community_504.md) (2 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
 - [Community 350](Community_350.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
 - [Community 37](Community_37.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/WORKSTATION.md`
-- `src/core/NatFeats.hpp`
-- `src/core/NfVdi.hpp`
-- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (84%)
-- INFERRED: 5 (16%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

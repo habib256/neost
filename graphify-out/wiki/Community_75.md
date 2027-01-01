@@ -1,6 +1,6 @@
 # Community 75
 
-> 24 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -17,7 +17,6 @@
 - **Precomp** (4 connections) — `src/util/HostPath.cpp`
 - **currentDir()** (4 connections) — `src/util/HostPath.cpp`
 - **makeAbsolute()** (4 connections) — `src/util/HostPath.cpp`
-- **A36 — `neost.cfg` sait où il habite, y compris installé dans `/usr` (2026-08-28)** (3 connections) — `CHANGELOG.md`
 - **direct** (3 connections)
 - **neost::hostpath::atariToUtf8()** (2 connections) — `src/util/HostPath.cpp`
 - **neost::hostpath::precomposeUtf8()** (2 connections) — `src/util/HostPath.cpp`
@@ -31,26 +30,23 @@
 
 ## Relationships
 
+- [Community 67](Community_67.md) (5 shared connections)
 - [Community 718](Community_718.md) (4 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
 - [Community 264](Community_264.md) (2 shared connections)
 - [Community 899](Community_899.md) (2 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 664](Community_664.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 154](Community_154.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/util/HostPath.cpp`
 - `src/util/HostPath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 68 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 67 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

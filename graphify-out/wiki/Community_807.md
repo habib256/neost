@@ -1,43 +1,40 @@
 # Community 807
 
-> 11 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.readControl()** (10 connections) — `src/io/Scc.hpp`
-- **.resetChannel()** (8 connections) — `src/io/Scc.hpp`
-- **.doIACK()** (7 connections) — `src/io/Scc.hpp`
-- **SCC — générateur de débit (actualisé le 2026-10-18)** (7 connections) — `docs/HATARI_MAPPING.md`
-- **.resetFull()** (6 connections) — `src/io/Scc.hpp`
-- **.updateRR2()** (4 connections) — `src/io/Scc.hpp`
-- **.setLineIRQ()** (4 connections) — `src/io/Scc.hpp`
-- **SCC Z85C30 (Mega STE)** (4 connections) — `docs/MAME_DIVERGENCES.md`
-- **Scc::processIack()** (2 connections) — `src/io/Scc.cpp`
-- **Scc::reset()** (2 connections) — `src/io/Scc.cpp`
-- **Scc::updateIRQ()** (2 connections) — `src/io/Scc.cpp`
+- **Disque dur GEMDOS (émulation HD façon Hatari)** (8 connections) — `docs/IMPLEMENTED.md`
+- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
+- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 424](Community_424.md) (9 shared connections)
-- [Community 818](Community_818.md) (7 shared connections)
-- [Community 452](Community_452.md) (6 shared connections)
-- [Community 641](Community_641.md) (3 shared connections)
-- [Community 608](Community_608.md) (2 shared connections)
-- [Community 624](Community_624.md) (1 shared connections)
-- [Community 325](Community_325.md) (1 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
+- [Community 68](Community_68.md) (7 shared connections)
+- [Community 834](Community_834.md) (2 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 634](Community_634.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
+- [Community 166](Community_166.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/io/Scc.cpp`
-- `src/io/Scc.hpp`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (40%)
-- INFERRED: 26 (60%)
+- EXTRACTED: 14 (58%)
+- INFERRED: 10 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

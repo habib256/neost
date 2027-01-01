@@ -1,34 +1,31 @@
 # Community 793
 
-> 12 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ArchState** (15 connections) — `src/core/Cpu68k.hpp`
-- **a** (1 connections) — `src/core/Cpu68k.hpp`
-- **busClock** (1 connections) — `src/core/Cpu68k.hpp`
-- **d** (1 connections) — `src/core/Cpu68k.hpp`
-- **halted** (1 connections) — `src/core/Cpu68k.hpp`
-- **irc** (1 connections) — `src/core/Cpu68k.hpp`
-- **ird** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc0** (1 connections) — `src/core/Cpu68k.hpp`
-- **sr** (1 connections) — `src/core/Cpu68k.hpp`
-- **ssp** (1 connections) — `src/core/Cpu68k.hpp`
-- **stopped** (1 connections) — `src/core/Cpu68k.hpp`
-- **usp** (1 connections) — `src/core/Cpu68k.hpp`
+- **wsNotify()** (8 connections) — `src/web/main_web.cpp`
+- **neost_ws_set_fast()** (4 connections) — `src/web/main_web.cpp`
+- **neost_ws_shutdown()** (4 connections) — `src/web/main_web.cpp`
+- **wsSetFast()** (4 connections) — `src/web/main_web.cpp`
+- **wsXaaesUp()** (4 connections) — `src/web/main_web.cpp`
+- **neost_ws_shutdown_answer()** (3 connections) — `src/web/main_web.cpp`
+- **wsGuestUp()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 383](Community_383.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 634](Community_634.md) (1 shared connections)
+- [Community 640](Community_640.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,61 +1,64 @@
 # Community 48
 
-> 29 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **DriveSound** (29 connections) — `src/audio/DriveSound.hpp`
-- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setMotor()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setSpeed()** (2 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
-- **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
-- **.operator=()** (1 connections) — `src/audio/DriveSound.hpp`
-- **array** (1 connections)
-- **atomic** (1 connections)
-- **device_** (1 connections) — `src/audio/DriveSound.hpp`
-- **enabled_** (1 connections) — `src/audio/DriveSound.hpp`
-- **events_** (1 connections) — `src/audio/DriveSound.hpp`
-- **gain_** (1 connections) — `src/audio/DriveSound.hpp`
-- **kEventCapacity** (1 connections) — `src/audio/DriveSound.hpp`
-- **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
-- **read_** (1 connections) — `src/audio/DriveSound.hpp`
-- **silent_** (1 connections) — `src/audio/DriveSound.hpp`
-- **speed_** (1 connections) — `src/audio/DriveSound.hpp`
-- **write_** (1 connections) — `src/audio/DriveSound.hpp`
-- **Index** (1 connections) — `src/io/Fdc.hpp`
-- *... and 4 more nodes in this community*
+- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
+- **bit** (9 connections)
+- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.exponent()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.fromLongDouble()** (7 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
+- **.toLongDouble()** (5 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
+- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.quietNaN()** (4 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **string** (1 connections)
+- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (4 shared connections)
-- [Community 436](Community_436.md) (3 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 664](Community_664.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 154](Community_154.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 63](Community_63.md) (16 shared connections)
+- [Community 392](Community_392.md) (11 shared connections)
+- [Community 202](Community_202.md) (10 shared connections)
+- [Community 411](Community_411.md) (7 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 418](Community_418.md) (5 shared connections)
+- [Community 109](Community_109.md) (3 shared connections)
+- [Community 2](Community_2.md) (3 shared connections)
+- [Community 757](Community_757.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
-- `src/io/Fdc.hpp`
+- `extern/moira/Moira/FPU/FPU.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/FPU/FpuFormats.h`
+- `extern/moira/Moira/FPU/MFloat80.cpp`
+- `extern/moira/Moira/FPU/MFloat80.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (80%)
-- INFERRED: 10 (20%)
+- EXTRACTED: 89 (87%)
+- INFERRED: 13 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

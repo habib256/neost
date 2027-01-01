@@ -1,34 +1,34 @@
 # Community 673
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **HostDir** (13 connections) — `src/core/NfHostFs.win.hpp`
-- **hostReadDir()** (5 connections) — `src/core/NfHostFs.win.hpp`
-- **Entry** (3 connections) — `src/core/NfHostFs.win.hpp`
-- **hostRewindDir()** (3 connections) — `src/core/NfHostFs.win.hpp`
-- **array** (1 connections)
-- **buffer** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **cursor** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **d_name** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **fetch** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **handle** (1 connections) — `src/core/NfHostFs.win.hpp`
-- **restart** (1 connections) — `src/core/NfHostFs.win.hpp`
+- **build()** (10 connections) — `tools/make_selftest_cart.py`
+- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
+- **raw()** (3 connections) — `tools/make_selftest_cart.py`
+- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
+- **main()** (3 connections) — `tools/make_selftest_cart.py`
+- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
+- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
+- **br()** (1 connections) — `tools/make_selftest_cart.py`
+- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
+- **vec()** (1 connections) — `tools/make_selftest_cart.py`
 
 ## Relationships
 
-- [Community 62](Community_62.md) (7 shared connections)
-- [Community 181](Community_181.md) (2 shared connections)
+- [Community 735](Community_735.md) (2 shared connections)
+- [Community 549](Community_549.md) (2 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/NfHostFs.win.hpp`
+- `tools/make_selftest_cart.py`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

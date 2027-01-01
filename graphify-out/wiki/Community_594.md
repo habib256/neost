@@ -1,31 +1,37 @@
 # Community 594
 
-> 7 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **PixelFeed** (6 connections) — `src/core/Shifter.hpp`
-- **array** (4 connections)
-- **.frameStartPaletteView()** (3 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **count** (1 connections) — `src/core/Shifter.hpp`
-- **off** (1 connections) — `src/core/Shifter.hpp`
-- **on** (1 connections) — `src/core/Shifter.hpp`
+- **BeamPosition** (20 connections) — `src/core/BeamPos.hpp`
+- **cycle** (1 connections) — `src/core/BeamPos.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/BeamPos.hpp`
+- **deEnd** (1 connections) — `src/core/BeamPos.hpp`
+- **deStart** (1 connections) — `src/core/BeamPos.hpp`
+- **displayLines** (1 connections) — `src/core/BeamPos.hpp`
+- **drawnRows** (1 connections) — `src/core/BeamPos.hpp`
+- **firstDisplayLine** (1 connections) — `src/core/BeamPos.hpp`
+- **frames** (1 connections) — `src/core/BeamPos.hpp`
+- **hasCycle** (1 connections) — `src/core/BeamPos.hpp`
+- **line** (1 connections) — `src/core/BeamPos.hpp`
+- **linesPerFrame** (1 connections) — `src/core/BeamPos.hpp`
+- **valid** (1 connections) — `src/core/BeamPos.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
+- [Community 454](Community_454.md) (5 shared connections)
+- [Community 333](Community_333.md) (2 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/core/BeamPos.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

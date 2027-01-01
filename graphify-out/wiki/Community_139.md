@@ -1,6 +1,6 @@
 # Community 139
 
-> 73 nodes
+> 77 nodes
 
 ## Key Concepts
 
@@ -15,47 +15,48 @@
 - **File** (6 connections) — `src/io/CdImage.hpp`
 - **Session** (6 connections) — `src/io/CdImage.hpp`
 - **.buildStreamBlock()** (6 connections) — `src/io/CdRom.hpp`
+- **.isOpen()** (6 connections) — `src/io/CdImage.hpp`
+- **.hasImage()** (6 connections) — `src/io/CdRom.hpp`
 - **string** (6 connections)
 - **Mode** (5 connections) — `src/io/CdImage.hpp`
 - **.readUser()** (5 connections) — `src/io/CdImage.hpp`
 - **.path()** (5 connections) — `src/io/CdImage.hpp`
 - **.sessions()** (5 connections) — `src/io/CdImage.hpp`
+- **CdRom::imageFingerprint()** (5 connections) — `src/io/CdRom.cpp`
 - **.path()** (5 connections) — `src/io/CdRom.hpp`
 - **.close()** (4 connections) — `src/io/CdImage.hpp`
 - **.fail()** (4 connections) — `src/io/CdImage.hpp`
 - **.openIso()** (4 connections) — `src/io/CdImage.hpp`
 - **.readFile()** (4 connections) — `src/io/CdImage.hpp`
 - **.swap()** (4 connections) — `src/io/CdImage.hpp`
-- **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
-- **parseNum()** (4 connections) — `src/io/CdImage.cpp`
-- **words()** (4 connections) — `src/io/CdImage.cpp`
-- *... and 48 more nodes in this community*
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 53](Community_53.md) (38 shared connections)
-- [Community 664](Community_664.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
+- [Community 53](Community_53.md) (42 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 548](Community_548.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 714](Community_714.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/CdImage.cpp`
 - `src/io/CdImage.hpp`
+- `src/io/CdRom.cpp`
 - `src/io/CdRom.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 140 (80%)
-- INFERRED: 36 (20%)
+- EXTRACTED: 143 (75%)
+- INFERRED: 47 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

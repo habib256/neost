@@ -13,6 +13,7 @@
 - **MoiraDasmFPU_cpp.h** (15 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
 - **Mode** (14 connections)
+- **.isValidExtFPU()** (13 connections) — `extern/moira/Moira/Moira.h`
 - **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
 - **read16Dasm()** (11 connections) — `src/core/Cpu68k.cpp`
 - **Moira::dasmFDbcc()** (9 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
@@ -28,23 +29,22 @@
 - **Moira::dasmCpBcc()** (8 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
 - **Moira::dasmCpDbcc()** (8 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
 - **Moira::dasmDivl()** (8 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
-- **Moira::dasmFBcc()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - *... and 182 more nodes in this community*
 
 ## Relationships
 
 - [Community 0](Community_0.md) (151 shared connections)
-- [Community 112](Community_112.md) (103 shared connections)
+- [Community 112](Community_112.md) (132 shared connections)
 - [Community 28](Community_28.md) (57 shared connections)
 - [Community 26](Community_26.md) (56 shared connections)
-- [Community 16](Community_16.md) (43 shared connections)
-- [Community 503](Community_503.md) (37 shared connections)
+- [Community 16](Community_16.md) (41 shared connections)
 - [Community 134](Community_134.md) (36 shared connections)
 - [Community 109](Community_109.md) (35 shared connections)
 - [Community 118](Community_118.md) (34 shared connections)
-- [Community 391](Community_391.md) (34 shared connections)
+- [Community 391](Community_391.md) (29 shared connections)
 - [Community 47](Community_47.md) (25 shared connections)
-- [Community 63](Community_63.md) (22 shared connections)
+- [Community 63](Community_63.md) (18 shared connections)
+- [Community 8](Community_8.md) (14 shared connections)
 
 ## Source Files
 
@@ -61,8 +61,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 1648 (97%)
-- INFERRED: 56 (3%)
+- EXTRACTED: 1648 (96%)
+- INFERRED: 62 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

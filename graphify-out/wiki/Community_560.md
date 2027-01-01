@@ -1,6 +1,6 @@
 # Community 560
 
-> 24 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -13,6 +13,7 @@
 - **.berrWindow()** (6 connections) — `tools/moira_bare_bench.cpp`
 - **.busError()** (6 connections) — `tools/moira_bare_bench.cpp`
 - **.fc()** (5 connections) — `tools/moira_bare_bench.cpp`
+- **IrqEv** (4 connections) — `tools/moira_bare_bench.cpp`
 - **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
 - **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
 - **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
@@ -20,21 +21,22 @@
 - **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
 - **vector** (1 connections)
 - **done** (1 connections) — `tools/moira_bare_bench.cpp`
+- **level** (1 connections) — `tools/moira_bare_bench.cpp`
+- **t** (1 connections) — `tools/moira_bare_bench.cpp`
 - **irqIdx** (1 connections) — `tools/moira_bare_bench.cpp`
 - **irqs** (1 connections) — `tools/moira_bare_bench.cpp`
 - **nEmit** (1 connections) — `tools/moira_bare_bench.cpp`
 - **out** (1 connections) — `tools/moira_bare_bench.cpp`
 - **ram** (1 connections) — `tools/moira_bare_bench.cpp`
 - **tOrigin** (1 connections) — `tools/moira_bare_bench.cpp`
-- **FILE** (1 connections)
-- **Moira** (1 connections)
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (14 shared connections)
 - [Community 28](Community_28.md) (5 shared connections)
-- [Community 418](Community_418.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
@@ -43,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 66 (100%)
+- EXTRACTED: 69 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

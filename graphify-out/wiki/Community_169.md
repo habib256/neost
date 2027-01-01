@@ -1,61 +1,54 @@
 # Community 169
 
-> 41 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **CartridgeKey** (55 connections) — `src/io/CartridgeKey.hpp`
-- **CartridgeKey.cpp** (13 connections) — `src/io/CartridgeKey.cpp`
-- **Model** (8 connections) — `src/io/CartridgeKey.hpp`
-- **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
-- **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.rom4Listen()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.udsCycle()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **.setModel()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **.clock2()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.clock3()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.rom3Read()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.setLog()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.wantsUds()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
-- **.outputByte()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.armed()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **CartridgeKey::outputByte()** (2 connections) — `src/io/CartridgeKey.cpp`
-- **CartridgeKey::reset()** (2 connections) — `src/io/CartridgeKey.cpp`
-- **.rom4Read()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.state()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **FILE** (2 connections)
-- **.lastByte()** (1 connections) — `src/io/CartridgeKey.hpp`
-- *... and 16 more nodes in this community*
+- **SRes** (44 connections) — `extern/lzma/7zTypes.h`
+- **7zStream.c** (19 connections) — `extern/lzma/7zStream.c`
+- **ILookInStreamPtr** (9 connections)
+- **LookInStream_SeekTo()** (5 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Seek()** (5 connections) — `extern/lzma/7zStream.c`
+- **memSeek()** (5 connections) — `src/util/Archive.cpp`
+- **LookInStream_LookRead()** (4 connections) — `extern/lzma/7zStream.c`
+- **LookInStream_Read()** (4 connections) — `extern/lzma/7zStream.c`
+- **LookInStream_Read2()** (4 connections) — `extern/lzma/7zStream.c`
+- **SecToLook_Read()** (4 connections) — `extern/lzma/7zStream.c`
+- **SeqInStream_ReadByte()** (4 connections) — `extern/lzma/7zStream.c`
+- **ISeqInStreamPtr** (4 connections)
+- **LookToRead2_Look_Exact()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Look_Lookahead()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Read()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Skip()** (3 connections) — `extern/lzma/7zStream.c`
+- **SecToRead_Read()** (3 connections) — `extern/lzma/7zStream.c`
+- **SeqInStream_ReadMax()** (3 connections) — `extern/lzma/7zStream.c`
+- **memRead()** (3 connections) — `src/util/Archive.cpp`
+- **ESzSeek** (3 connections) — `extern/lzma/7zTypes.h`
+- **Int64** (3 connections) — `extern/lzma/7zTypes.h`
+- **ISeekInStreamPtr** (2 connections)
+- **Byte** (1 connections)
 
 ## Relationships
 
-- [Community 676](Community_676.md) (10 shared connections)
-- [Community 200](Community_200.md) (10 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 428](Community_428.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 839](Community_839.md) (1 shared connections)
-- [Community 843](Community_843.md) (1 shared connections)
+- [Community 74](Community_74.md) (12 shared connections)
+- [Community 356](Community_356.md) (8 shared connections)
+- [Community 285](Community_285.md) (8 shared connections)
+- [Community 164](Community_164.md) (6 shared connections)
+- [Community 235](Community_235.md) (4 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/CartridgeKey.cpp`
-- `src/io/CartridgeKey.hpp`
+- `extern/lzma/7zStream.c`
+- `extern/lzma/7zTypes.h`
+- `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (69%)
-- INFERRED: 32 (31%)
+- EXTRACTED: 90 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

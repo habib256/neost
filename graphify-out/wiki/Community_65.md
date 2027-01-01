@@ -1,6 +1,6 @@
 # Community 65
 
-> 44 nodes
+> 43 nodes
 
 ## Key Concepts
 
@@ -15,7 +15,6 @@
 - **Blit HOG long sur le web et Android (2026-11-12)** (3 connections) — `CHANGELOG.md`
 - **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
 - **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
-- **.parked()** (2 connections) — `src/core/EmuFiber.hpp`
 - **.requestAbort()** (1 connections) — `src/core/EmuFiber.hpp`
 - **.runJobs()** (1 connections) — `src/core/EmuFiber.hpp`
 - **.supported()** (1 connections) — `src/core/EmuFiber.hpp`
@@ -29,17 +28,16 @@
 - **function** (1 connections)
 - **size_t** (1 connections)
 - **exception_ptr** (1 connections)
-- *... and 19 more nodes in this community*
+- **pthread_t** (1 connections)
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
+- [Community 10](Community_10.md) (11 shared connections)
 - [Community 654](Community_654.md) (10 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
@@ -51,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 61 (86%)
-- INFERRED: 10 (14%)
+- EXTRACTED: 61 (87%)
+- INFERRED: 9 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

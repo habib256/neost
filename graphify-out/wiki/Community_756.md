@@ -1,37 +1,35 @@
 # Community 756
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **AviWriter.cpp** (13 connections) — `src/util/AviWriter.cpp`
-- **.put()** (8 connections) — `src/util/AviWriter.hpp`
-- **.u32()** (6 connections) — `src/util/AviWriter.hpp`
-- **.chunk()** (5 connections) — `src/util/AviWriter.hpp`
-- **.video()** (5 connections) — `src/util/AviWriter.hpp`
-- **AviWriter::close()** (5 connections) — `src/util/AviWriter.cpp`
-- **AviWriter::header()** (5 connections) — `src/util/AviWriter.cpp`
-- **.u16()** (4 connections) — `src/util/AviWriter.hpp`
-- **size_t** (4 connections)
+- **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
+- **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
+- **.nicReset()** (4 connections) — `src/net/NetBackend.hpp`
+- **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- **.setMac()** (3 connections) — `src/io/Ne2000.hpp`
+- **.Ne2000()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::reset()** (3 connections) — `src/io/Ne2000.cpp`
+- **.reset()** (2 connections) — `src/io/Ne2000.hpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (12 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 664](Community_664.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 89](Community_89.md) (7 shared connections)
+- [Community 355](Community_355.md) (3 shared connections)
+- [Community 504](Community_504.md) (2 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/AviWriter.cpp`
-- `src/util/AviWriter.hpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
+- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 16 (80%)
+- INFERRED: 4 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

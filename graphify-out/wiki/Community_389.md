@@ -1,6 +1,6 @@
 # Community 389
 
-> 31 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -18,23 +18,23 @@
 - **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
 - **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
-- **GemdosHd::romIsEmuTos()** (3 connections) — `src/io/GemdosHd.cpp`
-- **.romIsEmuTos()** (2 connections) — `src/io/GemdosHd.hpp`
-- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
-- *... and 6 more nodes in this community*
+- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 264](Community_264.md) (27 shared connections)
-- [Community 17](Community_17.md) (24 shared connections)
+- [Community 264](Community_264.md) (29 shared connections)
+- [Community 17](Community_17.md) (27 shared connections)
 - [Community 20](Community_20.md) (6 shared connections)
 - [Community 587](Community_587.md) (3 shared connections)
 - [Community 702](Community_702.md) (1 shared connections)
@@ -47,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (64%)
-- INFERRED: 41 (36%)
+- EXTRACTED: 79 (65%)
+- INFERRED: 43 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

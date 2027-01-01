@@ -1,40 +1,40 @@
 # Community 634
 
-> 12 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **FloppyCatalog.cpp** (13 connections) — `src/io/FloppyCatalog.cpp`
-- **pickAutoStartProgram()** (7 connections) — `src/io/FloppyCatalog.cpp`
-- **readFloppyCatalog()** (6 connections) — `src/io/FloppyCatalog.cpp`
-- **upper()** (6 connections) — `src/io/FloppyCatalog.cpp`
-- **string** (5 connections)
-- **etherNecDriverOnFloppy()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
-- **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
-- **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
-- **bitset** (1 connections)
+- **coldBoot()** (6 connections) — `src/web/main_web.cpp`
+- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
+- **keepingHeldInput()** (5 connections) — `src/web/main_web.cpp`
+- **stepRewind()** (5 connections) — `src/web/main_web.cpp`
+- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
+- **warmBoot()** (4 connections) — `src/web/main_web.cpp`
+- **wsBootBegin()** (4 connections) — `src/web/main_web.cpp`
+- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
+- **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 545](Community_545.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 843](Community_843.md) (1 shared connections)
-- [Community 302](Community_302.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 564](Community_564.md) (1 shared connections)
+- [Community 68](Community_68.md) (13 shared connections)
+- [Community 807](Community_807.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 640](Community_640.md) (1 shared connections)
+- [Community 793](Community_793.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FloppyCatalog.cpp`
-- `src/io/FloppyCatalog.hpp`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 26 (84%)
+- INFERRED: 5 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

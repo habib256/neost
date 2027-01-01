@@ -4,24 +4,23 @@
 
 ## Key Concepts
 
-- **Disque SCSI** (5 connections) — `docs/TT_BRINGUP.md`
-- **Commandes et messages de la cible** (1 connections) — `docs/TT_BRINGUP.md`
-- **Lecteur de CD-ROM** (1 connections) — `docs/TT_BRINGUP.md`
-- **Registre de contrôle du DMAC et cibles multiples** (1 connections) — `docs/TT_BRINGUP.md`
+- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
+- **cursor()** (2 connections) — `tools/run_libretro.py`
+- **move()** (2 connections) — `tools/run_libretro.py`
+- **Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 286](Community_286.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/TT_BRINGUP.md`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

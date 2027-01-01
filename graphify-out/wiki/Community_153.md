@@ -1,6 +1,6 @@
 # Community 153
 
-> 77 nodes
+> 74 nodes
 
 ## Key Concepts
 
@@ -20,7 +20,6 @@
 - **.checkException()** (7 connections) — `src/io/Fpu.hpp`
 - **.reset()** (7 connections) — `src/io/Fpu.hpp`
 - **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
 - **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
 - **.armOut()** (6 connections) — `src/io/Fpu.hpp`
 - **.startMoveOut()** (6 connections) — `src/io/Fpu.hpp`
@@ -29,21 +28,22 @@
 - **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
 - **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
 - **.setCC()** (5 connections) — `src/io/Fpu.hpp`
-- *... and 52 more nodes in this community*
+- **.toE()** (5 connections) — `src/io/Fpu.hpp`
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (8 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
 - [Community 15](Community_15.md) (4 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 752](Community_752.md) (2 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
+- [Community 666](Community_666.md) (2 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 847](Community_847.md) (2 shared connections)
 - [Community 200](Community_200.md) (2 shared connections)
-- [Community 664](Community_664.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 666](Community_666.md) (1 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 624](Community_624.md) (1 shared connections)
 - [Community 676](Community_676.md) (1 shared connections)
 
 ## Source Files
@@ -58,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 144 (70%)
-- INFERRED: 63 (30%)
+- EXTRACTED: 135 (68%)
+- INFERRED: 65 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

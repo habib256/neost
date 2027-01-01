@@ -1,62 +1,45 @@
 # Community 245
 
-> 36 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **SymbolTable** (27 connections) — `src/core/Symbols.hpp`
-- **Symbols.cpp** (22 connections) — `src/core/Symbols.cpp`
-- **.lookup()** (18 connections) — `src/core/Symbols.hpp`
 - **.nameFor()** (15 connections) — `src/core/Symbols.hpp`
-- **applyDebugLaunch()** (14 connections) — `src/gui/AppInit.cpp`
-- **.load()** (13 connections) — `src/core/Symbols.hpp`
-- **testElfDwarf()** (10 connections) — `tests/debugger_tools_logic.cpp`
-- **string** (9 connections)
-- **.count()** (8 connections) — `src/core/Symbols.hpp`
-- **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
-- **testRealElf()** (7 connections) — `tests/debugger_tools_logic.cpp`
-- **.lineFor()** (6 connections) — `src/core/Symbols.hpp`
-- **Sym** (5 connections) — `src/core/Symbols.hpp`
-- **.addressOfLine()** (5 connections) — `src/core/Symbols.hpp`
-- **.loadElf()** (5 connections) — `src/core/Symbols.hpp`
-- **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
-- **.all()** (5 connections) — `src/core/Symbols.hpp`
-- **.lastError()** (5 connections) — `src/core/Symbols.hpp`
-- **.lineCount()** (5 connections) — `src/core/Symbols.hpp`
-- **lower()** (5 connections) — `src/core/Symbols.cpp`
-- **.finalize()** (4 connections) — `src/core/Symbols.hpp`
-- **SymbolTable::finalize()** (3 connections) — `src/core/Symbols.cpp`
-- **string** (3 connections)
-- **SymbolTable::clear()** (2 connections) — `src/core/Symbols.cpp`
-- **be16()** (2 connections) — `src/core/Symbols.cpp`
-- *... and 11 more nodes in this community*
+- **printTop()** (10 connections) — `src/headless/HeatReport.hpp`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **symbolSuffix()** (5 connections) — `src/headless/HeatReport.hpp`
+- **displayAddress()** (4 connections) — `src/headless/HeatReport.hpp`
+- **Bus** (2 connections)
+- **HeatMap** (2 connections)
+- **SymbolTable** (2 connections)
+- **string** (1 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 98](Community_98.md) (14 shared connections)
-- [Community 121](Community_121.md) (6 shared connections)
-- [Community 228](Community_228.md) (6 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 61](Community_61.md) (4 shared connections)
-- [Community 200](Community_200.md) (4 shared connections)
+- [Community 98](Community_98.md) (6 shared connections)
+- [Community 121](Community_121.md) (4 shared connections)
 - [Community 899](Community_899.md) (4 shared connections)
-- [Community 52](Community_52.md) (3 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
 - [Community 213](Community_213.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 664](Community_664.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 394](Community_394.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Symbols.cpp`
 - `src/core/Symbols.hpp`
-- `src/gui/AppInit.cpp`
-- `tests/debugger_tools_logic.cpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (55%)
-- INFERRED: 64 (45%)
+- EXTRACTED: 20 (54%)
+- INFERRED: 17 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

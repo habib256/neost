@@ -1,12 +1,13 @@
 # Community 870
 
-> 18 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **RELEASES_PASSEES.md** (8 connections) — `docs/archive/RELEASES_PASSEES.md`
 - **RELEASE.md** (6 connections) — `docs/RELEASE.md`
 - **Discipline de release — NeoST** (6 connections) — `docs/RELEASE.md`
+- **HW_VALIDATION.md** (5 connections) — `docs/HW_VALIDATION.md`
 - **previous_states/README.md** (3 connections) — `tests/previous_states/README.md`
 - **0.6.3.md** (2 connections) — `docs/release-notes/0.6.3.md`
 - **0.6.4.md** (2 connections) — `docs/release-notes/0.6.4.md`
@@ -25,11 +26,13 @@
 
 ## Relationships
 
-- [Community 232](Community_232.md) (7 shared connections)
+- [Community 232](Community_232.md) (9 shared connections)
 - [Community 611](Community_611.md) (1 shared connections)
+- [Community 484](Community_484.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/HW_VALIDATION.md`
 - `docs/RELEASE.md`
 - `docs/archive/RELEASES_PASSEES.md`
 - `docs/release-notes/0.6.3.md`
@@ -41,7 +44,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 29 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

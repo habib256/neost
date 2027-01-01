@@ -4,21 +4,25 @@
 
 ## Key Concepts
 
-- **LateWrite** (3 connections) — `src/core/Shifter.hpp`
-- **addr** (1 connections) — `src/core/Shifter.hpp`
-- **old** (1 connections) — `src/core/Shifter.hpp`
+- **StatePath.hpp** (6 connections) — `src/util/StatePath.hpp`
+- **statePath()** (2 connections) — `src/util/StatePath.hpp`
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/util/StatePath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

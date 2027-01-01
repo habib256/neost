@@ -20,9 +20,10 @@
 
 ## Relationships
 
-- [Community 802](Community_802.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
 
 ## Source Files
 

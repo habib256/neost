@@ -1,6 +1,6 @@
 # Community 334
 
-> 22 nodes
+> 21 nodes
 
 ## Key Concepts
 
@@ -24,17 +24,16 @@
 - **.workstationStarterDir()** (2 connections) — `src/gui/App.hpp`
 - **shared_ptr** (2 connections)
 - **path** (2 connections)
-- **Workstation** (2 connections)
 - **path** (1 connections)
 
 ## Relationships
 
 - [Community 1](Community_1.md) (10 shared connections)
 - [Community 67](Community_67.md) (10 shared connections)
-- [Community 41](Community_41.md) (10 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
+- [Community 541](Community_541.md) (8 shared connections)
+- [Community 41](Community_41.md) (5 shared connections)
 - [Community 154](Community_154.md) (3 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
 - [Community 683](Community_683.md) (1 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
 
@@ -46,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 49 (71%)
+- EXTRACTED: 48 (71%)
 - INFERRED: 20 (29%)
 - AMBIGUOUS: 0 (0%)
 

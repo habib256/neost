@@ -1,26 +1,30 @@
 # Community 751
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Clip** (4 connections) — `src/core/NatFeats.hpp`
-- **Closed** (1 connections) — `src/core/NatFeats.hpp`
-- **Read** (1 connections) — `src/core/NatFeats.hpp`
-- **Write** (1 connections) — `src/core/NatFeats.hpp`
+- **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
+- **.size()** (4 connections) — `src/io/CompDisks.hpp`
+- **size_t** (2 connections)
+- **size** (2 connections) — `src/io/CompDisks.hpp`
+- **file_time_type** (1 connections)
+- **uintmax_t** (1 connections)
+- **checksum** (1 connections) — `src/io/CompDisks.hpp`
+- **modified** (1 connections) — `src/io/CompDisks.hpp`
 
 ## Relationships
 
-- [Community 504](Community_504.md) (1 shared connections)
+- [Community 300](Community_300.md) (4 shared connections)
 
 ## Source Files
 
-- `src/core/NatFeats.hpp`
+- `src/io/CompDisks.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,48 @@
 # Community 438
 
-> 45 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
-- **Fdc::acsiDmaTransfer()** (18 connections) — `src/io/Fdc.cpp`
-- **.dmaWrite8()** (17 connections) — `src/core/Bus.hpp`
-- **.dmaRead8()** (16 connections) — `src/core/Bus.hpp`
-- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
-- **.fifoPush()** (13 connections) — `src/io/Fdc.hpp`
-- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
-- **dmaAddressMask()** (12 connections) — `src/io/Fdc.cpp`
-- **.billDmaCycles()** (11 connections) — `src/io/Fdc.hpp`
-- **.megaSteCacheFlushIfEnabled()** (10 connections) — `src/core/Bus.hpp`
-- **Fdc::onFalconScsiEvent()** (10 connections) — `src/io/Fdc.cpp`
-- **Fdc::falconScsiDma()** (9 connections) — `src/io/Fdc.cpp`
-- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
-- **3. FDC WD1772, DMA, STX, IPF — `Fdc.cpp`, `StxImage.cpp`, `WrittenTrack.cpp`, `IpfImage.cpp` ↔ `fdc.c`, `floppies/stx.c`, `msa.c`, `dim.c`, `ipf.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.registerWait()** (7 connections) — `src/io/Fdc.hpp`
-- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
-- **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.falconScsiDmaReady()** (5 connections) — `src/io/Fdc.hpp`
-- **.falconScsiRead()** (5 connections) — `src/io/Fdc.hpp`
-- **.syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.hpp`
-- **Fdc::flushPartialFifo()** (5 connections) — `src/io/Fdc.cpp`
-- **diskDmaCapacity()** (5 connections) — `src/io/Fdc.cpp`
-- **dmaMaskAddressHigh()** (5 connections) — `src/io/Fdc.cpp`
-- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
-- *... and 20 more nodes in this community*
+- **Builds spécialisés** (7 connections) — `DEV.md`
+- **pickBootRom()** (6 connections) — `src/web/main_web.cpp`
+- **presetAt()** (6 connections) — `src/web/main_web.cpp`
+- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
+- **neost_pick_boot_rom()** (5 connections) — `src/web/main_web.cpp`
+- **neost_preset_query()** (4 connections) — `src/web/main_web.cpp`
+- **neost_screenshot()** (4 connections) — `src/web/main_web.cpp`
+- **0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)** (4 connections) — `CHANGELOG.md`
+- **neost_midi_ready()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_id()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_label()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_note()** (3 connections) — `src/web/main_web.cpp`
+- **MachinePreset** (3 connections)
+- **string** (2 connections)
 
 ## Relationships
 
-- [Community 12](Community_12.md) (43 shared connections)
-- [Community 683](Community_683.md) (17 shared connections)
-- [Community 158](Community_158.md) (11 shared connections)
-- [Community 103](Community_103.md) (11 shared connections)
-- [Community 548](Community_548.md) (10 shared connections)
-- [Community 325](Community_325.md) (7 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 587](Community_587.md) (3 shared connections)
-- [Community 244](Community_244.md) (3 shared connections)
-- [Community 505](Community_505.md) (3 shared connections)
-- [Community 61](Community_61.md) (3 shared connections)
-- [Community 752](Community_752.md) (2 shared connections)
+- [Community 68](Community_68.md) (18 shared connections)
+- [Community 173](Community_173.md) (2 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
+- [Community 906](Community_906.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 666](Community_666.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 95 (43%)
-- INFERRED: 125 (57%)
+- EXTRACTED: 32 (73%)
+- INFERRED: 12 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

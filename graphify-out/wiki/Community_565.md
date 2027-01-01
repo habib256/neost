@@ -1,6 +1,6 @@
 # Community 565
 
-> 145 nodes
+> 150 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **run()** (22 connections) — `tools/run_gui_windows.py`
 - **import_floppy_dats.py** (16 connections) — `tools/import_floppy_dats.py`
 - **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
-- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
 - **check_glsl.py** (13 connections) — `tools/check_glsl.py`
 - **main()** (11 connections) — `tools/render_shaders.py`
 - **main()** (10 connections) — `tools/check_glsl.py`
@@ -23,33 +22,34 @@
 - **main()** (7 connections) — `tools/check_slang.py`
 - **paint_states()** (7 connections) — `tools/run_gui_windows.py`
 - **generate()** (7 connections) — `tools/slang_to_glsl.py`
+- **check_icon_glyphs.py** (7 connections) — `tools/check_icon_glyphs.py`
 - **check_replay.py** (7 connections) — `tools/dsp_lockstep/check_replay.py`
+- **escp_model_table.py** (7 connections) — `tools/escp_model_table.py`
 - **HoleCases** (6 connections) — `tools/check_release_cases.py`
 - **Pass** (6 connections) — `tools/slang_to_glsl.py`
 - **main()** (6 connections) — `tools/check_release.py`
-- **read_preset()** (6 connections) — `tools/render_shaders.py`
-- **render_glsl()** (6 connections) — `tools/render_shaders.py`
-- *... and 120 more nodes in this community*
+- **main()** (6 connections) — `tools/escp_model_table.py`
+- *... and 125 more nodes in this community*
 
 ## Relationships
 
 - [Community 614](Community_614.md) (50 shared connections)
-- [Community 37](Community_37.md) (25 shared connections)
-- [Community 415](Community_415.md) (23 shared connections)
-- [Community 86](Community_86.md) (18 shared connections)
-- [Community 23](Community_23.md) (18 shared connections)
-- [Community 549](Community_549.md) (15 shared connections)
-- [Community 735](Community_735.md) (7 shared connections)
+- [Community 415](Community_415.md) (42 shared connections)
+- [Community 37](Community_37.md) (24 shared connections)
+- [Community 549](Community_549.md) (21 shared connections)
+- [Community 735](Community_735.md) (9 shared connections)
+- [Community 435](Community_435.md) (7 shared connections)
+- [Community 24](Community_24.md) (7 shared connections)
 - [Community 327](Community_327.md) (7 shared connections)
+- [Community 86](Community_86.md) (5 shared connections)
 - [Community 546](Community_546.md) (5 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 435](Community_435.md) (3 shared connections)
-- [Community 449](Community_449.md) (3 shared connections)
+- [Community 204](Community_204.md) (4 shared connections)
+- [Community 288](Community_288.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/check_doc_claims.py`
 - `tools/check_glsl.py`
+- `tools/check_icon_glyphs.py`
 - `tools/check_libretro_info.py`
 - `tools/check_licenses.py`
 - `tools/check_release.py`
@@ -57,6 +57,7 @@
 - `tools/check_slang.py`
 - `tools/classify_selftests.py`
 - `tools/dsp_lockstep/check_replay.py`
+- `tools/escp_model_table.py`
 - `tools/import_floppy_dats.py`
 - `tools/render_shaders.py`
 - `tools/run_gui_windows.py`
@@ -64,8 +65,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 472 (100%)
-- INFERRED: 2 (0%)
+- EXTRACTED: 481 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,26 @@
 # Community 900
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.refreshModemInputs()** (8 connections) — `src/io/Scc.hpp`
-- **.setDcdInput()** (4 connections) — `src/io/Scc.hpp`
-- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
-- **.setSerialSink()** (4 connections) — `src/io/Scc.hpp`
-- **function** (2 connections)
+- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 
 ## Relationships
 
-- [Community 424](Community_424.md) (4 shared connections)
-- [Community 818](Community_818.md) (4 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 608](Community_608.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (59%)
-- INFERRED: 7 (41%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

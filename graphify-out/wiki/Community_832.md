@@ -18,11 +18,10 @@
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 664](Community_664.md) (3 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
 - [Community 235](Community_235.md) (1 shared connections)
 - [Community 191](Community_191.md) (1 shared connections)
 

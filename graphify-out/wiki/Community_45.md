@@ -1,12 +1,12 @@
 # Community 45
 
-> 79 nodes
+> 80 nodes
 
 ## Key Concepts
 
 - **Isp1160** (87 connections) — `src/io/Isp1160.hpp`
-- **Isp1160.cpp** (27 connections) — `src/io/Isp1160.cpp`
 - **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
+- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
 - **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
 - **.writeReg()** (6 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
@@ -29,21 +29,21 @@
 - **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
 - **Isp1160::softReset()** (3 connections) — `src/io/Isp1160.cpp`
 - **Isp1160::sync()** (3 connections) — `src/io/Isp1160.cpp`
-- *... and 54 more nodes in this community*
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 676](Community_676.md) (12 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 664](Community_664.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
+- [Community 757](Community_757.md) (21 shared connections)
+- [Community 676](Community_676.md) (11 shared connections)
 - [Community 53](Community_53.md) (2 shared connections)
-- [Community 757](Community_757.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 22](Community_22.md) (1 shared connections)
 - [Community 378](Community_378.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
 - [Community 587](Community_587.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 127 (83%)
-- INFERRED: 26 (17%)
+- EXTRACTED: 120 (81%)
+- INFERRED: 28 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

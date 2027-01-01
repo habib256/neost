@@ -1,6 +1,6 @@
 # Community 133
 
-> 166 nodes
+> 171 nodes
 
 ## Key Concepts
 
@@ -29,26 +29,25 @@
 - **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
 - **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
 - **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- *... and 141 more nodes in this community*
+- *... and 146 more nodes in this community*
 
 ## Relationships
 
 - [Community 197](Community_197.md) (11 shared connections)
-- [Community 131](Community_131.md) (9 shared connections)
-- [Community 114](Community_114.md) (8 shared connections)
+- [Community 114](Community_114.md) (9 shared connections)
+- [Community 131](Community_131.md) (7 shared connections)
 - [Community 292](Community_292.md) (7 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 752](Community_752.md) (7 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 906](Community_906.md) (5 shared connections)
 - [Community 163](Community_163.md) (5 shared connections)
 - [Community 138](Community_138.md) (4 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
 - [Community 218](Community_218.md) (4 shared connections)
 - [Community 371](Community_371.md) (4 shared connections)
-- [Community 61](Community_61.md) (3 shared connections)
 
 ## Source Files
 
-- `TODO.md`
 - `src/core/Bus.hpp`
 - `src/core/Crossbar.cpp`
 - `src/core/Crossbar.hpp`
@@ -58,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 289 (63%)
-- INFERRED: 173 (37%)
+- EXTRACTED: 292 (63%)
+- INFERRED: 175 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---
