@@ -153,6 +153,7 @@ bool DriveSoundMix::load(const std::string& dir, uint32_t rate) {
     spin_.clear(); startup_.clear(); seek_.clear(); click_.clear(); stop_.clear();
     for (auto& s : seekBy_) s.clear();
     voices_.reserve(kMaxVoices);
+    revolution_ = rate / 5;
     motorRamp_ = rate ? 100.0f / float(rate) : 1.0f;  // 10 ms
     set_ = detect(dir);
     if (set_ == Set::Mame) {
@@ -186,6 +187,8 @@ void DriveSoundMix::reset() {
     spinPos_ = 0;
     motorLevel_ = 0.0f;
     mixGain_ = 1.0f;
+    clock_ = indexFree_ = headFree_ = 0;
+    hurriedUntil_ = -1;
 }
 
 void DriveSoundMix::onEvent(FdcSound e) {
@@ -198,6 +201,10 @@ void DriveSoundMix::onEvent(FdcSound e) {
     case FdcSound::MotorOn: case FdcSound::MotorOff: return;   // le moteur suit setMotor
     }
     if (!pcm || pcm->empty()) return;
+    // Chargement accéléré (hurry) : la cadence du lecteur réel, et jamais deux bruits de tête à la fois.
+    int64_t& free = e == FdcSound::Index ? indexFree_ : headFree_;
+    if (clock_ <= hurriedUntil_ && clock_ < free) return;
+    free = clock_ + (e == FdcSound::Index ? revolution_ : std::max(revolution_, int64_t(pcm->size())));
     if (voices_.size() >= kMaxVoices) return;   // les voix en cours vont jusqu'à leur fondu
     voices_.push_back({pcm, 0, gain});
 }
@@ -249,6 +256,7 @@ void DriveSoundMix::mix(float* stereo, int frames, float gain, double speed) {
         stereo[2 * i] += s;
         stereo[2 * i + 1] += s;
     }
+    clock_ += frames;
     voices_.erase(std::remove_if(voices_.begin(), voices_.end(),
                                  [](const Voice& v) { return v.pos >= v.pcm->size(); }),
                   voices_.end());

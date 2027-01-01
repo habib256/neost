@@ -1005,7 +1005,8 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   `release.yml` laisse un zip prêt à copier par hôte (Linux x86_64 et arm64, macOS
   universel, Windows x86_64), joué par le banc sur son hôte. Depuis le 2026-12-07,
   le paquet Android ARM64 démarre et reprend un état avec un frontend de test dans
-  l'émulateur Android 16. L'installation et le jeu dans RetroArch restent à valider.
+  l'émulateur Android 16. L'installation et le jeu dans RetroArch restent à valider. Linux :
+  `libretro-linux.yml` démarre le bureau dans le RetroArch d'Ubuntu (écran virtuel) ; pas encore tourné.
 - **Publier les paquets libretro** · P3 ⏸ décision — pas de sortie libretro pour l'instant
   (auteur, 2026-11-26) : les zips `NeoST-libretro-*` restent des artefacts du run, écartés de
   `publish` (qui compte 8 paquets). Rien de public sur le futur cœur 68000 dans leurs notes.
@@ -1109,7 +1110,8 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   cadre montré (2026-12-31, cas `state_touch_framing`).
 - **Module : LTO sous GCC et MinGW** · P3 ⭘ — `NEOST_LIBRETRO_LTO` n'est actif par défaut qu'avec
   Clang (macOS, iOS, tvOS, Android). L'essayer sous Linux et Windows avec le banc du module, puis
-  étendre le défaut. [Mesure](docs/PERFORMANCE.md#36-shifter--la-ligne-ordinaire-par-segments)
+  étendre le défaut. L'atelier `libretro-linux.yml` (2027-01-01) mesure GCC sur x86_64 et arm64 ; il n'a
+  pas encore tourné. MinGW reste à essayer. [Mesure](docs/PERFORMANCE.md#36-shifter--la-ligne-ordinaire-par-segments)
 - **Profils d'entrée relus à chaud** · P3 ⭘ *(proposé)* — `system/neost/input_profiles.txt`
   n'est lu qu'au chargement du cœur.
 

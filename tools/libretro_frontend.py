@@ -150,6 +150,7 @@ class Core:
         self.messages, self.geometries, self.av_infos = [], [], []
         self.frame = None            # (largeur, hauteur, octets XRGB8888 serrés)
         self.audio_frames = 0
+        self.audio_record = None           # bytearray : garde le PCM 16 bits stéréo rendu
         self.audio_energy = 0              # somme des |échantillons| (si measure_audio)
         self.measure_audio = False
         self.pad = {0: set(), 1: set()}
@@ -344,6 +345,8 @@ class Core:
 
     def _audio(self, data, frames):
         self.audio_frames += frames
+        if self.audio_record is not None:
+            self.audio_record += C.string_at(data, frames * 4)
         if self.measure_audio:
             from array import array
             pcm = array("h")

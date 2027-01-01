@@ -27,6 +27,7 @@ struct PlayerOptions {
     float stereo = 1.0f;            // séparation : 1 = stéréo intacte, 0 = mono
     enum class VideoStd { Auto, Pal, Ntsc } videoStd = VideoStd::Auto;
     bool  fastBoot = true;
+    int   fastSpeed = 8;                    // trames de l'Atari par trame de l'hôte, démarrage et chargement
     enum class DriveB { Empty, Off, Next } driveB = DriveB::Empty;
     bool autoInsertB = false;
     bool  writeProtect = false;

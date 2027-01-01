@@ -57,6 +57,11 @@ public:
     void setSeekStepMs(int ms);
     int seekStepMs() const { return seekMs_; }
 
+    // Trame de l'hôte qui a fait tourner plusieurs trames de l'Atari (chargement ou démarrage
+    // accéléré), à appeler avant onEvent : pendant un tour de disque, un seul tic d'index et un
+    // seul bruit de tête par tour ENTENDU. Sinon les événements de huit trames sonnaient dans
+    // une seule, et le lecteur semblait tourner huit fois trop vite.
+    void hurry() { hurriedUntil_ = clock_ + revolution_; }
     void onEvent(FdcSound e);
     void setMotor(bool on);
     // Ajoute `frames` échantillons stéréo entrelacés à `stereo`, au gain `gain`.
@@ -73,6 +78,9 @@ private:
     Set set_ = Set::None;
     int seekMs_ = 6, seekIdx_ = 1;
     std::vector<Voice> voices_;
+    // Temps rendu, en échantillons : il cadence les bruits d'un chargement accéléré.
+    int64_t clock_ = 0, hurriedUntil_ = -1, indexFree_ = 0, headFree_ = 0;
+    int64_t revolution_ = 0;                // un tour à 300 tr/min
     bool motor_ = false;
     double spinPos_ = 0;
     float motorRamp_ = 1.0f;

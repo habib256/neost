@@ -416,6 +416,37 @@ def case_fast_floppy(module, work):
     return f"first coloured screen after {fast} host frames (fast) vs {slow} (exact speed)"
 
 
+def case_fast_speed(module, work):
+    """Vitesse de l'accélération : 2, 4 ou 8 trames de l'Atari au plus par trame de l'hôte, au
+    démarrage comme au chargement ; la valeur par défaut est 8, et chaque vitesse raccourcit."""
+    def boot(speed):
+        opts = {"neost_tos": "etos256us.img", "neost_clock": "fixed"}
+        c, _ = core(module, work / f"boot{speed}", {**opts, **({"neost_fast_speed": speed} if speed else {})})
+        assert c.load(None)
+        n = 0
+        while int.from_bytes(c.ram()[0x4A6:0x4A8], "big") == 0 and n < 2000:
+            c.run(1)
+            n += 1
+        c.close()
+        return n
+
+    def title(speed):
+        c, media = core(module, work / f"load{speed}", {"neost_fast_speed": speed, "neost_clock": "fixed"})
+        write_floppy(media / "Bars.st", {p.name: p.read_bytes() for p in sorted((media / "BARS_L").iterdir())})
+        assert c.load(media / "Bars.st")
+        for n in range(1, 6000):
+            c.run(1)
+            if n % 10 == 0 and len(set(c.frame[2][i:i + 3] for i in range(0, len(c.frame[2]), 4 * 13))) > 8:
+                c.close()
+                return n
+        raise AssertionError(f"speed {speed}: no title")
+    boots = {s: boot(s) for s in ("2", "4", "8")}
+    assert boots["2"] > boots["4"] > boots["8"] == boot(None), boots
+    titles = {s: title(s) for s in ("2", "4", "8")}
+    assert titles["2"] > titles["4"] > titles["8"], titles
+    return f"host frames at 2x/4x/8x: boot {list(boots.values())}, floppy title {list(titles.values())}"
+
+
 def case_program(module, work):
     """Un .TOS démarre seul depuis son dossier, monté en C:."""
     c, media = core(module, work)
@@ -1110,6 +1141,34 @@ def case_tt_state_size(module, work):
     return f"color {sizes[0]} bytes, monochrome {sizes[1]} bytes, from loading to the desktop"
 
 
+def case_falcon_short_frame(module, work):
+    """Falcon030 : un programme qui raccourcit la trame en cours (VFT) finit une trame avant la
+    dernière ligne de l'image. Chaque trame se sauve, et la reprise rejoue la même partie."""
+    if not (ROOT / "roms" / "etos512us.img").is_file():
+        return "skipped: roms/etos512us.img absent"
+    c, media = core(module, work, {"neost_machine": "falcon", "neost_ram": "4m", "neost_clock": "fixed"})
+    vsync = [0x3F3C, 37, 0x4E4E, 0x548F]
+    body = [0x3A38, 0x82A2, 0x21FC, 0x1234, 0x5678, 0x0600]     # move.w $FFFF82A2.w,d5 ; témoin en $600
+    start = len(body)
+    for delay in (0x0900, 0x2F00, 0x1100, 0x1700, 0x3300):       # VFT court après un délai, puis rendu
+        body += vsync + [0x3E3C, delay, 0x51CF, 0xFFFE, 0x31FC, 0x0140, 0x82A2] + vsync + [0x31C5, 0x82A2]
+    body += [0x6000, -(2 * (len(body) - start) + 2) & 0xFFFF]
+    write_prg(media / "VFT.PRG", SUPER + body)
+    assert c.load(media / "VFT.PRG"), c.messages
+    c.run(900)
+    assert c.ram()[0x600:0x604] == bytes.fromhex("12345678"), "the program did not start"
+    states = []
+    for f in range(61):
+        states.append(c.save_state())
+        assert states[-1], f"frame {900 + f}: state refused"
+        c.run(1)
+    for f in range(59, -1, -7):
+        assert c.load_state(states[f]), f"frame {900 + f}: reload refused"
+        c.run(1)
+        assert c.save_state() == states[f + 1], f"frame {900 + f}: the replay differs"
+    return "61 frames saved through shortened frames, replays identical"
+
+
 def case_falcon_state(module, work):
     """Falcon030 sous EmuTOS 512 Kio (libre) : option de machine, NVRAM du DS1287 en SAVE_RAM,
     taille d'état fixe du démarrage au bureau (l'image du VIDEL est dans l'état et change de
@@ -1127,6 +1186,8 @@ def case_falcon_state(module, work):
     assert "Falcon030" in c.messages[0], c.messages
     assert c.lib.retro_get_memory_size(0) == 50, c.lib.retro_get_memory_size(0)
     first = c.lib.retro_serialize_size()
+    # RetroArch réserve cette taille dans son tampon de retour arrière (20 Mo par défaut).
+    assert first < 9_500_000, f"a 4 MB Falcon announces {first} bytes"
     for f in range(40):
         c.run(30)
         assert c.lib.retro_serialize_size() == first, f"frame {f * 30}: {first} -> {c.lib.retro_serialize_size()}"
@@ -2778,6 +2839,51 @@ def case_drive_sound(module, work):
         energies[opt] = c.audio_energy / max(1, c.audio_frames)
     assert energies["enabled"] > 4 * max(energies["disabled"], 1.0), energies
     return f"mean |sample| with drive sounds {energies['enabled']:.0f}, without {energies['disabled']:.0f}"
+
+
+def case_drive_sound_fast_floppy(module, work):
+    """Chargement accéléré : le lecteur s'entend à la cadence d'un vrai, un tic d'index et un clic
+    de tête par tour (5 tours par seconde à 300 tr/min), pas celle des huit trames de l'Atari tassées dans une."""
+    import wave
+    from array import array
+    # Floprd(tampon $60000, lecteur A, piste 1, secteurs 1 à 9) sans fin, son coupé.
+    read = [0x3F3C, 9, 0x4267, 0x3F3C, 1, 0x3F3C, 1, 0x4267, 0x42A7, 0x2F3C, 6, 0,
+            0x3F3C, 8, 0x4E4E, 0x4FEF, 0x0014, 0x60DC]
+    mute = [0x11FC, 7, 0x8800, 0x11FC, 0xFF, 0x8802, 0x11FC, 8, 0x8800, 0x11FC, 0, 0x8802]
+    ticks, speeds = {}, {}
+    for opt in ("enabled", "disabled"):
+        c, media = core(module, work / opt, {"neost_fast_floppy": opt, "neost_clock": "fixed"})
+        # Le seul bruit posé : 10 ms, pour compter les départs.
+        sounds = work / opt / "system" / "neost" / "drivesound"
+        sounds.mkdir(parents=True)
+        with wave.open(str(sounds / "drive_click.wav"), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000)
+            w.writeframes(array("h", [30000] * 480).tobytes())
+        prg = media / "TUNE.PRG"
+        write_prg(prg, SUPER + [0x46FC, 0x2700] + mute + [0x46FC, 0x2300] + read)
+        write_floppy(media / "Tune.st", {"TUNE.PRG": prg.read_bytes()})
+        assert c.load(media / "Tune.st")
+        c.run(1200)
+        vbl = lambda: int.from_bytes(c.ram()[0x462:0x466], "big")
+        start, frames, c.audio_record = vbl(), c.audio_frames, bytearray()
+        c.run(400)
+        speeds[opt] = (vbl() - start) / 400
+        pcm = array("h"); pcm.frombytes(bytes(c.audio_record))
+        left, rate = pcm[::2], (c.audio_frames - frames) / 8
+        count, quiet = 0, 0
+        for v in left:
+            if abs(v) > 1500:
+                count += quiet > rate / 200
+                quiet = 0
+            else:
+                quiet += 1
+        ticks[opt] = count / 8
+        c.close()
+    assert speeds["enabled"] > 3 and 0.9 < speeds["disabled"] < 1.1, speeds
+    # À vitesse exacte : un tic d'index et un clic de tête par tour, soit une dizaine.
+    assert 9 <= ticks["disabled"] <= 11 and 0.7 <= ticks["enabled"] / ticks["disabled"] <= 1.1, ticks
+    return (f"drive noises per second: {ticks['enabled']:.1f} at {speeds['enabled']:.1f}x loading, "
+            f"{ticks['disabled']:.1f} at exact speed")
 
 
 def case_netplay_state_identical(module, work):
@@ -6252,7 +6358,7 @@ def case_options_order(module, work):
     for group in (["neost_machine", "neost_tos", "neost_ram", "neost_video_standard", "neost_monitor",
                    "neost_reset", "neost_clock"],
                   ["neost_ports", "neost_left_stick", "neost_autofire_rate"],
-                  ["neost_fast_floppy", "neost_fast_boot", "neost_drive_a", "neost_drive_b",
+                  ["neost_fast_floppy", "neost_fast_boot", "neost_fast_speed", "neost_drive_a", "neost_drive_b",
                    "neost_disk_control_drive", "neost_autorun", "neost_gemdos_writes"]):
         at = [keys.index(k) for k in group if k in keys]
         assert len(at) == len(group), [k for k in group if k not in keys]

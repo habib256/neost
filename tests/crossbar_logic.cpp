@@ -1047,11 +1047,11 @@ void testSerialize() {
     a.run(3000);
     std::vector<uint8_t> blob;
     StateArchive s = StateArchive::saver(blob);
-    a.x.serialize(s);
+    a.x.serialize(s, true);
     Bench c;
     c.ram = a.ram;
     StateArchive l = StateArchive::loader(blob.data(), blob.size());
-    c.x.serialize(l);
+    c.x.serialize(l, true);
     check("état : chargé", l.ok() && l.consumed(), 1);
     c.t = a.t;
     check("état : compteur", c.counter(), a.counter());
@@ -1066,8 +1066,19 @@ void testSerialize() {
     check("état : mêmes fronts", a.edges.size(), c.edges.size());
     std::vector<uint8_t> b2, b3;
     StateArchive s2 = StateArchive::saver(b2), s3 = StateArchive::saver(b3);
-    a.x.serialize(s2); c.x.serialize(s3);
+    a.x.serialize(s2, true); c.x.serialize(s3, true);
     check("état : octets identiques après reprise", b2 == b3, 1);
+    // Filtre du casque (v116) : la trame qui suit une reprise sonne comme d'un trait.
+    std::vector<float> first(2 * 64, 0.5f), next(2 * 64, -0.25f), replay = next;
+    a.x.applyHeadphoneResponse(first.data(), 64, 48000);
+    std::vector<uint8_t> b4;
+    StateArchive s4 = StateArchive::saver(b4);
+    a.x.serialize(s4, true);
+    a.x.applyHeadphoneResponse(next.data(), 64, 48000);
+    StateArchive l4 = StateArchive::loader(b4.data(), b4.size());
+    c.x.serialize(l4, true);
+    c.x.applyHeadphoneResponse(replay.data(), 64, 48000);
+    check("état : filtre du casque repris", l4.ok() && l4.consumed() && replay == next && next[0] != -0.1f, 1);
     // États forgés (relecture du 2026-12-04) : la fraction num/den du domaine 25 MHz se
     // recalcule (8 MHz / 25,175 MHz = 320 / 1007), le repère reste près de now_.
     const int64_t num = 320, den = 1007;
@@ -1080,7 +1091,7 @@ void testSerialize() {
         std::memcpy(bad.data() + off, &v, 8);
         Bench z;
         StateArchive l2 = StateArchive::loader(bad.data(), bad.size());
-        z.x.serialize(l2);
+        z.x.serialize(l2, true);
         return !l2.ok();
     };
     if (at + 16 <= blob.size()) {

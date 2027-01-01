@@ -1,0 +1,106 @@
+# =============================================================================
+#  Module libretro sous Linux : ce que vaut l'optimisation à l'édition de liens de GCC
+#  (TODO § 7, « Module : LTO sous GCC et MinGW ») et un démarrage dans un vrai RetroArch.
+#
+#  · gcc-lto : deux modules du même arbre, avec et sans NEOST_LIBRETRO_LTO, sur x86_64 et
+#    arm64. Le banc entier joue le second ; libretro_bench.py les mesure l'un après l'autre
+#    sur le même runner, et le tableau avant/après va au résumé du run.
+#  · retroarch : RetroArch d'Ubuntu, écran virtuel et rendu logiciel. Le module doit
+#    annoncer sa machine dans le journal et montrer autre chose qu'un écran uni.
+#
+#  Lancé quand un de ces fichiers change, et à la main. Aucun média privé : EmuTOS seul.
+# =============================================================================
+name: Libretro Linux
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/libretro-linux.yml'
+      - 'tools/retroarch_try.sh'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: libretro-linux-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gcc-lto:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-22.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Outils (bsdtar pour le cas .7z du banc)
+        run: bash .github/apt-main-mirror.sh && sudo apt-get update && sudo apt-get install -y libarchive-tools
+
+      - name: Compiler sans, puis avec l'optimisation à l'édition de liens
+        run: |
+          set -euo pipefail
+          for lto in OFF ON; do
+            cmake -B build-$lto -DCMAKE_BUILD_TYPE=Release -DNEOST_LIBRETRO_ONLY=ON -DNEOST_LIBRETRO_LTO=$lto | tee conf-$lto.txt
+            cmake --build build-$lto -j"$(nproc)" --target neost_libretro
+          done
+          ! grep "sans optimisation à l'édition de liens" conf-ON.txt
+          ls -l build-*/neost_libretro.so
+
+      - name: Banc du module optimisé
+        run: python3 tools/run_libretro.py --module build-ON/neost_libretro.so
+
+      - name: Mesurer les deux
+        run: |
+          set -euo pipefail
+          python3 tools/libretro_bench.py --module build-OFF/neost_libretro.so --json off.json
+          python3 tools/libretro_bench.py --module build-ON/neost_libretro.so --json on.json --baseline off.json --md on.md
+          { echo "### GCC, ${{ matrix.os }} : sans puis avec LTO"; cat on.md; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: mesures-${{ matrix.os }}
+          path: |
+            off.json
+            on.json
+            on.md
+
+  retroarch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: RetroArch, écran virtuel, rendu logiciel
+        run: |
+          bash .github/apt-main-mirror.sh && sudo apt-get update
+          sudo apt-get install -y retroarch xvfb libgl1-mesa-dri imagemagick
+          retroarch --version
+
+      - name: Compiler le module
+        run: |
+          cmake -B build-libretro -DCMAKE_BUILD_TYPE=Release -DNEOST_LIBRETRO_ONLY=ON
+          cmake --build build-libretro -j"$(nproc)" --target neost_libretro
+
+      - name: Démarrer le bureau d'EmuTOS dans RetroArch
+        env:
+          RA_VIDEO_DRIVER: glcore
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          SDL_AUDIODRIVER: dummy
+        run: |
+          set -euo pipefail
+          timeout 300 xvfb-run -a -s "-screen 0 1280x960x24" tools/retroarch_try.sh "$(command -v retroarch)" "" 900
+          cd build-libretro/retroarch-try
+          grep -F '[NeoST]' retroarch.log
+          colours=$(identify -format '%k' shots/shot.png)
+          echo "couleurs distinctes : $colours"
+          test "$colours" -ge 3
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: retroarch-linux
+          path: build-libretro/retroarch-try/

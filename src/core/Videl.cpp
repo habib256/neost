@@ -1641,7 +1641,21 @@ void Videl::serialize(StateArchive& ar, bool hasFetch) {
     // suivante ; une ligne jamais rendue garde aussi son contenu. Sans elle, une reprise
     // ne rendrait pas la même image que l'exécution continue.
     ar(picW_); ar(picH_);
-    ar.podVec(picture_);
+    const bool pictureKept = size_t(picW_) * size_t(picH_) <= kMaxStatePicture;
+    if (ar.loading() || pictureKept) {
+        std::vector<uint32_t> shown;
+        if (ar.loading()) shown.swap(picture_);
+        ar.podVec(picture_);
+        // Image trop grande pour l'état : celle de l'écran reste si elle a la même taille, sinon noir.
+        if (ar.loading() && ar.ok() && picture_.empty() && !pictureKept
+                && picW_ > 0 && picW_ <= kMaxWidth && picH_ > 0 && picH_ <= kMaxHeight) {
+            picture_.swap(shown);
+            picture_.resize(size_t(picW_) * size_t(picH_), 0xFF000000u);
+        }
+    } else {
+        uint32_t none = 0;
+        ar(none);
+    }
     if (!ar.loading()) return;
     late_ = {};
     ar.check(linesDone_ >= 0 && linesDone_ <= 4096 && latchLine_ >= -1 && latchLine_ <= 4096

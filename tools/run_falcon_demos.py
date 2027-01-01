@@ -261,6 +261,8 @@ FORGED = [("tos4-relative-open", ("tos404.img", "tos402.img"), case_relative_ope
 # titre en revoyant les captures (--keep) contre le verdict de CASE_STUDIES. Les plus
 # sensibles : celles qui tombent pendant un calcul ou une transition (Chaos A.D., Delta,
 # Knockout, Lockup, Time Out) ; les moins sensibles : un écran tenu (Bound 4, TT-Noise).
+# 17 images de 12 titres relevées de nouveau le 2027-01-01 (adressage indexé court du 68030, deux
+# horloges de moins) : revues avant et après, mêmes scènes, animation un peu plus avancée.
 # Relevées le 2026-12-31 (recouvrement des copies du 68030) : les 41 titres revus avant et
 # après, mêmes scènes, animations un peu en avance.
 # Une empreinte d'écran uni ne juge rien (n'importe quel noir l'égale) : aucune capture jugée
@@ -272,7 +274,7 @@ TITLES = {
     "django":   dict(machine="falcon", rom="tos404.img", dir="falcon/django01-final", prg="DJANGO01.PRG",
                      frames={2400: "5f806f86ca883999", 3600: "a38c01b2bc0423e2"}),
     "ruexp":    dict(machine="falcon", rom="tos404.img", dir="falcon/r_u_exp/r_u_exp", prg="R_U_EXP.TOS",
-                     frames={2400: "3dc424f1f9e30342", 3000: "e2d08da4f00e8020", 3200: "71f2f60321584724"}),
+                     frames={2400: "3dc424f1f9e30342", 3000: "e2d08da4f00e8020", 3200: "897db8a717ddc204"}),
     "electric": dict(machine="falcon", rom="tos404.img", dir="falcon/electric/ELECTRIC.NGT", prg="ELECTRIC.PRG",
                      frames={1800: "1ba77f285fbf31fc", 3000: "4f49e9f4cd9266d0", 4800: "8567e44eeef3ddb2", 6600: "e65914448a94902d"}),
     "w1600":    dict(machine="falcon", rom="tos404.img", dir="falcon/1600x600/1600X600", prg="1600X600.PRG",
@@ -290,7 +292,7 @@ TITLES = {
     # ligne, puis la scène des faisceaux ; avant le correctif de l'arbitrage du 68030
     # (Cpu68k.cpp bus030Cycle), lignes brouillées puis démo morte.
     "beams":    dict(machine="falcon", rom="tos404.img", dir="tt/beams_v01/beams", prg="BEAMS.PRG",
-                     frames={3000: "768448be26f8b396", 4200: "9a3b40f1e840c72d", 6000: "18691fdfb1627911", 7500: "93a12334d9211cbc"}),
+                     frames={3000: "768448be26f8b396", 4200: "9a3b40f1e840c72d", 6000: "b11121eca3d31fa3", 7500: "9423c76fdbc47e02"}),
     "yepyha":   dict(machine="falcon", rom="tos404.img", dir="falcon/yepyha/YEPYHA", prg="YEPYHA.TOS",
                      frames={3000: "639f83f285a75fc8", 4800: "f7ce878a1eef410b"}),
     # Trame 4200 relevée le 2026-12-05 après l'AJAX à 8,000 MHz (Fdc.cpp) : même scène, l'objet
@@ -299,7 +301,7 @@ TITLES = {
     # TDE à 1 interrompt sans attendre un créneau, [B] UM § 8.2.5) ; l'étoile tourne avec un temps
     # de décalage (avant : 07578f07eee19b99, image comparée, même scène).
     "hmmm":     dict(machine="falcon", rom="tos404.img", dir="falcon/hmmm/HMMM/HMMM", prg="HMMM.TOS",
-                     frames={3000: "f5c055ea9004da1a", 4200: "9685afdc6944245a"}),
+                     frames={3000: "f5c055ea9004da1a", 4200: "5a6e9067580e123f"}),
     "ekosys":   dict(machine="falcon", rom="tos404.img", dir="falcon/exosys/EKOSYS", prg="SYSTEM.PRG",
                      frames={3600: "12b077de6c179122", 5400: "8647733495c6eb54"}),
     "enrage":   dict(machine="falcon", rom="tos404.img", dir="falcon/enrage/ENRAGE", prg="AVENA_DC.PRG",
@@ -320,7 +322,7 @@ TITLES = {
     # menu graphique (la touche frappée pendant l'intro est lue et jetée par la démo).
     "delta":    dict(machine="falcon", rom="tos404.img", dir="falcon/delta", prg="DEMO.TOS",
                      opts=["--key-hold", "10", "--keys-at", "2000", "1", "--keys-at", "4600", "a"],
-                     frames={5400: "3a366de796ef4435", 7200: "8d11f96c46e98e51"}),
+                     frames={5400: "a083c711d7096a2b", 7200: "7e5d54e290eb702d"}),
     # Lost Blubb : déplacer le pointeur sur START, puis cliquer.
     # Captures de la silhouette, de la danseuse sur fond irisé et de la route.
     "lost-blubb": dict(machine="falcon", rom="tos404.img", dir="falcon/blubb/LOSTBLUB", prg="LOSTBLUB.PRG",
@@ -339,22 +341,22 @@ TITLES = {
     "joy":      dict(machine="falcon", rom="tos404.img", dir="falcon/joy11", prg="JOY_RGB.PRG",
                      frames={3000: "aa51ad83cf3125e6", 4200: "cdb24607a955b099"}),
     "sono":     dict(machine="falcon", rom="tos404.img", dir="falcon/sono1_2/SONO1_2", prg="SL1_2.PRG",
-                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "5f07d505f310f8a5", 5400: "9528aae2f353e051"}),
+                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "1544ead7a0780431", 5400: "042d883371572a01"}),
     "papa":     dict(machine="falcon", rom="tos404.img", dir="falcon/bladerun/PAPAWAS.94", prg="PAPA_WAS.TOS",
                      frames={3600: "f1c807efc94c346d", 4150: "806c2b5998e841da"}),
     # Warum : la trame 4800 tombe depuis le 2026-12-05 sur un noir de transition (empreinte de
     # tout écran noir 420×283) ; jugée à 6000 (damier bleu en mouvement), et à 3300 (cercles et
     # croix) au lieu de 3000 (98,8 % de noir).
     "warum":    dict(machine="falcon", rom="tos404.img", dir="falcon/warum/WARUM", prg="WARUM.PRG",
-                     frames={3300: "a38032ee7fec2cc0", 6000: "6b193e13958d884d"}),
+                     frames={3300: "a38032ee7fec2cc0", 6000: "ebc06b7d0fbab076"}),
     "autoverb": dict(machine="falcon", rom="tos404.img", dir="falcon/autoverb/lazer", prg="UNGTO.PRG",
-                     frames={3000: "cf4ce1b7be35529e", 4900: "332770c8ce6f6dc6"}),
+                     frames={3000: "cf4ce1b7be35529e", 4900: "ac74e067fd67f1d4"}),
     "beers":    dict(machine="falcon", rom="tos404.img", dir="falcon/124beers", prg="124BEERS.TOS",
-                     monitor="vga", frames={3000: "e17e8eef18ae26ce", 4800: "89efb4eff3e00a6b"}),
+                     monitor="vga", frames={3000: "e17e8eef18ae26ce", 4800: "d8fffa4f4333a8b8"}),
     "chaosad":  dict(machine="falcon", rom="tos404.img", dir="falcon/chaosad/CHAOS_AD.94", prg="MICKDEM2.PRG",
                      opts=["--key-hold", "10", "--keys-at", "2000", "f"], frames={3600: "a2c8256294162812", 6000: "ff6d48023f15c7ee"}),
     "sv2019":   dict(machine="falcon", rom="tos404.img", dir="falcon2/sv2019inv/SV2019INV", prg="SV2019.TOS",
-                     mem="14m", frames={3600: "e10883ef4fcdf6b3", 5400: "783e3149b3e7ea77"}),
+                     mem="14m", frames={3600: "e10883ef4fcdf6b3", 5400: "a925b28195c1879c"}),
     "stocasto": dict(machine="falcon", rom="tos404.img", dir="falcon2/stocasto/stocasto", prg="STOCASTO.PRG",
                      frames={3000: "fad9c457076f9061", 4800: "8ce941cb5f764931"}),
     "plasma50": dict(machine="falcon", rom="tos404.img", dir="falcon2/UKDEMOS/UKDEMOS", prg="PLASMA50.PRG",
@@ -365,13 +367,13 @@ TITLES = {
                      opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={5400: "6b00d1d94613f3be"}),
     # Bound 4 : une seule scène (baleines, sphère de verre) ; Hatari se fige sans la sphère.
     "bound4":   dict(machine="falcon", rom="tos404.img", dir="falcon2/bound4/bound4", prg="BOUND4.TOS",
-                     frames={3000: "15520bb73d564458", 9000: "418d96032aa529ac"}),
+                     frames={3000: "15520bb73d564458", 9000: "463dc52c929df397"}),
     # Cycedelic Knockout : bureau en mode Falcon (--desk-mode), Espace à l'écran du haut-parleur.
     "knockout": dict(machine="falcon", rom="tos404.img", dir="falcon2/knockout/knockout", prg="KNOCKOUT.PRG",
                      opts=["--desk-mode", "0022", "--key-hold", "10", "--scancode-at", "2000", "39"],
-                     frames={4400: "70259472c9b849de", 9600: "7170c310841029f5"}),
+                     frames={4400: "61fdd4595ba7ba77", 9600: "8fa5d43e88ec8e5c"}),
     "beams-falcon": dict(machine="falcon", rom="tos404.img", dir="falcon/beams", prg="BEAMS.PRG",
-                        frames={2500: "b04c85c1ae9d82b9", 3500: "efea5978afd4d4ef", 4500: "ca08aa304547f01b"}),
+                        frames={2500: "b04c85c1ae9d82b9", 3500: "a910984a8b2befbd", 4500: "63ea74d1412f8ef8"}),
     # Falkenflug utilise le coprocesseur dès son initialisation, puis attend une touche
     # après l'autotest DSP. Les deux captures jugent le jeu spatial et le plasma.
     "falkenflug": dict(machine="falcon", rom="tos404.img", dir="falcon/falkenflug", prg="DEMO.TOS",

@@ -312,6 +312,20 @@ void testGeometry() {
         const uint32_t p0 = v.picture()[size_t(F.top) * w + F.left + 1599];
         const uint32_t p1 = v.picture()[size_t(F.top + 1) * w + F.left + 1599];
         check("1600x600 pixel 1599 rendu", p0 == 0xFFFF0000u || p1 == 0xFFFF0000u, 1);
+        // Image plus grande que kMaxStatePicture : hors de l'état. Reprise à la même taille,
+        // l'écran reste ; ailleurs, une image noire de la bonne taille.
+        std::vector<uint8_t> blob;
+        { auto sv = StateArchive::saver(blob); v.serialize(sv); }
+        check("1600x600 : image hors de l'état", blob.size() < 200000, 1);
+        const auto before = v.picture();
+        { auto ld = StateArchive::loader(blob.data(), blob.size()); v.serialize(ld);
+          check("1600x600 : état relu", ld.ok() && ld.consumed(), 1); }
+        check("1600x600 : l'écran reste à la reprise", v.picture() == before, 1);
+        Videl other;
+        { auto ld = StateArchive::loader(blob.data(), blob.size()); other.serialize(ld);
+          check("1600x600 : état relu par un autre VIDEL", ld.ok() && ld.consumed(), 1); }
+        check("1600x600 : image noire de même taille", other.picture().size() == before.size()
+              && other.picture()[size_t(F.top) * w + F.left + 1599] == 0xFF000000u, 1);
     }
 }
 

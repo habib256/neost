@@ -335,6 +335,22 @@ int testMediaState() {
         check(peak > 0.9f && peak < 1.0f && seek[0] == 0.0f && seek[1918] == 0.0f,
               "overlapping seek effects pass through a smooth limiter");
 
+        // Chargement accéléré : un bruit de tête par tour entendu ; à vitesse exacte, tous.
+        auto heardSeeks = [&](bool hurried) {
+            drive.reset();
+            int count = 0;
+            for (int frame = 0; frame < 50; ++frame) {          // une seconde
+                if (hurried) drive.hurry();
+                drive.onEvent(FdcSound::Seek);
+                std::fill(seek.begin(), seek.end(), 0.0f);
+                drive.mix(seek.data(), 960, 1.0f);
+                count += *std::max_element(seek.begin(), seek.end()) > 0.1f;
+            }
+            return count;
+        };
+        check(heardSeeks(true) == 5 && heardSeeks(false) == 50,
+              "a hurried load keeps the rhythm of a real drive, exact speed plays every move");
+
         fs::remove(dir / "drive_seek.wav", ec);
         writeFile((dir / "drive_spin.wav").string(), wav);
         check(drive.load(dir.string(), 96000), "load spin sound at 96 kHz");

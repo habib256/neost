@@ -100,8 +100,6 @@ constexpr uint32_t kDefaultSampleRate = 48000;
 // adaptatif : ce que libretro permet »).
 // Tampon ST couleur avec les bordures, doublé sur les deux axes (Shifter.hpp).
 constexpr unsigned kMaxWidth = 832, kMaxHeight = 570;
-// Trames émulées au plus par retro_run quand le lecteur tourne (« Fast floppy »).
-constexpr int kFastFloppyFrames = 8;
 // Trames sans son avant d'accélérer de nouveau (cf. machineSounds) : une seconde, plus que
 // les silences d'une musique.
 constexpr uint8_t kSoundHoldFrames = 50;
@@ -315,7 +313,7 @@ void orderOptions(std::vector<retro_core_option_v2_definition>& defs) {
         // Input : ports et manette d'abord
         "neost_ports", "neost_left_stick", "neost_autofire_rate", "neost_deadzone", "neost_mouse_stick",
         // Media : disquettes d'abord
-        "neost_fast_floppy", "neost_fast_boot", "neost_drive_a", "neost_drive_b", "neost_disk_control_drive",
+        "neost_fast_floppy", "neost_fast_boot", "neost_fast_speed", "neost_drive_a", "neost_drive_b", "neost_disk_control_drive",
         "neost_auto_insert_b", "neost_write_protect", "neost_floppy_writes", "neost_save_floppy",
         "neost_autorun", "neost_gemdos_writes", "neost_drive_sound", "neost_drive_sound_set", "neost_drive_volume",
     };
@@ -4692,6 +4690,7 @@ RETRO_API void retro_run(void) {
     const uint32_t haltDeadline = g_opt.haltResetSeconds && (g_opt.haltResetRepeat || !g_s.haltRestarted)
         ? uint32_t(g_opt.haltResetSeconds * neost::pacing::cpuHzInt()) : 0;
     bool restartHalted = false;
+    bool hurried = false;   // des trames de plus dans cette trame de l'hôte
     auto runFrame = [&] {
         const bool alreadyHalted = haltDeadline && m.cpu.halted();
         const int64_t frameStart = m.sched.now();
@@ -4711,9 +4710,10 @@ RETRO_API void retro_run(void) {
     // Démarrage accéléré : même principe que le chargement accéléré ci-dessous, tant que le
     // TOS n'a pas encore vu ses lecteurs (bootPhase, lu dans l'état émulé seul).
     if (neost::lr::g_player.fastBoot && !g_s.inputHeld) {
-        for (int i = 1; i < kFastFloppyFrames && !restartHalted && bootPhase(m); ++i) {
+        for (int i = 1; i < neost::lr::g_player.fastSpeed && !restartHalted && bootPhase(m); ++i) {
             drainAudio();
             runFrame();
+            hurried = true;
         }
     }
     // Disquette en cours de lecture : des trames de plus, son drainé, image de la dernière
@@ -4725,9 +4725,10 @@ RETRO_API void retro_run(void) {
     //    trames de l'Atari, et le TOS la répéterait.
     //  · Aucun son depuis une seconde (machineSounds).
     if (g_opt.fastFloppy && !g_s.inputHeld) {
-        for (int i = 1; i < kFastFloppyFrames && !restartHalted && !g_s.soundHold && m.fdc.floppyCommandActive(); ++i) {
+        for (int i = 1; i < neost::lr::g_player.fastSpeed && !restartHalted && !g_s.soundHold && m.fdc.floppyCommandActive(); ++i) {
             drainAudio();
             runFrame();
+            hurried = true;
         }
     }
     // Redémarrée sur une autre machine : une trame de la nouvelle avant de montrer quoi
@@ -4756,6 +4757,7 @@ RETRO_API void retro_run(void) {
     // d'agrément — le vrai moteur, lui, tourne faute d'impulsion d'index.
     if (heard && g_opt.driveSound) {
         Machine& mm = *g_s.machine;
+        if (hurried) g_s.drive.hurry();
         for (FdcSound e : g_s.fdcEvents) g_s.drive.onEvent(e);
         g_s.drive.setMotor(mm.fdc.motorOn() && (mm.fdc.inserted(0) || mm.fdc.inserted(1)));
     }
@@ -5067,8 +5069,9 @@ RETRO_API size_t retro_serialize_size(void) {
         // grandir. La borne réserve donc l'image la plus grande que le VIDEL présente.
         if (g_s.machine->machineType() == MachineType::Falcon) {
             Videl& v = g_s.machine->bus.videl();
-            const std::size_t now = std::size_t(v.pictureWidth()) * std::size_t(v.pictureHeight()) * 4;
-            const std::size_t most = std::size_t(Videl::kMaxWidth) * Videl::kMaxHeight * 4;
+            const std::size_t shown = std::size_t(v.pictureWidth()) * std::size_t(v.pictureHeight());
+            const std::size_t now = shown <= Videl::kMaxStatePicture ? shown * 4 : 0;
+            const std::size_t most = Videl::kMaxStatePicture * 4;
             if (most > now) need += most - now;
             // Paires du DAC en attente de rendu (Crossbar::serialize) : vides quand l'audio
             // est lu à chaque trame, jusqu'à l'anneau entier sinon (anticipation, avance

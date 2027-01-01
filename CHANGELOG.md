@@ -32,8 +32,22 @@ l'ordre inverse. Version courante : **0.8.0**.
 - **Libretro, état d'un jeu passé seul sur une autre machine (2027-01-01)**. Relancer un tel jeu puis charger aussitôt son état échouait :
   la machine de l'état est maintenant reconstruite, si les options qui diffèrent sont en automatique. Sinon, le refus nomme la machine et
   la mémoire à choisir. Cas `state_after_auto_restart`.
+- **Libretro, vitesse de l'accélération (2027-01-01)**. Nouvelle option « Fast boot and loading speed » : 2, 4 ou 8 trames de l'Atari
+  par trame de l'hôte (8 par défaut, comme avant). À baisser sur un ordinateur lent si un chargement saccade ou si le son craque.
+- **Falcon et TT, adressage indexé (2027-01-01)**. Après un premier adressage au format complet, chaque LEA ou MOVEM indexé court coûtait
+  deux horloges de trop. Il suit maintenant le tableau du manuel du 68030. Une reprise d'état le révélait : la partie reprise
+  n'avançait pas comme la partie d'un trait.
+- **Falcon, son après une reprise d'état (2027-01-01)**. Le filtre du casque repartait de zéro à chaque reprise, donc à chaque trame d'un
+  retour arrière. Il est maintenant dans l'état (format 116).
+- **Falcon, état refusé pendant un changement de mode (2027-01-01)**. Une trame finie plus tôt que son image était prise pour un état abîmé :
+  Yepyha, Lost Blubb et Plasma ne pouvaient pas être sauvés à ces trames.
+- **Libretro, retour arrière du Falcon (2027-01-01)**. Un état annonce 8,2 Mo au lieu de 14,3 : il ne réserve plus la plus grande image que
+  les registres du VIDEL permettent. RetroArch garde toujours libre la taille d'un état dans son tampon de retour arrière (20 Mo par défaut).
+- **Libretro, bruits du lecteur pendant un chargement accéléré (2027-01-01)**. Le lecteur semblait tourner jusqu'à huit fois trop vite :
+  les bruits de huit trames de l'Atari sortaient dans une seule. Il garde maintenant la cadence d'un vrai, un tic et un mouvement de tête
+  par tour au plus ; le chargement reste aussi rapide. Signalé sous Batocera. Cas `drive_sound_fast_floppy`.
 - **Libretro sous Windows (2027-01-01)**. Le chemin des sauvegardes restait dans l'état quand Windows mélangeait « / » et « \ », et les
-  dossiers d'une archive prenaient la date du jour. Trouvé par la CI ; à confirmer par elle.
+  dossiers d'une archive prenaient la date du jour. Trouvé et confirmé par la CI.
 - **Libretro, vitesse (2026-12-31)**. *Vector Rally* en course sur STE : 1,420 → 1,256 ms par trame émulée (−11,5 %) sans profil de
   compilation. Le Shifter remplit les lignes ordinaires par segments (toutes les versions en profitent), et le module est optimisé à
   l'édition de liens avec Clang. Mêmes images. [Mesures](docs/PERFORMANCE.md#36-shifter--la-ligne-ordinaire-par-segments).
