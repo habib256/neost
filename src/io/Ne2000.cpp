@@ -55,7 +55,7 @@ constexpr uint8_t kDcrOnes = 0x80, kTcrOnes = 0xE0, kRcrOnes = 0xC0;
 // « If AR=0, packets with length fewer than 64 bytes are rejected. »
 constexpr int kMinFrameNoFcs = 60;
 
-// --- Page 3 RTL8019AS ([B] LS003.8 § 5.1.1-5.1.2.2, p. 11 et 16-23) -----------------
+// Page 3 RTL8019AS ([B] LS003.8 § 5.1.1-5.1.2.2, p. 11 et 16-23).
 // 9346CR : EEM1-0 choisissent le mode (p. 17).
 constexpr uint8_t EEM_MASK = 0xC0, EEM_AUTOLOAD = 0x40, EEM_CFGWRITE = 0xC0;
 // Bits écrivables des CONFIG en mode « Config register write enable » (EEM=11) :
@@ -162,9 +162,7 @@ void Ne2000::setIsr(uint8_t bits) {
     irq_ = (isr_ & imr_ & 0x7F) != 0;
 }
 
-// -----------------------------------------------------------------------------
-//  Décodage de la fenêtre cartouche (EtherNEC)
-// -----------------------------------------------------------------------------
+// Décodage de la fenêtre cartouche (EtherNEC).
 // Un accès MOT n'est qu'UN cycle bus /ROM3 ou /ROM4 : la NE2000 voit une seule
 // lecture (ou une seule « écriture » encodée dans A1-A8), et la place sur D8-D15.
 //   [B] NetUSBee program_spec.txt (archive 11/2007), Network Data Reads : A15=0, la
@@ -173,9 +171,7 @@ void Ne2000::setIsr(uint8_t bits) {
 //       tools/setup_silicon_refs.sh) — sortie EtherNEC câblée
 //       « {eth_rd ? eth_data_out : 8'hff, 8'hff} » : octet fort piloté, octet faible
 //       à $FF ; ethernec.v ne joue son effet de bord qu'au front de rd/wr.
-// L'octet impair d'un mot (`first` faux) rend donc $FF SANS effet de bord. Avant le
-// 2026-11-12, chaque octet rejouait l'accès : un move.w au port données consommait
-// 2 octets de Remote DMA, un move.w de CR=$26 émettait la trame deux fois. Un accès
+// L'octet impair d'un mot (`first` faux) rend donc $FF SANS effet de bord. Un accès
 // OCTET à une adresse impaire reste un cycle complet (effet de bord), mais sa donnée
 // arrive sur D0-D7, que la carte ne pilote pas : $FF.
 bool Ne2000::cartRead(uint32_t addr, uint8_t& out, bool first) {
@@ -196,16 +192,13 @@ bool Ne2000::cartRead(uint32_t addr, uint8_t& out, bool first) {
     return true;
 }
 
-// -----------------------------------------------------------------------------
-//  Dispatch registre selon la page (CR bits 6-7)
-// -----------------------------------------------------------------------------
+// Dispatch registre selon la page (CR bits 6-7).
 uint8_t Ne2000::readReg(uint8_t reg) {
     if (reg == 0x00) return cr_;
     if (reg == 0x10 || reg == 0x11) return remoteDmaReadByte();   // port données
     if (reg == 0x1F) return 0xFF;                                 // reset port (lecture)
     // [B] DP8390D § 10.2, p. 17-18 : PS1/PS0 choisissent la page ; la page 3 est
-    // « Reserved » (DP8390D), configuration propre chez la RTL8019AS. Jusqu'au
-    // 2026-11-12, les pages 2 et 3 retombaient sur la page 0.
+    // « Reserved » (DP8390D), configuration propre chez la RTL8019AS.
     switch ((cr_ >> 6) & 3) {
     case 0:  return page0Read(reg);
     case 1:  return page1Read(reg);
@@ -235,18 +228,16 @@ void Ne2000::writeReg(uint8_t reg, uint8_t v) {
     // (colonne [R] seule) ; les Remote/Local Next Packet Pointers et l'Address
     // Counter que la DP8390D y laisse écrire « for diagnostic purposes » (§ 10.2,
     // p. 18) n'existent pas sur la RTL8019AS ($03, $05-$0B « reserved »). L'écriture
-    // est ignorée — et ne touche plus la page 0 (CR=$A2 puis reg 3 ← $77 écrivait
-    // BNRY jusqu'au 2026-11-12).
+    // est ignorée, sans toucher la page 0.
     case 2: break;
     default: page3Write(reg, v); break;
     }
 }
 
-// --- Page 0 ------------------------------------------------------------------
+// Page 0.
 // [B] DP8390D § 10.2 Register Address Assignments, page 0, p. 17 : en LECTURE, la
 // page 0 expose des registres d'état distincts des registres de configuration
-// écrits à la même adresse. Le code rendait TBCR0 pour TSR (60 octets → $3C, lu
-// COL|ABT|CRS|FU sans PTX) et RCR/TCR/DCR/IMR pour RSR/CNTR0-2.
+// écrits à la même adresse.
 uint8_t Ne2000::page0Read(uint8_t reg) {
     switch (reg) {
     // CLDA0/1 : [B] RTL8019AS p. 15 « These two registers can be read to get the
@@ -299,7 +290,7 @@ uint8_t Ne2000::page2Read(uint8_t reg) {
     }
 }
 
-// --- Page 3 (RTL8019AS) --------------------------------------------------------
+// Page 3 (RTL8019AS).
 // [B] RTL8019AS LS003.8 § 5.1.1 table page 3, p. 11, et § 5.1.2.2, p. 16-23.
 uint8_t Ne2000::page3Read(uint8_t reg) {
     switch (reg) {
@@ -392,7 +383,7 @@ void Ne2000::page0Write(uint8_t reg, uint8_t v) {
     }
 }
 
-// --- Page 1 ------------------------------------------------------------------
+// Page 1.
 uint8_t Ne2000::page1Read(uint8_t reg) {
     if (reg >= 0x01 && reg <= 0x06) return par_[reg - 1];
     if (reg == 0x07) return curr_;
@@ -406,10 +397,8 @@ void Ne2000::page1Write(uint8_t reg, uint8_t v) {
     if (reg >= 0x08 && reg <= 0x0F) { mar_[reg - 8] = v; return; }
 }
 
-// -----------------------------------------------------------------------------
-//  Remote DMA (port données $10) : lecture/écriture de la RAM tampon NIC.
-//  RSAR = adresse courante, RBCR = octets restants. RDC posé quand RBCR atteint 0.
-// -----------------------------------------------------------------------------
+// Remote DMA (port données $10) : lecture/écriture de la RAM tampon NIC.
+// RSAR = adresse courante, RBCR = octets restants. RDC posé quand RBCR atteint 0.
 // [B] DP8390D/NS32490D (National Semiconductor, juillet 1995) § 9.0 Remote DMA, p. 15
 //     (DP8390D.pdf, sha256 14476839…) : « If the DMA pointer crosses the Page Stop
 //     Register, it is reset to the Page Start Address. This allows the Remote DMA to
@@ -445,9 +434,7 @@ void Ne2000::remoteDmaWriteByte(uint8_t v) {
     if (--rbcr_ == 0) setIsr(ISR_RDC);
 }
 
-// -----------------------------------------------------------------------------
-//  Transmission : la trame est dans mem_ à TPSR*256, longueur TBCR.
-// -----------------------------------------------------------------------------
+// Transmission : la trame est dans mem_ à TPSR*256, longueur TBCR.
 void Ne2000::transmit() {
     // [B] DP8390D § 10.3 CR, p. 19 : STP « takes the controller offline, no packets
     // will be received or transmitted » ; « Before the transmit command is given,
@@ -562,14 +549,11 @@ void Ne2000::countMissed() {
     if (cntr_[2] & 0x80) setIsr(ISR_CNT);
 }
 
-// -----------------------------------------------------------------------------
-//  Réception : trame → anneau, précédée d'un en-tête de 4 octets.
-// -----------------------------------------------------------------------------
+// Réception : trame → anneau, précédée d'un en-tête de 4 octets.
 void Ne2000::deliverFrame(const uint8_t* f, int len) {
     if (len < 14) return;                                // trop court pour Ethernet
     // [B] DP8390D § 10.3 CR, p. 19 : carte stoppée (STP, état de mise sous tension)
-    // → « no packets will be received ». Avant le 2026-11-12, l'anneau se remplissait
-    // même carte arrêtée.
+    // → « no packets will be received ».
     if (cr_ & CR_STP) { trace("rx-stopped", unsigned(len), cr_); return; }
     // [B] RTL8019AS LS003.8 : sous PWRDN, émetteur-récepteur coupé (CONFIG3, p. 22) ;
     // en mode « 9346 programming », DMA locale coupée (9346CR, p. 17). Rien n'entre.
@@ -583,7 +567,7 @@ void Ne2000::deliverFrame(const uint8_t* f, int len) {
     const bool group = (f[0] & 1) != 0;
     if (!acceptsAddress(f)) {
         // Rejet du filtre MAC : tracé — une trame qui disparaît ICI est invisible
-        // du pilote ET de l'anneau (chasse CAB/STinG du 2026-08-27).
+        // du pilote ET de l'anneau.
         trace("rx-macdrop", unsigned(f[0]) << 8 | f[1], unsigned(par_[0]) << 8 | par_[1]);
         return;
     }
@@ -592,8 +576,7 @@ void Ne2000::deliverFrame(const uint8_t* f, int len) {
     // compris, donc < 60 ici) est rejetée sauf AR=1. [B] DP8390D § 8.0, p. 11 : c'est
     // l'émetteur qui bourre à 64 octets — le NAT le fait (NatPacket.cpp
     // buildEthernet), STinG et MiNTnet aussi (ENESTNG.C, ENEMNET.S) ; seul un bouclage
-    // d'une trame émise trop courte en livre une. Jusqu'au 2026-11-12, tout runt
-    // entrait dans l'anneau. Rejet : [B] DP8390D § 7.0, p. 10 « the DMA is restored
+    // d'une trame émise trop courte en livre une. Rejet : [B] DP8390D § 7.0, p. 10 « the DMA is restored
     // by the NIC by reprogramming the DMA starting address pointed to by the Current
     // Page Register » — d'où CLDA = CURR·256. [F] RSR et compteurs inchangés,
     // à vérifier sur carte avec deux trames de 63 et 64 octets FCS inclus.
@@ -676,9 +659,7 @@ void Ne2000::poll() {
         deliverFrame(frame.data(), int(frame.size()));
 }
 
-// -----------------------------------------------------------------------------
-//  Save-state (état RUNTIME ; le backend et le contenu réseau sont hors snapshot).
-// -----------------------------------------------------------------------------
+// Save-state (état RUNTIME ; le backend et le contenu réseau sont hors snapshot).
 void Ne2000::serialize(StateArchive& ar, bool withFifo) {
     { bool on = enabled_; ar(on); ar.check(on == enabled_, "EtherNEC presence differs from the session"); }
     ar(irq_);
@@ -696,8 +677,8 @@ void Ne2000::serialize(StateArchive& ar, bool withFifo) {
         std::memset(fifo_, 0, sizeof fifo_);
         fifoPos_ = 0;
     }
-    ar(tsr_); ar(rsr_); ar.arr(cntr_);       // registres d'état (2026-11-12)
-    // RTL8019AS selon sa fiche (2026-11-12) : CLDA et page 3.
+    ar(tsr_); ar(rsr_); ar.arr(cntr_);       // registres d'état
+    // RTL8019AS : CLDA et page 3.
     ar(clda_); ar(cr9346_); ar(bpage_);
     ar(config0_); ar(config1_); ar(config2_); ar(config3_);
     if (ar.loading() && mem_.size() != std::size_t(kMemSize))

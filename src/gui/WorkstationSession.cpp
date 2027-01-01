@@ -1,4 +1,3 @@
-// =============================================================================
 //  WorkstationSession.cpp — la NeoST Workstation vue du bureau :
 //    · démarrage accéléré jusqu'au bureau, et son bandeau de progression ;
 //    · message d'aide à l'arrivée du bureau (une fois) ;
@@ -11,7 +10,6 @@
 //  dans le même ordre, avec les mêmes entrées (aucune) ; le son est produit muet.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/App.hpp"
 
 #include <chrono>

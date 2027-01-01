@@ -1,9 +1,7 @@
-// =============================================================================
 //  CompDisks.cpp — Lecture du catalogue CompDisks et correspondance des images.
 //  Voir CompDisks.hpp.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "io/CompDisks.hpp"
 #include "util/Utf8Io.hpp"
 #include "util/Crc32.hpp"

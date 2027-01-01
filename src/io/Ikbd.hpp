@@ -89,7 +89,7 @@ public:
     // CADENCE est celle du SCI du 6301 :
     // [B] HD6301/HD6303 Series Handbook (Hitachi, 1989), table 2-6-1 p. 153, sha256 dbee534e… : avec
     // un quartz de 4,0 MHz, E÷128 donne 128 µs par bit, soit 1026,7 cycles du CPU PAL (1024 chez Hatari,
-    // qui suppose un CPU à 8 MHz tout rond ; NeoST de même jusqu'au 2026-12-28). [B] Le quartz de l'IKBD est de 4 MHz : clavier Mega ST C100264
+    // qui suppose un CPU à 8 MHz tout rond). [B] Le quartz de l'IKBD est de 4 MHz : clavier Mega ST C100264
     // rév. 2, Y1 (Atari_Mega_ST_Schematic.pdf, PDF p. 2, sha256 40e9e827) ; « 1 MHz HD6301V1 », soit E, sur le ST :
     // Spéc. ST 1986 § 5.1, PDF p. 14 (p. 12). Des
     // jeux (Vroom) synchronisent leur parseur de paquets souris dessus — une
@@ -153,7 +153,7 @@ public:
     // Événement clavier venant de l'hôte (scancode ST déjà traduit).
     void keyEvent(uint8_t scancode, bool pressed);
 
-    // A39 (2026-08-29) — la table des longueurs de commande, exposée pour le seul
+    // La table des longueurs de commande, exposée pour le seul
     // test de protocole (tests/selftest_logic.cpp). Une longueur fausse ne se voit
     // PAS à l'exécution : elle décale le flux de commandes du jeu qui l'utilise, et
     // de lui seul. La comparer ligne à ligne à Hatari KeyboardCommands[] est le seul
@@ -234,10 +234,8 @@ public:
         ar(cmdExpected_);
         // ⚠ INVARIANTS OBLIGATOIRES. write8 n'éprouve que la borne HAUTE avant
         // `inBuf_[inBufLen_] = v` : un save-state forgé avec un inBufLen_ NÉGATIF
-        // donnait au programme émulé une écriture d'octet à un offset arbitraire
-        // (±2 Go autour de inBuf_) — et comme l'état porte aussi la RAM invitée,
-        // la primitive était complète. Les autres composants (YM, DmaSound, Scc,
-        // Acsi, Shifter, Fdc) gardent déjà leurs index ; ces deux-ci avaient été oubliés.
+        // donne au programme émulé une écriture d'octet à un offset arbitraire
+        // (±2 Go autour de inBuf_), et l'état porte aussi la RAM invitée.
         ar.check(inBufLen_    >= 0 && inBufLen_    <= int(inBuf_.size()));
         ar.check(cmdExpected_ >= 0 && cmdExpected_ <= int(inBuf_.size()));
 
@@ -247,10 +245,9 @@ public:
         // --- Mode souris ---
         // Transité par le TYPE SOUS-JACENT, jamais par l'énumération elle-même :
         // matérialiser dans une enum une valeur hors de son domaine est un
-        // COMPORTEMENT INDÉFINI (UBSan sur un .state forgé : « load of value 173,
-        // which is not a valid value for type MouseMode »), et mouseMode_ pilote
+        // COMPORTEMENT INDÉFINI (UBSan sur un .state forgé), et mouseMode_ pilote
         // ensuite des comparaisons dans tout le traitement souris. Même taille que
-        // l'enum → format de fichier INCHANGÉ (pas de bump de version).
+        // l'enum → format de fichier INCHANGÉ.
         std::underlying_type_t<MouseMode> mm =
             static_cast<std::underlying_type_t<MouseMode>>(mouseMode_);
         ar(mm);
@@ -358,9 +355,8 @@ public:
         // --- État code 6301 custom ($20/$22) ---
         // Deux enums transités par le type sous-jacent (cf. mouseMode_) : sans ça, un
         // .state forgé les matérialise hors domaine (customWrite_ lu par les switch de
-        // dispatch 6301, customRead_ par la lecture event-driven) = UB. L'ancien
-        // ar.check(customWrite_...) plus bas LISAIT déjà l'enum hors-domaine avant de
-        // rejeter — la validation doit porter sur l'entier sous-jacent, AVANT le cast.
+        // dispatch 6301, customRead_ par la lecture event-driven) = UB. La validation
+        // porte sur l'entier sous-jacent, AVANT le cast.
         std::underlying_type_t<CustomW> cw =
             static_cast<std::underlying_type_t<CustomW>>(customWrite_);
         ar(cw);
@@ -394,8 +390,6 @@ public:
         ar.check(chaosIndex_ >= 0 && chaosIndex_ < 8);
         ar.check(chaosIgnore_ >= 0 && chaosIgnore_ <= 8);
         ar.check(chaosCount_ >= 0);
-        // (customWrite_ est désormais validé plus haut, sur l'entier sous-jacent AVANT
-        // le cast dans l'enum — l'ancien ar.check ici lisait l'enum déjà hors-domaine.)
         ar(asMagic_);
         ar(asReadCount_);
         ar(joystickMonitorPeriod_);
@@ -416,9 +410,8 @@ private:
     void trace(const char* format, ...) const; // NEOST_KBD_TRACE, stderr, aucun état émulé
     void pushRx(uint8_t b);                  // empile un octet IKBD → CPU (livraison cadencée)
     void pushRxDelayed(uint8_t b, int delayCycles); // attente firmware globale avant le SCI
-    // Place pour `n` octets dans le tampon de sortie IKBD borné à 1024 (port de
-    // Hatari IKBD_OutputBuffer_CheckFreeCount) : un émetteur de PAQUET teste la
-    // taille TOTALE avant son 1er pushRx → paquet entier ou rien (jamais coupé).
+    // Place pour `n` octets dans le tampon de sortie (bornes dans Ikbd.cpp) : un émetteur de
+    // PAQUET teste la taille TOTALE avant son 1er pushRx → paquet entier ou rien.
     bool rxFree(std::size_t n) const;
     void armRx(int64_t baseCycle = -1);       // date attente firmware ou prochain octet
     void raiseIfReady(int64_t when = -1);     // GPIP4 daté ; -1 = accès courant
@@ -476,9 +469,7 @@ private:
     // Mise à jour de la position absolue à partir du Δ de la trame, en mode absolu
     // seulement (ROM $F3D4 → $F439 ; Hatari la tient à jour dans tous les modes).
     void updateInternalAbsPos(int dx, int dy);
-    // Paquet relatif $F8 d'après la ROM ($F54A-$F556) : émis dès que la ligne est
-    // libre et que le mouvement accumulé atteint le seuil, ou sur changement de
-    // bouton, ou quand le cumul dépasse ±127 ; le reste du cumul est gardé.
+    // Paquet relatif $F8 d'après la ROM ($F54A-$F556) ; règles d'émission dans Ikbd.cpp.
     void sendRelMousePacket(bool left, bool right);
 
     // Reporting lié à MouseAction ($07, cf. IKBD_SendOnMouseAction) : boutons
@@ -672,16 +663,14 @@ private:
     int     keyCodeDeltaX_ = 1, keyCodeDeltaY_ = 1;
 
     // --- Horloge interne IKBD ($1B/$1C, cf. pIKBD->Clock[6]) --------------------
-    // 6 octets BCD : année / mois / jour / heure / minute / seconde. Avancée d'une
-    // seconde chaque fois que clockMicro_ atteint 1e6 µs (cumul au VBL). Effacée à
-    // la construction (reset à froid) ; conservée au reset $80,$01 (reset à chaud).
-    // Horloge YY MM DD hh mm ss (BCD). À la mise sous tension elle vaut zéro et ne tourne pas
-    // tant qu'un $1B ne l'a pas réglée (mois 0, updateClock).
+    // 6 octets BCD : YY MM DD hh mm ss. Avancée d'une seconde chaque fois que clockMicro_ atteint
+    // 1e6 µs (cumul au VBL). À la mise sous tension elle vaut zéro et ne tourne pas tant qu'un $1B
+    // ne l'a pas réglée (mois 0, updateClock) ; conservée au reset $80,$01 (reset à chaud).
     // [C] ROM HD6301V1 de l'IKBD (extern/mistery/ikbd/rom/IKBD.ASM, désassemblage Steem) :
     //     $F000-$F009, $88 ≠ $AA au démarrage → effacement de toute la RAM $80-$FF, horloge
     //     $82-$87 comprise ; un $80 $01 ($F010) garde l'horloge. [D] Hatari ikbd.c:540-546 @ 36a8acf0 :
     //     même effacement au démarrage à froid.
-    // Elle n'est PLUS amorcée sur l'heure de l'hôte (elle l'était jusqu'à la 0.7.8) : l'heure entrait dans
+    // Jamais amorcée sur l'heure de l'hôte : l'heure entrerait dans
     // le boot. EmuTOS lit l'horloge ($1C) au démarrage et le RDR de l'ACIA garde le dernier
     // octet reçu, les secondes ; à 39 s, c'est $39, le code de la barre d'espace, et un
     // programme qui lit $FFFC02 sans regarder RDRF croit la touche enfoncée (Closure : toutes

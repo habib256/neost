@@ -1,11 +1,9 @@
-// =============================================================================
 //  HeatMapWindowState.hpp — l'état interne de la fenêtre « Memory Heatmap »,
 //  partagé par ses deux unités : HeatMapWindow.cpp (cycle de vie, barre
 //  d'outils, ligne d'état, clavier) et HeatMapCanvas.cpp (vue, composition,
 //  textures, dessin de la carte et de ses repères). Rien d'autre ne l'inclut.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <cstdint>
@@ -71,7 +69,6 @@ struct HeatPending {
     bool   floatWin = false;
     float  fx = 0, fy = 0, fw = 0, fh = 0;
     bool   freeze = false, clear = false;
-    // Lot 4.
     bool   haveRange = false;
     uint32_t rangeA = 0, rangeB = 0;
     int    open = -1;                // saut de la sélection : 0 auto, 1 mémoire, 2 désassembleur
@@ -79,7 +76,7 @@ struct HeatPending {
     bool   haveExport = false;
     std::string exportPath;
     int    watchRange = -1;          // type à poser sur la plage (0 retire), -1 rien
-    // Lot 6 : ancrage et taille pilotés.
+    // Ancrage et taille pilotés.
     unsigned dockTo = 0;             // nœud d'ancrage où poser la fenêtre (0 : rien)
     bool   resize = false;
     float  rw = 0, rh = 0;
@@ -153,7 +150,7 @@ struct HeatWindow {
     hv::MemoryMap frozenMem;
     std::size_t frozenBytes = 0, frozenPagesLeft = 0;
 
-    // Lot 4 : inspecteur (les plus sollicitées, par morceaux), plage, historique,
+    // Inspecteur (les plus sollicitées, par morceaux), plage, historique,
     // minicarte, export, résolution de composition.
     hv::HotList hot;
     const HeatMap* hotSrc = nullptr; // carte parcourue (vivante ou figée)
@@ -217,7 +214,7 @@ void heatZoomTo(HeatWindow& S, hv::CellRef c, double pxPerCell);
 void heatFreeTextures(HeatWindow& S);
 // Région affichée : nom court ("ST-RAM", "ROM"…).
 const char* heatRegionName(hv::Region r, const hv::MemoryMap& map);
-// Lot 4 — navigation. L'endroit courant (sélection, sinon centre de la vue).
+// L'endroit courant (sélection, sinon centre de la vue).
 hv::NavSpot heatHere(const HeatWindow& S);
 // Saut mémorisé dans l'historique : centre et sélectionne la cellule.
 void heatJump(HeatWindow& S, hv::CellRef c, double pxPerCell);

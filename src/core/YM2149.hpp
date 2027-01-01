@@ -114,12 +114,10 @@ public:
                 regs_[selected_] = v;                     // valeur visible CPU (relue par read8)
                 if (selected_ == 13) ++shapeWrites_;
                 if (selected_ < 14 && regWriteHook_) regWriteHook_(selected_, v);
-                // Mode PUSH (horloge câblée par le frontend) : on HORODATE l'écriture des
-                // registres sonores (0-13) au cycle CPU dans la trame, pour la rejouer au
-                // bon instant lors de la synthèse (cf. synthesizeFrame). C'est ce qui capture
-                // les modulations sous-buffer (digidrums, sync-buzzer). Le réarmement R13 est
-                // alors géré par le rejeu, PAS ici. Mode LEGACY (pas d'horloge câblée) :
-                // on réarme l'enveloppe tout de suite et synthesize lit regs_ en direct.
+                // Mode PUSH (horloge câblée par le frontend) : l'écriture des registres sonores
+                // (0-13) est horodatée au cycle CPU dans la trame et rejouée par synthesizeFrame
+                // (digidrums, sync-buzzer). Le réarmement R13 est alors géré par le rejeu, PAS ici.
+                // Mode LEGACY (pas d'horloge) : réarmement immédiat, synthesize lit regs_ en direct.
                 if (cycleClock_) {
                     if (selected_ < 14 || (selected_ == 15 && portBDac_))
                         events_.push_back({ uint32_t(cycleClock_()), selected_, v });
@@ -183,7 +181,7 @@ public:
     // (LFSR à 1 : [D] sound.c:948-957 @ f0736b24 ; puce voisine, même effet : [D] netlist de l'AY-3-8910,
     // lvd2 et deathsoft @ cf8d14db, ay_model.v:614-652). Tranché par : une capture de la sortie après RESET.
     // Indispensable pour que le son ne PERSISTE PAS après un reset (soft/hard, [D] reset.c:109 @ f0736b24) :
-    // un YM2149 laissé en tonalité continue de « biper » sinon (cf. retour utilisateur).
+    // un YM2149 laissé en tonalité continue de « biper » sinon.
     // regs_ est lu par le thread audio ; le mettre à 0 le rend silencieux aussitôt.
     void reset() {
         regs_.fill(0);
@@ -222,10 +220,8 @@ public:
     // n'est PAS posée, aucun événement n'est enregistré et la synthèse reste l'ancienne
     // (synthesize, lecture directe des registres) — ce qui APLATIT les digidrums.
     // ⚠ Les QUATRE frontends livrés la posent : GUI (AppInit.cpp), headless
-    // (main_headless.cpp), WASM (main_web.cpp) et Android (main_android.cpp). Le
-    // commentaire disait le contraire pour le headless et le WASM, et c'était FAUX
-    // depuis leur passage au push — de quoi lancer un diagnostic « digidrums aplatis »
-    // droit sur une piste morte. Mode legacy = aucun frontend livré aujourd'hui.
+    // (main_headless.cpp), WASM (main_web.cpp) et Android (main_android.cpp).
+    // Mode legacy = aucun frontend livré : ne pas y chercher des « digidrums aplatis ».
     void setCycleClock(std::function<int64_t()> c, std::function<int64_t()> origin = {}) {
         frameClock_ = std::move(origin);
         cycleClock_ = std::move(c);
@@ -274,8 +270,8 @@ public:
         audioRegs_[15] = regs_[15];
         // Bloc DC PROPRE au DAC, amorcé au branchement : entrée précédente = niveau courant,
         // SORTIE précédente = 0. Avec y[n] = x[n] − x[n−1] + p·y[n−1], un niveau constant sort
-        // alors à 0 dès le 1er échantillon. L'ancien amorçage y = x sortait p·x ≈ x : le clic
-        // plein niveau (R15 = 0 ou $FF) que ce bloc devait justement éviter.
+        // alors à 0 dès le 1er échantillon. Ne pas amorcer y = x : il sortirait p·x ≈ x, soit
+        // un clic plein niveau (R15 = 0 ou $FF).
         dacHpX1_ = on ? dacRaw(audioRegs_[15]) : 0.0f;
         dacHpY0_ = 0.0f;
     }
@@ -347,11 +343,9 @@ public:
         ar(audioRegs_);
         ar.objVec(events_, 6, [](StateArchive& a, RegEvent& e) {
             a(e.cycle); a(e.reg); a(e.val);
-            // Domaine EXACT de write8 : 0-13, PLUS R15 quand le DAC Pro Sound est
-            // branché (cf. le push conditionnel plus haut). La garde était restée à
-            // « < 14 » quand le DAC a élargi la borne côté écriture : un save-state
-            // parfaitement légitime, pris avec une écriture R15 encore en file, était
-            // alors REFUSÉ au chargement. R14 (port A) n'est jamais empilé.
+            // Domaine EXACT de write8 : 0-13, PLUS R15 quand le DAC Pro Sound est branché
+            // (cf. le push conditionnel plus haut) : une garde « < 14 » refuserait un état
+            // légitime pris avec une écriture R15 en file. R14 (port A) n'est jamais empilé.
             a.check(e.reg < 14 || e.reg == 15,
                     "YM2149::events_ : registre hors du domaine de write8 (0-13, ou 15 sous DAC Pro Sound)");
         });
@@ -450,15 +444,14 @@ private:
     // (p. PDF 31, sha256 5be8f5f8…) ; 520/1040 STF Field Service Manual, p. 2.2 et p. PDF 20 (sha256 571a9f50…). Un ST NTSC
     // (32,0424 MHz, schéma 1040ST C070787 rév. C, f. 3) joue donc 2,3 cents plus bas qu'un PAL. Écart avec
     // [D] Hatari, clocks_timings.c:178 @ f0736b24, qui garde le quartz PAL. Sur STE le YM n'en dépend pas (ci-dessous).
-    // L'ancien 250 000 rond jouait ~4,6 cents trop bas sur toutes les machines.
-    // Le quartz se choisit désormais en option (neost::pacing::Quartz) : la grille suit
+    // Le quartz se choisit en option (neost::pacing::Quartz) : la grille suit
     // l'horloge bus exacte (mclk/4) ÷ 32 — 250 663 au défaut, 250 331 à 32,0424 MHz, 251 686 à
     // 32,215905 MHz. Le YM reste ainsi à 32 cycles bus par pas, quel que soit le quartz.
     // ⚠ [B] Schéma STE C300780-001 rév. A (3 oct. 1989, SHA-256 408a1394…), f. 3 : CLK2 sort des
     // bascules U304A/U304B, qui divisent par 4 SCLK, l'oscillateur U303 de 8,010613 MHz ; f. 2 : CLK2
     // cadence le YM U202. La grille du STE est donc SCLK ÷ 32 = 250 331 Hz, en PAL comme en NTSC
-    // ([D] Hatari de même, clocks_timings.c:222-223,243 @ f0736b24) : kSteClk2Hz. Jusqu'au 2026-12-26,
-    // NeoST suivait le bus, 250 663 Hz en PAL, soit +2,3 cents.
+    // ([D] Hatari de même, clocks_timings.c:222-223,243 @ f0736b24) : kSteClk2Hz, et non le bus ÷ 32
+    // (250 663 Hz en PAL, +2,3 cents).
     // [B] Mega STE : son oscillateur U408 donne 16,021226 MHz, le double de SCLK (schéma rév. 2 f. 4). CLK2 sort du
     // PAL U407 (C301909-001), CLK16 ÷ 8 : équations d'Atari, CLKCTL16.DOC (archive.org, atari-hq-archive-1, sha256 5c387199…).
     // Falcon030 : grille propre, 250 000 Hz, indépendante du quartz vidéo.
@@ -469,7 +462,7 @@ private:
     //     du SDMA (p. 24 imprimée, p. PDF 30, lu sur l'image ; l'OCR l'a perdu) : « 113 CLK2
     //     Output Free running 32 Mhz clock divided by 16 ».
     // Déduction : CLK2 = 32 000 000 / 16 = 2,000 MHz, grille 250 000 Hz (÷ 8 ci-dessus),
-    // indépendante du quartz vidéo ; le bus ÷ 32 (250 663 Hz en PAL) jouait +4,6 cents trop haut.
+    // indépendante du quartz vidéo ; le bus ÷ 32 (250 663 Hz en PAL) jouerait +4,6 cents trop haut.
     // [D] Hatari clocks_timings.c:334-354 @ 36a8acf0 : YM_Freq = CLK2 = DSP_Freq / 16, DSP_Freq
     //     pris sur le quartz vidéo : 2,005 MHz, grille 250 663 Hz (sound.c:235-236) : écart
     //     voulu (docs/HATARI_DIVERGENCES.md, FS13).
@@ -512,7 +505,7 @@ private:
     float  dacHpX1_ = 0.0f, dacHpY0_ = 0.0f;   // bloc DC du DAC (amorcé au branchement)
     static float dacRaw(uint8_t r15) { return (float(r15) - 128.0f) / 256.0f; }
 
-    // --- Modèle « push » horodaté (Phase C) ---------------------------------
+    // --- Modèle « push » horodaté -------------------------------------------
     // Ombre des registres vue par la SYNTHÈSE (avancée par le rejeu des événements),
     // distincte de regs_ (vue CPU, mise à jour immédiatement par write8 pour read8).
     std::array<uint8_t, 16> audioRegs_{};

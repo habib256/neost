@@ -57,7 +57,7 @@ void appendPlayerOptions(std::vector<retro_core_option_v2_definition>& defs, boo
     auto T = [fr](const char* en, const char* f) { return fr ? f : en; };
     const char* on = T("Enabled", "Activé");
     const char* off = T("Disabled", "Désactivé");
-    // --- Image ------------------------------------------------------------------------
+    // Image
     defs.push_back(def("neost_aspect", T("Aspect ratio", "Rapport d'aspect"),
         T("Monitor follows Atari's own screens: 1.40 for the color SC1224, 1.60 for the monochrome SM124. Television (automatic) follows the ST's refresh rate. "
           "PAL and NTSC choose a TV shape independently of the refresh rate. "
@@ -82,7 +82,7 @@ void appendPlayerOptions(std::vector<retro_core_option_v2_definition>& defs, boo
           "Résumé du démarrage, changements de disquette et redémarrages automatiques. Les erreurs et "
           "avertissements s'affichent toujours ; tout reste dans le journal."),
         "video", {{"all", T("All", "Tous")}, {"errors", T("Errors only", "Erreurs seulement")}}, "all"));
-    // --- Son --------------------------------------------------------------------------
+    // Son
     static const retro_core_option_value kGain[] = {
         {"0", "0 %"}, {"25", "25 %"}, {"50", "50 %"}, {"75", "75 %"}, {"100", "100 %"},
         {"125", "125 %"}, {"150", "150 %"}, {"200", "200 %"}};
@@ -105,7 +105,7 @@ void appendPlayerOptions(std::vector<retro_core_option_v2_definition>& defs, boo
           "Le STE joue son son DMA en stéréo, souvent avec des voies tout à gauche et tout à droite (musique de "
           "tracker). Une valeur plus basse les mêle pour le casque ; 0 % donne du mono."),
         "audio", {{"100", "100 %"}, {"75", "75 %"}, {"50", "50 %"}, {"25", "25 %"}, {"0", "0 %"}}, "100"));
-    // --- Système ----------------------------------------------------------------------
+    // Système
     defs.push_back(def("neost_video_standard", T("Video standard (restart)", "Norme vidéo (redémarrage)"),
         T("Automatic: the one the TOS was built for (its header). PAL makes the machine European (50 Hz, PAL "
           "crystal), NTSC American (60 Hz, NTSC crystal), whatever the TOS. Most ST games and demos were made "
@@ -114,7 +114,7 @@ void appendPlayerOptions(std::vector<retro_core_option_v2_definition>& defs, boo
           "européenne (50 Hz, quartz PAL), NTSC américaine (60 Hz, quartz NTSC), quel que soit le TOS. La "
           "plupart des jeux et démos ST visent le 50 Hz. Un état ne se recharge que sous la norme où il a été pris."),
         "system", {{"auto", T("Automatic", "Automatique")}, {"pal", "PAL 50 Hz"}, {"ntsc", "NTSC 60 Hz"}}, "auto"));
-    // --- Disquettes -------------------------------------------------------------------
+    // Disquettes
     defs.push_back(def("neost_fast_boot", T("Fast boot", "Démarrage accéléré"),
         T("From power-on until the TOS first looks at the floppy drives (the memory test of TOS 2.06), run up "
           "to 8 Atari frames per host frame. The emulation stays exact: only the waiting is shorter.",

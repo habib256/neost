@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **AUDIT_E_078.md** (4 connections) — `docs/AUDIT_E_078.md`
-- **Audit des 41 annotations E de NeoST 0.7.7** (3 connections) — `docs/AUDIT_E_078.md`
+- **Audit des annotations E au 2026-12-15 (0.7.7 → 0.7.8) — dossier clos** (3 connections) — `docs/AUDIT_E_078.md`
 - **Huit annotations traitées** (1 connections) — `docs/AUDIT_E_078.md`
 - **Trente-trois annotations E maintenues** (1 connections) — `docs/AUDIT_E_078.md`
 

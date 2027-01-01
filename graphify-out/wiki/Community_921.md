@@ -1,21 +1,25 @@
 # Community 921
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **.finish()** (5 connections) — `tests/mfp_internal_loopback_logic.cpp`
 - **vector** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
+- **Source** (1 connections)
 - **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
 - **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
 - **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
 
 ## Relationships
 
-- [Community 505](Community_505.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
@@ -23,8 +27,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (77%)
+- INFERRED: 3 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

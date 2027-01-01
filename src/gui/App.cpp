@@ -75,16 +75,14 @@ static CartridgeKey::Model dongleFromId(const std::string& s) {
     return CartridgeKey::Model::None;
 }
 
-// Auto-plug accordé à l'image du lecteur A (cf. App.hpp). Deux règles, et leur pourquoi :
-//  · Changer de disquette ne déplace JAMAIS une clé. Une vraie clé reste dans son port
-//    quand on insère le disque 2 de Cubase ; l'ancienne version la retirait puis la
-//    rebranchait à chaque montage — remise à zéro de sa machine d'états en plein
-//    programme, bascules désynchronisées de celles que Cubase avait déjà lues.
-//  · Le retrait n'a lieu qu'au reset machine explicite : c'est là que l'utilisateur
-//    change de programme, et qu'une clé Leader Board oubliée sur le port 1 (HAUT+BAS
-//    forcés, cf. PortDevices::joyOverlay) casserait la manette du jeu suivant.
-//    On ne retire que ce que l'auto-plug a posé ET qui n'a pas bougé depuis : la page
-//    Dongles reste souveraine.
+// Auto-plug accordé à l'image du lecteur A (cf. App.hpp) :
+//  · Changer de disquette ne déplace JAMAIS une clé (une vraie clé reste dans son port
+//    au disque 2) : la rebrancher remettrait à zéro sa machine d'états en plein
+//    programme, bascules désynchronisées de celles que le programme a déjà lues.
+//  · Le retrait n'a lieu qu'au reset machine explicite (changement de programme : une
+//    clé Leader Board oubliée sur le port 1, HAUT+BAS forcés, cf. PortDevices::joyOverlay,
+//    casserait la manette du jeu suivant), et seulement pour ce que l'auto-plug a posé
+//    ET qui n'a pas bougé depuis : la page Dongles reste souveraine.
 std::string autoDongleSync(App& A, Machine& machine, Config& cfg,
                            const std::string& image, bool atReset, bool& changed) {
     changed = false;
@@ -140,8 +138,6 @@ std::string autoDongleSync(App& A, Machine& machine, Config& cfg,
     return plugged;
 }
 
-// Résout un chemin de données indépendamment du répertoire courant : tel quel,
-// puis relatif au répertoire de l'exécutable (utile quand on lance depuis build/).
 // std::filesystem et non stat() : <sys/stat.h> n'existe pas partout, et la
 // surcharge à error_code ne LANCE jamais (un chemin illisible = « absent »).
 bool fileExists(const std::string& p) {
@@ -187,9 +183,9 @@ bool romLoadable(const std::string& p, MachineType model) { return romUnloadable
 bool looksLikeTosHeader(const std::string& path, std::uintmax_t& size) {
     return neost::romprobe::looksLikeTosHeader(path, size);
 }
-// Un chemin ABSOLU ne se combine avec rien : le préfixer d'un dossier de base est
-// exactement ce qui produisait « C:\…\NeoST\C:\Temp\atari » sous Windows (issue #37).
-// La règle « absolu » vit dans util/HostPath, seule et testée (tests/selftest_logic.cpp).
+// Un chemin ABSOLU ne se combine avec rien : le préfixer d'un dossier de base
+// donnerait « C:\…\NeoST\C:\Temp\atari » sous Windows (issue #37). La règle « absolu » vit dans
+// util/HostPath, seule et testée (tests/selftest_logic.cpp).
 std::string resolveData(const std::string& given, const std::string& exeDir) {
     if (neost::hostpath::isAbsolute(given)) return given;
     const std::string cands[] = { given,
@@ -339,15 +335,12 @@ void saveConfig(App& A, const std::string& exeDir, Config& c, Machine* machine, 
     if (A.harnessRun) return;                             // harnais : zéro écriture, quel que soit l'appelant
     if ((A.kiosk || A.kioskLaunched) && !force) return;   // kiosk : configuration figée — la borne repart toujours identique
     if (machine) snapshotRtc(*machine, c);
-    // MODE BORNE : la configuration est FIGÉE, et `force` ne lève ce gel que pour deux
-    // réglages d'exploitation — les dossiers ROM et l'affectation des manettes. Mais
-    // `force` réécrivait TOUT le fichier depuis la structure en mémoire, or celle-ci a
-    // été salie entre-temps (Ctrl+Alt+F10 pose cfg.autoZoom sans passer par ici, et un aller-retour
-    // par le bureau rend tous les menus atteignables). La borne repartait donc avec les
-    // réglages du dernier visiteur — exactement l'invariant que le gel doit garantir.
-    // On repart donc de l'image PRISTINE lue au démarrage, en n'y reportant que les deux
-    // champs autorisés. Le déclencheur n'a même pas besoin d'être volontaire : un dossier
-    // ROM disparu suffit (auto-purge → saveConfig(A, force=true)).
+    // MODE BORNE : `force` ne lève le gel que pour deux réglages d'exploitation — les
+    // dossiers ROM et l'affectation des manettes. On repart de l'image PRISTINE lue au
+    // démarrage en n'y reportant que ces champs : la structure en mémoire a été salie
+    // entre-temps (Ctrl+Alt+F10 pose cfg.autoZoom sans passer par ici, un aller-retour
+    // par le bureau rend tous les menus atteignables). Le déclencheur peut être
+    // involontaire : un dossier ROM disparu suffit (auto-purge → saveConfig(A, force=true)).
     const Config* src = &c;
     Config kioskOut;
     if ((A.kiosk || A.kioskLaunched) && force) {
@@ -436,8 +429,7 @@ void App::modemApply(bool on) {
     App& A = *this;
     Machine& machine = *A.machine;
     auto& hayesModem = A.hayesModem;
-    // Liste blanche illisible : le modem reste COUPÉ, comme le NAT. Jusqu'au 2026-12-03
-    // il était branché quand même, sans aucune limite.
+    // Liste blanche illisible : le modem reste COUPÉ, comme le NAT.
     const bool listOk = NatBackend::validDomains(A.cfg.netAllowDomains);
     if (on && !listOk) {
         A.stateMsg = "Invalid domain allowlist: the modem stays off (Network page)";
@@ -550,8 +542,8 @@ void App::etherApply(bool on) {
         }
         if (machine.netUsbeeEnabled()) return;   // la NE2000 est déjà là (NetUSBee)
         // Même pré-test que pour la cartouche : la clé Steinberg est exclusive de
-        // l'EtherNEC (enableEtherNec la refuse). Sans ce message, la case restait
-        // cochée alors que rien ne s'activait.
+        // l'EtherNEC (enableEtherNec la refuse). Sans ce message, la case resterait
+        // cochée alors que rien ne s'active.
         if (machine.dongle.attached()) {
             A.stateMsg = "EtherNEC needs the cartridge port free (a Steinberg key is plugged)";
             A.stateMsgFrames = 150;
@@ -605,14 +597,6 @@ void App::netUsbeeApply(bool on) {
     }
 }
 
-// Réseau → clé cartouche → périphériques des ports : l'ordre du démarrage, désormais
-// écrit UNE fois. Le chargement d'un profil le refaisait à la main, dans un autre
-// ordre et à moitié : le réseau était branché AVANT que le rebuild ne change la
-// cartouche (etherApply voyait l'ancienne, refusait et persistait ethernec=0), la clé
-// et les ports du profil n'étaient jamais appliqués (page Dongles cochant une clé
-// absente). Or depuis le format de save-state v60 la clé et les ports font partie de
-// l'en-tête : `cfg` et la machine en désaccord refusaient des états sans raison
-// visible. À appeler APRÈS applyConfig (cartouche et disques durs en place).
 // La ROM du clavier appartient à Atari : elle se pose à la main dans roms/, comme un TOS.
 bool App::keyboardApply() {
     if (!cfg.realKeyboard) { machine->ikbd.removeMcu(); return true; }
@@ -625,6 +609,12 @@ bool App::keyboardApply() {
     return false;
 }
 
+// Réseau → clé cartouche → périphériques des ports : l'ordre du démarrage, écrit UNE
+// fois. Dans un autre ordre, le réseau est branché AVANT que le rebuild ne change la
+// cartouche : etherApply voit l'ancienne, refuse et persiste ethernec=0. Clé et ports
+// font partie de l'en-tête des save-states (format v60) : `cfg` et la machine en
+// désaccord refuseraient des états sans raison visible. À appeler APRÈS applyConfig
+// (cartouche et disques durs en place).
 void App::applyPeripherals() {
     App& A = *this;
     Machine& machine = *A.machine;
@@ -672,8 +662,8 @@ void App::applyPeripherals() {
     machine.psg.setPortBDacGain(cfg.mixDac);
 }
 
-// Jusqu'au 2026-12-03 l'avis « MT-32: no ROM folder » (tout lancement sans ROM MT-32)
-// effaçait au démarrage celui d'une liste blanche illisible : réseau coupé sans un mot.
+// Ajoute sans effacer : un avis de démarrage (« MT-32: no ROM folder ») ne doit pas
+// masquer celui d'une liste blanche illisible (réseau coupé).
 void App::addStateMsg(const std::string& msg, int frames) {
     if (stateMsgFrames <= 0) stateMsg.clear();
     if (stateMsg.find(msg) == std::string::npos) stateMsg += (stateMsg.empty() ? "" : "\n") + msg;
@@ -807,19 +797,15 @@ void App::midiInApply() {
     else                 machine.midi.setRxSource({});
 }
 
-// APPRENTISSAGE des identifiants. Une config qui ne connaît qu'un nom (celle
-// d'avant les identifiants, ou une ligne écrite à la main) ne deviendrait jamais
-// sûre toute seule : on note l'identifiant du point réellement ouvert. Deux
-// appareils du même modèle deviennent ainsi stables dès le premier lancement où
-// ils sont tous les deux branchés.
+// APPRENTISSAGE des identifiants : une config qui ne connaît qu'un nom (ligne écrite
+// à la main) note l'identifiant du point réellement ouvert. Deux appareils du même
+// modèle deviennent stables dès le premier lancement où ils sont tous deux branchés.
 bool App::midiLearnUids() {
     App& A = *this;
     Config& cfg = A.cfg;
-    // Toute la logique vit dans neost::midi::learnUids (fonction PURE, testée) —
-    // notamment la règle « jamais deux fois le même identifiant », sans laquelle
-    // deux homonymes branchés apprenaient tous deux l'identifiant du premier
-    // (bug corrigé le 2026-08-30, cf. MidiEndpoint.hpp). Ici : conversion
-    // config ↔ Wanted, et le journal de ce qui a été appris.
+    // La logique vit dans neost::midi::learnUids (fonction PURE, testée), dont la règle
+    // « jamais deux fois le même identifiant » pour deux homonymes branchés (cf.
+    // MidiEndpoint.hpp). Ici : conversion config ↔ Wanted, et le journal de l'appris.
     const auto learn = [](auto& cfgList, const std::vector<neost::midi::OpenEndpoint>& open,
                           const char* tag) {
         std::vector<neost::midi::Wanted> want;
@@ -839,11 +825,6 @@ bool App::midiLearnUids() {
     return out || in;
 }
 
-// Applique la config courante (modèle / RAM / cœur / ROM) À CHAUD : reconfigure
-// la Machine en place (son adresse ne change pas → les références d'Audio vers
-// psg/dmasnd restent valides), recharge la ROM, repose le moniteur, puis reset.
-// C'est un hard reset avec les nouveaux paramètres — aucun redémarrage de l'appli.
-// Le disque monté est conservé.
 // Quartz de session (neost.cfg « quartz= », core/Pacing.hpp), résolu contre le modèle et
 // la ROM qui vont tourner. Valeur inconnue : défaut PAL, et le journal le dit.
 static neost::pacing::Quartz quartzFromConfig(const std::string& spec, MachineType mt,
@@ -1243,6 +1224,10 @@ bool App::configureWorkstation(const Workstation& next) {
     return true;
 }
 
+// Applique la config courante (modèle / RAM / cœur / ROM) À CHAUD : reconfigure la
+// Machine en place (son adresse ne change pas → les références d'Audio vers psg/dmasnd
+// restent valides), recharge la ROM, repose le moniteur, puis hard reset. Le disque
+// monté est conservé.
 void App::applyConfig() {
     App& A = *this;
     A.desktopPointer.reset();
@@ -1250,11 +1235,10 @@ void App::applyConfig() {
     Machine& machine = *A.machine;
     Config& cfg = A.cfg;
     const std::string& exeDir = A.exeDir;
-    // Retour à la configuration qui tournait : un modèle n'est JAMAIS appliqué sans
-    // sa ROM. Avant, reconfigure() posait le nouveau modèle, loadTos échouait, l'ancienne
-    // ROM restait — machine hybride — et le rom= manquant, déjà persisté, valait
-    // « Starting without a TOS » au lancement suivant. Les appelants vérifient la ROM
-    // avant de demander le rebuild ; ceci est le filet du dernier recours.
+    // Retour à la configuration qui tournait : un modèle n'est JAMAIS appliqué sans sa
+    // ROM (sinon machine hybride — nouveau modèle, ancienne ROM — et rom= manquant déjà
+    // persisté : « Starting without a TOS » au lancement suivant). Les appelants vérifient
+    // la ROM avant de demander le rebuild ; ceci est le filet du dernier recours.
     auto revertToApplied = [&](const std::string& badRom) {
         std::fprintf(stderr, "[main] WARNING ROM not loadable: %s — keeping the previous "
                              "machine (%s, %s)\n", badRom.c_str(),
@@ -1321,21 +1305,18 @@ void App::applyConfig() {
     neost::stkeys::setCountryFromTos(machine.bus.rom);   // la nouvelle ROM peut changer de pays clavier
     if (cfg.cart.empty()) machine.ejectCart();
     else                  machine.loadCart(resolveData(cfg.cart, exeDir));
-    // L'eject/loadCart ci-dessus a écrasé la cartouche système du HD GEMDOS →
-    // réaligne les montages disque dur sur la config : réinstalle le HD GEMDOS
-    // s'il est configuré (exclusif avec cfg.cart), le démonte sinon — un profil
-    // peut monter OU démonter, et reconfigure() ne touche pas à ces montages.
-    // Idem ACSI (le montage survit à reconfigure, on ne remonte que si absent).
+    // L'eject/loadCart ci-dessus a écrasé la cartouche système du HD GEMDOS : réaligner
+    // les montages disque dur sur la config (réinstaller le HD GEMDOS s'il est configuré,
+    // exclusif avec cfg.cart ; le démonter sinon). reconfigure() ne touche pas à ces
+    // montages. Idem ACSI (le montage survit à reconfigure, on ne remonte que si absent).
     if (cfg.gemdos.empty()) machine.gemdos.unmount();
     else if (!machine.gemdos.setDirectory(A.resolvePath(cfg.gemdos))) {
-        // Dossier disparu (clé USB retirée, profil périmé) : setDirectory garde alors
-        // « le montage précédent » — mais l'eject ci-dessus vient d'en retirer la
-        // cartouche système. Restait un HD actif sans son pilote : C: ne revenait
-        // jamais, et rien ne le disait. On démonte PROPREMENT et on le dit ; gemdos=
-        // est vidé comme au démarrage (même règle : un dossier invalide ne se mémorise
-        // pas), et le message nomme le dossier pour qu'on puisse le remonter.
-        // Exception : si c'était la surcharge NEOST_GEMDOS_DIR, la valeur du fichier
-        // reprend la main (même règle qu'au démarrage, AppInit) au lieu d'être perdue.
+        // Dossier disparu (clé USB retirée, profil périmé) : setDirectory garde alors « le
+        // montage précédent », dont l'eject ci-dessus vient de retirer la cartouche système
+        // (HD actif sans son pilote, C: absent). On démonte PROPREMENT et on le dit ; gemdos=
+        // est vidé comme au démarrage (un dossier invalide ne se mémorise pas), et le message
+        // nomme le dossier. Exception : si c'était la surcharge NEOST_GEMDOS_DIR, la valeur
+        // du fichier reprend la main (même règle qu'au démarrage, AppInit).
         const std::string lost = cfg.gemdos;
         bool ok = false;
         if (!A.envOverrides.gemdos.empty() && cfg.gemdos == A.envOverrides.gemdos) {
@@ -1397,30 +1378,12 @@ void App::applyConfig() {
     else std::fprintf(stderr, "%s\n", neost::machineSummary(machine, romP).c_str());
 }
 
-// ─── Bascule GUI ⇄ kiosk à chaud ────────────────────────────────────────
-// Le kiosk n'est plus seulement un drapeau de lancement : Ctrl+Alt+F (ou le menu
-// « Machine », ou l'action DESKTOP MODE du menu borne) fait l'aller-retour sans
-// relancer l'application. La MACHINE traverse la bascule intacte :
-// 1. instantané mémoire (Machine::saveState) AVANT de toucher à quoi que ce soit ;
-// 2. la fenêtre GLFW change de moniteur (plein écran exclusif ⇄ fenêtré) — le
-// contexte GL, ses textures et la passe CRT survivent, on ne recrée rien ;
-// 3. l'instantané est rechargé derrière (Machine::loadState).
-// L'étape 3 est la ceinture de sécurité de l'étape 2 : le ST repart exactement
-// dans l'état quitté (jeu en cours compris) quoi que la bascule remue côté hôte
-// — reconfiguration d'entrée, recalage de cadence, anneau audio.
-// ⚠ À n'appeler qu'entre deux runFrame (loadState refuse le milieu de trame).
-// kbdJoyDesk : réglage « joystick au clavier » à rendre au bureau. Initialisé à
-// false et NON à A.kbdJoy — à ce point A.kbdJoy vaut A.kiosk, donc lancé en borne
-// on capturerait true et la sortie vers le bureau avalerait les flèches + Alt droit
-// droit du ST sans rien afficher. La branche GUI→KIOSK le rafraîchit ensuite.
 void App::toggleFullscreen() {
     if (kiosk) { if (!offscreen) switchKioskMode(false); return; }
     if (offscreen) {
         // Parcours piloté : aucune fenêtre visible, donc pas de moniteur à prendre. L'état
         // « plein écran » de l'interface bascule quand même, pour que le rendu de ce mode
-        // (image seule, onglets remis au retour) reste essayé par les bancs. Depuis le
-        // passage hors écran des parcours (2026-12-15), la bascule ne faisait plus rien et
-        // le contrôle « image non noire en plein écran » du banc des gestes échouait.
+        // (image seule, onglets remis au retour) reste essayé par les bancs.
         if (!fullscreen) { rememberFrontTabs(*this); fullscreen = true; }
         else { fullscreen = false; frontTabsFrames = 8; }
         if (neost::log::verbose()) std::fprintf(stderr, "[display] full screen %s\n", fullscreen ? "on" : "off");
@@ -1464,6 +1427,16 @@ void App::toggleFullscreen() {
     emuNext = std::chrono::steady_clock::now();
 }
 
+// ─── Bascule GUI ⇄ kiosk à chaud ────────────────────────────────────────
+// Ctrl+Alt+F, menu « Machine » ou action DESKTOP MODE du menu borne. La MACHINE
+// traverse la bascule intacte :
+// 1. instantané mémoire (Machine::saveState) AVANT de toucher à quoi que ce soit ;
+// 2. la fenêtre GLFW change de moniteur (plein écran exclusif ⇄ fenêtré) — le
+//    contexte GL, ses textures et la passe CRT survivent, on ne recrée rien ;
+// 3. l'instantané est rechargé (Machine::loadState) : le ST repart exactement dans
+//    l'état quitté, quoi que la bascule remue côté hôte (entrées, cadence, anneau audio).
+// ⚠ À n'appeler qu'entre deux runFrame (loadState refuse le milieu de trame).
+// kbdJoyDesk : initialisé à false et NON à A.kbdJoy (cf. App.hpp).
 void App::switchKioskMode(bool on) {
     App& A = *this;
     Machine& machine = *A.machine;
@@ -1507,19 +1480,14 @@ void App::switchKioskMode(bool on) {
         cfg.showPrinter = A.showPrinter; cfg.printerFx80 = A.printerOn; cfg.printerModel = A.printerModel;
         cfg.showCfg  = A.showCfg;  cfg.showFloppy = A.showFloppy;
         saveConfig(A, exeDir, cfg, &machine);
-        // ⚠ La référence PRISTINE doit devenir CE qui vient d'être persisté, pas la
-        // config lue au démarrage. Sinon le gel kiosk se retourne contre la ligne
-        // ci-dessus : plus tard, n'importe quel saveConfig(A, force=true) de la borne
-        // (ajout/retrait d'un dossier ROM, réaffectation manette, ou simple
-        // auto-purge d'un dossier ROM disparu) reconstruit le fichier depuis
-        // A.cfgPristine et RÉÉCRIT par-dessus machine/mem/rom/disk/crt/dock/show*
-        // avec les valeurs du lancement — les préférences de la séance, que ce
-        // saveConfig venait d'enregistrer, sont perdues sans le moindre message.
-        // ⚠ MAIS seulement si le saveConfig ci-dessus a réellement écrit : lancé
-        // en --kiosk (A.kioskLaunched), il est un no-op — remplacer quand même la
-        // référence pristine par la cfg salie pendant l'excursion bureau (Ctrl+Alt+F)
-        // ferait persister la machine du visiteur au premier save forcé
-        // (auto-purge ROM, réaffectation manette) : l'exact contraire du gel.
+        // ⚠ La référence PRISTINE devient CE qui vient d'être persisté, pas la config lue
+        // au démarrage : sinon un saveConfig(A, force=true) de la borne (dossier ROM,
+        // manette, auto-purge d'un dossier ROM disparu) reconstruirait le fichier depuis
+        // A.cfgPristine et réécrirait machine/mem/rom/disk/crt/dock/show* avec les valeurs
+        // du lancement, sans le moindre message.
+        // ⚠ Seulement si le saveConfig ci-dessus a réellement écrit : lancé en --kiosk
+        // (A.kioskLaunched) il est un no-op, et la cfg salie pendant l'excursion bureau
+        // (Ctrl+Alt+F) ferait persister la machine du visiteur au premier save forcé.
         if (!A.kioskLaunched) A.cfgPristine = cfg;
         // Disposition des fenêtres écrite MAINTENANT : en kiosk plus aucune n'est
         // soumise, une sauvegarde automatique plus tard n'aurait rien à dire d'elles.

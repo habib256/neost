@@ -1,6 +1,3 @@
-// =============================================================================
-//  PaintEditor.cpp — cf. PaintEditor.hpp.
-//
 //  Écritures : entre deux trames, dans le dessin de l'interface, comme toute action du
 //  bureau ; par core/PaintModel (BusMemory) : RAM seulement, caches vidés une fois par
 //  lot. Pendant un tracé, l'image visée (adresse, plans, largeur) est figée à son début.
@@ -15,7 +12,6 @@
 //    une base qui alterne entre deux adresses est signalée, avec « Lock address ».
 //  · Couleurs changées en cours d'image : Shifter::paletteChangedInDisplay (écritures
 //    palette datées de la dernière trame), averti tant qu'il dure.
-// =============================================================================
 #include "gui/PaintEditor.hpp"
 #include "gui/PaintFiles.hpp"
 
@@ -99,7 +95,6 @@ struct PaintState {
     int reqPlanes = 4, reqStride = 160, reqHeight = 200;
     bool reqFollow = true;
 
-    // Tracé en cours.
     bool drawing = false;
     int button = 0;
     Surface surf;                              // figée au début du tracé
@@ -133,7 +128,6 @@ struct PaintState {
     int previewW = 0, previewH = 0, patched = 0, skipped = 0;
     std::string previewWhy;                    // pourquoi des lignes attendent la reprise
 
-    // Dessin de la vue.
     GlScreen tex;
     std::vector<uint8_t> bytes, valid;
     std::vector<uint32_t> argb;
@@ -151,7 +145,7 @@ void say(const std::string& text) {
     if (neost::log::verbose()) std::fprintf(stderr, "[paint] %s\n", text.c_str());
 }
 
-// ---- Ce que la puce vidéo montre : ST et STE (Shifter), TT (vidéo du TT), Falcon (VIDEL) ----
+// Ce que la puce vidéo montre : ST et STE (Shifter), TT (vidéo du TT), Falcon (VIDEL)
 
 bool isTt(const Machine& m) { return m.machineType() == MachineType::Tt; }
 bool isFalcon(const Machine& m) { return m.machineType() == MachineType::Falcon; }
@@ -332,7 +326,7 @@ void checkOwner(Machine& m) {
     if (had) say("History cleared: the machine restarted or changed.");
 }
 
-// ---- Petites briques d'interface ---------------------------------------------------------
+// Petites briques d'interface
 
 // Sur la même ligne si l'élément suivant (largeur w) y tient, sinon à la ligne.
 bool flow(float w) {

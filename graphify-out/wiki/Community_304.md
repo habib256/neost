@@ -1,9 +1,10 @@
 # Community 304
 
-> 37 nodes
+> 41 nodes
 
 ## Key Concepts
 
+- **CodeWheel.cpp** (34 connections) — `src/gui/CodeWheel.cpp`
 - **Wheel** (17 connections) — `src/gui/CodeWheel.cpp`
 - **Ring** (10 connections) — `src/gui/CodeWheel.cpp`
 - **drawCodeWheelWindow()** (10 connections) — `src/gui/CodeWheel.cpp`
@@ -23,27 +24,31 @@
 - **GLuint** (4 connections)
 - **exampleWheel()** (3 connections) — `src/gui/CodeWheel.cpp`
 - **shutdownCodeWheel()** (3 connections) — `src/gui/CodeWheel.cpp`
+- **CodeWheel.hpp** (3 connections) — `src/gui/CodeWheel.hpp`
 - **ImVec2** (3 connections)
 - **path** (3 connections)
 - **App** (2 connections)
 - **ImDrawList** (2 connections)
-- **array** (1 connections)
-- **map** (1 connections)
-- *... and 12 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (16 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 556](Community_556.md) (3 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 705](Community_705.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/CodeWheel.cpp`
+- `src/gui/CodeWheel.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 96 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

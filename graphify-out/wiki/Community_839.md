@@ -1,37 +1,31 @@
 # Community 839
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
-- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
-- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
-- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
-- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
-- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
-- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
+- **case_halt_recovery()** (5 connections) — `tools/run_libretro.py`
+- **diagnostic_cartridge()** (5 connections) — `tools/run_libretro.py`
+- **case_megaste_coprocessor()** (4 connections) — `tools/run_libretro.py`
+- **restarts()** (1 connections) — `tools/run_libretro.py`
+- **ROM de diagnostic Atari, code superviseur à $FA0004.** (1 connections) — `tools/run_libretro.py`
+- **Un double bus fault arrête le MPU. STOP reste une instruction d'attente normale.** (1 connections) — `tools/run_libretro.py`
+- **Le CIR du 68881 répond à l'invité uniquement avec le socket peuplé.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 676](Community_676.md) (4 shared connections)
-- [Community 587](Community_587.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (70%)
-- INFERRED: 7 (30%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

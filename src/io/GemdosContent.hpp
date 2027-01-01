@@ -2,9 +2,8 @@
 //  GemdosContent.hpp — empreinte du CONTENU des fichiers hôtes ouverts par l'invité.
 //
 //  Un état nomme ses fichiers ouverts par chemin, taille et date. La date ne suffit pas :
-//  GEMDOS garde celle de l'entrée pendant les Fwrite (cf. GemdosHd::gemWrite), si bien qu'un
-//  fichier réécrit à taille égale gardait la même, et l'état se reprenait sur un autre
-//  contenu. L'état porte donc aussi une empreinte du contenu.
+//  GEMDOS garde celle de l'entrée pendant les Fwrite (cf. GemdosHd::gemWrite) : un fichier
+//  réécrit à taille égale garde la même. L'état porte donc aussi une empreinte du contenu.
 //
 //  COÛT. L'état se sauve à chaque trame (anticipation, retour arrière) : le fichier n'est lu
 //  en entier qu'une fois, à sa première sauvegarde. Ensuite l'empreinte, somme d'empreintes

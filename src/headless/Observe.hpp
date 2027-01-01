@@ -1,5 +1,4 @@
 #pragma once
-// =============================================================================
 //  Observe.hpp — tout ce par quoi le monde extérieur REGARDE la machine :
 //  sondes mémoire, hachages de cellule, capture PPM.
 //
@@ -20,7 +19,6 @@
 //  une puce, il y a --dump-at et --trace.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "core/Machine.hpp"
 #include "util/JoyScript.hpp"   // parseHexU32 (partagé avec la grammaire joystick)
 

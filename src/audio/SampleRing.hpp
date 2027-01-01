@@ -2,10 +2,9 @@
 //  SampleRing.hpp — Anneau d'échantillons SPSC (lock-free) émulation → audio.
 //
 //  Un SEUL producteur (thread d'émulation : Audio::produceFrame, après chaque
-//  trame) et un SEUL consommateur (thread audio miniaudio : Audio::render). C'est
-//  la frontière du modèle « push » horodaté de la Phase C : la forme d'onde est
-//  générée sur l'horloge d'émulation (où les écritures de registres sont datées au
-//  cycle près) puis transmise au thread audio pour la lecture.
+//  trame) et un SEUL consommateur (thread audio miniaudio : Audio::render). La forme
+//  d'onde est générée sur l'horloge d'émulation (où les écritures de registres sont
+//  datées au cycle près) puis transmise au thread audio pour la lecture.
 //
 //  Lock-free via deux compteurs atomiques à course libre (write/read) ; capacité
 //  = puissance de 2 (masque). Underrun (consommateur trop rapide) → silence ;

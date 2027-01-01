@@ -1,16 +1,11 @@
-// =============================================================================
-//  RomProbe — « ce fichier est-il un TOS ? une disquette ? » (2026-11-12).
+//  RomProbe — « ce fichier est-il un TOS ? une disquette ? »
 //
-//  Le GUI prenait son premier argument positionnel pour une ROM SANS le regarder :
-//  `neost jeu.st` chargeait la disquette dans la fenêtre ROM (Bus::loadTos accepte
-//  tout fichier de 1 octet à 1 Mo), le 68000 partait dans le décor, et le rom= de
-//  neost.cfg était réécrit avec le chemin de la disquette — le lancement suivant,
-//  sans argument, repartait sur la même ROM absurde. Le glisser-déposer, lui,
-//  tranchait déjà sur l'en-tête et la taille ; la règle vit désormais ICI, une seule
-//  fois, sans GLFW ni ImGui, pour que neost-selftest la verrouille.
+//  Règle unique, sans GLFW ni ImGui, verrouillée par neost-selftest, pour le premier
+//  argument positionnel du GUI comme pour le glisser-déposer. Piège : Bus::loadTos
+//  accepte tout fichier de 1 octet à 1 Mo — sans ce tri, `neost jeu.st` chargerait la
+//  disquette en ROM et le rom= de neost.cfg serait réécrit avec son chemin.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <cstdint>

@@ -1,11 +1,9 @@
-// =============================================================================
 //  StateSlots — les emplacements d'états : l'état rapide (0) et neuf autres, avec image, date et contenu.
 //
 //  Un emplacement = trois fichiers : l'état, son image (.png) et une ligne de texte (.txt). Les deux derniers ne
 //  servent qu'à l'affichage : perdus, l'état se recharge quand même.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <string>
 

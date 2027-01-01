@@ -24,25 +24,18 @@ C'est la **fondation C commune** aux libs de jeu type **AGT** (`dev/agt`) et **S
 
 ## Contenu
 
-`sources/` (implémentations libc), `include/` (headers), `Makefile`, `tests/`,
-`libcmini.*` (config du projet). Se compile en `libcmini.a` + startup (`crt0.o`)
-à lier avec `-nostdlib`.
+Suivis par Git (`git ls-files dev/libcmini`, 295 fichiers) : `sources/` (implémentations libc et startups
+`crt0.S` et `minicrt0.S`), `include/` (headers), `tests/`, `libcmini.*` (config du projet), `.travis/` et
+`.travis.yml` (intégration continue de l'amont, inutilisée ici), `LICENSE.txt`, `README.md` (celui de l'amont),
+`.gitignore` et cette note. Le `Makefile` de l'amont et `Make.config.local` n'en font pas partie : Git les ignore,
+le premier est à reprendre de l’amont et le second à recréer avant de compiler. Une fois compilée : `libcmini.a` + startup (`crt0.o`), à lier
+avec `-nostdlib`.
 
-## Chaîne de compilation
+## Compiler
 
-**GCC `m68k-atari-mint`** (cross-compilateur), pas vbcc. Installé via les binaires
-de Thorsten Otto (`https://tho-otto.de/crossmint.php`) — cf. le README du toolchain
-NeoST (binutils 2.45 + gcc 13.4.0 + mintlib + fdlibm, préfixe local). Build type :
-
-```sh
-export PATH="$HOME/opt/crossmint/usr/bin:$PATH"
-make            # → build/**/libcmini.a (68000/020-60/ColdFire/mshort/mfastcall) + crt0.o
-```
-
-**Piège GCC 13** : v0.54 (2020) casse sur `-Werror` durci de GCC 13
-(`isblank.c` infinite-recursion, etc.). Réglé **sans patcher la source** par
-`Make.config.local` (déjà `-include`é par le Makefile) : `CFLAGS += -Wno-error`.
-Ce fichier est conservé dans le dossier vendorisé. Détails → `../TOOLCHAIN_M68K_MINT.md`.
+Chaîne GCC `m68k-atari-mint` et ses versions, commande `make`, fichiers ignorés à recréer et piège GCC 13 :
+[chaîne m68k-atari-mint](../TOOLCHAIN_M68K_MINT.md) (§ « Piège GCC 13 ↔ libcmini v0.54 » et
+[« Construire libcmini »](../TOOLCHAIN_M68K_MINT.md#construire-libcmini)).
 
 ## Mettre à jour
 

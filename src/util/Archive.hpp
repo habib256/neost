@@ -1,11 +1,9 @@
 // =============================================================================
 //  Archive.hpp — Lire un .zip, un .7z et un .gz, sans bibliothèque système.
 //
-//  Les collections de jeux ST circulent zippées (TOSEC, sites de la scène), parfois
-//  en .st.gz ou en .7z (productions récentes) ; un jeu GEMDOS (programme et fichiers)
-//  presque toujours en .zip. Les frontends (cœur libretro, GUI) les ouvrent comme leur
-//  contenu : ce module ne fait que lire — lister les membres d'une archive, en extraire
-//  un, décompresser un gzip — et vérifie chaque CRC.
+//  Ce module ne fait que lire — lister les membres d'une archive, en extraire un,
+//  décompresser un gzip — et vérifie chaque CRC. Les frontends (cœur libretro, GUI)
+//  ouvrent ainsi une archive comme son contenu.
 //
 //  Décompression deflate : celle de stb_image (extern/stb, domaine public), compilée
 //  en statique dans Archive.cpp (ses symboles ne sortent pas de l'unité).

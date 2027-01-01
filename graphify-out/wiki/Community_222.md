@@ -1,6 +1,6 @@
 # Community 222
 
-> 43 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -18,7 +18,6 @@
 - **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
 - **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
 - **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
 - **case_osk_pointer()** (5 connections) — `tools/run_libretro.py`
 - **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
 - **case_mouse_released_after_state()** (4 connections) — `tools/run_libretro.py`
@@ -29,15 +28,17 @@
 - **block()** (2 connections) — `tools/run_libretro.py`
 - **hold()** (2 connections) — `tools/run_libretro.py`
 - **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
-- *... and 18 more nodes in this community*
+- **Caractères rangés par le programme témoin (la plus longue des copies en RAM).** (1 connections) — `tools/run_libretro.py`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (24 shared connections)
-- [Community 9](Community_9.md) (6 shared connections)
+- [Community 9](Community_9.md) (25 shared connections)
 - [Community 172](Community_172.md) (4 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
 - [Community 174](Community_174.md) (3 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 107 (100%)
+- EXTRACTED: 103 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

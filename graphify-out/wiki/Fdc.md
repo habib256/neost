@@ -45,12 +45,12 @@
 - .restoreMediaPair() `EXTRACTED`
 - Fdc::mediaSelfTest() `EXTRACTED`
 - Fdc::acsiDmaTransfer() `EXTRACTED`
+- .writeBack() `EXTRACTED`
 - .writeAcsi() `EXTRACTED`
 - .nowCyc() `EXTRACTED`
 - Fdc::updateReadTrack() `EXTRACTED`
 - Fdc::updateWriteTrack() `EXTRACTED`
 - Fdc::onFdcEvent() `EXTRACTED`
-- .writeBack() `EXTRACTED`
 - .setSoundSink() `EXTRACTED`
 - .readMediaCopy() `EXTRACTED`
 - .updateStr() `EXTRACTED`

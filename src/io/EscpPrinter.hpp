@@ -1,10 +1,7 @@
-// =============================================================================
 //  EscpPrinter.hpp — imprimante matricielle 9 aiguilles ESC/P (Epson FX-80).
 //
-//  POURQUOI. Le port parallèle de NeoST savait déjà sortir ses octets dans un fichier
-//  (Machine::setPrinterFile). Une copie d'écran Alt+Help ou une page de 1st Word y
-//  restait une suite de codes ESC illisible. Ce module joue le rôle de l'imprimante :
-//  il reçoit les mêmes octets et dépose des points sur une feuille.
+//  Joue le rôle de l'imprimante : reçoit les octets du port parallèle (ceux que
+//  Machine::setPrinterFile sort bruts) et dépose des points sur une feuille.
 //
 //  MODÈLE. Les commandes sont celles de la colonne « 9-Pin ESC/P » du manuel de
 //  référence d'Epson ; l'FX-80 est l'imprimante que visent les pilotes du ST (FX80.SYS
@@ -46,7 +43,6 @@
 //      envoyée à une vraie imprimante.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstdint>
 #include <functional>

@@ -1,11 +1,9 @@
 // =============================================================================
-//  ConfigPath.hpp — OÙ vit neost.cfg ? (chantier A36, 2026-08-28)
+//  ConfigPath.hpp — OÙ vit neost.cfg ?
 //
-//  Avant : `exeDir + "/../neost.cfg"`, point. Correct pour `build/neost` (arbre de
-//  dev), pour l'AppImage et pour le .zip Windows — tous « portables », le binaire
-//  et sa config voyagent ensemble. Faux dès qu'on installe pour de bon : un
-//  `/usr/bin/neost` cherche sa config dans `/usr/`, où l'utilisateur n'écrit pas.
-//  L'écriture échouait alors en silence, ou pire, réussissait pour root seulement.
+//  `exeDir + "/../neost.cfg"` convient aux installations portables (arbre de dev,
+//  AppImage, zip Windows), pas à un `/usr/bin/neost` : l'utilisateur n'écrit pas dans
+//  `/usr/`, l'écriture échoue en silence ou ne réussit que pour root.
 //
 //  La règle, dans l'ordre — et elle ne SURPREND jamais l'installation portable :
 //    1. si `<exeDir>/../neost.cfg` EXISTE, c'est lui. Rien ne change pour l'arbre
@@ -18,12 +16,9 @@
 //       inscriptible (installation portable neuve) et hors d'un paquet macOS
 //       (X.app/Contents), sinon dans la config utilisateur (installation système).
 //
-//  POURQUOI UNE FONCTION PURE. La règle a quatre cas et deux plateformes ; la
-//  tester « pour de vrai » demanderait de simuler des installations. Elle prend
-//  donc ses sondes (existe ? inscriptible ? environnement ?) en paramètre — le
-//  test les fournit en mémoire, la production les branche sur le disque. C'est
-//  exactement ce que fait déjà `hostpath::Style` pour la sémantique Windows, et
-//  c'est ce qui a permis d'attraper l'issue #37 depuis un Mac.
+//  Fonction PURE : la règle prend ses sondes (existe ? inscriptible ? environnement ?)
+//  en paramètre — le test les fournit en mémoire, la production les branche sur le
+//  disque (comme `hostpath::Style` pour la sémantique Windows).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================

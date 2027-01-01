@@ -1,8 +1,5 @@
-// =============================================================================
 //  Log.cpp — puits des journaux du cœur, cf. Log.hpp.
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "util/Log.hpp"
 
 #include <cstdarg>
@@ -22,7 +19,7 @@ void setSink(Sink sink, void* user) {
 }
 
 void verr(const char* fmt, va_list ap) {
-    if (!g_sink) {                       // chemin d'origine, inchangé
+    if (!g_sink) {                       // sans puits : stderr
         std::vfprintf(stderr, fmt, ap);
         return;
     }

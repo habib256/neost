@@ -1,25 +1,27 @@
 # Community 857
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **FloppyIndicators** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Activity** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Status** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **time_point** (2 connections)
+- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 416](Community_416.md) (1 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

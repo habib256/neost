@@ -1,6 +1,6 @@
 # Community 449
 
-> 40 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -17,40 +17,43 @@
 - **compare_shots()** (5 connections) — `tools/run_etalons.py`
 - **missing_disk()** (5 connections) — `tools/run_etalons.py`
 - **oracle_blocker()** (5 connections) — `tools/run_etalons.py`
+- **resolve_ref()** (5 connections) — `tools/run_etalons.py`
 - **run_hatari_oracle()** (5 connections) — `tools/run_etalons.py`
 - **verify_refs()** (5 connections) — `tools/run_etalons.py`
+- **ladder_errors()** (4 connections) — `tools/run_etalons.py`
 - **oracle_env()** (4 connections) — `tools/run_etalons.py`
 - **_ref_content()** (4 connections) — `tools/run_etalons.py`
-- **resolve_ref()** (4 connections) — `tools/run_etalons.py`
 - **uses_media()** (4 connections) — `tools/run_etalons.py`
 - **ensure_disk()** (3 connections) — `tools/run_etalons.py`
-- **ladder_errors()** (3 connections) — `tools/run_etalons.py`
 - **load_manifest()** (3 connections) — `tools/run_etalons.py`
 - **_png_dims()** (3 connections) — `tools/run_etalons.py`
 - **rom_is_free()** (3 connections) — `tools/run_etalons.py`
 - **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
-- *... and 15 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
 - [Community 415](Community_415.md) (15 shared connections)
-- [Community 37](Community_37.md) (5 shared connections)
-- [Community 549](Community_549.md) (3 shared connections)
+- [Community 549](Community_549.md) (4 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
 - [Community 614](Community_614.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 462](Community_462.md) (1 shared connections)
 - [Community 253](Community_253.md) (1 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_AUTOMATION.md`
+- `docs/REFERENCE_LADDER.md`
+- `docs/archive/CHANGELOG_0.6.md`
 - `tools/check_suite_result.py`
 - `tools/run_etalons.py`
 
 ## Audit Trail
 
-- EXTRACTED: 108 (96%)
-- INFERRED: 4 (4%)
+- EXTRACTED: 109 (95%)
+- INFERRED: 6 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,14 @@
-// =============================================================================
-//  HostPath.hpp — LA définition des chemins de l'HÔTE, une seule fois.
+//  HostPath.hpp — la seule définition des chemins de l'hôte.
 //
-//  Pourquoi ce module existe : NeoST avait QUATRE notions concurrentes de
-//  « chemin absolu » — GemdosHd (port de File_MakeAbsoluteName), les deux
-//  résolveurs de main.cpp, et le lambda `resolve` de --from-cfg côté headless.
-//  Toutes appliquaient la règle Unix « ça commence par '/' ». Sous Windows un
-//  chemin absolu commence par une LETTRE DE LECTEUR (« C:\Temp ») ou une racine
-//  UNC (« \\serveur\partage ») : le dossier glissé sur la fenêtre était donc pris
-//  pour relatif et préfixé du répertoire courant, ce qui a rendu le lecteur C:
-//  inutilisable sur TOUS les paquets Windows (issue #37) — et le même défaut
-//  dormait encore dans --from-cfg après le correctif.
-//
-//  Deux règles de conception :
-//
-//   · SÉPARATEUR INTERNE = '/'. Win32 accepte '/' dans toutes ses API fichier ;
-//     normaliser à l'entrée évite d'avoir à comparer deux séparateurs partout
-//     (c'est déjà ce que fait GemdosHd, dont tout le corps compare avec '/').
-//
-//   · LE STYLE EST UN PARAMÈTRE D'EXÉCUTION, pas un #ifdef. C'est LA leçon de
-//     l'issue #37 : personne ne pouvait exercer la sémantique Windows depuis un
-//     Mac ou une CI Linux, donc personne ne l'a exercée. Avec `Style`, l'auto-test
-//     valide les deux mondes sur n'importe quelle machine — cf. tests/selftest_logic.cpp.
+//   · Séparateur interne = '/'. Win32 l'accepte dans toutes ses API fichier ;
+//     normaliser à l'entrée évite de comparer deux séparateurs partout.
+//   · Le style est un paramètre d'exécution, pas un #ifdef : l'auto-test valide
+//     les sémantiques Posix et Windows sur n'importe quelle machine
+//     (tests/selftest_logic.cpp). Sous Windows, un chemin absolu commence par une
+//     lettre de lecteur (« C:\Temp ») ou une racine UNC (« \\serveur\partage »),
+//     pas par '/' : le préfixer du répertoire courant était le bug de l'issue #37.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <string>
@@ -60,8 +45,7 @@ std::string normalizeSeparators(std::string p, Style style = kNative);
 std::string stripTrailingSep(std::string p, Style style = kNative);
 
 // Concatène en garantissant un séparateur unique. Un `tail` absolu écrase `base`
-// (sémantique de std::filesystem::path::operator/ et du bon sens : joindre une
-// base à un chemin déjà absolu était exactement le bug #37).
+// (sémantique de std::filesystem::path::operator/).
 std::string join(const std::string& base, const std::string& tail, Style style = kNative);
 
 // Résolution LEXICALE : normalise les séparateurs, préfixe `cwd` si le chemin est
@@ -74,25 +58,16 @@ std::string lexicalAbsolute(const std::string& p, const std::string& cwd,
 // Idem, avec le répertoire courant du processus.
 std::string makeAbsolute(const std::string& p);
 
-// Répertoire courant du processus, séparateurs normalisés ('\' sous Windows).
 // Recomposition Unicode NFD → NFC d'un nom de fichier UTF-8, restreinte aux
-// caractères qui EXISTENT dans le jeu Atari (port de Str_DecomposedToPrecomposedUtf8,
-// hatari/src/str.c:726).
-//
-// POURQUOI, et pourquoi ce n'est pas cosmétique : macOS rend les noms de fichiers en
-// forme DÉCOMPOSÉE (NFD) — « café » y est stocké « cafe » + U+0301 (accent aigu
-// combinant), soit 6 caractères. Le code Atari, lui, ne connaît qu'un octet unique
-// par lettre accentuée. Sans recomposition, un fichier accentué du lecteur GEMDOS est
-// INTROUVABLE depuis le TOS : la comparaison de noms échoue et le listing affiche des
-// caractères parasites. Nul sur Linux (déjà en NFC) ; le port est donc sans effet
-// mesurable ailleurs, ce qui est exactement ce qu'on veut.
-//
-// Fonction PURE et sans #ifdef, pour la même raison que `Style` ci-dessus : l'auto-test
-// l'exerce depuis n'importe quelle machine (cf. tests/selftest_logic.cpp).
-// La chaîne ne s'allonge jamais : deux caractères UTF-8 en deviennent un.
+// caractères du jeu Atari (port de Str_DecomposedToPrecomposedUtf8,
+// hatari/src/str.c:726). macOS rend les noms en NFD (« é » = « e » + U+0301) ; le
+// TOS n'a qu'un octet par lettre accentuée : sans recomposition, un fichier accentué
+// du lecteur GEMDOS est introuvable depuis le TOS. Sans effet sur Linux (déjà NFC).
+// Fonction pure, sans #ifdef (auto-test sur toute machine). La chaîne ne s'allonge
+// jamais : deux caractères UTF-8 en deviennent un.
 std::string precomposeUtf8(const std::string& s);
 
-// Jeu de caractères de l'Atari ↔ UTF-8, pour les noms du lecteur GEMDOS (0.7.9).
+// Jeu de caractères de l'Atari ↔ UTF-8, pour les noms du lecteur GEMDOS.
 // [B] Unicode Consortium, « Atari ST/TT Character Set to Unicode » (ATARIST.TXT,
 // Public/MAPPINGS/VENDORS/MISC) : octets $80-$FF ; table recopiée de
 // [D] hatari/src/str.c:396-414 @ 36a8acf0 (mapAtariToUnicode, même source).
@@ -104,6 +79,7 @@ std::string precomposeUtf8(const std::string& s);
 std::string atariToUtf8(const std::string& s);
 bool utf8ToAtari(const std::string& s, std::string& out);
 
+// Répertoire courant du processus, séparateurs normalisés ('\' → '/' sous Windows).
 std::string currentDir();
 
 }  // namespace neost::hostpath

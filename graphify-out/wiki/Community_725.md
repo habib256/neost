@@ -1,32 +1,33 @@
 # Community 725
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
-- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
-- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
-- **len** (1 connections) — `src/core/Cpu68k.cpp`
-- **pc** (1 connections) — `src/core/Cpu68k.cpp`
-- **pending** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
+- **Options** (13 connections) — `src/gui/PaintFiles.cpp`
+- **crop** (1 connections) — `src/gui/PaintFiles.cpp`
+- **dither** (1 connections) — `src/gui/PaintFiles.cpp`
+- **optimize** (1 connections) — `src/gui/PaintFiles.cpp`
+- **planes** (1 connections) — `src/gui/PaintFiles.cpp`
+- **spc** (1 connections) — `src/gui/PaintFiles.cpp`
+- **spectrum** (1 connections) — `src/gui/PaintFiles.cpp`
+- **ste** (1 connections) — `src/gui/PaintFiles.cpp`
+- **x** (1 connections) — `src/gui/PaintFiles.cpp`
+- **y** (1 connections) — `src/gui/PaintFiles.cpp`
+- **zoom** (1 connections) — `src/gui/PaintFiles.cpp`
 
 ## Relationships
 
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
+- `src/gui/PaintFiles.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

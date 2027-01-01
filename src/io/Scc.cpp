@@ -1,12 +1,8 @@
-// =============================================================================
-//  Scc.cpp — SCC Z85C30 du Mega STE (port de Hatari scc.c).
-//
-//  Port fonctionnel du cœur registre/IRQ de scc.c (cf. Scc.hpp pour le périmètre,
-//  les grades et les empreintes des références UM0109, PS0117, Hatari @ f0736b24).
-//  Les commentaires renvoient aux fonctions SCC_* d'Hatari.
+//  Scc.cpp — SCC Z85C30 du Mega STE : port fonctionnel du cœur registre/IRQ de Hatari scc.c,
+//  dont les commentaires citent les fonctions SCC_*. Périmètre, grades et empreintes des
+//  références (UM0109, PS0117, Hatari @ f0736b24) : cf. Scc.hpp.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "io/Scc.hpp"
 #include "util/Env.hpp"
 #include "util/Log.hpp"
@@ -96,9 +92,7 @@ Scheduler::Source serialSource(int c, bool tx) {
 }
 } // namespace
 
-// -----------------------------------------------------------------------------
 //  Reset
-// -----------------------------------------------------------------------------
 void Scc::resetChannel(int c, bool hw) {
     Chn& ch = chn_[c];
     if (c == 0) sdlc_ = {};
@@ -175,12 +169,10 @@ void Scc::reset() {
     resetFull(true);
 }
 
-// -----------------------------------------------------------------------------
 // BRG : port de SCC_Compute_BaudRate et SCC_InterruptHandler_BRG (scc.c).
 // [B] UM0109 WR11 p.166, WR14 D0 p.172 : WR11 ne fait que multiplexer les horloges,
 // il n'empêche PAS le BRG de tourner. Seul le débit BRG
 // est porté ici ; les transferts utilisent des événements caractère séparés.
-// -----------------------------------------------------------------------------
 int64_t Scc::nextBrgPeriod(int c, int startDelay) {
     auto& ch = chn_[c];
     // [B] UM0109 p.72-73, p.168 : le compteur repasse à zéro toutes les TC+2 horloges.
@@ -259,9 +251,7 @@ void Scc::onBrgEvent(int c) {
     updateRR0(c); updateIRQ();
 }
 
-// -----------------------------------------------------------------------------
 //  RR0 / RR2 / RR3
-// -----------------------------------------------------------------------------
 // Lignes de modem en ENTRÉE. Un appareil branché tient CTS et pilote DCD (setDcdInput).
 // Sans rien de branché, le repos de la carte :
 // [B] Récepteurs 1489 : entrée ouverte = sortie haute (TI SN75189, SLLS095D, 1998, p. 4,
@@ -654,8 +644,8 @@ uint8_t Scc::getVectorStatus() {
     }
     if (rr3 & RR3_RX_IP_A) {
         mask = specialMask(0);
-        // [B] UM0109 RR1 p.178-179 : les bits d'erreur RX vivent dans RR1 (tester RR0 prenait
-        // CTS/underrun pour des erreurs → chaque RX vectorisé partait en « special condition »).
+        // [B] UM0109 RR1 p.178-179 : les bits d'erreur RX vivent dans RR1 ; RR0 y mêlerait CTS et
+        // underrun, et chaque RX vectorisé partirait en « special condition ».
         // [D] Hatari scc.c:1224 @ f0736b24 — lit RR0 ici : ne pas s'aligner, le manuel prime.
         status = (chn_[0].RR[1] & mask) ? 7 : 6;
     } else if (rr3 & RR3_TX_IP_A) status = 4;
@@ -708,9 +698,7 @@ void Scc::updateRR3(int c) {
     updateRR3Bit(set, c ? RR3_TX_IP_B : RR3_TX_IP_A);
 }
 
-// -----------------------------------------------------------------------------
 //  IRQ / IACK
-// -----------------------------------------------------------------------------
 void Scc::updateIRQ() {
     // [B] UM0109 p.40-42 : /INT exige MIE et un IP sans IUS de priorité supérieure ;
     // un IUS masque les sources inférieures, pas les supérieures.
@@ -759,13 +747,11 @@ int Scc::processIack() {
     int vector = doIACK(false);
     // [B] UM0109 WR9 D1 p.161 : No Vector laisse le bus flottant, -1 est la convention NeoST.
     // [B] UM0109 p.45 : VIS et NV sont ignorés quand WR9 D5=1, pour l'acquittement logiciel.
-    if (chn_[0].WR[9] & WR9_NV) return -1;   // No Vector
+    if (chn_[0].WR[9] & WR9_NV) return -1;
     return vector;
 }
 
-// -----------------------------------------------------------------------------
 //  TX / RX
-// -----------------------------------------------------------------------------
 void Scc::copyTdrTsr(int c, uint8_t tdr) {
     auto& ch = chn_[c];
     ch.txInterrupted = false; ch.txRemaining = 0;
@@ -1229,8 +1215,7 @@ int64_t Scc::serialPeriod(int c, bool tx, bool advance) {
         const uint32_t divisor = uint32_t(2 * freq);
         const uint32_t previous = ch.serialDivisor[tx] == divisor ? ch.serialFraction[tx] : 0;
         // Produit sur 128 bits : avec /RTxCB = TCCLK lent du TT (diviseur du Timer C jusqu'à
-        // 102 400) il dépasse 2^63, et le débordement signé raccourcissait le caractère
-        // (comportement indéfini). Le quotient, lui, tient en 64 bits : il est borné pour
+        // 102 400) il dépasse 2^63 (débordement signé, indéfini). Le quotient est borné pour
         // rester une échéance acceptable.
         const __uint128_t total = __uint128_t(uint64_t(neost::pacing::cpuHzInt())) * uint64_t(mult)
                                   * uint64_t(halfBits) * uint64_t(divider) + previous;
@@ -1291,8 +1276,7 @@ void Scc::updateSerial(int c) {
     // TxD reprend le contenu du TSR.
     // [D] Que le TSR soit suspendu sans consommer de donnée vient de MAME z80scc.cpp:1203-1208
     // @ ce391499d37d (tra_callback) ; le manuel ne le dit pas. Tranché par : un BREAK en cours de caractère sur un 85C30.
-    // Notre tranche au caractère
-    // conserve les cycles restants, sans phase sous-bit ni erreurs RX inventées.
+    // La tranche au caractère conserve les cycles restants, sans phase sous-bit ni erreurs RX inventées.
     // Un caractère coupé ne peut pas être livré comme un octet intact.
     if ((ch.WR[5] & WR5_SEND_BREAK) && sched_ && ch.txActive) {
         const int64_t remaining = sched_->rawCyclesUntil(serialSource(c, true));
@@ -1426,9 +1410,7 @@ void Scc::writeDataReg(int c, uint8_t v) {
 
 }
 
-// -----------------------------------------------------------------------------
 //  Lecture / écriture d'un registre de contrôle
-// -----------------------------------------------------------------------------
 uint8_t Scc::readControl(int c) {
     uint8_t value = 0;
     uint8_t reg = activeReg_;
@@ -1495,8 +1477,8 @@ uint8_t Scc::readControl(int c) {
     case 12: value = chn_[c].WR[12]; break;
     case 13: case 9: value = chn_[c].WR[13]; break;
     // [B] UM0109 RR15 p.187 : D0 et D2 lus à 0, sans toucher WR15. En SDLC CMOS,
-    // p.129 : D2 relit l’activation de la FIFO de statuts. Lecture SANS effet de bord :
-    // « &= » effaçait pour de bon WR15 bit0 (accès WR7') et bit2 (FIFO de statut) à chaque lecture.
+    // p.129 : D2 relit l’activation de la FIFO de statuts. Lecture SANS effet de bord : un
+    // « &= » effacerait WR15 bit0 (accès WR7') et bit2 (FIFO de statut).
     case 15: case 11:
         value = chn_[c].WR[15] & (sdlcMode(c) ? 0xfe : 0xfa);
         break;
@@ -1779,12 +1761,10 @@ void Scc::writeControl(int c, uint8_t value) {
     activeReg_ = 0;
 }
 
-// -----------------------------------------------------------------------------
 //  Décodage MMIO $FF8C80-$FF8C87 (port de SCC_handleRead/Write + IoMem)
 //  [B] Schéma Mega STE rév. 2 (sha256 db281030…) f. 10 : A/B = A2 inversée, D/C = A1, octets
 //  impairs ; adresses du TT en tête de Scc.hpp. [D] Hatari scc.c:1630-1647,1939-1951,2458-2482
 //  @ f0736b24, même décodage.
-// -----------------------------------------------------------------------------
 uint8_t Scc::handleRead(uint32_t addr) {
     int channel = (addr >> 2) & 1;               // bit2 : 0 = A, 1 = B
     int reg = activeReg_;

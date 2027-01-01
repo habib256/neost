@@ -1,13 +1,6 @@
-// =============================================================================
-//  Acsi.cpp — Contrôleur de disque dur ACSI (port de Hatari hdc.c).
-//
-//  Port fidèle de la logique « disque » de hdc.c : réception des paquets de
-//  commande ACSI/SCSI, dispatch des commandes, accès à l'image hôte, tampon de
-//  réponse. Le transfert DMA RAM↔image est orchestré par Fdc (qui possède
-//  l'adresse/le mode DMA et le plan mémoire).
+// Acsi.cpp — Contrôleur de disque dur ACSI (port de Hatari hdc.c). Cf. Acsi.hpp.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "io/Acsi.hpp"
 #include "util/Env.hpp"
 #include "util/Utf8Io.hpp"
@@ -70,9 +63,7 @@ Acsi::~Acsi() {
     }
 }
 
-// -----------------------------------------------------------------------------
-//  Montage / cycle de vie
-// -----------------------------------------------------------------------------
+// --- Montage / cycle de vie ---
 bool Acsi::mount(int target, const std::string& path) {
     if (target < 0 || target >= MAX_DEVS) return false;
     // path peut référencer mountedPath(target). Le montage classique retire le
@@ -466,9 +457,7 @@ void Acsi::reset() {
     usatanPending_ = false;
 }
 
-// -----------------------------------------------------------------------------
-//  UltraSatan (extension NeoST — cf. io/UltraSatan.hpp)
-// -----------------------------------------------------------------------------
+// --- UltraSatan (extension NeoST — cf. io/UltraSatan.hpp) ---
 void Acsi::attachUltraSatan(int firstTarget, UltraSatan* dev) {
     if (firstTarget < 0 || firstTarget >= MAX_DEVS || !dev) return;
     usatan_ = dev;
@@ -543,9 +532,7 @@ bool Acsi::targetEnabled() const {
     return target_ >= 0 && target_ < MAX_DEVS && devs_[target_].enabled;
 }
 
-// -----------------------------------------------------------------------------
-//  Helpers de commande
-// -----------------------------------------------------------------------------
+// --- Helpers de commande ---
 uint32_t Acsi::lba() const {
     if (opcode_ < 0x20) return rdInt24(command_, 1) & 0x1FFFFF;   // classe 0
     return rdInt32(command_, 2);                                  // classe 1
@@ -567,9 +554,7 @@ uint8_t* Acsi::prepRespBuf(int size) {
     return buf_.data();
 }
 
-// -----------------------------------------------------------------------------
-//  Commandes (port des HDC_Cmd_*)
-// -----------------------------------------------------------------------------
+// --- Commandes (port des HDC_Cmd_*) ---
 void Acsi::cmdTestUnitReady() {
     Dev& dev = devs_[target_];
     // Slot UltraSatan sans carte : « not ready, medium not present » (firmware
@@ -619,12 +604,10 @@ void Acsi::cmdRequestSense() {
     int n = count();
     if (n == 0 && dev.scsiVersion == 1) n = 4;
     else if (n > 22) n = 22;
-    // Comme pour INQUIRY : la branche n <= 4 écrit b[0..3] sans condition (fidèle
-    // à HDC_Cmd_RequestSense) → garantir 4 octets de stockage minimum, dataLen_
-    // restant la longueur demandée (n peut valoir 1..3 sur commande farfelue).
-    // ⚠ 22 octets de stockage TOUJOURS : la branche étendue (n > 4) écrit b[21]
-    // sans condition — Hatari travaille dans un tampon local de 22 octets ; avec
-    // n = 5..21 on écrivait hors du tampon (corruption de tas).
+    // Comme pour INQUIRY : la branche n <= 4 écrit b[0..3] sans condition (fidèle à
+    // HDC_Cmd_RequestSense) ; dataLen_ reste la longueur demandée (n peut valoir 1..3).
+    // ⚠ 22 octets de stockage TOUJOURS : la branche étendue (n > 4) écrit b[21] sans
+    // condition — Hatari travaille dans un tampon local de 22 octets.
     uint8_t* b = prepRespBuf(22);
     dataLen_ = n;
     memset(b, 0, 22);
@@ -814,9 +797,8 @@ void Acsi::cmdWriteSector() {
         dev.setLastBlockAddr = true;
         return;
     }
-    // Borne sur lba ET lba+count : un WRITE à lba = hdSize-1 avec count = 128
-    // passait le test du seul secteur de départ puis faisait GRANDIR le fichier
-    // image hôte au-delà de hdSize×blockSize (secteurs ensuite illisibles).
+    // Borne sur lba ET lba+count : un WRITE à lba = hdSize-1 avec count = 128 ferait sinon
+    // GRANDIR le fichier image hôte au-delà de hdSize×blockSize (secteurs ensuite illisibles).
     if (dev.lastBlockAddr >= dev.hdSize ||
         uint32_t(count()) > dev.hdSize - dev.lastBlockAddr ||
         fseeko(dev.fp, (off_t)dev.lastBlockAddr * dev.blockSize, SEEK_SET) != 0) {
@@ -953,14 +935,11 @@ void Acsi::emulateCommand() {
     Dev& dev = devs_[target_];
     dataLen_ = 0;
     dmaWrite_ = false;
-    // Le secteur d'un paquet 'USWr…' n'est attendu QUE juste après lui. Le drapeau
-    // n'était effacé que par `writeToDisk()`, `executeUltraSatan()` et `reset()` :
-    // si le transfert DMA du paquet n'avait pas lieu (sens DMA non concordant,
-    // REQUEST SENSE intercalé, pilote qui abandonne), il survivait — et le PROCHAIN
-    // WRITE(6) vers la même cible partait dans `usatan_->writeData()` au lieu de
-    // l'image. Le secteur destiné à la carte SD écrasait alors les réglages de
-    // l'appareil, et `writeData` rendant ST_OK, l'écriture perdue était annoncée
-    // RÉUSSIE au pilote. Toute commande qui n'est pas ce paquet le désarme donc.
+    // Le secteur d'un paquet 'USWr…' n'est attendu QUE juste après lui. Si son transfert DMA
+    // n'a pas lieu (sens DMA non concordant, REQUEST SENSE intercalé, pilote qui abandonne), le
+    // drapeau détournerait le PROCHAIN WRITE(6) de la cible vers `usatan_->writeData()` :
+    // réglages de l'appareil écrasés, écriture perdue annoncée RÉUSSIE (ST_OK). Toute commande
+    // qui n'est pas ce paquet le désarme donc.
     usatanPending_ = false;
     switch (opcode_) {
     case HD_TEST_UNIT_RDY: cmdTestUnitReady(); break;
@@ -999,9 +978,7 @@ void Acsi::emulateCommand() {
                         target_, opcode_, lba(), count(), status_, dataLen_, dmaWrite_ ? " (write)" : "");
 }
 
-// -----------------------------------------------------------------------------
-//  Réception du paquet de commande (port de HDC_WriteCommandPacket)
-// -----------------------------------------------------------------------------
+// --- Réception du paquet de commande (port de HDC_WriteCommandPacket) ---
 void Acsi::selectTarget(uint8_t target) {
     target_ = target & 7;
     byteCount_ = 0;
@@ -1041,9 +1018,7 @@ bool Acsi::feedByte(uint8_t b) {
     return didCmd;
 }
 
-// -----------------------------------------------------------------------------
-//  Comptage de partitions (port de HDC_PartitionCount, DOS + Atari)
-// -----------------------------------------------------------------------------
+// --- Comptage de partitions (port de HDC_PartitionCount, DOS + Atari) ---
 static int partitionCountOne(FILE* fp) {
     if (!fp) return 0;
     off_t pos = ftello(fp);

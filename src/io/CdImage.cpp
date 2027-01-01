@@ -1,4 +1,3 @@
-// =============================================================================
 //  CdImage.cpp — cf. CdImage.hpp.
 //
 //  Feuille CDRWIN (`.cue`) : pas de norme, mais la documentation de l'auteur du format.
@@ -12,7 +11,6 @@
 //  index 0 du pré-gap, LBA 0 = 00:02:00), [B] MMC X3T10/1048D rév. 10A § 5.1.13.4 (sessions).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "io/CdImage.hpp"
 #include "util/Utf8Io.hpp"
 
@@ -53,9 +51,8 @@ std::vector<std::string> words(const std::string& line) {
     }
     return w;
 }
-// Entier décimal de un à trois chiffres, sans signe ni suite. atoi et sscanf(%u) lisaient
-// « 1x » comme 1, « -0 » comme 0 et 4294967297 comme 1 : une feuille abîmée montait un
-// disque faux au lieu d'être refusée.
+// Entier décimal de un à trois chiffres, sans signe ni suite. Pas atoi ni sscanf(%u) : ils
+// lisent « 1x » comme 1, « -0 » comme 0 et 4294967297 comme 1 (feuille abîmée à refuser).
 bool parseNum(const std::string& s, unsigned& out) {
     if (s.empty() || s.size() > 3) return false;
     unsigned v = 0;
@@ -318,9 +315,9 @@ bool CdImage::openCue(const std::string& path) {
         if (lastInFile) {
             const File& f = files_[std::size_t(t.file)];
             const uint64_t end = f.dataOffset + f.size;
-            // Compté sur 64 bits avant d'être borné : tronqué à 32 bits, un fichier de plus
-            // de 2^32 secteurs donnait un disque de quelques blocs, et la somme des pistes
-            // pouvait repasser sous kMaxLba.
+            // Compté sur 64 bits avant d'être borné : tronqué à 32 bits, un fichier de plus de 2^32
+            // secteurs donnerait un disque de quelques blocs, et la somme des pistes pourrait
+            // repasser sous kMaxLba.
             // [B] CDRWIN User's Guide, p. PDF 236 (B-6) : le dernier secteur d'une piste AUDIO
             // incomplète est complété de zéros. Une piste de données garde ses secteurs entiers.
             const uint64_t bytes = end > p.offset ? end - p.offset : 0;
@@ -330,9 +327,8 @@ bool CdImage::openCue(const std::string& path) {
         } else {
             p.flen = ptracks[i + 1].idx.front().second - p.fstart;
         }
-        // Le premier bloc de l'index 1 doit être dans la piste : ses blocs du fichier, puis son
-        // post-gap. Un POSTGAP non nul levait tout le contrôle ; l'index 1 pouvait alors
-        // tomber après la fin de la piste (début rendu par READ TOC au-delà de sa fin).
+        // Le premier bloc de l'index 1 doit être dans la piste (ses blocs du fichier, puis son
+        // post-gap), POSTGAP non nul compris : sinon READ TOC rendrait un début au-delà de la fin.
         uint32_t one = 0;
         for (const auto& x : t.idx) if (x.first == 1) one = x.second;
         if (one - p.fstart >= uint64_t(p.flen) + t.postgap)

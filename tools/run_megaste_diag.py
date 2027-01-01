@@ -2,7 +2,8 @@
 # =============================================================================
 #  run_megaste_diag.py — L'OBJECTIF DU PROJET, gardé par une machine (A25).
 #
-#  POURQUOI. L'objectif de tête du TODO — « émuler proprement un MegaSTE » — a été
+#  POURQUOI. L'ancien objectif de tête du TODO — « émuler proprement un MegaSTE », soldé, cf.
+#  docs/archive/CHANGELOG_0.6.md « LE MEGASTE AU BANC FIELD SERVICE » — a été
 #  déclaré ATTEINT le 2026-08-27 sur la foi de la suite Q du diagnostic Atari Field
 #  Service (12/12)… validée À LA MAIN, non rejouable, non gardée : une régression
 #  MegaSTE (SCU, SCC, DMA, RTC…) serait restée invisible de toute la pyramide de
@@ -28,7 +29,7 @@
 #  ⚠ « No loopback connector » apparaît dans le dump MÊME quand le test S passe :
 #  la routine série du diag émet son message d'erreur COMME DONNÉES DE SONDE
 #  (chaque caractère doit revenir par le bouclage). Ce n'est PAS un verdict — le
-#  prendre pour tel a déjà coûté une enquête (cf. CHANGELOG 2026-08-27).
+#  prendre pour tel a déjà coûté une enquête (cf. docs/archive/CHANGELOG_0.6.md, entrée du 2026-08-27).
 #
 #  DÉPENDANCES PROPRIÉTAIRES, assumées : le TOS 2.06 ET la cartouche sont du
 #  copyright Atari (§ BLOQUANT RELEASE). Absents → SKIP RECENSÉ (dit, jamais un
@@ -78,8 +79,8 @@ def main() -> int:
     missing = [p for p in (ROM, CART) if not p.exists()]
     if missing:
         # Fichiers Atari propriétaires : leur absence est un état LÉGITIME du dépôt
-        # (post-purge § BLOQUANT RELEASE) — SKIP recensé, jamais un échec ni un
-        # silence. La perte de couverture est DITE.
+        # (après la purge du 2026-08-30, soldée : docs/archive/CHANGELOG_0.6.md « La purge ») —
+        # SKIP recensé, jamais un échec ni un silence. La perte de couverture est DITE.
         for p in missing:
             print(f"  SKIP recensé : {p.relative_to(ROOT)} absent (copyright Atari — "
                   "cf. TODO § BLOQUANT RELEASE)")

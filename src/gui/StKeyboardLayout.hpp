@@ -1,16 +1,11 @@
-// =============================================================================
 //  StKeyboardLayout — disposition du clavier du ST pour la fenêtre « Keyboard ».
 //
 //  Table PURE (ni ImGui, ni GLFW, ni Machine) : une entrée par touche, avec son
 //  scancode IKBD, sa case en quarts de touche, sa légende et son nom anglais.
 //  Séparée de KeyboardWindow.cpp pour que neost-selftest la verrouille
-//  (tests/stkeyboard_layout_logic.cpp) : la fenêtre précédente posait ses zones
-//  sur une image qui ne montrait que huit touches de fonction, libellées
-//  F1-F6, F9, F10 ; F7 ($41) et F8 ($42) n'y existaient pas, et aucun test ne
-//  lisait la table (2026-12-08).
+//  (tests/stkeyboard_layout_logic.cpp).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <cstddef>

@@ -1,9 +1,7 @@
-// =============================================================================
-//  StxImage.cpp — parseur du conteneur STX (Pasti). Port de STX_BuildStruct
-//  (extern/hatari/src/floppies/stx.c). Voir StxImage.hpp.
+// StxImage.cpp — parseur du conteneur STX (Pasti). Port de STX_BuildStruct
+// (extern/hatari/src/floppies/stx.c). Voir StxImage.hpp.
 //
-//  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
+// (c) 2026 VERHILLE Arnaud — projet NeoST.
 #include <filesystem>
 #include "io/StxImage.hpp"
 #include "util/Utf8Io.hpp"
@@ -180,13 +178,11 @@ bool StxImage::parse(std::vector<uint8_t> raw) {
             if ((trk.flags & TRACK_FLAG_IMAGE) == 0) {
                 trk.pTrackImage   = nullptr;
                 trk.pSectorsImage = trk.pTrackData;
-            // TrackImageSize vient du FICHIER (0..65535) : le plafonner sur ce qui
-            // reste réellement du tampon. Sans ça, une .stx tronquée fait lire
-            // Fdc::readTrackStx jusqu'à 64 Ko au-delà du tas (la boucle n'est bornée
-            // que par trackImageSize). Hatari ne borne pas non plus ([D] stx.c:1095 @ f0736b24) mais
-            // NeoST borne tous les autres champs — c'était le dernier trou. On
-            // TRONQUE plutôt qu'on ne rejette (esprit du clamp de [D] msa.c:205 @ f0736b24) : une
-            // image partiellement valide reste exploitable.
+            // TrackImageSize vient du FICHIER (0..65535) : le plafonner sur ce qui reste du
+            // tampon, sinon une .stx tronquée fait lire Fdc::readTrackStx jusqu'à 64 Ko au-delà
+            // du tas (sa boucle n'est bornée que par trackImageSize). Hatari ne borne pas ([D] stx.c:1095 @ f0736b24). On TRONQUE plutôt qu'on
+            // ne rejette (esprit du clamp de [D] msa.c:205 @ f0736b24) : une image
+            // partiellement valide reste exploitable.
             } else if ((trk.flags & TRACK_FLAG_IMAGE_SYNC) == 0) {
                 if (2u <= std::size_t(next - trk.pTrackData)) {
                     trk.trackImageSize = clampImage(rd16le(trk.pTrackData), trk.pTrackData + 2, next);
@@ -634,9 +630,9 @@ StxImage::Track* StxImage::addTrack(int track, int side) {
 StxImage::Sector* StxImage::findSectorByPosition(int track, int side, uint32_t bitPos) {
     Track* t = findTrack(track, side);
     if (!t) return nullptr;
-    // sectorsView() et non t->sectors : sur une piste déjà réinterprétée par un
-    // WRITE TRACK, les positions angulaires courantes sont celles de writeSectors —
-    // chercher dans les secteurs d'origine ne trouvait rien et l'overlay était jeté.
+    // sectorsView() et non t->sectors : sur une piste réinterprétée par un WRITE TRACK,
+    // les positions angulaires courantes sont celles de writeSectors ; cherché dans les
+    // secteurs d'origine, le secteur est introuvable et l'overlay est jeté.
     for (Sector& sec : t->sectorsView())
         if (sec.bitPosition == bitPos) return &sec;
     return nullptr;
@@ -710,7 +706,6 @@ void StxImage::clearTrackWrites(Track& track) {
     for (auto& sector : track.sectorsView()) sector.saveIndex = -1;
 }
 
-// =============================================================================
 //  Ré-interprétation d'une piste réécrite par WRITE TRACK (au-delà de Hatari, qui
 //  laisse « convert pDataWrite into pDataRead » en TODO). Le flux brut écrit par le
 //  programme est relu comme le WD1772 relira la piste, par la MÊME analyse que les
@@ -718,8 +713,6 @@ void StxImage::clearTrackWrites(Track& track) {
 //  derrière trois A1 de synchro ($F5 écrits), les CRC d'ID et de données sont ceux
 //  réellement écrits ($F7 ou octets en clair), la marque de données doit tomber dans
 //  les 43 octets après l'ID. [B] WD177X-00 p. 1-9, 1-13, 1-18.
-//  L'ancienne règle de NeoST (tout $FE puis le premier $FB/$F8, CRC régénéré)
-//  acceptait des marques sans synchro, comme l'extracteur .ST d'avant le 2026-11-11.
 //
 //  Les secteurs reconstruits remplacent ceux d'origine pour la LECTURE
 //  (Track::sectorsView), avec les drapeaux Pasti de leurs défauts : CRC d'ID faux →
@@ -727,7 +720,6 @@ void StxImage::clearTrackWrites(Track& track) {
 //  CRC de données faux → CRC ; marque $F8 → RECORD TYPE. La position angulaire
 //  (BitPosition, en bits DD) est l'offset de l'octet qui suit l'IDAM sur la piste
 //  relue.
-// =============================================================================
 namespace {
 // Longueur d'un tour de la piste D'ORIGINE (octets MFM) — même dispatch que
 // Fdc::bytesPerTrackStx, hors piste réécrite : le flux relu ne dépasse pas l'index.
@@ -792,7 +784,6 @@ void StxImage::reinterpretSaveTrack(Track& t) {
         t.writeSectors[s].pData = t.writeData[s].empty() ? nullptr : t.writeData[s].data();
 }
 
-// =============================================================================
 //  Persistance .wd1772 — conteneur compatible Hatari (STX_WriteDisk /
 //  STX_LoadSaveFile). Extension NDAM optionnelle : les anciens lecteurs gardent
 //  les données mais ignorent la DAM, qui peut être perdue lors d'une réécriture.
@@ -832,7 +823,6 @@ void StxImage::reinterpretSaveTrack(Track& t) {
 //  absente crée la piste lui aussi, et les SECT sont relus APRÈS les TRCK (positions
 //  de la piste réinterprétée). Un ancien .wd1772 de NeoST (SECT sur piste réécrite)
 //  se relit donc tel quel et repart en NSCT à la sauvegarde suivante.
-// =============================================================================
 static inline void wr16be(std::vector<uint8_t>& v, uint16_t x) {
     v.push_back(uint8_t(x >> 8)); v.push_back(uint8_t(x));
 }
@@ -846,8 +836,7 @@ static inline uint32_t rd32be(const uint8_t* p) {
 }
 
 std::vector<uint8_t> StxImage::overlayBytes() const {
-    // Piste ajoutée (absente de l'image d'origine) → blocs NSCT/NTRK, hors compteurs
-    // de l'en-tête (cf. l'en-tête de section : Hatari indexe ses tableaux sur eux).
+    // Piste ajoutée → blocs NSCT/NTRK, hors compteurs de l'en-tête (cf. l'en-tête de section).
     auto added = [this](uint8_t track, uint8_t side) {
         const Track* t = findTrack(track, side);
         return t && t->added;
@@ -949,8 +938,7 @@ bool StxImage::saveWd1772(const std::string& path, std::string* err) {
     out.insert(out.begin() + 16, keptBlocks_.begin(), keptBlocks_.end());
     if (!setCompanionAside(path, err)) return false;
     // Atomique (tmp + rename), comme le .msa : le fichier porte TOUTES les écritures
-    // faites sur la STX, et une erreur au milieu d'une réécriture en place (disque
-    // plein, support retiré) les perdait d'un coup.
+    // faites sur la STX, qu'une erreur au milieu d'une réécriture en place perdrait.
     std::string why;
     if (!neost::hostfile::replaceContents(path, out.data(), out.size(), why)) {
         if (err) *err = why;
@@ -1075,13 +1063,9 @@ bool StxImage::loadOverlayBytes(const std::vector<uint8_t>& in, const std::strin
     saveSectors.clear();
     saveTracks.clear();
 
-    // DEUX PASSES, les TRCK d'ABORD. Un WRITE SECTOR effectué APRÈS un WRITE TRACK
-    // porte la position angulaire de la piste RÉINTERPRÉTÉE ; en lisant les SECT en
-    // premier, on la cherchait parmi les secteurs d'ORIGINE, on ne la trouvait pas
-    // (« bloc SECT sans secteur »), et l'overlay était jeté — puis le TRCK
-    // reconstruisait writeSectors avec saveIndex = -1. Résultat : la sauvegarde
-    // écrite par un jeu sur une piste qu'il venait de formater disparaissait au
-    // lancement suivant, sans un mot.
+    // DEUX PASSES, les TRCK d'ABORD : un WRITE SECTOR effectué APRÈS un WRITE TRACK
+    // porte la position angulaire de la piste RÉINTERPRÉTÉE. Lu avant son TRCK, il ne
+    // trouverait pas son secteur et l'écriture serait perdue au rechargement.
     // Bloc que cette image ne sait pas rattacher : gardé pour la réécriture. Un SECT/TRCK
     // repart en NSCT/NTRK, hors compteurs de l'en-tête, faute de quoi Hatari rejetterait le
     // fichier entier (cf. l'en-tête de section) ; un bloc inconnu repart tel quel.
@@ -1166,8 +1150,8 @@ bool StxImage::loadOverlayBytes(const std::vector<uint8_t>& in, const std::strin
             const uint16_t size = rd16be(q + 2);
             if (std::size_t(8) + size > blockLen) { complete = false; break; }
             st.data.assign(q + 4, q + 4 + size);
-            // Piste absente de l'image : un WRITE TRACK l'avait créée (cf. addTrack),
-            // on la recrée. Hors format (piste > 127, face > 1) : bloc ignoré.
+            // Piste absente de l'image : recréée (cf. addTrack). Hors format (piste > 127,
+            // face > 1) : bloc ignoré.
             Track* t = addTrack(st.track, st.side);
             if (t) {
                 saveTracks.push_back(std::move(st));

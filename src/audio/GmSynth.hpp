@@ -1,22 +1,18 @@
-// =============================================================================
 //  GmSynth.hpp — Synthé General MIDI intégré (TinySoundFont, MIT, vendorisé)
 //  branché sur le MIDI OUT de l'ACIA et mixé dans la sortie audio de NeoST.
 //
-//  C'est l'équivalent Linux/Windows du DLSMusicDevice d'Apple : du son General
-//  MIDI sans rien installer. Apple embarque sa banque GS dans l'OS ; ici la banque
-//  est une SoundFont (.sf2) — NeoST livre TimGM6mb (roms/gm/, 5,7 Mo, GPL-2) et
-//  open() accepte aussi bien un fichier .sf2 qu'un dossier à fouiller, avec repli
-//  sur les banques système (/usr/share/soundfonts, /usr/share/sounds/sf2).
+//  Équivalent Linux/Windows du DLSMusicDevice d'Apple : du son General MIDI sans rien
+//  installer. La banque est une SoundFont (.sf2) — NeoST livre TimGM6mb (roms/gm/,
+//  5,7 Mo, GPL-2) ; open() accepte un fichier .sf2 ou un dossier, avec repli sur les
+//  banques système (/usr/share/soundfonts, /usr/share/sounds/sf2).
 //
 //  Même schéma que Mt32Synth (l'horloge = l'AUDIO) : chaque octet MIDI est daté du
 //  cycle 68000 où l'ACIA l'a émis, et le rendu de la trame découpe ses échantillons
-//  aux dates des messages — précision à l'échantillon, aucune gigue d'hôte. C'est
-//  MIEUX que le chemin macOS (DLSMusicDevice temps réel) sur ce point.
+//  aux dates des messages — précision à l'échantillon, aucune gigue d'hôte.
 //
 //  Sur macOS le GUI préfère le DLSMusicDevice (App::midiOutApply) ; la classe
 //  compile partout — TSF est un header vendorisé, sans dépendance système.
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include "audio/MidiMessageParser.hpp"
 #include "core/Pacing.hpp"
@@ -57,9 +53,9 @@ public:
     // « MIDI panic » de l'interface : All Sound Off, Reset All Controllers et All Notes
     // Off sur les 16 canaux, appliqués DIRECTEMENT au moteur TSF. Surtout pas par
     // byteAt : le parseur est celui du flux de l'ACIA, et y injecter « Bn 78 00 »
-    // laissait son running status sur $BF — la note suivante du programme ST
-    // (« 3E 40 » après un « 90 3C 40 ») devenait un contrôleur — et coupait un SysEx
-    // en cours. Thread d'émulation (le même que render).
+    // laisserait son running status sur $BF — la note suivante du programme ST
+    // (« 3E 40 » après un « 90 3C 40 ») deviendrait un contrôleur — et couperait un
+    // SysEx en cours. Thread d'émulation (le même que render).
     void panic();
 
     // Rend `frames` échantillons stéréo entrelacés couvrant la trame émulée

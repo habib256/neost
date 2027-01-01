@@ -1,4 +1,3 @@
-// =============================================================================
 //  FalconIde.cpp — Unités ATA du port IDE du Falcon030 (cf. FalconIde.hpp).
 //
 //  Écrit d'après la norme, sans code repris d'un autre émulateur.
@@ -16,7 +15,6 @@
 //      (sha256 2f313357…48e4) § 6 (resets d'un lecteur ATAPI).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "io/FalconIde.hpp"
 
 #include "core/Pacing.hpp"
@@ -168,9 +166,9 @@ void FalconIde::setByteOrder(int unit, ByteOrder order) {
 // table DOS si le secteur finit par 55 AA, sinon table AHDI (drapeau bit 0 de chacune des
 // quatre entrées à $1C6). Hatari devine l'ordre des octets d'après le contenu ; ici le
 // secteur est lu tel que le 68030 le reçoit, l'ordre de l'unité appliqué (cpuOrder_).
-// Pour un MBR, essayer les deux ordres. Le banc run_falcon_ide.py vérifie avec
-// EmuTOS 512k US que la partition FAT16 de type 04h est comptée une seule fois
-// et que son AUTO démarre dans les deux cas. Ce test ne couvre pas les EBR.
+// Pour un MBR, essayer les deux ordres. Le banc run_falcon_ide.py vérifie sous EmuTOS
+// 512k US que la partition FAT16 de type 04h est comptée une seule fois et que son AUTO
+// démarre dans les deux cas ; il ne couvre pas les EBR.
 int FalconIde::partitionCount() const {
     // Lecture seule : Acsi::readBlocks repositionne le fichier à chaque accès.
     Acsi& disks = const_cast<Acsi&>(disks_);
@@ -241,7 +239,7 @@ bool FalconIde::unmountAll() {
     return true;
 }
 
-// --- Reset --------------------------------------------------------------------------
+// --- Reset ---
 
 void FalconIde::powerOnUnit(int unit) {
     Unit& u = dev_[unit];
@@ -364,7 +362,7 @@ void FalconIde::finishReset(int unit) {
     u.phase = Phase::Idle;
 }
 
-// --- Ordonnancement ------------------------------------------------------------------
+// --- Ordonnancement ---
 
 void FalconIde::schedule(int unit, Action action, int64_t delay) {
     Unit& u = dev_[unit];
@@ -398,8 +396,8 @@ void FalconIde::onEvent() {
             if (u.command == 0x90 && i == 0) u.irq = true;
             // [B] ATA-1 § 9.7 p. 41-42 : « Drive 1 status is obtained by setting the DRV
             // bit » ; § 8.1 p. 36 : Drive/Head = 00h après le diagnostic. Le maître est donc
-            // choisi, même si la commande a été écrite avec DRV = 1 (sinon son INTRQ restait
-            // masquée et Status lisait l'esclave).
+            // choisi, même si la commande a été écrite avec DRV = 1 (sinon son INTRQ reste
+            // masquée et Status lit l'esclave).
             if (u.command == 0x90) drv_ = 0;
             u.command = 0;
             break;
@@ -418,9 +416,8 @@ void FalconIde::onEvent() {
             u.phase = Phase::DataOut;
             u.pos = 0;
             u.len = uint16_t(u.block * 512u);
-            // Le tampon suit len dès que DRQ monte. Agrandi seulement au premier mot reçu,
-            // il laissait len > buf.size() entre les deux : un état pris là (WRITE MULTIPLE
-            // de plus d'un secteur) était refusé par l'invariant de serialize.
+            // Le tampon suit len dès que DRQ monte, avant le premier mot reçu : serialize
+            // exige len <= buf.size() (état pris là en WRITE MULTIPLE de plus d'un secteur).
             if (u.buf.size() < u.len) u.buf.resize(u.len);
             break;
         case Action::BlockWritten: {
@@ -556,7 +553,7 @@ void FalconIde::packetComplete(int unit) {
     u.irq = true;
 }
 
-// --- Commandes -----------------------------------------------------------------------
+// --- Commandes ---
 
 void FalconIde::complete(int unit, uint8_t error) {
     Unit& u = dev_[unit];
@@ -980,7 +977,7 @@ void FalconIde::startCommand(int unit, uint8_t cmd) {
     updateIntrq();
 }
 
-// --- Données -------------------------------------------------------------------------
+// --- Données ---
 
 uint16_t FalconIde::readData() {
     const int r = responder();
@@ -1065,7 +1062,7 @@ void FalconIde::writeData(uint16_t v) {
     }
     if (u.phase != Phase::DataOut || u.pos >= u.len) return;
     if (u.buf.size() < u.len) u.buf.resize(u.len);
-    // Même garde que readData : un état forgé à len impair écrivait un octet après le tampon.
+    // Même garde que readData : un état forgé à len impair écrirait un octet après le tampon.
     if (std::size_t(u.pos) + 1 >= u.buf.size()) return;
     u.buf[u.pos] = uint8_t(v);
     u.buf[u.pos + 1u] = uint8_t(v >> 8);
@@ -1077,7 +1074,7 @@ void FalconIde::writeData(uint16_t v) {
     }
 }
 
-// --- Registres -----------------------------------------------------------------------
+// --- Registres ---
 
 int FalconIde::responder() const {
     const int sel = selectedIndex();
@@ -1262,7 +1259,7 @@ void FalconIde::ideWrite8(uint32_t addr, uint8_t v) {
     writeCycle(cs1, da, uint16_t(v << 8 | v));
 }
 
-// --- États ---------------------------------------------------------------------------
+// --- États ---
 
 void FalconIde::serializeIdentity(StateArchive& ar) const {
     bool overlay = disks_.writeOverlay();

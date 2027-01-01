@@ -1,11 +1,10 @@
 # Community 195
 
-> 26 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **media_ui_logic.cpp** (27 connections) — `tests/media_ui_logic.cpp`
-- **testAvi()** (10 connections) — `tests/media_ui_logic.cpp`
 - **testMediaUi()** (7 connections) — `tests/media_ui_logic.cpp`
 - **MediaTitle** (6 connections) — `src/util/MediaTitle.hpp`
 - **check()** (6 connections) — `tests/media_ui_logic.cpp`
@@ -29,18 +28,19 @@
 - **words** (1 connections) — `src/gui/SettingsIndex.hpp`
 - **rest** (1 connections) — `src/util/MediaTitle.hpp`
 - **title** (1 connections) — `src/util/MediaTitle.hpp`
-- *... and 1 more nodes in this community*
+- **regex** (1 connections)
 
 ## Relationships
 
-- [Community 67](Community_67.md) (11 shared connections)
-- [Community 899](Community_899.md) (6 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
 - [Community 359](Community_359.md) (5 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 556](Community_556.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 678](Community_678.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 63 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 63 (94%)
+- INFERRED: 4 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

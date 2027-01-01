@@ -1,41 +1,33 @@
 # Community 730
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **RomProbe.cpp** (13 connections) — `src/util/RomProbe.cpp`
-- **classifyPositional()** (6 connections) — `src/util/RomProbe.cpp`
-- **Positional** (5 connections) — `src/util/RomProbe.hpp`
-- **looksLikeTosHeader()** (5 connections) — `src/util/RomProbe.cpp`
-- **looksLikeTosRom()** (5 connections) — `src/util/RomProbe.cpp`
-- **isFloppyImageName()** (4 connections) — `src/util/RomProbe.cpp`
-- **tosRomSize()** (4 connections) — `src/util/RomProbe.cpp`
-- **string** (4 connections)
-- **isFloppyImageExtension()** (3 connections) — `src/util/RomProbe.cpp`
-- **tosHeader()** (2 connections) — `src/util/RomProbe.cpp`
-- **uintmax_t** (2 connections)
-- **string_view** (1 connections)
-- **Floppy** (1 connections) — `src/util/RomProbe.hpp`
-- **Invalid** (1 connections) — `src/util/RomProbe.hpp`
-- **Rom** (1 connections) — `src/util/RomProbe.hpp`
+- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
+- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
+- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 459](Community_459.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/RomProbe.cpp`
-- `src/util/RomProbe.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

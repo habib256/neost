@@ -1,6 +1,6 @@
 # Community 107
 
-> 71 nodes
+> 81 nodes
 
 ## Key Concepts
 
@@ -10,8 +10,7 @@
 - **prologue()** (19 connections) — `tools/make_fx68k_programs.py`
 - **prelude_ea()** (11 connections) — `tools/make_fx68k_programs.py`
 - **reload_a0()** (9 connections) — `tools/make_fx68k_programs.py`
-- **build()** (8 connections) — `tools/make_fx68k_programs.py`
-- **prog_berr()** (6 connections) — `tools/make_fx68k_programs.py`
+- **prog_berr()** (7 connections) — `tools/make_fx68k_programs.py`
 - **prog_ea_alu()** (6 connections) — `tools/make_fx68k_programs.py`
 - **prog_ea_alu_mem()** (6 connections) — `tools/make_fx68k_programs.py`
 - **prog_ea_move_l()** (6 connections) — `tools/make_fx68k_programs.py`
@@ -19,6 +18,7 @@
 - **prog_ea_unary()** (6 connections) — `tools/make_fx68k_programs.py`
 - **prog_misc_extra()** (6 connections) — `tools/make_fx68k_programs.py`
 - **prog_movem()** (6 connections) — `tools/make_fx68k_programs.py`
+- **NeoST 0.7.0 — migration du cœur 68000** (6 connections) — `docs/MIGRATION_MOIRA_070.md`
 - **prog_double_fault()** (5 connections) — `tools/make_fx68k_programs.py`
 - **prog_double_fault_addr()** (5 connections) — `tools/make_fx68k_programs.py`
 - **prog_double_fault_trap()** (5 connections) — `tools/make_fx68k_programs.py`
@@ -29,22 +29,25 @@
 - **prog_irq_nop()** (5 connections) — `tools/make_fx68k_programs.py`
 - **prog_mixed()** (5 connections) — `tools/make_fx68k_programs.py`
 - **prog_rmw_long()** (5 connections) — `tools/make_fx68k_programs.py`
-- *... and 46 more nodes in this community*
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 678](Community_678.md) (4 shared connections)
-- [Community 415](Community_415.md) (4 shared connections)
+- [Community 678](Community_678.md) (6 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
 - [Community 735](Community_735.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/MIGRATION_MOIRA_070.md`
 - `tools/make_fx68k_programs.py`
 
 ## Audit Trail
 
-- EXTRACTED: 151 (86%)
-- INFERRED: 24 (14%)
+- EXTRACTED: 158 (86%)
+- INFERRED: 26 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

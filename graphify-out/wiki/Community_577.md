@@ -1,14 +1,15 @@
 # Community 577
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **NetUSBee : Ethernet et périphériques USB** (5 connections) — `docs/NETUSBEE.md`
-- **Preuves et reproduction** (2 connections) — `docs/NETUSBEE.md`
+- **NetUSBee : Ethernet et périphériques USB** (6 connections) — `docs/NETUSBEE.md`
+- **Bancs : selftest et USB4TOS** (2 connections) — `docs/NETUSBEE.md`
 - **FreeMiNT sur Falcon 040** (1 connections) — `docs/NETUSBEE.md`
 - **Modèle et limites** (1 connections) — `docs/NETUSBEE.md`
 - **Relevé Ethernet avant chargement du pilote** (1 connections) — `docs/NETUSBEE.md`
+- **Sources [B] et [C]** (1 connections) — `docs/NETUSBEE.md`
 - **Utilisation** (1 connections) — `docs/NETUSBEE.md`
 
 ## Relationships
@@ -21,7 +22,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

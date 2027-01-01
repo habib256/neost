@@ -117,8 +117,9 @@ pub "auto-test MFP"                roms/etos256fr.img --mfp-selftest     --frame
 # Absents jusqu'au 2026-12-10 : le profil déclarait froids le 68030 et l'interpréteur
 # du DSP, que le Pi propose pourtant. Sur un Mac M1 (clang), PGO + LTO entraînés sur ces
 # charges : −27 % de cycles sur Sonolumineszenz, −25 % sur Beams, qui n'en fait pas
-# partie (docs/PERFORMANCE.md § 8). Démos : archives versionnées et libres de diffusion
-# (disks/etalons/falcon/README.txt), décompressées dans un dossier temporaire.
+# partie (docs/PERFORMANCE.md § 5, « PGO et LTO des paquets de bureau »). Démos : archives
+# versionnées et libres de diffusion (disks/etalons/falcon/README.txt), décompressées dans
+# un dossier temporaire.
 pub "bureau TT030 (EmuTOS 512K)"   roms/etos512us.img --machine tt --frames 500
 pub "bureau Falcon030 (EmuTOS 512K)" roms/etos512us.img --machine falcon --mem 4m --frames 500
 FD="$(mktemp -d)"

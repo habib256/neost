@@ -1,8 +1,5 @@
-// =============================================================================
 //  Png.cpp — cf. Png.hpp (références des formats dans l'en-tête).
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "util/Png.hpp"
 #include "util/Utf8Io.hpp"
 

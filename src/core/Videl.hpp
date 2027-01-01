@@ -42,8 +42,7 @@ public:
     // Limite de PRÉSENTATION de l'image (bordures comprises), annoncée aux frontends.
     // Largeur : 2048. [C] « 1600 x 600 » (Archangel, 1995) programme LWD = $190 (400 mots,
     // 1 600 pixels en 4 plans), VMD = $A (une horloge par pixel, entrelacé) sur les timings
-    // RGB de TOS ; le texte de la démo dit l'avoir vue sur un SC1224. La limite de 1 024 en
-    // coupait les 576 derniers pixels. [F] Largeur la plus grande que le VIDEL sert
+    // RGB de TOS ; le texte de la démo dit l'avoir vue sur un SC1224. [F] Largeur la plus grande que le VIDEL sert
     // vraiment : bornée par sa ligne (HHT), non relevée.
     static constexpr int kMaxWidth = 2048;
     static constexpr int kMaxHeight = 1024;

@@ -1,7 +1,6 @@
 // =============================================================================
 //  DebugWindows.cpp — cf. DebugWindows.hpp.
 //
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "gui/DebugWindows.hpp"
@@ -108,11 +107,7 @@ void drawHexViewer(App& A, Bus& bus) {
     // Saut demandé (carte de chaleur) : la fenêtre passe devant, même ancrée en onglet.
     const bool jump = A.gotoMemReq;
     if (jump) ImGui::SetNextWindowFocus();
-    // `p_open` : c'est lui qui donne la CROIX de fermeture. Ces deux fenêtres
-    // d'inspection étaient les seules du projet à l'omettre — Joystick, CRT,
-    // Debugger, Floppies, Configuration et Keyboard le passent toutes —, donc les
-    // seules qu'on ne pouvait fermer que par le menu Tools. L'état est déjà
-    // persisté (cfg.showHex), la croix se comporte donc comme l'entrée de menu.
+    // `p_open` donne la CROIX de fermeture ; l'état est persisté (cfg.showHex), comme par le menu.
     ImGui::Begin("Memory (hex)", &A.showHex);
     if (jump) {
         A.gotoMemReq = false;
@@ -121,19 +116,15 @@ void drawHexViewer(App& A, Bus& bus) {
         const uint32_t row = A.hexMark & ~(kRowBytes - 1);
         A.hexBase = row - std::min(row, 4 * kRowBytes);    // la ligne visée en cinquième position
     }
-    // Adresse CPU quelconque (32 bits sur TT) : saisie non signée, jamais de
-    // débordement — l'ancien InputInt bornait la vue à la ST-RAM (bus.ram).
+    // Adresse CPU quelconque (32 bits sur TT) : saisie non signée, jamais de débordement.
     uint32_t base = A.hexBase;
     const uint32_t step = kRowBytes, page = kRows * kRowBytes;
     ImGui::SetNextItemWidth(ImGui::CalcTextSize("00000000").x + ImGui::GetFrameHeight() * 2 + 24.0f);
     if (ImGui::InputScalar("Base address", ImGuiDataType_U32, &base, &step, &page, digits == 8 ? "%08X" : "%06X",
                            ImGuiInputTextFlags_CharsHexadecimal | ImGuiInputTextFlags_EnterReturnsTrue))
         A.hexMarkLen = 0;
-    // Le champ ne doit pas confisquer durablement le clavier du ST : dès qu'il
-    // perd l'édition (Entrée/Échap/clic ailleurs), on relâche le focus fenêtre
-    // pour que WantCaptureKeyboard retombe et que les touches (espace inclus)
-    // repartent vers le ST. Sinon le clavier ST « se déconnecte » tant que ce
-    // champ garde le focus.
+    // Dès que le champ perd l'édition (Entrée, Échap, clic ailleurs), le focus fenêtre est
+    // relâché : WantCaptureKeyboard retombe et les touches (espace inclus) repartent vers le ST.
     if (ImGui::IsItemDeactivated())
         ImGui::SetWindowFocus(nullptr);
     // Lecture sans effet de bord : la RAM vue par la MMU, la ROM, la cartouche, la
@@ -195,9 +186,8 @@ void drawHexViewer(App& A, Bus& bus) {
     }
     if (!status.empty()) ImGui::TextUnformatted(status.c_str());
     else if (A.hexMarkLen) ImGui::TextDisabled("Marked $%0*X", digits, A.hexMark);
-    // Molette sur la fenêtre : trois lignes par cran.
-    // Les petits deltas d'un trackpad s'accumulent : tronqués un à un, ils ne
-    // faisaient jamais bouger la vue (hv::wheelRows).
+    // Molette sur la fenêtre : trois lignes par cran. Les petits deltas d'un trackpad
+    // s'accumulent au lieu d'être tronqués un à un (hv::wheelRows).
     static float wheelRest = 0.0f;
     if (ImGui::IsWindowHovered(ImGuiHoveredFlags_ChildWindows) && ImGui::GetIO().MouseWheel != 0.0f) {
         const int64_t d = -neost::heatview::wheelRows(ImGui::GetIO().MouseWheel * 3.0f, wheelRest) * int64_t(kRowBytes);
@@ -510,17 +500,13 @@ const char* cpuWindowTitle(const Machine& m) {
     return machineHas68030(m.machineType()) ? "CPU 68030###CPU 68000" : "CPU 68000";
 }
 
-// reqReset passe à true si le bouton RESET est cliqué.
 void drawCpuState(App& A, Cpu68k& cpu, bool& reqReset) {
     ImGui::Begin(cpuWindowTitle(*A.machine), &A.showCpu);   // croix de fermeture, cf. drawHexViewer
     if (IconButton(ICON_FA_POWER_OFF, "Reset (hardware RESET)")) reqReset = true;
     ImGui::Separator();
-    // A42 (2026-08-30) — un CPU HALTÉ se dit. Le 68000 assère /HALT sur une double
-    // faute de bus/adresse et ne redémarre QUE sur un reset : plus une instruction,
-    // écran figé, son coupé. Le headless l'écrivait déjà ; l'interface, elle, ne
-    // montrait qu'un gel — d'où des rapports « ça plante » sans diagnostic, alors que
-    // la cause est souvent une config (No Cooper en Mega ST : double faute FIDÈLE,
-    // cf. docs/CASE_STUDIES.md). Les registres qui suivent sont ceux du GEL, figés.
+    // Un CPU HALTÉ se dit : le 68000 assère /HALT sur une double faute de bus/adresse et ne
+    // redémarre QUE sur un reset. La cause est souvent une config (No Cooper en Mega ST :
+    // double faute FIDÈLE, cf. docs/CASE_STUDIES.md). Les registres qui suivent sont ceux du GEL.
     if (cpu.halted()) {
         const Cpu68k::Fault f = cpu.lastFault();
         ImGui::TextColored(theme::palette().danger,
@@ -564,12 +550,8 @@ void drawCpuState(App& A, Cpu68k& cpu, bool& reqReset) {
     ImGui::End();
 }
 
-// Fenêtre Joystick : visualisation LIVE de ce que voit l'hôte et de ce qui est
-// réellement envoyé au ST. Affiche, pour chaque manette présente, le nom, si elle
-// est reconnue « gamepad » (mapping SDL), ses axes (bruts + gamepad) sous forme de
-// barres avec la zone morte, ses boutons et son hat ; puis l'octet ST composé pour
-// chaque port avec les 5 bits décodés. Inclut les réglages (émulation clavier,
-// port, zone morte) modifiables ici. lastJoy0/1 = ce qui a été posé sur l'IKBD.
+// Fenêtre Joystick : ce que voit l'hôte (axes bruts et gamepad avec la zone morte, boutons,
+// hat) et l'octet ST composé pour chaque port. lastJoy0/1 = ce qui a été posé sur l'IKBD.
 void drawJoystickAxisBar(const char* label, float v, float dz) {
     // v ∈ [-1,1] → barre [0,1] ; coloration si |v| dépasse la zone morte.
     const float frac = (v + 1.0f) * 0.5f;
@@ -673,7 +655,7 @@ void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJ
     }
     ImGui::Separator();
 
-    // --- Réglages (modifient les globals ; resauve via A.joyCfgDirty) -----------
+    // --- Réglages (modifient les globals ; resauve via A.joyCfgDirty)
     if (ImGui::Checkbox("Keyboard emulation (arrows + right Alt)", &A.kbdJoy)) A.joyCfgDirty = true;
     ImGui::SameLine(); ImGui::TextDisabled("(F11)");
     ImGui::Text("Emulated port:"); ImGui::SameLine();
@@ -690,7 +672,7 @@ void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJ
     ImGui::Separator();
 
     if (!ImGui::CollapsingHeader("Details of each pad")) { ImGui::End(); return; }
-    // --- Sortie réellement envoyée au ST (le plus important) --------------------
+    // --- Sortie réellement envoyée au ST (le plus important)
     auto decodeRow = [](const char* who, uint8_t v) {
         ImGui::Text("%s  $%02X :", who, v); ImGui::SameLine();
         drawJoyDirLed("UP",    v & stjoy::UP);
@@ -706,9 +688,9 @@ void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJ
 
     ImGui::Separator();
 
-    // --- État brut de chaque manette présente -----------------------------------
-    // Port affiché = affectation EFFECTIVE (joymap + AUTO), comme la page kiosque —
-    // l'ordre d'énumération mentait dès qu'un rôle était épinglé (PORT 0/OFF).
+    // --- État brut de chaque manette présente
+    // Port affiché = affectation EFFECTIVE (joymap + AUTO), comme la page kiosque :
+    // l'ordre d'énumération ment dès qu'un rôle est épinglé (PORT 0/OFF).
     const int8_t* joyAssign = assigned;
     int nPresent = 0;
     for (int jid = GLFW_JOYSTICK_1; jid <= GLFW_JOYSTICK_LAST; ++jid) {
@@ -767,7 +749,6 @@ void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJ
     ImGui::End();
 }
 
-// =============================================================================
 //  Fenêtre « Débogueur » : transport, listing, registres, faisceau, cycles, et sous le
 //  listing un outil à la fois (points d'arrêt, surveillances, symboles). Le moteur des
 //  points d'arrêt vit dans Cpu68k ; le gel (A.dbgPaused) et les pas (dbgStep*) sont
@@ -786,11 +767,8 @@ void drawJoystickWindow(App& A, GLFWwindow* win, uint8_t lastJoy0, uint8_t lastJ
 //  aucune touche ne part à l'Atari. À un arrêt elle prend le focus si l'utilisateur
 //  n'est pas dans une autre fenêtre (l'éditeur de dessin met lui aussi en pause), et
 //  toujours sur un point d'arrêt ; quand la machine repart, elle le rend à l'écran.
-// =============================================================================
-// Adresse hexadécimale saisie → valeur 32 bits. Analyse STRICTE (watchspec::parseHex) :
-// toute la saisie doit être hexadécimale, 8 chiffres au plus. strtoul lisait le préfixe
-// hexadécimal d'un mot (`fade1` → $FADE1, `start` → $0) et plus de 8 chiffres sur 64
-// bits, tronqués en silence : le point d'arrêt tombait ailleurs que là où on l'avait tapé.
+// Analyse STRICTE (watchspec::parseHex) : toute la saisie hexadécimale, 8 chiffres au plus.
+// strtoul lirait le préfixe d'un mot (`fade1` → $FADE1, `start` → $0) et tronquerait en silence.
 static bool parseBpAddr(const char* txt, uint32_t& out) {
     return neost::watchspec::parseHex(txt, out);
 }
@@ -1185,7 +1163,7 @@ void drawDebugger(App& A, Machine& machine) {
         return b;
     };
 
-    // --- Arrêts : point d'arrêt, surveillance, pause, fin d'un pas ---------------------
+    // --- Arrêts : point d'arrêt, surveillance, pause, fin d'un pas
     const bool stop = A.dbgPaused && (!D.wasPaused || clock != D.stopClock || pc != D.stopPc);
     const bool resumed = !A.dbgPaused && D.wasPaused;
     D.wasPaused = A.dbgPaused;
@@ -1238,7 +1216,7 @@ void drawDebugger(App& A, Machine& machine) {
                      static_cast<long long>(D.lastRun), takeFocus ? 1 : 0);
     if (!visible) { ImGui::End(); return; }
 
-    // --- Listing : remontée et vue (core/DisasmNav) ----------------------------------
+    // --- Listing : remontée et vue (core/DisasmNav)
     const dn::Limits lim = machineHas68030(machine.machineType()) ? dn::limitsFor68030(mask)
                                                                    : dn::limitsFor68000(mask);
     const ListingSource source(machine);
@@ -1263,7 +1241,7 @@ void drawDebugger(App& A, Machine& machine) {
         D.centerReq = false;
     }
 
-    // --- « Assemble here... » : une ligne 68000 écrite en RAM (core/M68kAsm) ---------------
+    // --- « Assemble here... » : une ligne 68000 écrite en RAM (core/M68kAsm)
     static uint32_t asmAddr = 0;
     static char asmBuf[160] = "";
     static std::string asmError;
@@ -1287,7 +1265,7 @@ void drawDebugger(App& A, Machine& machine) {
         openAsm = true;
     };
 
-    // --- Clavier : seulement fenêtre au premier plan (gui/DebuggerKeys.hpp) ---------------
+    // --- Clavier : seulement fenêtre au premier plan (gui/DebuggerKeys.hpp)
     auto resumeAt = [&](uint32_t addr) {
         cpu.runToAddress(addr);
         if (machine.bus.dsp) machine.dsp.resumeFromBreak();
@@ -1415,7 +1393,7 @@ void drawDebugger(App& A, Machine& machine) {
         openCondition = true;
     };
 
-    // --- Transport et état ---------------------------------------------------------
+    // --- Transport et état
     const float spacing = ImGui::GetStyle().ItemSpacing.x;
     auto flow = [&](const char* label) {         // à la ligne quand le bouton ne tient plus
         const float w = ImGui::CalcTextSize(label, nullptr, true).x + ImGui::GetStyle().FramePadding.x * 2;
@@ -1486,7 +1464,7 @@ void drawDebugger(App& A, Machine& machine) {
         ImGui::TextColored(theme::palette().ok, ICON_FA_PLAY " Running");
     }
 
-    // --- Aller à, suivre le PC, aide des touches ----------------------------------------
+    // --- Aller à, suivre le PC, aide des touches
     static char viewBuf[24] = "";
     if (std::exchange(D.focusGoto, false)) ImGui::SetKeyboardFocusHere();
     ImGui::SetNextItemWidth(ImGui::GetFontSize() * 11);
@@ -1528,7 +1506,7 @@ void drawDebugger(App& A, Machine& machine) {
         ImGui::EndTooltip();
     }
 
-    // --- Listing, registres à côté (ou au-dessus quand la fenêtre est étroite) ----------
+    // --- Listing, registres à côté (ou au-dessus quand la fenêtre est étroite)
     const float em = ImGui::GetFontSize(), charW = [&] {
         ImGui::PushFont(A.monoFont, 0.0f);
         const float w = ImGui::CalcTextSize("0").x;
@@ -1666,7 +1644,7 @@ void drawDebugger(App& A, Machine& machine) {
     }
     A.dbgViewAddr = D.view.cursor;            // harnais : la ligne choisie (centrée), celle qu'un saut demande
 
-    // --- Sous le listing : un outil à la fois --------------------------------------------
+    // --- Sous le listing : un outil à la fois
     A.breaks.reconcile(cpu);
     const std::string bpTab = "Breakpoints (" + std::to_string(A.breaks.entries().size()) + ")###bptab";
     const std::string symTab = "Symbols (" + std::to_string(A.symbols.count()) + ")###symbols";
@@ -1771,7 +1749,6 @@ void drawDebugger(App& A, Machine& machine) {
     ImGui::End();
 }
 
-// =============================================================================
 //  Explorateur de bitmaps — la mémoire en plans ST, avec la palette courante.
 //
 //  Modèle : la DebugWindow de l'ASE (adresse de départ, nombre de plans, largeur
@@ -1786,7 +1763,6 @@ void drawDebugger(App& A, Machine& machine) {
 //  fin ni changement de palette en cours de trame — la mémoire, pas l'image.
 //  Décochée, l'adresse se déplace à la molette (8 lignes, une page avec Maj), aux
 //  boutons, ou se saisit.
-// =============================================================================
 namespace {
 struct BitmapExplorerState {
     uint32_t addr = 0;          // adresse de départ (24 bits, 32 sur TT : TT-RAM en $01000000)
@@ -1811,7 +1787,7 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     ImGui::SetNextWindowSize(ImVec2(560, 600), ImGuiCond_FirstUseEver);
     if (!ImGui::Begin(ICON_FA_PALETTE " Bitmap explorer", &A.showBitmap)) { ImGui::End(); return; }
 
-    // --- Suivi de l'écran : base vidéo, plans selon la résolution, ligne STE ------
+    // --- Suivi de l'écran : base vidéo, plans selon la résolution, ligne STE
     // Falcon : la base, la profondeur, le pas et la palette viennent du VIDEL, lus par ses
     // accesseurs sans effet de bord (core/BitmapView, videlBitmapLayout/videlBitmapPalette).
     const bool falcon = machine.machineType() == MachineType::Falcon;
@@ -1844,7 +1820,7 @@ void drawBitmapExplorer(App& A, Machine& machine) {
         S.height = layout.height;
     }
 
-    // --- Géométrie -----------------------------------------------------------
+    // --- Géométrie
     // Espace d'adresses de la machine : 24 bits, 32 sur TT (la TT-RAM ne s'affiche pas
     // à l'écran — la vidéo ne lit que la ST-RAM — mais s'explore).
     const uint32_t amask = machine.bus.addressMask();
@@ -1896,7 +1872,7 @@ void drawBitmapExplorer(App& A, Machine& machine) {
         openPaintEditorAt(A, S.addr, S.planes, S.stride, S.height, S.follow);
     theme::tooltip("Draw in this picture");
 
-    // --- Défilement de l'adresse : boutons ; la molette agit sur l'image ------
+    // --- Défilement de l'adresse : boutons ; la molette agit sur l'image
     const int page = S.stride * S.height;
     ImGui::BeginDisabled(S.follow);
     ImGui::TextUnformatted("Scroll:");
@@ -1909,7 +1885,7 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     ImGui::EndDisabled();
     S.addr &= amask;
 
-    // --- Lecture sans effet de bord, puis décodage dans le cœur ---------------
+    // --- Lecture sans effet de bord, puis décodage dans le cœur
     neost::BitmapLayout lay;
     lay.planes = S.planes; lay.strideBytes = S.stride; lay.height = S.height;
     const int w = neost::bitmapWidthPx(lay);
@@ -1938,7 +1914,7 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     const uint32_t endAddr = (S.addr + uint32_t(n) - 1u) & amask;
     ImGui::Text("$%0*X-$%0*X  %d x %d px", aw, unsigned(S.addr), aw, unsigned(endAddr), w, S.height);
 
-    // --- Palette appliquée (pastilles) ----------------------------------------
+    // --- Palette appliquée (pastilles)
     const int colors = S.planes == 16 ? 0 : 1 << S.planes;
     if (S.planes == 16) ImGui::TextDisabled("True colour: RRRRRGGGGGGBBBBB words, no palette");
     for (int i = 0; i < colors; ++i) {
@@ -1958,7 +1934,7 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     if (S.tex.tex == 0) S.tex.init();
     S.tex.update(S.argb.data(), w, S.height);
 
-    // --- Image : enfant défilant (barres dès que le zoom dépasse la fenêtre) ----
+    // --- Image : enfant défilant (barres dès que le zoom dépasse la fenêtre)
     // Hors suivi, la molette déplace l'ADRESSE : l'enfant ne doit pas la consommer.
     ImGui::BeginChild("##bitmap", ImVec2(0, 0), true,
                       ImGuiWindowFlags_HorizontalScrollbar
@@ -1993,12 +1969,10 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     ImGui::End();
 }
 
-// =============================================================================
 //  Fenêtre Watch — des adresses ou des symboles, leur valeur, et ce qui a changé depuis
 //  l'arrêt précédent (core/WatchList). Elle lit sans effet de bord (Bus::peekMapped8 :
 //  RAM, ROM, cartouche ; « -- » sur un trou ou un registre d'E/S) et n'arrête jamais la
 //  machine : pour cela, le clic droit pose un point d'arrêt de la liste.
-// =============================================================================
 void drawWatchWindow(App& A, Machine& machine) {
     namespace wl = neost::watchlist;
     static constexpr const char* formats[] = {"byte", "word", "long", "binary"};
@@ -2096,13 +2070,11 @@ void drawWatchWindow(App& A, Machine& machine) {
     ImGui::End();
 }
 
-// =============================================================================
 //  Vues supplémentaires : « Memory 2-4 » et « Disassembly 2-4 ». Chacune a son adresse
 //  (champ Address : une expression, appliquée par Entrée) et peut suivre une expression
 //  réévaluée à chaque trame (champ Follow : « a7 », « [sp] », « a0+$100 »). Lecture seule,
 //  sans effet de bord (Bus::peekMapped8, Cpu68k::disassemble) ; l'édition et l'assemblage
 //  restent dans la vue mémoire et le débogueur principaux.
-// =============================================================================
 namespace {
 
 // En-tête commun : adresse et expression suivie. Rend vrai si l'adresse vient d'être posée.

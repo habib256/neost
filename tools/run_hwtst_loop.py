@@ -21,7 +21,8 @@ contre les relevés HWTST faits sur de vraies machines (échelon hardware, relev
     cmp.l + bne.s) donnerait 2,0 : elle est datée aussi, pour montrer que la forme compte.
     Tranche : le source d'HWTST004.PRG.
 
-Horloge CPU contre le quartz du MFP (option --quartz, TODO « Horloges NTSC et quartz STF »).
+Horloge CPU contre le quartz du MFP (option --quartz, soldée : docs/IMPLEMENTED.md « Quartz maître au choix
+et phase des timers » ; reste ouvert : TODO « Tolérance du quartz MFP »).
 HWTST mesure aussi la fréquence du CPU contre le quartz du MFP (2,4576 MHz). La sonde ci-dessous
 fait la même chose sur NeoST : Timer A en délai /200, donnée 256 (51 200 cycles MFP), le CPU en
 STOP entre deux IRQ ; l'écart entre entrées d'IRQ donne les cycles CPU par 51 200 cycles MFP, donc

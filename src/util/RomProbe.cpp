@@ -1,7 +1,4 @@
-// =============================================================================
-//  RomProbe.cpp — voir RomProbe.hpp.
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "util/RomProbe.hpp"
 #include "util/Utf8Io.hpp"
 #include "util/ArchiveDisks.hpp"

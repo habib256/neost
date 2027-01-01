@@ -38,10 +38,7 @@
 
 namespace fs = std::filesystem;
 
-// Champs de saisie LIBRE des pages Disque dur (chemin tapé à la main). Ils vivaient
-// dans main.cpp, présentés comme « globaux pour que le sous-menu Profils les
-// resynchronise » — mais ils y étaient dans un namespace ANONYME, donc à liaison
-// interne, et plus personne ne les touchait ailleurs. Ils suivent donc leurs pages.
+// Champs de saisie LIBRE des pages Disque dur (chemin tapé à la main).
 char g_gdBuf[512] = {0}, g_hdBuf[512] = {0};
 
 namespace {
@@ -910,10 +907,9 @@ void drawCartPage(const std::string& cartsDir, const std::string& mounted,
     std::error_code ec;
     if (fs::is_directory(cartsDir, ec)) {
         const std::string mountedName = mounted.empty() ? "" : fs::path(mounted).filename().string();
-        // Itération MANUELLE, comme la page Disquettes : l'error_code passé au constructeur
-        // ne couvre QUE la construction — l'incrément du range-for, lui, lève
-        // filesystem_error si le dossier devient illisible en cours de parcours (carts/
-        // sur une clé USB retirée), et personne ne l'attrape ici → std::terminate.
+        // Itération MANUELLE : l'error_code du constructeur ne couvre QUE la construction ;
+        // l'incrément d'un range-for lève filesystem_error si le dossier devient illisible
+        // en cours de parcours (clé USB retirée) → std::terminate.
         fs::directory_iterator it(cartsDir, fs::directory_options::skip_permission_denied, ec), end;
         while (!ec && it != end) {
             const fs::directory_entry& e = *it;
@@ -946,27 +942,12 @@ void drawCartPage(const std::string& cartsDir, const std::string& mounted,
     ImGui::TextDisabled("Exclusive with the GEMDOS drive: both occupy $FA0000.");
 }
 
-// Page « Disques durs » : les deux chemins d'accès (HD GEMDOS = dossier hôte monté en
-// C:, image ACSI = disque dur émulé sur la cible 0). Ils demandaient jusqu'ici de TAPER
-// un chemin absolu dans un menu ; on liste ici les candidats trouvés sur disque — un
-// clic monte, comme pour une disquette — le champ libre restant pour ce qui vit
-// ailleurs (le glisser-déposer sur la fenêtre couvre le même besoin).
-//
-// Convention de rangement, volontairement simple et documentée dans hd/README.md :
-//   · un DOSSIER dans hd/ (et le dossier gemdos/ du dépôt) = un lecteur GEMDOS ;
-//   · un FICHIER image à plat dans hd/ = une image ACSI.
-// Le scan des images ACSI n'est donc PAS récursif : sans ça, les .img rangés DANS un
-// lecteur GEMDOS (hd/JEUX/DEMOS/truc.img) seraient proposés comme disques durs.
-// Champ de saisie LIBRE d'un chemin, avec VERDICT IMMÉDIAT. Il y avait là deux façons
-// de croire l'interface cassée : ce que l'on tape ne va au champ que si la souris n'est
-// PAS capturée (main.cpp:854 — sinon les touches partent au clavier ST), et le bouton
-// refuse SILENCIEUSEMENT un champ vide ; quant au message d'échec du montage, il
-// s'affiche en bas de la fenêtre PRINCIPALE, invisible quand la Configuration est
-// détachée dans sa propre fenêtre. On répond donc sur place : le verdict s'affiche sous
-// le champ pendant la frappe, et Entrée vaut clic.
-//
-// Un seul stat() par trame sur une chaîne courte : sans commune mesure avec le scan de
-// dossier que cette page met en cache (cf. la note de drawDiskLibraryPage).
+// Champ de saisie LIBRE d'un chemin : le verdict s'affiche sous le champ pendant la
+// frappe, et Entrée vaut clic. Pièges : la frappe ne va au champ que si la souris n'est
+// PAS capturée (sinon les touches partent au clavier ST) ; le message d'échec du montage
+// s'affiche en bas de la fenêtre PRINCIPALE, invisible quand la Configuration est détachée.
+// Un seul stat() par trame sur une chaîne courte : négligeable devant le scan de dossier
+// que cette page met en cache.
 static bool pathEntryRow(const char* id, const char* hint, char* buf, std::size_t bufSz,
                          bool wantDir) {
     ImGui::SetNextItemWidth(-70.0f);
@@ -978,8 +959,7 @@ static bool pathEntryRow(const char* id, const char* hint, char* buf, std::size_
     const bool clicked = ImGui::Button(btn);
 
     // Messages COURTS : le panneau est étroit (nav de gauche + fenêtre parfois
-    // détachée), et une phrase complète y était coupée en plein milieu. Le détail
-    // part en infobulle, qui, elle, n'est pas contrainte par la largeur.
+    // détachée). Le détail part en infobulle, non contrainte par la largeur.
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("%s", wantDir
             ? "Absolute path to a host folder or ZIP archive\n"
@@ -1027,6 +1007,15 @@ std::string hardDiskDriveLetters(uint32_t mask) {
     return letters;
 }
 
+// Page « Disques durs » : HD GEMDOS = dossier hôte monté en C:, image ACSI = disque dur
+// émulé sur la cible 0. Les candidats trouvés sur disque sont listés (un clic monte) ;
+// le champ libre reste pour ce qui vit ailleurs.
+//
+// Convention de rangement, documentée dans hd/README.md :
+//   · un DOSSIER dans hd/ (et le dossier gemdos/ du dépôt) = un lecteur GEMDOS ;
+//   · un FICHIER image à plat dans hd/ = une image ACSI.
+// Le scan des images ACSI n'est donc PAS récursif : sans ça, les .img rangés DANS un
+// lecteur GEMDOS (hd/JEUX/DEMOS/truc.img) seraient proposés comme disques durs.
 void drawHardDiskPage(ConfigUi& ui) {
     const auto& hdDir = ui.hdDir;
     const auto& gemdosDefault = ui.gemdosDir;
@@ -1098,8 +1087,7 @@ void drawHardDiskPage(ConfigUi& ui) {
         // PushID OBLIGATOIRE : IconButton dérive son ID du seul texte de l'icône, et
         // cette page affiche jusqu'à TROIS ICON_FA_EJECT (GEMDOS, ACSI, slot 2). Deux
         // montés en même temps = deux widgets de même ID → ImGui ouvre son avertissement
-        // « conflicting ID » et les clics partent sur le mauvais bouton. driveRow(), page
-        // Disquettes, applique déjà cette discipline ; ici elle manquait.
+        // « conflicting ID » et les clics partent sur le mauvais bouton.
         ImGui::PushID("ejectGemdos");
         if (IconButton(ICON_FA_EJECT, "Eject the GEMDOS drive")) ui.reqEjectGemdos = true;
         ImGui::PopID();
@@ -1186,7 +1174,7 @@ void drawHardDiskPage(ConfigUi& ui) {
     int diskParts = falcon ? 0 : machine.fdc.acsiPartitionCount();
     // SCSI (TT, et le 5380 du Falcon derrière le DMA ST). Sur TT il passe AVANT l'ACSI : c'est
     // le port de disque dur de la machine, et à la taille de fenêtre par défaut son champ de
-    // chemin tombait sous la barre de défilement horizontale de la page (TODO, 2026-12-04).
+    // chemin tomberait sinon sous la barre de défilement horizontale de la page.
     auto scsiBlock = [&]() {
         static char scsiPath[512]{};
         const auto& scsi = machine.bus.ttScsi;

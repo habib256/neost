@@ -1,33 +1,39 @@
 # Community 532
 
-> 20 nodes
+> 39 nodes
 
 ## Key Concepts
 
 - **Le mode serveur de `neost-headless` : piloter NeoST depuis l'extérieur** (14 connections) — `docs/SERVER.md`
-- **5. Le mode serveur — `--server`** (4 connections) — `docs/SERVER.md`
-- **10. Outils — `memdiff`, `explore`** (3 connections) — `docs/SERVER.md`
+- **Spécification du protocole (pour écrire un client)** (13 connections) — `docs/SERVER.md`
+- **5. Le mode serveur — `--server`** (6 connections) — `docs/SERVER.md`
+- **Commandes de débogage** (4 connections) — `docs/SERVER.md`
+- **10. Trouver les variables d'un jeu et explorer — `memdiff`, `explore`** (3 connections) — `docs/SERVER.md`
+- **2. Coûts mesurés : trame, save, load, itération** (2 connections) — `docs/SERVER.md`
 - **3. Injecter les entrées** (2 connections) — `docs/SERVER.md`
 - **4. Observer — `--probe`, `--probe-every`, `--hash-ram`** (2 connections) — `docs/SERVER.md`
+- **9. Oracle différentiel — `tools/drive_oracle.py`** (2 connections) — `docs/SERVER.md`
 - **0. Démarrer en cinq commandes** (1 connections) — `docs/SERVER.md`
 - **11. Rapporter une divergence** (1 connections) — `docs/SERVER.md`
 - **12. Serveur MCP — `tools/neost_mcp.py`** (1 connections) — `docs/SERVER.md`
 - **1. Le contrat de déterminisme** (1 connections) — `docs/SERVER.md`
-- **2. Ce que ça vaut, mesuré** (1 connections) — `docs/SERVER.md`
 - **6. La boucle d'exploration, en ligne de commande** (1 connections) — `docs/SERVER.md`
 - **7. Recette vérifiée — Rick Dangerous jusqu'en jeu** (1 connections) — `docs/SERVER.md`
-- **8. Pièges connus** (1 connections) — `docs/SERVER.md`
-- **9. Oracle différentiel — `tools/drive_oracle.py`** (1 connections) — `docs/SERVER.md`
+- **8. Pièges du headless en mode piloté** (1 connections) — `docs/SERVER.md`
+- **Cadrage de `shot` en basse résolution ST/STE** (1 connections) — `docs/SERVER.md`
+- **Ce que le serveur fait gagner** (1 connections) — `docs/SERVER.md`
+- **Champs d'arrêt** (1 connections) — `docs/SERVER.md`
+- **Champs d'observation** (1 connections) — `docs/SERVER.md`
 - **Client d'exemple — `tools/drive_explore.py`** (1 connections) — `docs/SERVER.md`
-- **Commandes de débogage** (1 connections) — `docs/SERVER.md`
-- **Paralléliser** (1 connections) — `docs/SERVER.md`
-- **Scripts joystick — `--joy-script N "SCRIPT"`, `--joy-script-file N FICHIER`** (1 connections) — `docs/SERVER.md`
-- **Spécification du protocole (pour écrire un client)** (1 connections) — `docs/SERVER.md`
-- **Trouver les variables du jeu — `tools/drive_memdiff.py`** (1 connections) — `docs/SERVER.md`
+- **Commandes** (1 connections) — `docs/SERVER.md`
+- **Compteur de trames** (1 connections) — `docs/SERVER.md`
+- **Compteur de trames et arrêts** (1 connections) — `docs/SERVER.md`
+- **Coûts** (1 connections) — `docs/SERVER.md`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 587](Community_587.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
@@ -36,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 39 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

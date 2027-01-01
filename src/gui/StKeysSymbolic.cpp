@@ -1,12 +1,9 @@
-// =============================================================================
 //  StKeysSymbolic.cpp — étage SYMBOLIQUE du clavier (caractère hôte → scancode
-//  ST, selon le pays du TOS). Séparé de StKeys.cpp le 2026-11-12 pour ne PAS
-//  dépendre de GLFW : neost-selftest (qui ne lie pas GLFW) verrouille ainsi les
-//  tables par pays. Voir StKeys.hpp pour la raison d'être du module (A21).
+//  ST, selon le pays du TOS). Sans GLFW : neost-selftest (qui ne lie pas GLFW)
+//  verrouille ainsi les tables par pays. Voir StKeys.hpp.
 //  Contenu : port de Hatari sdl/keymap.c — ne pas « corriger » une entrée sans
 //  confronter à la source Hatari.
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/StKeys.hpp"
 #include "core/Bus.hpp"
 #include "core/TosLanguage.hpp"
@@ -121,10 +118,6 @@ static uint8_t symbolicDefault(uint32_t cp) {
 // FI partage la table SE et CH_FR/CH_DE la table CH, comme chez Hatari. Les
 // pays sans table chez Hatari (TR, SA, HU, PL, RU…) et EmuTOS multilingue (127)
 // restent sur la table par défaut.
-// ⚠ Jusqu'au 2026-11-12 seuls US/DE/FR/UK étaient portés, et un commentaire
-// affirmait à tort que les autres pays retombaient correctement sur la table
-// par défaut : un hôte tchèque tapait y/z croisés, un hôte italien « à » en
-// $0B (le 0 du ST), etc.
 uint8_t symbolicForCountry(uint32_t cp) {
     switch (g_kbdCountry) {
         case 0:   // TOS US

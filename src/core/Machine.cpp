@@ -1,12 +1,8 @@
 // =============================================================================
 //  Machine.cpp — Câblage des composants + boucle d'horloge d'une trame.
 //
-//  Depuis la Phase 1 de cycle-accuracy (cf. docs/CYCLE_ACCURACY.md), la trame est
-//  pilotée par un ordonnanceur d'événements datés (`Scheduler`) au lieu d'une
-//  boucle « 313 lignes × 512 cycles » avec des `if` en ligne. À ce stade le
-//  timing produit reste STRICTEMENT IDENTIQUE (quantum CPU = la ligne) : c'est un
-//  refactor de structure, validé par diff de trace. Les phases suivantes
-//  resserreront le quantum et ajouteront des sources (Timers A/B/D, FDC, DMA…).
+//  La trame est pilotée par un ordonnanceur d'événements datés (`Scheduler`),
+//  cf. docs/CYCLE_ACCURACY.md.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -30,11 +26,10 @@
 #include <fstream>
 #include <new>
 
-// Modèle de dispatch BLOC = DÉFAUT (le sync-driven mid-instruction est RÉFUTÉ : il
-// deadlockait Enchanted Land sans corriger le jitter). CPU borné à l'événement suivant
-// + dispatch à la frontière via runTo, en GARDANT PT=true + RAM_SLOT (la convergence
-// cycle d'instruction est indépendante du dispatch). VALIDÉ : EL remarche (jeu rendu),
-// étalons 19/0, différentiel 14/14. Le sync-driven reste accessible en OPT-IN pour A/B.
+// Modèle de dispatch BLOC = DÉFAUT (le sync-driven mid-instruction est RÉFUTÉ : deadlock
+// d'Enchanted Land, jitter non corrigé). CPU borné à l'événement suivant + dispatch à la frontière via
+// runTo, en GARDANT PT=true + RAM_SLOT (la convergence cycle d'instruction est
+// indépendante du dispatch). Le sync-driven est supprimé (cf. runFrameBody_).
 
 // [C] En-tête TOS, mot os_conf à l'offset $1C : bit 0 = 1 en PAL, 0 en NTSC (relu sur les
 //     ROM TOS 1.00-2.06 US, $0000, contre UK $0007 et FR $0005 ; EmuTOS us/fr idem). C'est
@@ -110,9 +105,8 @@ MachineType Machine::adjustMachineForTosVersion(MachineType requested, uint16_t 
     // Symétrique (port de [D] tos.c:844-855 @ f0736b24) : TOS 1.06 et 1.62 sont des ROM **STE
     // exclusivement**. Sur un ST/Mega ST, la routine de nettoyage RAM du TOS
     // ($E001AA-$E001B2) monte jusqu'à $00400000, prend une bus error, double-faute et
-    // HALTE le CPU : NeoST restait sur un écran uniforme, définitivement, SANS le
-    // moindre message — un utilisateur qui choisit « ST » avec un TOS 1.62 n'avait
-    // aucun moyen de comprendre. Hatari bascule en STE et boote ; on fait pareil.
+    // HALTE le CPU (écran uniforme, sans message). Hatari bascule en STE et boote ; on
+    // fait pareil.
     if ((tosVer == 0x0106 || tosVer == 0x0162) && requested != MachineType::Ste) {
         neost::log::err(
             "[NeoST] TOS %X.%02X is an STE-only ROM — switching %s -> STE.\n"
@@ -134,8 +128,7 @@ MachineType Machine::adjustMachineForTosVersion(MachineType requested, uint16_t 
     // Le Mega STE exige un TOS ≥ 2.0x : lui seul programme le cache 16 Ko, le SCU et
     // les 16 MHz. Un TOS 1.0x/1.6x (STE) ne connaît pas ce matériel et reste bloqué au
     // boot (combo inexistant sur vrai matériel — chaque machine a son ROM). On bascule
-    // donc en STE, où ce TOS tourne normalement (cf. bug cube3d : Mega STE + TOS 1.62
-    // = écran vide, alors que STE + 1.62 fonctionne).
+    // donc en STE, où ce TOS tourne normalement.
     if (tosVer < 0x0200 && requested == MachineType::MegaSte) {
         neost::log::err(
             "[NeoST] TOS %X.%02X does not support the Mega STE (cache/SCU/16 MHz) — switching Mega STE -> STE.\n"
@@ -158,13 +151,12 @@ MachineType Machine::adjustMachineForTos(MachineType requested, const std::strin
 
 namespace { // Décalage de la position d'IRQ HBL dans la ligne, relatif à cpl.
 // Hatari Hbl_Int_Pos = cpl−4 en WS1, cpl en WS2/3/4 ET sur STE ([D] video.c:977-979 @ f0736b24,
-// 1055-1057) — tranché WS3 (2026-07-08, cf. glue:: dans Shifter.cpp) → défaut 0
+// 1055-1057) — tranché WS3 (cf. glue:: dans Shifter.cpp) → défaut 0
 // (HBL à 508/512 selon la fréquence, à la FRONTIÈRE de ligne comme l'oracle).
 // Le STE n'a PAS de wakestate : toujours 0, même en A/B NEOST_WS=1.
 // NEOST_HBL_OFF garde la main pour l'A/B (ex. −4 = ancien hybride WS1).
-// Historique : l'ancien défaut −4 citait la table WS1 ; l'A/B à 0 avait été
-// écarté à l'époque car il compensait une broche IPL levée en retard au dispatch
-// de bloc — corrigé depuis par le pré-armement (Cpu68k::armHblPinAt).
+// Le défaut 0 suppose la broche IPL pré-armée (Cpu68k::armHblPinAt) : −4 compensait une
+// broche levée en retard au dispatch de bloc.
 int kHblOff(int ws) {
     static const bool envSet = neost::env::get("NEOST_HBL_OFF") != nullptr;
     static const int  envVal = envSet ? std::atoi(neost::env::get("NEOST_HBL_OFF")) : 0;
@@ -222,21 +214,19 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // Horloge faisceau pour le compteur d'adresse vidéo $FF8205/07/09 : cycles
     // écoulés depuis le début de la trame courante (cf. Shifter::videoCounter).
     // Horloge LIVE (delta intra-quantum inclus) — INDISPENSABLE : `sched.now()` est
-    // figé pendant un bloc CPU et ne bouge qu'aux frontières d'événement, donc un code
-    // qui POLLE $FF8209 en boucle serrée (sync raster des démos spec512 : `tst.b (a5);
-    // beq`) verrait un compteur GELÉ qui ne saute qu'aux events → la valeur lue ne
-    // correspond pas au cycle réel et le stabilisateur (saut calculé dans un nop-slide)
-    // se cale de travers → clignotement ±16 cyc. Avec liveNow le compteur suit le cycle
-    // exact de l'accès (comme Hatari Video_GetCyclesSinceVbl_OnReadAccess).
+    // figé pendant un bloc CPU, donc un code qui POLLE $FF8209 en boucle serrée (sync
+    // raster spec512 : `tst.b (a5); beq`) verrait un compteur GELÉ et son stabilisateur
+    // (saut calculé dans un nop-slide) se calerait de travers → clignotement ±16 cyc.
+    // Comme Hatari Video_GetCyclesSinceVbl_OnReadAccess.
     shifter.setBeamClock([this] { return sched.liveNow() - frameStart_; });
     // Horloge LIVE dans la trame (delta intra-quantum CPU inclus) : date au cycle
     // près chaque écriture palette pour le re-rendu spec512 (cf. Shifter::finishFrame).
     shifter.setLiveFrameClock([this] { return sched.liveNow() - frameStart_; });
-    // VIDEL du Falcon : compteur vidéo, VFC et HHC suivent le même faisceau (lot A).
+    // VIDEL du Falcon : compteur vidéo, VFC et HHC suivent le même faisceau.
     bus.videl().setBeamClock([this] { return sched.liveNow() - frameStart_; });
     // DEBUG (NEOST_WATCH=hex) : trace datée [WATCH] des écritures RAM dans
     // [base, base+0x300) — pendant NeoST du tracking Hatari
-    // « b ($addr).w ! ($addr).w :trace » (chantier Closure, remplisseur de listes).
+    // « b ($addr).w ! ($addr).w :trace ».
     if (const char* w = neost::env::get("NEOST_WATCH")) {
         bus.watchBase_ = static_cast<uint32_t>(std::strtoul(w, nullptr, 16));
         bus.watchHook = [this](uint32_t addr, uint8_t v) {
@@ -247,7 +237,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
         };
     }
     // Horloge RTC : cycle CPU ABSOLU exact, même au milieu d'une lecture MMIO.
-    // L'horloge maîtresse est désormais le cœur (busClockNow), conduit par sync().
+    // L'horloge maîtresse est le cœur (busClockNow), conduit par sync().
     rtc.setFalconCalendar(machine == MachineType::Falcon);
     rtc.setClock([this] {
         // Le TT reçoit les tics du MC146818A. Le calendrier partagé ne
@@ -266,9 +256,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // sync() avance l'horloge puis dispatche les échus → IPL posé au cycle exact.
     cpu.setScheduler(&sched);
     // Préemption du bloc CPU : runFrame/stepInstruction arment beginRun avant chaque
-    // cpu.run — un événement planifié avant la cible coupe le bloc. Toujours active
-    // depuis A34 (le second modèle d'exécution, où beginRun n'était jamais appelé, a
-    // été supprimé).
+    // cpu.run — un événement planifié avant la cible coupe le bloc.
     sched.setEndSlice([this] { cpu.endTimeslice(); });
     // V2 res-switch (opt-in NEOST_V2) : la Glue signale une impulsion hi-res PRÉCOCE
     // (cyc ≤ 56) sur la ligne courante → on raccourcit la ligne (HBL reprogrammé à la
@@ -277,18 +265,16 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // Video_AddInterruptHBL 2849) : laisse dériver la phase du gestionnaire fullscreen.
     v2_ = neost::env::get("NEOST_V2") != nullptr;
     // Longueurs de ligne PAR-LIGNE (port HBL_Pos/nCyclesPerLine de
-    // Video_Update_Glue_State) — **ON par défaut depuis le tranchage WS3
-    // (2026-07-08)** : validé étalons TOUS OK + Cuddly 190/250 vs oracle + A/B
-    // interne EL/spec512 à 0 px (LX indisponible ici, à re-vérifier au premier
-    // disque). NEOST_LINELEN=0 désactive (A/B). À chaque écriture freq/res dont
+    // Video_Update_Glue_State) — ON par défaut depuis le tranchage WS3 (validé :
+    // étalons, Cuddly 190/250 vs oracle, A/B interne EL/spec512 à 0 px ; LX non vérifié :
+    // à re-vérifier au premier disque). NEOST_LINELEN=0 désactive (A/B). À chaque écriture freq/res dont
     // la branche « Freq_match » fixe la géométrie de la ligne HBL COURANTE :
     // l'IRQ HBL de la ligne est REPROGRAMMÉE à lineStart+hblPos (≙
     // Video_AddInterruptHBL) et la longueur (224/508/512) est retenue ; onHbl
     // cumulera le raccourcissement dans lineCarry_ (les événements des lignes
     // suivantes — HBL/Timer B/RENDER — suivent déjà −lineCarry_).
-    // ⚠ A16 : lire le verrou par Shifter::lineLenEnv() et RIEN d'autre — cette
-    // ligne lisait getenv elle-même, avec un défaut qui a divergé de celui des
-    // sites Shifter pendant sept semaines (hybride non voulu, cf. Shifter.cpp).
+    // ⚠ Lire le verrou par Shifter::lineLenEnv() et RIEN d'autre : un getenv local
+    // laisse son défaut diverger de celui des sites Shifter (hybride non voulu).
     lineLenOn_ = Shifter::lineLenEnv();
     shifter.setLineGeom([this](int line, int hblPos, int cyclesLine) {
         if (!lineLenOn_ || line != hblLine_ || line >= lpf_) return;
@@ -327,18 +313,12 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // est actif BAS (bit=0 → ligne assertée). On rafraîchit l'IPL (un canal a pu lever).
     psg.setPortASink([this](uint8_t a) {
         // SÉLECTION LECTEUR/FACE — port de [D] psg.c:419-420 @ f0736b24, qui appelle FDC_SetDriveSide à
-        // CHAQUE écriture du port A. C'est une POUSSÉE, et elle est indispensable : le FDC
-        // de NeoST se contentait de RELIRE le PSG depuis ses propres accès registre
-        // (Fdc::refreshDriveSide n'était appelé que par executeCommand et les accès MMIO),
-        // si bien qu'un programme qui écrit sa commande FDC AVANT de sélectionner le lecteur
-        // restait bloqué avec driveSel_ = -1 pour toujours : la commande partait sans
-        // lecteur, indexTime_ restait à 0, et INTRQ/GPIP5 n'était jamais levé. Symptôme :
-        // Stardust sur STE gelait en noir après son menu (le CPU tournait dans
-        // « tst.b D5 / bne $261e » en attente d'une IRQ FDC qui ne venait plus), là où
-        // Hatari atteint « INSERT DISK 2 IN ANY DRIVE ». Cf. TODO.md § 5 (Stardust STE).
+        // CHAQUE écriture du port A. POUSSÉE indispensable : si le FDC ne relit le PSG que
+        // depuis ses propres accès registre, un programme qui écrit sa commande FDC AVANT de
+        // sélectionner le lecteur reste avec driveSel_ = -1 (commande sans lecteur,
+        // indexTime_ à 0, INTRQ/GPIP5 jamais levé). Cf. TODO.md § 5 (Stardust STE).
         // refreshDriveSide() est idempotent (il ne ré-ancre l'index QUE si le lecteur change,
-        // Fdc.cpp) — l'appeler à chaque écriture du port A est donc sûr, et c'est
-        // exactement ce que fait Hatari.
+        // Fdc.cpp) : l'appeler à chaque écriture du port A est sûr.
         fdc.refreshDriveSide();
         // [B] Schéma Falcon030 rév. A feuille 2 : IOA7 → IDERST → inverseur U25 → RESET-
         // du connecteur IDE (feuille 4, broche 1). IOA7 = 1 tient les unités en reset.
@@ -359,9 +339,9 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
         // ⚠ Le port A du PSG est ACTIF BAS : bit=0 → ligne ASSERTÉE. Convention établie
         // sur CE registre chez Hatari — [D] psg.c:223 @ f0736b24 le met à $FF au reset (« no drive
         // selected »), et la sélection lecteur s'y teste par « (PORTA & (1<<1)) == 0 »
-        // ([D] psg.c:400 @ f0736b24). Le code testait « != 0 » : au repos ($FF) le bouclage assertait
-        // donc CTS/DCD/RI, et toute bascule les faisait bouger À L'ENVERS. Les deux
-        // cartouches Field Service (test S) concluaient « No loopback connector ».
+        // ([D] psg.c:400 @ f0736b24). Tester « != 0 » asserte CTS/DCD/RI au repos ($FF) et
+        // inverse chaque bascule : les cartouches Field Service (test S) concluent
+        // « No loopback connector ».
         const bool rts = (a & 0x08) == 0;   // bit3 = 0 → RTS assertée
         const bool dtr = (a & 0x10) == 0;   // bit4 = 0 → DTR assertée
         mfp.setRs232Cts(rts);
@@ -384,18 +364,16 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // HDC ; IRQ → GPIP5 (Mfp::setScsiLine), fin de DMA sur Scheduler::SCSI_F (cf. Fdc.cpp).
     fdc.attachFalconScsi(machineHasDmaScsi(machine) ? &bus.ttScsi : nullptr);
 
-    // A42 — L'ÉLECTION DE L'IRQ MFP EST SUSPENDUE PENDANT UN LOT DE DISPATCH, puis
+    // L'ÉLECTION DE L'IRQ MFP EST SUSPENDUE PENDANT UN LOT DE DISPATCH, puis
     // tranchée UNE FOIS à la fin, avant que l'IPL ne soit relu. C'est l'ordre d'Hatari :
     // CycInt_Process sert tous les événements échus, PUIS la boucle CPU fait
     // `if (MFP_UpdateNeeded) MFP_UpdateIRQ_All(0)`, PUIS l'IPL est évalué
-    // ([D] newcpu.c:3005 @ f0736b24, 5509). Sans ça, chaque callback élisait pour son compte — les 18
-    // `cpu.updateIpl()` de ce fichier — et l'élection ne voyait jamais plus d'un
-    // candidat : deux timers échus dans le MÊME lot étaient élus séparément, et le front
-    // IRQ prenait la date du premier élu, pas de la plus ancienne requête. Verrou d'A/B :
-    // NEOST_IPL_BATCH=0.
+    // ([D] newcpu.c:3005 @ f0736b24, 5509). Sinon chaque callback élit pour son compte : deux
+    // timers échus dans le MÊME lot sont élus séparément, et le front IRQ prend la date du
+    // premier élu, pas de la plus ancienne requête. Verrou d'A/B : NEOST_IPL_BATCH=0.
     // ⚠ Le CPU est ARRÊTÉ pendant le lot : les updateIpl() intermédiaires des callbacks
-    // deviennent donc sans effet observable (Moira ne relit sa broche qu'à une frontière
-    // d'instruction), et on les laisse en place — les retirer serait une seconde refonte.
+    // sont sans effet observable (Moira ne relit sa broche qu'à une frontière
+    // d'instruction) ; on les laisse en place.
     {
         static const bool iplBatch = []{ const char* e = neost::env::get("NEOST_IPL_BATCH");
                                          return e ? std::atoi(e) != 0 : true; }();
@@ -432,8 +410,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // Imprimante Centronics : sur chaque FRONT de strobe (R14 bit5), l'octet du port B
     // est capturé dans le fichier imprimante (si activé via setPrinterFile) et la ligne
     // BUSY (GPIP0) est assertée bas — port fidèle de [D] psg.c:388-390 @ f0736b24 (Printer_TransferByteTo
-    // + MFP_GPIP_Set_Line_Input LINE0 LOW). Sans fichier imprimante : no-op (le défaut, donc
-    // comportement inchangé tant que l'imprimante n'est pas explicitement activée).
+    // + MFP_GPIP_Set_Line_Input LINE0 LOW). Sans fichier imprimante : no-op (le défaut).
     psg.setPrinterSink([this](uint8_t b) {
         if (!printerFile_ && !pagePrinter_) return;
         if (printerFile_) {
@@ -488,12 +465,7 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     setFrameFiber(frameFiberDefault() && !(noFiber && *noFiber && *noFiber != '0'));
 }
 
-// -----------------------------------------------------------------------------
-//  Ordonnanceur : câblage des handlers et programmation d'une trame.
-// -----------------------------------------------------------------------------
-// ---------------------------------------------------------------------------
-//  DSP56001 du Falcon : horloge, reset par le PSG, port hôte, HREQ (lot B2).
-// ---------------------------------------------------------------------------
+// --- DSP56001 du Falcon : horloge, reset par le PSG, port hôte, HREQ ---
 uint64_t Machine::dspCycleAt(int64_t t) const {
     // Unités du Scheduler (MCLK / 4, quartz de la région) → cycles de l'oscillateur
     // 32 MHz du DSP (kDspOscHz), sans débordement ni dérive : quotient et reste.
@@ -534,9 +506,9 @@ void Machine::syncDsp() {
     if (!bus.dsp) return;
     // Le Crossbar d'abord : ses créneaux échus avant `now` synchronisent le DSP à leur date
     // et lui livrent le SSI (TDE, TFS, RX) dans l'ordre du temps. Rattrapé directement à
-    // `now` (accès hôte du 68030 en cours d'instruction, tranche, VBL), le DSP dépassait
-    // un créneau encore en attente et le voyait arriver en retard : EPlay 1.69 perdait
-    // alors un mot d'émission (voies inversées un paquet durant).
+    // `now` (accès hôte du 68030 en cours d'instruction, tranche, VBL), le DSP dépasserait
+    // un créneau encore en attente et le verrait arriver en retard : un mot d'émission
+    // perdu, voies inversées un paquet durant (EPlay 1.69).
     const int64_t now = sched.liveNow();
     if (bus.crossbar) xbar.runTo(now);
     dsp.runUntil(dspCycleAt(now));
@@ -586,9 +558,7 @@ void Machine::onDspHreq(void* ctx, bool /*level*/) {
     m->cpu.updateIpl();
 }
 
-// ---------------------------------------------------------------------------
-//  Crossbar du Falcon : horloge, mémoire, lignes du MFP, DSP (lot C câblé par le socle).
-// ---------------------------------------------------------------------------
+// --- Crossbar du Falcon : horloge, mémoire, lignes du MFP, DSP ---
 void Machine::armCrossbar(int64_t next) {
     if (!bus.crossbar || next == INT64_MAX) { sched.cancel(Scheduler::XBAR); return; }
     sched.schedule(Scheduler::XBAR, next);
@@ -890,8 +860,7 @@ void Machine::scheduleFrameEvents(bool scheduleVbl) {
     if (mfp.tbiTracked() || (bus.mfpTt && mfpTt.tbiTracked())) armTbiEdge(frameStart_ - 1);
     // Position de l'IRQ HBL dans la ligne : Hatari HBL_VIDEO_CYCLE_OFFSET = 0 →
     // l'interruption tombe à la FRONTIÈRE de ligne (cycle 512 = 0 de la suivante).
-    // L'ancien −4 était une calibration d'avant la refonte IACK (2026-07-02) ;
-    // NEOST_HBL_OFF le rétablit pour A/B (valeur = décalage vs cpl, ex. -4).
+    // NEOST_HBL_OFF : A/B (valeur = décalage vs cpl, ex. -4).
     sched.schedule(Scheduler::HBL,     frameStart_ + (cpl_ + kHblOff(shifter.wakestate())));   // HBL niveau 2 (frontière ligne 0)
     // Broche IPL pré-armée au cycle EXACT (montée mid-instruction via sync(), cf.
     // Cpu68k::armHblPinAt) — le dispatch de l'événement (frontière de bloc) arrive
@@ -900,10 +869,8 @@ void Machine::scheduleFrameEvents(bool scheduleVbl) {
     // VBL niveau 4 — port fidèle de Hatari (Video_InterruptHandler_VBL) : l'IRQ VBL
     // est générée VBL_VIDEO_CYCLE_OFFSET cycles APRÈS la fin de la DERNIÈRE ligne de
     // la trame (313×512 + 64 en 50 Hz STF), donc au tout début du vblank = ~SOMMET de
-    // la trame courante (la trame précédente vient de finir). On la cale à
-    // frameStart_ + offset, et NON plus à la ligne 201 (~112 lignes / 57000 cyc trop
-    // tôt) : le handler VBL du jeu (base écran, palette, sprites…) s'applique alors à
-    // la trame qui VA s'afficher, comme sur le vrai matériel. Offset STF=64, STE=68.
+    // la trame courante, à frameStart_ + offset : le handler VBL du jeu (base écran,
+    // palette, sprites…) s'applique à la trame qui VA s'afficher.
     // VBL_VIDEO_CYCLE_OFFSET : STE = 68 ; STF = 64 en WS2/3/4 (tranché WS3), 60 en WS1.
     const int vblOffset = machineIsSte(machineType_) ? 68
                         : (shifter.wakestate() == 1 ? 60 : 64);
@@ -1091,11 +1058,10 @@ void Machine::onTimerB() {
             ? frameStart_ + real
             : lineStartAt_(tbLine_) + timerBPosLine(tbLine_);
         // Comparer à l'ÉCHÉANCE PLANIFIÉE, pas à l'heure de service : pendant un
-        // STOP (la mesure de Closure vit sous stop #$2100), le réveil est
-        // quantifié et le callback peut être servi des dizaines de cycles APRÈS
-        // son échéance — « now ≥ target » concluait alors à tort que la cible
-        // était passée, et le tic partait à la position par défaut (400) alors
-        // que la Glue affichait 487 (mesuré : 310 tics sur 1344 chez Closure).
+        // STOP (stop #$2100), le réveil est quantifié et le callback peut être servi
+        // des dizaines de cycles APRÈS son échéance — « now ≥ target » conclurait à
+        // tort que la cible est passée, et le tic partirait à la position par défaut
+        // (400) quand la Glue affiche 487 (mesuré : 310 tics sur 1344 chez Closure).
         if (tbScheduledAt_ < target) {
             tbScheduledAt_ = target;
             sched.schedule(Scheduler::TIMER_B, target);
@@ -1151,18 +1117,17 @@ void Machine::onHbl() {
     const bool videlGrid = shifter.videlGrid();   // Falcon : grille ligne à ligne du VIDEL
     if ((lineLenOn_ || videlGrid) && curLineLen_ != cpl_) {
         lineCarry_ += cpl_ - curLineLen_;
-        // frameEnd_ a DÉJÀ intégré cet écart (syncFrameEnd_ au moment où la longueur
-        // de la ligne a été connue) : sans cela, frameEnd_ (figé par beginFrame_)
-        // laissait la trame durer la longueur nominale, puis le beginFrame_ suivant
-        // posait frameStart_ (−carry) et sa VBL DANS LE PASSÉ — gestionnaire VBL servi
-        // avec un retard égal au raccourcissement (224 cycles sur une ligne « no DE »
-        // hi-res tardive, étalon blankline_node_late_st : écriture $8260 alternant 44
-        // et 268). Et l'intégrer seulement ICI (fin de ligne) perdait l'écart de la
-        // DERNIÈRE ligne, dont le HBL tombe à la frontière : trame de reset verrouillée
-        // 60 Hz (263 lignes) passée à 50 Hz par le programme → 262 lignes à 512 mais
-        // frameEnd_ 4 cycles trop tôt, HBL de la ligne 262 perdu, et toute la suite
-        // décalée de −4 vs Hatari (sonde timer_b_event). Hatari pose la VBL depuis le
-        // dernier HBL réel ([D] video.c:3370 @ f0736b24).
+        // frameEnd_ a DÉJÀ intégré cet écart (syncFrameEnd_, dès que la longueur de la
+        // ligne est connue). Figé par beginFrame_, il laisserait la trame durer la
+        // longueur nominale : le beginFrame_ suivant poserait frameStart_ (−carry) et sa
+        // VBL DANS LE PASSÉ, servie avec un retard égal au raccourcissement (224 cycles
+        // sur une ligne « no DE » hi-res tardive, étalon blankline_node_late_st :
+        // écriture $8260 alternant 44 et 268). L'intégrer seulement ICI (fin de ligne)
+        // perdrait l'écart de la DERNIÈRE ligne, dont le HBL tombe à la frontière : trame
+        // de reset verrouillée 60 Hz (263 lignes) passée à 50 Hz → 262 lignes à 512 mais
+        // frameEnd_ 4 cycles trop tôt, HBL de la ligne 262 perdu, suite décalée de −4 vs
+        // Hatari (sonde timer_b_event). Hatari pose la VBL depuis le dernier HBL réel
+        // ([D] video.c:3370 @ f0736b24).
         curLineLen_ = cpl_;
     }
     ++hblLine_;
@@ -1319,43 +1284,33 @@ void Machine::abortParked_() {
 }
 
 void Machine::runFrameBody_() {
-    // FIX1 (beam-sync) — ANCRE DE TRAME FIXE = VBL THÉORIQUE. Port de Hatari
+    // ANCRE DE TRAME FIXE = VBL THÉORIQUE (beam-sync). Port de Hatari
     // VBL_ClockCounter = CyclesGlobalClockCounter − PendingCyclesOver ([D] video.c:4964 @ f0736b24) qui
     // RETRANCHE le carry δ du dépassement de la dernière instruction enjambant frameEnd.
-    // Au lieu de frameStart_ = sched.now() (qui CAPTE δ et le fait varier trame à trame),
-    // on AVANCE frameStart_ de la longueur THÉORIQUE de la trame qui se termine (lpf_*cpl_
-    // encore posés par le beginFrame précédent). δ ne vit plus que dans l'horloge CPU
-    // (sched.now()) ; la grille d'events (scheduleFrameEvents) ET la datation
-    // beamClock_/liveFrameClock_ dérivent toutes de frameStart_ → co-ancrées au théorique,
-    // comme Hatari. Supprime le jitter de phase qui faisait sauter l'image (cf. workflow).
-    // 1ʳᵉ trame : ancre sur sched.now() (= 0 après reset), comme l'ancien modèle, et NON
-    // sur busClockNow() — le cœur a déjà avancé de ~40 cyc (lecture SSP/PC du reset) quand
-    // la 1ʳᵉ trame démarre. Ancrer sur busClockNow décalerait la grille faisceau de ces 40
-    // cyc → déphasage CPU↔faisceau qui casse les calibrations raster (Enchanted Land noir).
-    // L'offset reset est ainsi absorbé dans la 1ʳᵉ trame, comme avant.
+    // frameStart_ AVANCE de la longueur THÉORIQUE de la trame qui se termine (lpf_*cpl_
+    // encore posés par le beginFrame précédent) ; le poser à sched.now() capterait δ, qui
+    // varie trame à trame (jitter de phase). δ ne vit que dans l'horloge CPU ; la grille
+    // d'events (scheduleFrameEvents) ET beamClock_/liveFrameClock_ dérivent de frameStart_.
+    // 1ʳᵉ trame : ancre sur sched.now() (= 0 après reset), et NON sur busClockNow() — le
+    // cœur a déjà avancé de ~40 cyc (lecture SSP/PC du reset), qui déphaseraient
+    // CPU↔faisceau et casseraient les calibrations raster (Enchanted Land noir).
     // NEOST_LINELEN : la trame qui se termine était RACCOURCIE du cumul lineCarry_
     // (lignes 224/508) — l'ancre de la trame suivante avance de sa longueur RÉELLE
     // (≙ Hatari : la VBL est posée depuis le dernier HBL, la somme des longueurs
     // de lignes réelles fait la trame). Hors LINELEN, lineCarry_ vaut 0 ici (V2
-    // seul le touche, opt-in) → comportement inchangé.
-    // Trame RÉSUMABLE (débogueur) : l'ancre + la programmation des événements (le FIX1
-    // ci-dessus) sont faites par beginFrame_(), UNIQUEMENT au début d'une trame. Après un
+    // seul le touche, opt-in).
+    // Trame RÉSUMABLE (débogueur) : l'ancre + la programmation des événements sont
+    // faites par beginFrame_(), UNIQUEMENT au début d'une trame. Après un
     // breakpoint (frameInProgress_ resté vrai) on SAUTE l'amorce et on REPREND la même
     // trame — pas de ré-ancrage → aucune dérive d'horloge CPU↔vidéo.
     if (!frameInProgress_) beginFrame_();
     // MODÈLE D'EXÉCUTION : BLOC. Le bloc CPU est borné au prochain événement,
     // dispatché à la frontière via runTo, avec préemption si un événement plus proche
     // est planifié en cours de bloc. sync() n'y avance QUE l'horloge.
-    //
-    // A34 (2026-08-28) : il y en avait DEUX. Le concurrent — « piloté par l'horloge »,
-    // modèle `do_cycles` de WinUAE, où sync() dispatchait les événements au fil de
-    // l'instruction — vivait derrière NEOST_SYNC_DISPATCH et n'a JAMAIS été validé par
-    // les étalons. Supprimé : il deadlockait Enchanted Land (boucle beam-sync jamais
-    // servie) sans corriger le jitter qu'il promettait, et la mesure re-prise sur
-    // l'arbre du jour le confirme (palier `fast` rouge, blitter_timer 245 px contre 0).
-    // Une branche morte-vivante dans la boucle d'exécution coûte plus qu'elle ne garde :
-    // elle double le raisonnement de chaque lecteur et n'est exercée par rien.
-    //
+    // Modèle UNIQUE : le concurrent piloté par l'horloge (NEOST_SYNC_DISPATCH, `do_cycles`
+    // de WinUAE, sync() dispatchant au fil de l'instruction) est SUPPRIMÉ — deadlock
+    // d'Enchanted Land (boucle beam-sync jamais servie), jitter non corrigé, palier `fast`
+    // rouge (blitter_timer 245 px contre 0).
     // cpu.run() termine son instruction et peut dépasser frameEnd de quelques cycles
     // (carry, comme Hatari) ; la boucle reboucle si nécessaire.
     rolledFrames_ = 0;
@@ -1365,11 +1320,12 @@ void Machine::runFrameBody_() {
         // comme la boucle CPU d'Hatari (MFP_UpdateIRQ_All + test d'IRQ à la même
         // frontière). Cas concret : l'élection MFP est différée à la fin du lot de
         // dispatch (Mfp::flushIrqUpdate gardé par inDispatch_, hook dispatchEnd) — le
-        // MFP_IRQ qu'elle pose « à now » sort APRÈS la boucle de runTo ; ici want valait 0
-        // et cpu.run(1) exécutait une instruction de plus avant de le servir. Mesuré sur la
-        // chaîne Timer B de Super Hang-On : tic dans un bra.s → exception 4 cyc plus tard
-        // qu'Hatari (périodes 508/508 toutes les ~35 lignes). Une seule passe : si un
-        // callback reposait un événement à now, on retombe sur une instruction (anti-livelock).
+        // MFP_IRQ qu'elle pose « à now » sort APRÈS la boucle de runTo ; sans cette passe,
+        // want vaut 0 et cpu.run(1) exécute une instruction de plus avant de le servir.
+        // Mesuré sur la chaîne Timer B de Super Hang-On : tic dans un bra.s → exception
+        // 4 cyc plus tard qu'Hatari (périodes 508/508 toutes les ~35 lignes). Une seule
+        // passe : si un callback repose un événement à now, on retombe sur une instruction
+        // (anti-livelock).
         if (next >= 0 && next <= sched.now()) {
             sched.runTo(sched.now());
             next = sched.nextDue();
@@ -1426,20 +1382,20 @@ void Machine::rollFrameInInstruction_() {
     beginFrame_();
 }
 
-// Amorce d'une trame (FIX1 beam-sync, cf. commentaire de runFrame) : ancre frameStart_
-// au VBL THÉORIQUE, programme la grille d'événements (qui remet renderLine_=0), fixe
-// frameEnd_. Appelée UNE fois par trame (runFrame et stepInstruction, guardés par
-// frameInProgress_).
 // Longueur d'une seconde du calendrier, en unités du Scheduler. ST, STE, Mega STE, TT :
 // trame verrouillée × fréquence (cf. beginFrame_). Falcon : le DS1287 compte sur son propre
 // quartz de 32 768 Hz (mc146818::kCrystalHz) et ne voit pas la trame du VIDEL, dont la cadence est arrondie
 // au cycle (VGA : 255 au lieu de 254,89) et la fréquence à l'entier : la seconde y valait
-// 8 032 500 unités au lieu de 8 021 247, 0,14 % trop lente (relecture du 2026-12-04).
+// 8 032 500 unités au lieu de 8 021 247, 0,14 % trop lente.
 int64_t Machine::rtcSecondCycles_() const {
     if (machineType_ == MachineType::Falcon) return neost::pacing::busHzExact();
     return static_cast<int64_t>(lpf_) * cpl_ * shifter.refreshHz();
 }
 
+// Amorce d'une trame (cf. commentaire de runFrameBody_) : ancre frameStart_
+// au VBL THÉORIQUE, programme la grille d'événements (qui remet renderLine_=0), fixe
+// frameEnd_. Appelée UNE fois par trame (runFrame et stepInstruction, guardés par
+// frameInProgress_).
 void Machine::beginFrame_() {
     // Lignes de longueur variable (LINELEN, ou grille du VIDEL de la trame qui finit).
     if (frameStartInit_)
@@ -1568,10 +1524,11 @@ void Machine::stepInstruction(bool honourBreakpoints) {
     if (next >= 0 && next <= sched.now()) { sched.runTo(sched.now()); next = sched.nextDue(); }   // échu à la frontière (cf. runFrame)
     if (next < 0 || next > frameEnd_) next = frameEnd_;
     sched.beginRun(next);
-    // En STOP sans IRQ livrable, un pas d'un cycle ne faisait qu'un tour d'attente de
-    // Moira (2 horloges) : 20 millions de pas couvraient ~200 trames d'EmuTOS au repos
-    // (2026-12-04, `--state-test-when` sur Falcon). Le pas va alors jusqu'au prochain
-    // événement, par le même saut que runFrame (Cpu68k::run) : même réveil, même date.
+    // En STOP sans IRQ livrable, un pas d'un cycle ne fait qu'un tour d'attente de
+    // Moira (2 horloges) : 20 millions de pas pour ~200 trames d'EmuTOS au repos
+    // (Falcon, `--state-test-when`). Le
+    // pas va alors jusqu'au prochain événement, par le même saut que runFrame
+    // (Cpu68k::run) : même réveil, même date.
     const int64_t want = cpu.sleeping() ? next - sched.now() : 1;
     const int ran = cpu.sleeping() ? cpu.run(static_cast<int>(want > 0 ? want : 1)) : cpu.runOne();
     sched.endRun();
@@ -1583,9 +1540,8 @@ static uint32_t stateCrc32(const uint8_t* p, std::size_t n);   // défini plus b
 
 // Empreinte de la cartouche montée, pour l'en-tête de save-state. Les 4 octets de
 // CART_OLDGEMDOS ($FA0024) sont EXCLUS : GemdosHd::sysInit y écrit l'ancien vecteur GEMDOS
-// au boot, si bien qu'un CRC brut comparait le contenu MUTÉ de la sauvegarde à la cartouche
-// encore VIERGE de la session qui recharge — tout état pris avec --gemdos devenait
-// définitivement irrechargeable, alors même que la v7 sérialise bus.cart pour le corriger.
+// au boot ; un CRC brut comparerait le contenu MUTÉ de la sauvegarde à la cartouche encore
+// VIERGE de la session qui recharge, et tout état pris avec --gemdos serait irrechargeable.
 static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
     if (cart.empty()) return 0u;
     std::vector<uint8_t> tmp(cart);
@@ -1595,11 +1551,9 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
     return stateCrc32(tmp.data(), tmp.size());
 }
 
-// --- Save-states (increment 1) : CPU + RAM + ordonnanceur + état de trame ----------
+// --- Save-states : CPU + RAM + ordonnanceur + état de trame ----------
 // Méthode SYMÉTRIQUE (StateArchive gère save ET load) → l'ordre ne peut pas diverger.
-// A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
-// contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
-// rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
+// Numéro de version : constante UNIQUE pour l'écriture et le contrôle.
 static constexpr uint16_t kStateVersion = 116; // v116 : filtre du casque du Falcon, grande image du VIDEL hors état ; v115 : code de fonction dans l'étiquette du cache de données du 68030 ; v114 : queue d'écriture reportée du 68030, mots lus par le DE du VIDEL ; v113 : veille du disque IDE ; v112 : reste du recouvrement DSP ; v111 : parité reçue et D7 MIDI ; v110 : trame SCI et BREAK en attente ; v109 : FIFO de diagnostic RTL8019AS ; v108 : transfert RTC TT annulé par SET ; v107 : RAM et compteur du HD6301 ; v106 : SCR en vol du MFP ; v105 : préchargement du DMA du STE ; v104 : SCC synchrone bit à bit ; v103 : anti-rebond des manettes en $14 ; v102 : délai de CLI du 6301 ; v101 : SRAM du DSP coupées après RESET ; v100 : verrous VGA de Nova, v99 : écrans fVDI et Nova
 // v98 : échéance du front de TAI sur STE et Mega STE
 static bool supportedStateVersion(uint16_t version) {
@@ -1614,13 +1568,6 @@ static int wakeStateFromFlags(uint8_t flags) {
     return states[flags >> 6];
 }
 // v91 : VBL du Falcon au VBB (Machine::vblDone_, VBL du champ déjà donnée).
-// v90 : écritures fautives gardées du 68040 (Moira 8668f3d8, WriteBacks) dans la section CPU.
-// v89 : ATC du 68040 à ensembles (Moira 6fe85982) : compteurs de remplacement, plus de bit
-// d'historique par entrée.
-// v88 : Falcon à 68040 générique : processeur et fréquence dans l'octet de configuration,
-// taille et contenu de la RAM rapide, MMU et FPU du 68040 dans la section CPU.
-// v87 : horloge interne du SSI du DSP56001 (SCKD, prochaine frontière de mot, créneau, broches pilotées par la matrice) ; reset individuel par PCC ; v86 : réception du SSI du DSP56001 échantillonnée au début du mot (RE, Dsp56001::Core::Ssi::rxLatch) ; v85 : drapeaux d'erreur du SSI du DSP56001 (séquences d'effacement de ROE et TUE, créneau en cours désactivé par TSR) ; v84 : diviseur de la source du BRG du SCC (Scc::Chn::brgSourceDiv : /RTxCB du TT = TCCLK, sortie du Timer C du MFP-TT) ; v83 : reste de la conversion FCCLK → bus porté entre événements du FDC du Falcon (Fdc), pas de la sonde du PSG du Falcon sur la grille de CLK2, 250 000 Hz (PsgAdcTap) ; v82 : PCLK du SCC du Falcon à 8 000 000 Hz (source du BRG et diviseurs série sauvés : un état v81 du Falcon au BRG sur PCLK serait refusé) ; v81 : premier mot de la liaison DMA → DSP en handshake à 32 MHz (Crossbar), créneau du SSI désactivé par TSR (Dsp56001), lignes du VIDEL à fenêtre visible, LWD et drapeaux verticaux, registres verticaux de la trame (Videl) ; v80 : grille ligne à ligne du VIDEL (lignes latchées et référence de la trame) ; v79 : lecture audio des lecteurs de CD (statut, position datée, page 0Eh) et tranche de READ CD (CdRom) ; v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.
-// v68 : historique des mots CPU pour le busdisplay vidéo ; v67 : anti-rebond IKBD $19, liaison ACIA→SCI (trame, BREAK), BREAK reçu par le MFP ; v66 : Shifter::scrollWrites_ ($FF8264/65 en plein DE) ; v65 : RTL8019AS : CLDA, 9346CR, BPAGE, CONFIG0-3 (v64 : empreintes ACSI, NE2000 TSR/RSR/CNTR, GEMDOS ProcPaths::ran, Shifter noscroll ; v63 : 40 handles hôte en 88..127 ; v62 : Fforce par processus, handle détruit ; v61 : processus, attributs, alias 8.3)
 static uint32_t stateCrc32(const uint8_t* p, std::size_t n);   // défini plus bas
 bool Machine::setTtRamSize(std::size_t bytes) {
     // [B] Atari TT030 Field Service Manual, §2.2.4 : cartes d'Atari de 4 ou 16 Mio.
@@ -1661,64 +1608,7 @@ bool Machine::setFalconCpu(FalconCpu c, int mhz) {
 
 void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     uint32_t magic   = 0x4E535453u;   // 'NSTS'
-    uint16_t version = kStateVersion; // v58 : broches vidéo déjà montées ; v57 : Blitter sans fetchSrc_ ; v56 : TBI du mode pulse ; v55 : Moira::stopGraceUntil
-                                      // v54 : Ikbd::hostKeys_, StePads::oe_
-                                      // v53 : IKBD calé sur la ROM 6301 ($C9/$CA, fenêtre de reset,
-                                      //       $18/$19, pause) + Bus::gameCart ($FF9000)
-                                      // v52 : Ikbd::mouseOn_ (bit 7 de $C9, rapport $92)
-                                      // v51 : ligne du dernier changement de rés. Shifter
-                                      //       + intervalles « Shifter arrêté » (rendu noir)
-                                      //       + IKBD lastMouseMode_/joysticksEnabled_ ;
-                                      //       Mfp::loopback_ retiré (propriété de banc)
-                                      //       + DmaEvent.capW (repère du flux son DMA)
-                                      // v50 : résolution côté Shifter ($FF8261, res 3)
-                                      //       + échantillon IPL différé Moira (CPU3)
-                                      // v49 : recouvrement CPU/blitter
-                                      // v46 : initialisation du diviseur de l’ACIA clavier
-                                      // v45 : cible et position d’une écriture ACSI différée
-                                      // v44 : overrun USART MFP en attente de lecture UDR
-                                      // v43 : compteur et échéances VBL du Mediach FDC
-                                      // v42 : octet MMIO FF8920 du son DMA
-                                      // v41 : phases de changement média FDC
-                                      // v27 : RDR MIDI et réception USART MFP
-                                      // v26 : pipeline émission MIDI TDR/TSR
-                                      // v25 : transit CPU→IKBD et FIFO RX SCC
-                                      // v24 : cadence série SCC et autosend IKBD
-                                      // v23 : monitoring joystick IKBD
-                                      // v22 : réponse IKBD et lectures octet blitter ;
-                                      // v21 : échéances ACSI/SCC et périodes BRG ;
-                                      // v20 : latch STE 336 px, valeur différée et date
-                                      // de la dernière écriture $8265 dans Shifter ;
-                                      // v19 : + EMPREINTE CRC32 DE LA ROM dans l'en-tête.
-                                      // Les 2 octets de version TOS ne distinguaient pas
-                                      // deux ROM localisées différentes (tos104us/uk/fr/de/es
-                                      // portent toutes $0104, etos192us et etos192fr aussi) :
-                                      // un état repris sous une AUTRE ROM de même version
-                                      // était accepté, et la RAM restaurée — vecteurs
-                                      // d'exception, piles, adresses de retour — pointait
-                                      // dans une image différente. La ROM est hors-snapshot
-                                      // par construction, donc seule une empreinte peut
-                                      // garder l'appariement ;
-                                      // v18 : + Scheduler::MIDI_RX (horloge de réception
-                                      // de l'ACIA MIDI) — SRC_COUNT passe de 20 à 21,
-                                      // donc le tableau due_ sérialisé change de taille ;
-                                      // v17 : Rtc::mode_ bit3 = TIMER EN désormais HONORÉ
-                                      // (un état v16 pouvait porter mode_=0, qui fige
-                                      // maintenant le compteur) ;
-                                      // v16 : + PortDevices (clés joystick/série, DAC, bouton) ;
-                                      // v15 : + clé Notator dans CartridgeKey ;
-                                      // v14 : + CartridgeKey (clé Steinberg /ROM3) ;
-                                      // v13 : FujiNet RETIRÉ (matériel inexistant sur ST) —
-                                      // FujiDevice, Acsi::fujiPending_ et le bit de drapeau
-                                      // disparaissent, les bits suivants se décalent ;
-                                      // v12 : + UltraSatan + Isp1160 (NetUSBee) + Acsi::
-                                      // usatanPending_ ;
-                                      // v11 : + Mfp::timerDueSub_ (phase MFP ×256) ;
-                                      // v9 : + lineScrollSnap_ (scroll fin STE par
-                                      // ligne, renderGlueFrame per-line) ; v8 : empreinte
-                                      // cartouche INSENSIBLE aux octets mutés par le HD GEMDOS
-                                      // + CTS/DCD actives au repos ; v7 : + empreinte GEMDOS/
-                                      // cartouche et cart sérialisée ; v6 : + commitAnchor_
+    uint16_t version = kStateVersion;
     ar(magic); ar(version);
     // Empreinte de configuration : un état n'est rechargeable QUE dans la même
     // config (loadState la vérifie AVANT de restaurer — sinon machine hybride :
@@ -1728,15 +1618,14 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     uint32_t ramSz = static_cast<uint32_t>(bus.ram.size());
     uint16_t tosV  = bus.tosVersion;
     ar(mt); ar(ramSz); ar(tosV);
-    // Deux composantes d'empreinte ajoutées en v7, toutes deux nées d'un état ACCEPTÉ
-    // à tort qui produisait une machine incohérente :
+    // Composantes d'empreinte (un état accepté à tort produit une machine incohérente) :
     //  · bit0 = HD GEMDOS actif. L'état invité est sérialisé depuis v48, mais
     //    le montage et la cartouche doivent toujours correspondre à la session.
     //  · empreinte de la cartouche : le port $FA0000 n'est peuplé que si une cartouche
     //    est montée, et la RAM restaurée peut y pointer.
-    //  · bit1 = EtherNEC attaché (v13, ex-bit2). Le pointeur bus.ne2000 est réétabli
+    //  · bit1 = EtherNEC attaché. Le pointeur bus.ne2000 est réétabli
     //    par enableEtherNec avant un load, pas par la sérialisation.
-    //  · bit2 = UltraSatan attaché, bit3 = NetUSBee (ISP1160) attaché (v13, ex-bit3/4) :
+    //  · bit2 = UltraSatan attaché, bit3 = NetUSBee (ISP1160) attaché :
     //    mêmes raisons — pointeurs bus/ACSI réétablis par enable*, pas par la
     //    sérialisation.
     uint8_t flags = uint8_t((gemdos.active() ? 1u : 0u)
@@ -1746,26 +1635,25 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
                             | (fdc.acsiAnyImage() ? 32u : 0u)    // image(s) ACSI (v64)
                             | wakeStateFlags(shifter.wakestate()));
     // Au chargement, ar() écrase les deux empreintes par celles du fichier (déjà
-    // confrontées par stateHeaderOk) : les calculer ne servait à rien.
+    // confrontées par stateHeaderOk) : inutile de les calculer.
     uint32_t cartFp = ar.loading() ? 0u : cartFingerprint(bus.cart);
     // Empreinte de l'IMAGE ROM elle-même. `tosV` ci-dessus ne porte que les 2 octets de
     // version lus à l'offset 2 : il ne sépare pas deux ROM de même version, alors que la
     // ROM est précisément le composant que le state NE contient PAS.
     uint32_t romFp = ar.loading() || bus.rom.empty() ? 0u : stateCrc32(bus.rom.data(), bus.rom.size());
     ar(flags); ar(cartFp); ar(romFp);
-    // v60 — configuration de SESSION que l'état écrasait en silence : modèle de clé
-    // (le bit 16 de `flags` ne disait que « branchée »), périphérique de chaque port,
-    // option FDC rapide. Charger un état Cubase 2 + ProSound dans une session Notator
-    // était accepté et changeait la clé, le port imprimante et le DAC du YM. Comme pour
-    // les autres composantes, l'écart est REFUSÉ par stateHeaderOk.
+    // v60 — configuration de SESSION : modèle de clé (le bit 16 de `flags` ne dit que
+    // « branchée »), périphérique de chaque port, option FDC rapide. Un écart est REFUSÉ
+    // par stateHeaderOk ; accepté, l'état changerait en silence la clé, le port
+    // imprimante et le DAC du YM.
     uint8_t sessionCfg[kSessionCfgSize];
     sessionConfig(sessionCfg);
     for (uint8_t& b : sessionCfg) ar(b);
     // v64 — empreinte de l'image ACSI de chaque cible (chemin + taille, 0 = vide). La
     // config des cibles n'est pas dans le flux (Acsi::serialize : « même config
-    // requise »), mais rien ne la VÉRIFIAIT : un état pris avec --acsi img se rechargeait
-    // sans disque dur, ou sur une autre image, et le TOS restauré lisait des
-    // partitions, une FAT en cache et des secteurs qui n'étaient plus les siens.
+    // requise ») : sans ce contrôle, un état pris avec --acsi img se recharge sans disque
+    // dur ou sur une autre image, et le TOS restauré lit des partitions, une FAT en cache
+    // et des secteurs qui ne sont plus les siens.
     // Refusé par stateHeaderOk, comme l'USB refuse un autre média (UsbDevice::serialize).
     uint32_t acsiFp[kAcsiTargets];
     acsiFingerprints(acsiFp);
@@ -1785,7 +1673,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         ar.check(hdFloppy == bus.ttHdFloppy(), "TT floppy drive density mismatch");
         if (!ar.blank()) bus.ttScsi.serializeIdentity(ar);
     }
-    // Le format Falcon fait de même (lot K) : moniteur branché (straps M1:M0 de $FF8006,
+    // Le format Falcon fait de même : moniteur branché (straps M1:M0 de $FF8006,
     // relus par TOS), coprocesseur, puis l'identité des disques IDE et SCSI. Un écart est
     // refusé par stateHeaderOk avant toute restauration ; la machine vierge d'une session
     // perdue (blankSaver) n'a pas de média, d'où le saut de l'identité.
@@ -1815,7 +1703,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     // RAM restaurée de travers.
     ar(glue.memConfig_);
     // État de trame / géométrie (recalculable depuis les puces, mais on le fige pour un
-    // save/load à une frontière de trame — les puces suivront à l'increment 2).
+    // save/load à une frontière de trame).
     ar(frameStart_); ar(frameStartInit_); ar(frameEnd_); ar(frameInProgress_);
     ar(renderLine_); ar(tbLine_); ar(hblLine_);
     // v2_ et lineLenOn_ sont de la configuration du PROCESSUS (NEOST_V2, NEOST_LINELEN,
@@ -1833,15 +1721,14 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     // `while (cpu.busClockNow() < frameEnd)` et finalizeFrame_ fait `sched.syncTo(frameEnd_)` :
     // une horloge maître incohérente rend ces boucles NON BORNÉES — gel définitif à 100 %
     // de CPU, terminable au seul SIGKILL (reproduit avec frameStart_, lineCarry_ ou
-    // Scheduler::now_ forgés). Aucun `ar.check` ne couvrait cette section.
+    // Scheduler::now_ forgés).
     // Bornes larges à dessein : elles ne visent que l'absurde, pas la validation fine.
     ar.check(cpl_ > 0 && cpl_ <= 4096 && lpf_ > 0 && lpf_ <= 4096);
-    // ar.check n'interrompt pas l'évaluation : un champ forgé, déjà rejeté, faisait
-    // ensuite déborder les bornes calculées à partir de lui (`2 * lpf_`,
-    // `8 * lpf_ * cpl_`, `frameEnd_ - now` — débordements signés relevés par UBSan,
-    // fuzz du 2026-11-16). Les bornes se calculent donc sur des copies ramenées dans
-    // leur domaine valide ; chaque champ garde son propre contrôle, si bien qu'une
-    // copie bornée ne fait jamais passer une valeur hors domaine.
+    // ar.check n'interrompt pas l'évaluation : un champ forgé, déjà rejeté, ferait
+    // déborder les bornes calculées à partir de lui (`2 * lpf_`, `8 * lpf_ * cpl_`,
+    // `frameEnd_ - now` — débordements signés, UBSan). Les bornes se calculent donc sur
+    // des copies ramenées dans leur domaine valide ; chaque champ garde son propre
+    // contrôle, si bien qu'une copie bornée ne fait jamais passer une valeur hors domaine.
     constexpr int64_t kClockMax = int64_t(1) << 61;
     const int64_t lpfB = std::clamp<int64_t>(lpf_, 1, 4096);
     const int64_t cplB = std::clamp<int64_t>(cpl_, 1, 4096);
@@ -1876,7 +1763,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     ar.check(lineCarry_ >= -lpfB * lineB && lineCarry_ <= lpfB * lineB);
     // curLineLen_ = longueur réelle en CYCLES de la ligne HBL courante (224..512 ;
     // peut dépasser cpl_ en overscan → lineCarry_ négatif). Consommé une fois par
-    // advanceLine (lineCarry_ += cpl_ - curLineLen_, Machine.cpp:422) : forgé absurde
+    // onHbl (lineCarry_ += cpl_ - curLineLen_) : forgé absurde
     // (~±2³¹), il désancre lineCarry_ APRÈS le check ci-dessus → planification HBL
     // aberrante. Borné comme cpl_/lpf_ (jamais atteint par une valeur réelle).
     ar.check(curLineLen_ > 0 && curLineLen_ <= 4096, "Machine::curLineLen_ hors ]0,4096]");
@@ -1903,13 +1790,11 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     // ⚠ ANCRAGE ABSOLU de la fenêtre de trame sur l'horloge maître — impossible plus
     // haut, `sched` n'étant restauré qu'ICI. Les gardes ci-dessus ne contraignent que
     // l'ÉCART entre frameStart_ et frameEnd_ : un couple décalé DE FAÇON COHÉRENTE
-    // (les deux à 2^58, écart intact) les passait toutes, et `runFrame` bouclait
-    // ensuite sur `while (busClockNow() < frameEnd)` pendant 2^58 cycles — le gel à
-    // 100 % de CPU que le commentaire d'en haut annonce fermer, et qu'il ne fermait
-    // que pour un champ bougé SEUL. `frameStart_ >= 0` n'avait aucune borne HAUTE.
+    // (les deux à 2^58, écart intact) les passe toutes, et `runFrame` boucle ensuite
+    // sur `while (busClockNow() < frameEnd)` pendant 2^58 cycles (gel à 100 % de CPU).
     // Slack LARGE (64 trames, ~10 M cycles) : on ne vise que l'absurde. À 8 trames, un
-    // blit en mode hog de ~4 M cycles (2 Mo remplis sur STE) laissait sched.now() en
-    // avance sur la fenêtre de trame et tout état pris alors était refusé à tort.
+    // blit en mode hog de ~4 M cycles (2 Mo remplis sur STE) laisse sched.now() en
+    // avance sur la fenêtre de trame et l'état pris alors serait refusé à tort.
     {
         const int64_t slack = 64 * lpfB * lineB;
         // sched.now() et l'horloge CPU ont leurs propres contrôles ; bornées ici pour
@@ -1952,7 +1837,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     if (ar.loading() && version < 101) scc.alignModemInputs();  // CTS sans appareil (cf. Scc::getCTS)
     if (machineType_ == MachineType::Tt) bus.ttScsi.serialize(ar);
     if (machineType_ == MachineType::Falcon) {
-        // Sections du Falcon, dans cet ordre (lot K) : « falcon-dsp », « falcon-bus »
+        // Sections du Falcon, dans cet ordre : « falcon-dsp », « falcon-bus »
         // ($FF8007, DS1287, VIDEL et la trame du VIDEL côté Shifter), « crossbar »,
         // « falcon-ide », « falcon-scsi ». Les échéances DSP, XBAR, IDE et SCSI_F sont dans
         // « sched ». L'adresse et le compteur du DMA du SCSI sont dans « fdc ».
@@ -2046,24 +1931,20 @@ static constexpr std::size_t kStateCrcOffset   = kStateAcsiOffset + 4 * Machine:
 static_assert(Machine::kStateHeaderSize == kStateCrcOffset + 4);
 
 // CRC32 (IEEE, réflexe) du payload : détecte un fichier corrompu de la bonne longueur
-// AVANT de muter la machine — la seule troncature était couverte. Historique du coût :
-// bit à bit d'origine (21,6 ms par restauration d'un état de 1,4 Mo), puis table octet
-// par octet (~80 % d'un save comme d'un load en 2026-11 : 6,3 et 7,6 ms pour 1,87 Mo),
-// puis util/Crc32 (instruction CRC32 d'ARMv8, sinon découpage par 8 octets). Valeurs
-// produites IDENTIQUES à chaque étape — même polynôme, même initialisation, même
-// inversion finale : le format de fichier ne bouge pas et les états déjà écrits restent
-// lisibles (gardé par neost-selftest, qui confronte les trois chemins).
+// AVANT de muter la machine. Calcul par util/Crc32 (instruction CRC32 d'ARMv8, sinon
+// découpage par 8 octets) : même polynôme, même initialisation, même inversion finale
+// que le calcul bit à bit — le format de fichier ne dépend pas du chemin (gardé par
+// neost-selftest, qui confronte les trois chemins).
 static uint32_t stateCrc32(const uint8_t* p, std::size_t n) {
     return neost::crc32(p, n);
 }
 
 // Le tableau Line-A du bureau : la base unique de la RAM qui le porte, 0 sinon. Une
-// fonction de la RAM seule, relue à chaque appel. Un cache de la base trouvée (avant le
-// 2026-12-03) faisait dépendre la réponse de l'histoire de la session : base en cache
-// encore valide, un second tableau apparu ailleurs ne rendait pas la réponse ambiguë,
-// alors qu'une recherche fraîche (après une reprise d'état, qui vidait le cache) la
-// refusait. Deux reprises du même état divergeaient (pointeur tactile du cœur libretro,
-// repli de TOS). Recherche rapide : les deux premiers mots (maxima X/Y) se cherchent en
+// fonction de la RAM SEULE, relue à chaque appel. Pas de cache de la base trouvée : il
+// ferait dépendre la réponse de l'histoire de la session (un second tableau apparu
+// ailleurs n'est ambigu que pour une recherche fraîche), et deux reprises du même état
+// divergeraient (pointeur tactile du cœur libretro, repli de TOS).
+// Recherche rapide : les deux premiers mots (maxima X/Y) se cherchent en
 // octets bruts là où le MMU traduit à l'identité, puis `valid` décide de chaque candidat.
 uint32_t Machine::desktopLineABase_(int width, int height) const {
     auto valid = [&](uint32_t base) {
@@ -2481,10 +2362,9 @@ bool Machine::stateMatchesSession_(const uint8_t* data, std::size_t n) {
     const uint32_t curRomFp = romFingerprint();
     if (romFp != curRomFp) {
         // La version TOS contrôlée plus haut ne suffit PAS : tos104us/uk/fr/de/es portent
-        // toutes $0104, tos106* toutes $0106, etos192us et etos192fr aussi $0104. Un état
-        // repris sous une ROM DIFFÉRENTE de même version passait donc, et la RAM restaurée
-        // — vecteurs d'exception, piles, adresses de retour, pointeurs système — désignait
-        // des adresses d'une AUTRE image : CPU figé, sans un mot d'explication.
+        // toutes $0104, tos106* toutes $0106, etos192us et etos192fr aussi $0104. Sous une
+        // ROM DIFFÉRENTE de même version, la RAM restaurée — vecteurs d'exception, piles,
+        // adresses de retour, pointeurs système — désigne une AUTRE image : CPU figé.
         neost::log::err("[state] rejected: the state was saved with a DIFFERENT ROM "
                         "image (same TOS version %03x, but the bytes differ) — reload the "
                         "exact ROM used for the save\n", bus.tosVersion);
@@ -2565,9 +2445,9 @@ bool Machine::loadState(const uint8_t* data, std::size_t n) {
 
 // Un état ACCEPTÉ remplace la machine entière : une instruction garée (blit HOG à cheval
 // sur la fin de trame) est abandonnée comme au reset, au lieu de refuser la reprise.
-// Refusée, la reprise arrêtait l'anticipation de RetroArch et désynchronisait le netplay
-// dès qu'une trame anticipée finissait garée (EmuTOS 256 Ko sur STE efface l'écran au
-// blitter ; campagne libretro du 2026-12-03). L'abandon n'a lieu qu'une fois le corps
+// Un refus arrête l'anticipation de RetroArch et désynchronise le netplay dès qu'une
+// trame anticipée finit garée (EmuTOS 256 Ko sur STE efface l'écran au blitter).
+// L'abandon n'a lieu qu'une fois le corps
 // accepté (loadStateBody_) : une reprise refusée laisse l'instruction garée, intacte.
 // Sur le web (JSPI), l'abandon attend la boucle de la page : la reprise reste refusée.
 bool Machine::canLoadNow_() {
@@ -2585,14 +2465,12 @@ bool Machine::loadStateBody_(const uint8_t* data, std::size_t n) {
     // hors bornes détecté par un ar.check(), taille incohérente — ou exception
     // d'allocation) laisserait la machine à moitié mutée. On fige l'état courant
     // et on le rejoue (le backup vient d'être produit par ce même code → valide).
-    // Ce tampon ne quitte JAMAIS la mémoire et son rejeu passe par StateArchive sans
-    // repasser par l'en-tête : lui calculer un CRC ne protégeait rien et doublait
-    // presque le coût d'une reprise d'état. On sérialise donc à nu, et SANS contrôle
-    // (StateArchive::backupSaver) : la session se rend telle qu'elle était, y compris au
-    // milieu d'une instruction garée, dont la pile attend toujours.
-    // Tampon MEMBRE, réutilisé : sa capacité survit d'un chargement à l'autre, si bien
-    // qu'une reprise par trame (retour arrière, exécution anticipée de libretro) ne
-    // réalloue plus ~1,9 Mo à chaque appel.
+    // Ce tampon ne quitte JAMAIS la mémoire et son rejeu ne repasse pas par l'en-tête :
+    // pas de CRC (il ne protégerait rien et doublerait presque le coût d'une reprise).
+    // Sérialisé à nu, SANS contrôle (StateArchive::backupSaver) : la session se rend
+    // telle qu'elle était, y compris au milieu d'une instruction garée, dont la pile
+    // attend toujours. Tampon MEMBRE, réutilisé : une reprise par trame (retour arrière,
+    // exécution anticipée de libretro) ne réalloue pas ~1,9 Mo à chaque appel.
     std::vector<uint8_t>& backup = loadBackup_;
     lastLoadReset_ = false;
     SessionConfig keep;
@@ -2822,8 +2700,7 @@ void Machine::finishTosSwitch_(MachineType requested) {
 
 void Machine::freezeHostClocks() {
     // Année du RP5C15 comptée depuis 1980, comme le GEMDOS (cf. Rtc::initFromHostTime) :
-    // 46 = 2026. La valeur 26 posait le 1er janvier 2006 depuis l'origine. Jour de la
-    // semaine : jeudi (4, convention tm_wday).
+    // 46 = 2026 (26 donnerait 2006). Jour de la semaine : jeudi (4, convention tm_wday).
     rtc.setDateTime(Rtc::DateTime{0, 0, 12, 4, 1, 1, 46});   // 1er jan 2026, 12:00:00
     // Même chose pour l'horloge IKBD (commande $1C) : EmuTOS STE/ST affiche la
     // date/heure du bureau depuis l'IKBD, pas la RTC — figée pour le déterminisme.
@@ -2836,11 +2713,11 @@ void Machine::freezeHostClocks() {
 
 // --- États autonomes (cf. Machine.hpp) --------------------------------------------------
 static constexpr uint32_t kMediaStateMagic   = 0x4D54534Eu;   // "NSTM" en petit-boutiste
-// v2 (2026-11-25) : une STX/IPF porte son overlay d'écriture. v1 se relit (overlay inconnu).
-// v3 (2026-11-26) : les calques d'écriture ACSI suivent les lecteurs (Acsi::writeOverlays,
+// v2 : une STX/IPF porte son overlay d'écriture. v1 se relit (overlay inconnu).
+// v3 : les calques d'écriture ACSI suivent les lecteurs (Acsi::writeOverlays,
 // vides hors calque). v1 et v2 se relisent, calques laissés tels quels.
 static constexpr uint16_t kMediaStateVersion = 4;
-// v4 (2026-12-03) : calques ACSI et SCSI du TT, chacun avec la base qu'il suppose (Acsi.hpp,
+// v4 : calques ACSI et SCSI du TT, chacun avec la base qu'il suppose (Acsi.hpp,
 // « BASE »), et les bases à la fin. Les calques v3 étaient relatifs au fichier du jour : leurs
 // états (format ≤ v72) sont refusés par l'en-tête.
 // magic(4) version(2) longueur de l'état(4) longueur totale(4) | état | lecteurs A et B |
@@ -2855,7 +2732,7 @@ static constexpr std::size_t kMediaStateHead = 14;
 bool Machine::saveStateWithMedia(std::vector<uint8_t>& out, StateBases bases) {
     out.clear();
     // L'état intérieur s'écrit directement à sa place, derrière l'en-tête : le recopier
-    // depuis un tampon à part coûtait ~7 % d'un retro_serialize (1,9 Mo, 2026-12-02).
+    // depuis un tampon à part coûte ~7 % d'un retro_serialize (1,9 Mo).
     out.reserve(kMediaStateHead + lastStateBytes_ + 2 * 1024 * 1024);
     StateArchive ar = StateArchive::saver(out);
     if (appendMediaState_(ar, bases)) return true;

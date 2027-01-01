@@ -1,11 +1,9 @@
-// =============================================================================
 //  DriveSound.hpp — Sortie hôte des bruits mécaniques du lecteur de disquette.
 //
 //  Le FDC transmet ses événements au mixeur d'échantillons par une file SPSC.
 //  Ce périphérique hôte représente le bruit entendu près du boîtier.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <array>
 #include <atomic>

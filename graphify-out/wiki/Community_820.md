@@ -1,13 +1,14 @@
 # Community 820
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **SCI du DSP56001 sur Falcon030** (5 connections) — `docs/DSP56001_SCI.md`
+- **SCI du DSP56001 sur Falcon030** (6 connections) — `docs/DSP56001_SCI.md`
 - **Comparaison différentielle** (1 connections) — `docs/DSP56001_SCI.md`
-- **Dix vérifications du 29 décembre 2026** (1 connections) — `docs/DSP56001_SCI.md`
+- **Limites du modèle et mesures à faire sur Falcon et sur DSP** (1 connections) — `docs/DSP56001_SCI.md`
 - **Sonde sur Falcon de série** (1 connections) — `docs/DSP56001_SCI.md`
+- **Trames et états du SCI : dix règles du manuel vérifiées par testSciFrames et testSciIdleLine** (1 connections) — `docs/DSP56001_SCI.md`
 
 ## Relationships
 
@@ -20,7 +21,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

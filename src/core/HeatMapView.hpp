@@ -1,13 +1,8 @@
-// =============================================================================
-//  HeatMapView.hpp — Carte de chaleur des accès mémoire, lot 2 : le DESSIN.
+//  HeatMapView.hpp — Carte de chaleur des accès mémoire : le DESSIN.
 //
-//  Tout ce qui fait passer l'enregistreur (core/HeatMap.hpp) à des pixels, sans
-//  OpenGL ni ImGui : niveaux par type d'accès, fond tiré de la valeur des mots,
-//  réduction quand une cellule fait moins d'un pixel, palette, disposition des
-//  colonnes, transformation écran ↔ cellule ↔ adresse, régions nommées, repère
-//  vidéo et options persistables. Déterministe, couvert par neost-selftest
-//  (tests/heatmapview_logic.cpp). La fenêtre du débogueur ne fait qu'appeler ce
-//  module et téléverser ses tampons ; `neost-headless --heatmap` l'utilise aussi.
+//  De l'enregistreur (core/HeatMap.hpp) aux pixels, sans OpenGL ni ImGui.
+//  Déterministe, couvert par neost-selftest (tests/heatmapview_logic.cpp) ; appelé
+//  par la fenêtre du débogueur et par `neost-headless --heatmap`.
 //
 //  Le modèle en trois étages, qui fixe le coût :
 //    1. Dates → NIVEAUX (0-255 par type). La réduction se fait sur les DATES
@@ -24,7 +19,6 @@
 //  que observe::writePpm lit. Ligne 0 de chaque image = HAUT de l'écran.
 //
 //  Aucune dépendance GUI. (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include "core/HeatMap.hpp"
 #include <cstddef>
@@ -45,9 +39,7 @@ constexpr int kRegions = HeatMap::kRegions;
 constexpr uint8_t kShowAll = 0x0F;
 inline bool shows(uint8_t mask, int kind) { return (mask >> kind) & 1u; }
 
-// =============================================================================
-//  Mémoire décrite par l'appelant
-// =============================================================================
+// ---- Mémoire décrite par l'appelant
 // Une région telle que la carte la montre. `bytes` = étendue affichée (0 = pas de
 // colonne) ; `base` = adresse CPU de l'octet 0 ; `data`/`dataBytes` = les octets
 // PHYSIQUES de la région, lus tels quels pour le fond (jamais de lecture qui
@@ -76,9 +68,7 @@ struct MemoryMap {
 // et $FB0000, ou $D80000 et $DC0000 quand le bit « gamecart » du STE la reloge.
 MemoryMap describeBus(const Bus& bus);
 
-// =============================================================================
-//  Options (une chaîne « clé=valeur » pour neost.cfg)
-// =============================================================================
+// ---- Options (une chaîne « clé=valeur » pour neost.cfg)
 constexpr int kMinRowCells = 16;
 constexpr int kMaxRowCells = 4096;
 // Une ligne d'écran ST basse ou moyenne résolution : 160 octets = 80 mots.
@@ -100,7 +90,7 @@ struct Options {
     bool    regions = true;         // noms des régions (fenêtre)
     bool    video = true;           // repère de la mémoire écran
     bool    symbols = true;         // symboles chargés (fenêtre)
-    bool    inspector = false;      // panneau latéral de l'inspecteur (fenêtre, lot 4)
+    bool    inspector = false;      // panneau latéral de l'inspecteur (fenêtre)
     bool    minimap = true;         // vignette de la carte entière quand on zoome (fenêtre)
 };
 // Largeur de ligne valide la plus proche : 80, ou une puissance de deux bornée.
@@ -112,9 +102,7 @@ Options parseOptions(std::string_view text);
 // valide (0/1, recent/cumulative, nombre, quatre 0/1 pour show). Faux sinon, ou si vide.
 bool optionsWordsValid(std::string_view text);
 
-// =============================================================================
-//  Niveaux
-// =============================================================================
+// ---- Niveaux
 // Horizon du fondu en unités d'horloge de la carte (≈ lignes : cycles >> 9) :
 // fadeFrames × frameCycles / 512, au moins 1. `frameCycles` = Machine::frameCycles()
 // (313 × 512 en PAL, 263 × 508 en NTSC, 501 × 224 en monochrome) ; ≤ 0 → PAL.
@@ -155,9 +143,7 @@ uint8_t cumulativeLevel(uint32_t count, uint32_t maxCount);
 // Le plus grand compte des types affichés sur une région (couche détail ; 0 sans).
 uint32_t regionMaxCount(const HeatMap& heat, Region r, uint8_t show);
 
-// =============================================================================
-//  Cellules et couleur
-// =============================================================================
+// ---- Cellules et couleur
 // Ce qu'un texel montre avant de devenir une couleur.
 struct HeatCell {
     uint8_t k[kKinds] = {0, 0, 0, 0};   // niveau par type
@@ -187,9 +173,7 @@ uint32_t glowColor(const HeatCell& c);
 // entière), entourée d'un texel transparent : (gw + 2) × (gh + 2) pixels.
 void glowImage(const HeatCell* cells, int w, int h, std::vector<uint32_t>& out, int& gw, int& gh);
 
-// =============================================================================
-//  Disposition (le « canevas », une unité = une cellule)
-// =============================================================================
+// ---- Disposition (le « canevas », une unité = une cellule)
 // La carte est une GRILLE DE TUILES rangées en étagères. Une tuile (« colonne » dans le
 // code) = un bloc de 1 Mio de ST-RAM, un bloc de TT-RAM (1 Mio, ou plus large quand
 // la TT-RAM dépasse 16 Mio : au plus 16 tuiles), puis la tuile ROM / cartouche / E/S
@@ -264,9 +248,7 @@ bool cellOrigin(const Layout& l, Region r, uint32_t cell, double& cx, double& cy
 uint32_t cellAddress(const MemoryMap& map, Region r, uint32_t cell);
 CellRef  locateAddress(const Layout& l, const MemoryMap& map, uint32_t addr);
 
-// =============================================================================
-//  Transformation canevas ↔ écran
-// =============================================================================
+// ---- Transformation canevas ↔ écran
 // écran = (canevas − pan) × échelle, par axe. `zoom` est l'échelle isotrope ;
 // avec `fill`, chaque axe vaut au moins ce qui remplit la vue : au cadrage
 // complet le canevas occupe toute la vue (cellules non carrées), et les cellules
@@ -293,9 +275,7 @@ void zoomAt(Transform& t, const Layout& l, double w, double h, double px, double
 void centreOn(Transform& t, const Layout& l, double w, double h, double cx, double cy, double zoom);
 CellRef hitScreen(const Layout& l, const Transform& t, double px, double py);
 
-// =============================================================================
-//  Échantillonnage d'un axe et partie visible
-// =============================================================================
+// ---- Échantillonnage d'un axe et partie visible
 // Un axe d'une colonne à l'écran. Natif (échelle ≥ 1) : un texel par cellule,
 // `bounds` = cellules successives. Réduit (échelle < 1) : un texel par pixel
 // d'écran, `bounds[i]..bounds[i+1]` = les cellules dont le CENTRE tombe dans le
@@ -321,9 +301,7 @@ struct VisibleSpan {
 };
 VisibleSpan visibleSpan(const Layout& l, const Transform& t, double w, double h, int column);
 
-// =============================================================================
-//  Composition
-// =============================================================================
+// ---- Composition
 struct ComposeParams {
     const HeatMap*    heat = nullptr;
     const MemoryMap*  map = nullptr;
@@ -335,7 +313,7 @@ struct ComposeParams {
     bool     cumulative = false;
     uint8_t  show = kShowAll;
     uint32_t maxCount = 0;                // Cumulative : regionMaxCount de la colonne
-    // Recomposition PARTIELLE (lot 3). Non nul : pages de chaque région qui ont pu
+    // Recomposition PARTIELLE. Non nul : pages de chaque région qui ont pu
     // changer depuis la composition que `out` contient déjà (changedPages, triées),
     // et seules les rangées de texels qui LISENT l'une d'elles — dates ou fond — sont
     // recalculées. L'appelant garantit que tout le reste est identique (vue, options,
@@ -378,9 +356,7 @@ struct ComposeScratch {
 void composeColumn(const ComposeParams& p, int column, ColumnImage& out, ComposeStats* stats = nullptr,
                    ComposeScratch* scratch = nullptr);
 
-// =============================================================================
-//  Recomposition incrémentale (lot 3)
-// =============================================================================
+// ---- Recomposition incrémentale
 // Une page a-t-elle pu changer d'aspect depuis une composition faite à `since` ?
 // Recent : vrai si l'un des types affichés a une date dans l'horizon à `since`
 // (le fondu l'a fait bouger) ou plus récente (touchée depuis). Cumulative : vrai si
@@ -392,9 +368,7 @@ bool pageChanged(const HeatMap::Page* page, uint8_t show, uint32_t since, uint32
 void changedPages(const HeatMap& heat, Region r, uint8_t show, uint32_t since, uint32_t horizon,
                   bool cumulative, std::vector<uint32_t>& out);
 
-// =============================================================================
-//  Régions nommées
-// =============================================================================
+// ---- Régions nommées
 struct NamedRange {
     Region      region = Region::StRam;
     uint32_t    lo = 0, hi = 0;     // octets de la région, bornes INCLUSES
@@ -415,9 +389,7 @@ const std::vector<SystemVariable>& systemVariables();
 // Celle qui couvre l'octet `off` de la ST-RAM, nullptr sinon.
 const SystemVariable* systemVariableAt(uint32_t off);
 
-// =============================================================================
-//  Repère vidéo
-// =============================================================================
+// ---- Repère vidéo
 // Géométrie d'une image en plans entrelacés : `planes` mots par groupe de 16
 // pixels, `fetchBytes` octets lus par ligne, `strideBytes` d'une ligne à la
 // suivante (fetch + saut LINEWID), `lines` lignes ; `shiftPx` = abscisse du
@@ -449,9 +421,7 @@ ScreenSpot screenSpot(const ScreenGeometry& g, uint32_t cell);
 uint32_t spotCell(const ScreenGeometry& g, int line, int block, int plane);
 
 
-// =============================================================================
-//  Fenêtre du débogueur (lot 3) : règles pures, sans ImGui
-// =============================================================================
+// ---- Fenêtre du débogueur : règles pures, sans ImGui
 // Pas d'une grille ou d'un axe, en cellules (ou lignes) : la plus petite puissance
 // de deux dont l'écart à l'écran atteint `minPx`. `pxPerUnit` ≤ 0 → 1 << 30.
 uint32_t gridStep(double pxPerUnit, double minPx);
@@ -474,8 +444,7 @@ bool parseHexAddress(std::string_view text, uint32_t& out);
 // zéro. Valeur non finie ignorée.
 int64_t wheelRows(float delta, float& rest);
 // Nom d'un fichier d'export : .png ou .ppm (casse indifférente) ; sans extension,
-// « .png » est ajouté (`path` modifié) ; toute autre extension (.jpg…) est refusée
-// — l'export écrivait du PPM sous ce nom, en silence.
+// « .png » est ajouté (`path` modifié) ; toute autre extension (.jpg…) est refusée.
 enum class ExportType : uint8_t { Png, Ppm, Unknown };
 ExportType exportType(std::string& path);
 // Déplacement d'une sélection au clavier, dans sa région : dx = ±1 cellule ;
@@ -508,10 +477,8 @@ uint32_t cumulativeReference(uint32_t maxCount);
 // se tient donc à jour sans relire les pages qui n'ont pas bougé.
 uint32_t pagesMaxCount(const HeatMap& heat, Region r, uint8_t show, const std::vector<uint32_t>& pages);
 
-// =============================================================================
-//  Navigation et inspection (lot 4) : règles pures, sans ImGui
-// =============================================================================
-// ---- Les cellules les plus sollicitées (inspecteur, --heatmap-top) ------------------
+// ---- Navigation et inspection : règles pures, sans ImGui
+// ---- Les cellules les plus sollicitées (inspecteur, --heatmap-top)
 // Couche détail requise (les comptes) : sans elle, aucune cellule.
 struct HotCell {
     Region   region = Region::StRam;
@@ -555,7 +522,7 @@ private:
 // Parcours complet d'un coup (headless, tests) : les N plus comptées d'un type.
 std::vector<HotCell> hottest(const HeatMap& heat, int kind, int n);
 
-// ---- Plage de cellules (Maj + glisser) ---------------------------------------------------
+// ---- Plage de cellules (Maj + glisser)
 struct CellRange {
     bool     valid = false;
     Region   region = Region::StRam;
@@ -584,7 +551,7 @@ RangeSummary summarizeRange(const HeatMap& heat, const CellRange& range);
 struct WatchSpan { uint32_t lo = 0, hi = 0; };
 std::vector<WatchSpan> watchSpans(const MemoryMap& map, const CellRange& range);
 
-// ---- Historique de navigation (Go to, sauts ; Alt+← / Alt+→) ---------------------------------
+// ---- Historique de navigation (Go to, sauts ; Alt+← / Alt+→)
 // Un endroit de la carte : la cellule visée (sélection, sinon le centre de la vue ;
 // invalide = carte entière) et le zoom.
 struct NavSpot {
@@ -615,7 +582,7 @@ private:
     std::vector<NavSpot> back_, fwd_;
 };
 
-// ---- Minicarte ---------------------------------------------------------------------------
+// ---- Minicarte
 // Vignette de la carte entière au cadrage complet, dans un coin de la vue, avec le
 // cadre de ce que la vue montre. Taille : `frac` de la vue (même rapport que la vue
 // en mode fill, celui du canevas sinon), le plus grand côté borné à `maxPx`, au
@@ -641,14 +608,14 @@ void minimapFrame(const Minimap& m, const Transform& view, double w, double h,
 bool minimapToCanvas(const Minimap& m, const Layout& l, double px, double py, bool clampInside,
                      double& cx, double& cy);
 
-// ---- Composition à la résolution du framebuffer (écran haute densité) -------------------
+// ---- Composition à la résolution du framebuffer (écran haute densité)
 // La vue en pixels LOGIQUES (t, w, h) devient la même vue en pixels du framebuffer
 // (× scale) : seules les échelles et la taille changent, le panoramique (en unités du
 // canevas) est le même. Les coordonnées d'une ColumnImage composée ainsi sont des
 // pixels du framebuffer : diviser par `scale` pour dessiner.
 Transform scaledTransform(const Transform& t, double scale);
 
-// ---- Repères écrits sur la carte : jamais coupés, jamais l'un sur l'autre ---------------
+// ---- Repères écrits sur la carte : jamais coupés, jamais l'un sur l'autre
 // Axe des adresses (bande à gauche de la carte) pour une colonne : une étiquette par
 // pas de lignes (gridStep sur 1,6 × lineH), plus celle de la ligne du repère (survol
 // ou sélection : `focusSeg` ≥ 0, ligne `focusRow` de la colonne). `tick` = ordonnée
@@ -675,7 +642,7 @@ std::vector<AxisLabel> axisLabels(const Layout& l, const Transform& t, double w,
 bool placeTag(double ideal, double rangeTop, double rangeBot, double viewTop, double viewBot, double lineH,
               double& y);
 
-// ---- Raccourcis imprimables de la carte, par CARACTÈRE ----------------------------------
+// ---- Raccourcis imprimables de la carte, par CARACTÈRE
 // Une touche imprimable est reconnue par le caractère que la disposition hôte lui
 // donne (glfwGetKeyName, sans modificateur), pas par sa position QWERTY : « + » et
 // « − » sont ailleurs sur un AZERTY (Mac : « = » au 3ᵉ rang, « - » à la place du « = »
@@ -685,7 +652,7 @@ bool placeTag(double ideal, double rangeTop, double rangeBot, double viewTop, do
 enum class MapKey : uint8_t { None, ZoomIn, ZoomOut, Clear, GoTo };
 MapKey mapKeyForChar(uint32_t ch);
 
-// ---- Minicarte lisible d'un coup d'œil ---------------------------------------------------
+// ---- Minicarte lisible d'un coup d'œil
 // Couleur d'un texel de la vignette : tout accès encore visible relevé d'au moins
 // kMiniFloor (ordre des niveaux conservé : floor + k × (255 − floor) / 255), fond
 // éclairci de kMiniBgLift pour que les colonnes se détachent du cadre. Vide → 0.

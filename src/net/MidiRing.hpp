@@ -1,14 +1,11 @@
 // =============================================================================
 //  MidiRing.hpp — Anneau MIDI réseau (MIDIMaze en ligne, extension NeoST).
 //
-//  MIDI Maze relie les ST en ANNEAU par câbles MIDI : le MIDI OUT de chaque
-//  machine va au MIDI IN de la suivante. On transporte cet anneau sur UDP :
-//  les octets MIDI OUT partent en datagrammes vers le pair « aval », et les
-//  datagrammes reçus (du pair « amont ») entrent dans le MIDI IN local — le
-//  câble MIDI de la salle de réseau, rejoué sur Internet.
+//  Anneau MIDI (MIDI OUT de chaque machine → MIDI IN de la suivante) porté sur UDP :
+//  les octets MIDI OUT partent en datagrammes vers le pair « aval », ceux reçus du
+//  pair « amont » entrent dans le MIDI IN local.
 //
-//  Format de datagramme v1 (aucun format antérieur n'était documenté : l'ancien
-//  « un octet brut par datagramme » est refusé, les deux bouts doivent être à jour) :
+//  Format de datagramme v1 (un octet brut par datagramme, sans en-tête, est refusé) :
 //    0  'N' 'M' 'R'   magie
 //    3  0x01          version
 //    4  session       u32 gros-boutiste, tirée à l'ouverture de l'anneau
@@ -69,10 +66,9 @@ public:
 
     void sendByte(uint8_t b);                    // MIDI OUT → tampon d'émission
     void flush();                                // tampon d'émission → un datagramme
-    // Émet le tampon, puis collecte les datagrammes dans le tampon de gigue, une
-    // fois par trame. L'ancien consommateur synchrone reste possible ; pour la
-    // source cadencée, accept rend false et tryPop livre ensuite un octet par
-    // échéance MIDI_RX.
+    // Une fois par trame : émet le tampon, puis collecte les datagrammes dans le tampon
+    // de gigue. Consommateur synchrone possible par `accept` ; pour la source cadencée,
+    // accept rend false et tryPop livre ensuite un octet par échéance MIDI_RX.
     void poll(const std::function<bool(uint8_t)>& accept);
     bool tryPop(uint8_t& b);                    // sans appel socket, source série
 
@@ -95,7 +91,6 @@ private:
     std::vector<uint8_t> tx_;                    // octets MIDI OUT pas encore émis
     uint32_t txSession_ = 0;
     uint32_t txSeq_ = 0;
-    // Amont verrouillé.
     bool        haveSrc_ = false;
     std::string src_;
     uint32_t    srcSession_ = 0;

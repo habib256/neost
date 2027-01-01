@@ -1,4 +1,3 @@
-// =============================================================================
 //  CdRom.cpp — Lecteur de CD-ROM MMC commun à l'ATAPI et au SCSI (cf. CdRom.hpp).
 //
 //  Écrit d'après les normes citées dans l'en-tête, sans code repris d'un autre émulateur.
@@ -6,7 +5,6 @@
 //  rév. 10A. Les pages sont celles imprimées dans chaque document.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "io/CdRom.hpp"
 #include "util/Env.hpp"
 

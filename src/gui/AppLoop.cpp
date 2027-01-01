@@ -4,14 +4,10 @@
 //  Un tour = entrées hôte → trames émulées dues (rattrapage) → dessin → requêtes
 //  posées par les menus → présentation → sommeil jusqu'à l'échéance suivante.
 //
-//  Découpage (A9) : la vingtaine de variables que les phases se partagent est
-//  nommée dans `struct Frame` (un par tour), et chaque phase est une fonction
-//  statique `(App& A, Frame& F)`. Déplacements MÉCANIQUES : chaque phase s'ouvre
-//  sur des alias (`Machine& machine = *A.machine;`, `int& fbw = F.fbw;`…) et son
-//  corps est celui de l'ancienne boucle d'un seul tenant, au caractère près
-//  (indentation exceptée). Les `static` de fonction ont suivi la seule phase qui
-//  les utilise ; le `static ConfigUi`, partagé, reste dans prepareConfigUi et
-//  Frame n'en porte que l'adresse.
+//  Chaque phase est une fonction statique `(App& A, Frame& F)` qui s'ouvre sur des
+//  alias (`Machine& machine = *A.machine;`, `int& fbw = F.fbw;`…). Les `static` de
+//  fonction vivent dans la seule phase qui les utilise ; le `static ConfigUi`, partagé,
+//  reste dans prepareConfigUi et Frame n'en porte que l'adresse.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -89,8 +85,7 @@
 #include "gui/StKeys.hpp"   // neost.cfg : structure, analyse, écriture, profils
 
 namespace fs = std::filesystem;
-// Configuration : extraite dans gui/AppConfig (logique pure, donc testable).
-// Importée sans qualifier pour que les sites d'appel restent inchangés.
+// Configuration : gui/AppConfig (logique pure, donc testable), importée sans qualifier.
 using namespace neost::appconfig;
 
 #include "imgui.h"
@@ -115,18 +110,10 @@ using namespace neost::appconfig;
 #include "gui/UiCommon.hpp"    // pictogrammes Font Awesome + IconButton
 #include "gui/MediaPages.hpp"  // pages Disquettes / Cartouche / Disque dur / Réseau
 
-// =============================================================================
-//  Frame — l'état d'UN tour de boucle.
-//
-//  Même geste que `struct App` (gui/App.hpp), à l'échelle d'une itération : les
-//  variables que les phases du tour se passent (géométrie du framebuffer, cadrage
-//  du zoom, requêtes posées par les menus et consommées en fin de tour). Un `Frame`
-//  neuf est construit à CHAQUE tour, exactement comme l'étaient ces locales : rien
-//  ne survit d'un tour à l'autre (ce qui doit survivre vit dans App, ou dans les
-//  `static` de fonction des phases).
-//  Chaque phase s'ouvre sur des alias (`int& fbw = F.fbw;`…) pour que son corps
-//  soit resté, au caractère près, celui de l'ancienne boucle.
-// =============================================================================
+// Frame — l'état d'UN tour de boucle : ce que les phases se passent (géométrie du
+// framebuffer, cadrage du zoom, requêtes posées par les menus et consommées en fin de
+// tour). Construit neuf à CHAQUE tour : ce qui doit survivre vit dans App, ou dans les
+// `static` de fonction des phases.
 struct Frame {
     // Framebuffer hôte, et région de contenu / cadrage du zoom adaptatif.
     int fbw = 0, fbh = 0;
@@ -456,14 +443,11 @@ static void runDueFrames(App& A) {
     A.drive->setGain(audio.masterVolume() * A.cfg.mixDrive);
     A.drive->setSpeed(A.machineSpeed);
     A.drive->setMotor(machine.fdc.motorOn() && machine.fdc.selectedFloppyInserted());
-    // RATTRAPAGE : on émule autant de trames que le temps réel l'exige depuis la
-    // dernière itération (pattern émulateur classique). Une itération GUI coûte
-    // ce qu'elle coûte (ImGui + GL + granularité de sleep macOS ≈ 22-25 ms,
-    // App Nap, fenêtre déplacée…) : si on n'exécutait qu'UNE trame par tour, la
-    // boucle plafonnait à ~40 trames/s → temps émulé RALENTI de 20 % et anneau
-    // audio affamé (son HACHÉ — le bug « musique lente + hachée »). Ici le temps
-    // émulé suit le temps réel quel que soit le débit du GUI : tour lent → 2
-    // trames émulées (l'affichage en saute une, inaperçu), tour rapide → 0 ou 1.
+    // RATTRAPAGE : on émule autant de trames que le temps réel l'exige depuis le tour
+    // précédent. Un tour GUI coûte ce qu'il coûte (ImGui + GL + granularité de sleep
+    // macOS ≈ 22-25 ms, App Nap, fenêtre déplacée…) : UNE trame par tour plafonnerait à
+    // ~40 trames/s → temps émulé RALENTI de 20 % et anneau audio affamé (son haché).
+    // Tour lent → 2 trames émulées (l'affichage en saute une), tour rapide → 0 ou 1.
     // `emuNext` = échéance réelle de la PROCHAINE trame émulée ; chaque trame la
     // repousse de SA durée émulée (géométrie 50/60/71 Hz).
     // PAUSE KIOSK : menu ouvert (hors page Clavier, qui doit laisser tourner le
@@ -551,9 +535,9 @@ static void runDueFrames(App& A) {
             A.dbgStepInstr = false;
             // Instruction garée au milieu d'un blit HOG : pas de pas-à-pas avant qu'elle
             // se termine (Machine::parkedInInstruction) — « Step frame » l'avance.
-            // ⚠ else : jusqu'au 2026-11-12 le refus s'affichait PUIS stepInstruction
-            // (qui refuse lui aussi, sans bruit) et surtout clearEvents partaient quand
-            // même — les écritures PSG/DMA de la trame garée étaient jetées pour rien.
+            // ⚠ else : sans lui, stepInstruction (qui refuse lui aussi, sans bruit) et
+            // surtout clearEvents partiraient quand même — les écritures PSG/DMA de la
+            // trame garée seraient jetées pour rien.
             if (machine.parkedInInstruction()) {
                 A.stateMsg = "Step refused: the CPU is halted by a blitter transfer (use Step frame)";
                 A.stateMsgFrames = 180;
@@ -576,7 +560,7 @@ static void runDueFrames(App& A) {
         // Workstation : autant de trames que l'hôte en joue en 30 ms, puis l'interface ; les
         // mêmes trames qu'à 100 %, seul leur rythme change. Le son est produit comme à 100 %
         // (le chemin muet du ralenti, vitesse < 25 %, change l'état sauvegardé : empreintes
-        // machine= différentes dès la trame 100, 2026-12-18), sous un volume maître nul ;
+        // machine= différentes dès la trame 100), sous un volume maître nul ;
         // l'anneau saturé jette le surplus.
         if (stepBackOn && A.sbWasPaused) A.stepBack.anchor(machine);   // la machine repart d'une pause
         A.sbWasPaused = false;
@@ -595,7 +579,7 @@ static void runDueFrames(App& A) {
             if (machine.ne2000.enabled()) machine.ne2000.poll();   // trames RX → anneau
             // Sortie MIDI horodatée : cette trame DOIT commencer à emuNext (temps réel).
             if (midiOut.anyOpen()) midiOut.anchor(machine.sched.now(), emuNext, A.machineSpeed);
-            // Injections datées (harnais A8) — appliquées APRÈS le polling manettes
+            // Injections datées (harnais) — appliquées APRÈS le polling manettes
             // du tour (qui écrase le port 1) et AVANT l'émulation de la trame.
             for (const auto& [jf, jv] : A.joyAt)
                 if (A.emuFrame >= jf) {
@@ -660,7 +644,7 @@ static void runDueFrames(App& A) {
                 std::fflush(stdout);
             }
             if (A.rewindAt > 0 && A.emuFrame == A.rewindAt) A.rewindReq = true;
-            // --run-frames : sortie AUTOMATIQUE après N trames émulées (chantier A8).
+            // --run-frames : sortie AUTOMATIQUE après N trames émulées.
             // Le décompte est fait ICI, au site d'émulation nominal — le pas-à-pas du
             // débogueur (sites runFrame du mode pausé) ne compte pas, c'est voulu :
             // l'option sert un harnais, pas une session de débogage.
@@ -780,9 +764,8 @@ bool loadStateAdopting(App& A, const std::string& path) {
 }
 
 // Rechargement du slot de save-state (Ctrl+Alt+F7, menu Machine, page Emulation), avec la
-// RAISON d'un échec. Les trois sites affichaient « No state / failed » : depuis que
-// l'en-tête porte la clé, les ports et le FDC rapide (v60), un état se refuse pour bien
-// des raisons, et l'utilisateur ne pouvait pas savoir laquelle corriger.
+// RAISON d'un échec : l'en-tête porte la clé, les ports et le FDC rapide (v60), un état
+// se refuse donc pour bien des raisons, et l'utilisateur doit savoir laquelle corriger.
 static bool loadQuickState(App& A, const char* okText, int slot = 0) {
     // Workstation en marche : la question d'abord (arrêt propre, extinction, annulation) ; la
     // reprise retenue revient ici après l'arrêt ou l'extinction, sans la reposer.
@@ -817,9 +800,8 @@ static bool loadQuickState(App& A, const char* okText, int slot = 0) {
 }
 
 // Sauvegarde dans le slot (Ctrl+Alt+F5, menu Machine, page Emulation), avec la RAISON d'un
-// échec — pendant de loadQuickState. Le menu et la page Configuration affichaient
-// « Save failed » nu (sans même remettre lastStateError à zéro), alors que le raccourci disait
-// déjà pourquoi l'état était refusé (blit en vol, invariant…) : un seul chemin.
+// échec (blit en vol, invariant…) — pendant de loadQuickState : un seul chemin pour le
+// raccourci, le menu et la page Configuration.
 static bool saveQuickState(App& A, const char* okText, int slot = 0) {
     Machine& machine = *A.machine;
     const std::string path = stateSlotPath(A, slot);
@@ -859,7 +841,6 @@ static void toggleRecording(App& A) {
     if (!ok) std::fprintf(stderr, "[rec] FAILED to open %s.avi\n", base.c_str());
 }
 
-// Save-state rapide, à la frontière de trame.
 static void handleQuickState(App& A) {
     Machine& machine = *A.machine;
     // Save-state rapide (Ctrl+Alt+F5 pour sauver, Ctrl+Alt+F7 pour charger) — slot fichier unique neost.state, à
@@ -950,8 +931,8 @@ static void beginDraw(App& A, Frame& F) {
         // Trame à bordures ouvertes (la précédente l'était), ou palette changée au milieu
         // d'une ligne affichée (Spectrum 512) : ses lignes ne sont justes qu'après le rejeu de
         // la GLUE ou le re-rendu de la palette en fin de trame ; en cours, le tampon n'en a
-        // qu'une ébauche. On montre alors la dernière trame complète (vu dans l'inspecteur du
-        // faisceau, 2026-12-18). Rien ne change en marche normale ni dans le timing.
+        // qu'une ébauche. On montre alors la dernière trame complète. Rien ne change en
+        // marche normale ni dans le timing.
         if (A.dbgPaused && machine.frameInProgress() && last.size() == n
             && (machine.shifter.snapBordersOpen() || machine.shifter.paletteChangedMidLine()))
             px = last.data();
@@ -1028,7 +1009,6 @@ static void drawMenuBar(App& A, Frame& F) {
     bool& reqHardReset = F.reqHardReset;
     int& reqMonitor = F.reqMonitor;
     const bool& color = F.color;
-    // --- Menu (haut) -----------------------------------------------------
     // Menus par tâche ; les réglages détaillés ouvrent leur page de Configuration.
     float menuH = 0.0f;
     if (ImGui::BeginMainMenuBar()) {
@@ -1137,7 +1117,7 @@ static void drawMenuBar(App& A, Frame& F) {
                     }
                 }
                 if (MidiOutHost::portAvailable()) {
-                    // « CoreMIDI » ou « ALSA » selon l'hôte — le libellé en dur mentait sous Linux.
+                    // « CoreMIDI » ou « ALSA » selon l'hôte.
                     const std::string portLabel = std::string("MIDI OUT " "\xe2\x86\x92" " ")
                         + MidiOutHost::portKindName() + " port \"NeoST MIDI OUT\"";
                     if (ImGui::MenuItem(portLabel.c_str(), nullptr, &cfg.midiOutPort)) {
@@ -1290,7 +1270,6 @@ static void drawMenuBar(App& A, Frame& F) {
     F.menuH = menuH;
 }
 
-// Dessin, chrome du bureau : barre de boutons.
 // Les disquettes du jeu en A : relues quand le lecteur change. Le contenu extrait d'une archive forme un lot à lui seul ;
 // s'il est seul, ce sont les archives voisines qui comptent.
 static void refreshGameSet(App& A) {
@@ -1357,6 +1336,7 @@ static void offerKeyboardJoystick(App& A) {
     std::fprintf(stderr, "[joystick] offered the arrows (%s)\n", A.machine->ikbd.joystickAsked() ? "asked by the program" : "arrow keys");
 }
 
+// Dessin, chrome du bureau : barre de boutons.
 static void drawToolbar(App& A, Frame& F) {
     Machine& machine = *A.machine;
     Audio& audio = *A.audio;
@@ -1560,11 +1540,10 @@ static void drawStatusBar(App& A, Frame& F) {
     Machine& machine = *A.machine;
     Config& cfg = A.cfg;
     const float& toolPadY = F.toolPadY;
-    // --- Barre d'état (bas) : l'identité de la machine, en permanence -----
-    // C'est ce qui manquait le plus. Deux « bugs » sur trois venaient d'une
-    // configuration INVISIBLE : une ROM « us » (60 Hz NTSC) qui déchire une démo
-    // calculée pour le 50 Hz, ou 512 Ko là où le jeu en veut 1 Mo. Rien dans
-    // l'interface ne le disait. Chaque segment est cliquable et ouvre SA page.
+    // Barre d'état (bas) : l'identité de la machine, en permanence. Une configuration
+    // INVISIBLE passe pour un bug : une ROM « us » (60 Hz NTSC) qui déchire une démo
+    // calculée pour le 50 Hz, ou 512 Ko là où le jeu en veut 1 Mo. Chaque segment est
+    // cliquable et ouvre SA page.
     const float statH = ImGui::GetFrameHeight() + toolPadY * 2.0f;
     ImGui::BeginViewportSideBar("##statusbar", ImGui::GetMainViewport(), ImGuiDir_Down, statH,
                  ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
@@ -1602,9 +1581,8 @@ static void drawStatusBar(App& A, Frame& F) {
         };
         // Modèle + RAM : les deux réglages qui décident si un jeu démarre.
         // Le modèle RÉEL (après adjustMachineForTos), pas cfg.machine : la ROM a le
-        // dernier mot, et afficher le modèle demandé mentait — « STE » en barre pour
-        // une machine qui tournait en ST sous etos192us. L'écart est signalé en orange,
-        // avec sa raison.
+        // dernier mot (« STE » demandé, ST sous etos192us). L'écart est signalé en
+        // orange, avec sa raison.
         const MachineType realMdl = machine.machineType();
         std::string mdl = machineLabel(realMdl), mdlWhy, mdlAdvice;
         const bool mdlForced = machineForcedByTos(cfg.machine, realMdl, mdlWhy, mdlAdvice);
@@ -1612,28 +1590,26 @@ static void drawStatusBar(App& A, Frame& F) {
         const std::string mdlTip = mdlForced
             ? "Emulated machine model - not the one requested.\n" + mdlAdvice
             : std::string("Emulated machine model");
-        // RAM : la taille RÉELLEMENT installée (pas une liste de noms de cfg.mem,
-        // qui retombait sur « 4 MB » pour toute valeur inconnue — 2176k, 2560k).
-        // TT : la TT-RAM s'y ajoute (« 2 MB + 32 MB TT ») ; la barre ne disait que la ST-RAM.
+        // RAM : la taille RÉELLEMENT installée, pas une liste de noms de cfg.mem (valeurs
+        // hors liste : 2176k, 2560k). TT : la TT-RAM s'y ajoute (« 2 MB + 32 MB TT »).
         std::string ram = ramDisplayName(machine.bus.ram.size());
         if (!machine.bus.ttRam.empty())
             ram += " + " + std::to_string(machine.bus.ttRam.size() >> 20) + " MB TT";
         seg(mdl, kCfgMachine, mdlTip.c_str(), mdlForced);
         seg(ram, kCfgMem,     machine.bus.ttRam.empty() ? "Installed ST-RAM" : "Installed ST-RAM + TT-RAM");
         seg(fs::path(cfg.rom).stem().string(), kCfgRom, "TOS image in ROM");
-        // Le balayage est DÉDUIT de la ROM ; on le signale en orange en 60 Hz, la
-        // configuration qui déchire les démos européennes.
+        // Le balayage est DÉDUIT de la ROM ; orange en 60 Hz seulement, la configuration
+        // qui déchire les démos européennes : 71 Hz = mono haute résolution, ni NTSC ni
+        // un problème.
         const int hz = machine.shifter.refreshHz();
         char hzbuf[32];
-        // 71 Hz = mono haute résolution, ni NTSC ni un problème : l'avertissement
-        // orange ne vise que le 60 Hz (déchirement des démos européennes).
         std::snprintf(hzbuf, sizeof hzbuf, "%d Hz %s",
                       hz, hz == 60 ? "NTSC" : hz >= 70 ? "mono" : "PAL");
         if (machine.machineType() == MachineType::Tt)
             std::snprintf(hzbuf, sizeof hzbuf, "%d Hz %s", hz, machine.mfp.colorMonitor() ? "VGA" : "ECL");
         // Falcon : la cadence est celle du VIDEL (Shifter::refreshHz rend la fréquence de
-        // trame qu'il a verrouillée), le moniteur celui des straps M1:M0 de $FF8006. « NTSC »
-        // n'avait pas de sens sur un écran VGA à 60 Hz.
+        // trame qu'il a verrouillée), le moniteur celui des straps M1:M0 de $FF8006 : « NTSC »
+        // n'a pas de sens sur un écran VGA à 60 Hz.
         if (machine.machineType() == MachineType::Falcon) {
             static const char* const kMon[] = { "Mono", "RGB", "VGA", "TV" };
             std::snprintf(hzbuf, sizeof hzbuf, "%d Hz %s", hz,
@@ -1765,9 +1741,8 @@ static void syncConfigUi(App& A, Frame& F) {
 // Appareils MIDI hôtes : énumération et RECONNEXION à 1 Hz. Le débranchement d'un
 // câble USB ne doit pas demander de rouvrir la configuration, et 60 énumérations
 // CoreMIDI par seconde pour deux menus seraient du gaspillage.
-// Appelée à CHAQUE tour, quel que soit le mode : elle vivait dans syncConfigUi, que
-// seul le chrome du BUREAU appelle — en plein écran et en borne, un clavier USB-MIDI
-// rebranché restait muet jusqu'au retour au bureau.
+// Appelée à CHAQUE tour, quel que soit le mode : syncConfigUi n'est appelée que par le
+// chrome du BUREAU, pas en plein écran ni en borne.
 static void pollMidiDevices(App& A, Frame& F) {
     using clock = std::chrono::steady_clock;
     Machine& machine = *A.machine;
@@ -1786,9 +1761,8 @@ static void pollMidiDevices(App& A, Frame& F) {
             // différent de ce qui est ouvert. ⚠ Pas « différent du CONFIGURÉ » :
             // une re-tentative ferme tout d'abord — panique (All Notes Off) des
             // appareils branchés en sortie, purge du tampon en entrée — et un
-            // appareil configuré durablement absent rendait l'ancienne garde
-            // vraie À CHAQUE SECONDE. Les notes tenues du synthé restant
-            // tombaient au rythme de la re-tentative (cf. needsReconnect).
+            // appareil configuré durablement absent la déclencherait À CHAQUE
+            // SECONDE, coupant les notes tenues du synthé restant (cf. needsReconnect).
             const auto wanted = [](const auto& cfgList) {
                 std::vector<neost::midi::Wanted> w;
                 w.reserve(cfgList.size());
@@ -1983,8 +1957,8 @@ static void consumeSerialNetRequests(App& A, Frame& F) {
         const bool before = machine.ne2000.enabled();
         A.etherApply(cfg.ethernec);        // etherApply peut refuser (cartouche)
         saveConfig(A, exeDir, cfg, &machine);
-        // Le pilote sonde la carte au boot. Refus : rien n'a changé, pas de reset (la
-        // session était effacée quand même jusqu'au 2026-12-03).
+        // Le pilote sonde la carte au boot. Refus : rien n'a changé, pas de reset (il
+        // effacerait la session pour rien).
         if (machine.ne2000.enabled() != before) reqHardReset = true;
         cfgUi.reqEther = -1;
     }
@@ -2008,11 +1982,8 @@ static void consumeMixMidiRequests(App& A, Frame& F) {
     if (cfgUi.mixDone) { saveConfig(A, exeDir, cfg, &machine); cfgUi.mixDone = false; }
     if (cfgUi.reqMidiOutGm >= 0)   { cfg.midiOutGm   = cfgUi.reqMidiOutGm   == 1; cfgUi.reqMidiOutGm   = -1; A.midiOutApply(); saveConfig(A, exeDir, cfg, &machine); }
     if (cfgUi.reqMidiOutPort >= 0) { cfg.midiOutPort = cfgUi.reqMidiOutPort == 1; cfgUi.reqMidiOutPort = -1; A.midiOutApply(); saveConfig(A, exeDir, cfg, &machine); }
-    // La ligne MT-32 manquait, entre ses deux voisines : la case de la page MIDI
-    // posait sa requête et RIEN ne la consommait — contrôle mort, qui se recochait
-    // seul à la trame suivante puisque la case relit `cfg` à chaque passage. Le
-    // réglage n'était atteignable que par le menu Machine, hors de la page dont
-    // c'est pourtant le sujet.
+    // MT-32 : sans cette ligne, la case de la page MIDI pose sa requête et RIEN ne la
+    // consomme — elle se recoche seule, puisque la case relit `cfg` à chaque passage.
     if (cfgUi.reqMidiOutMt32 >= 0) { cfg.midiOutMt32 = cfgUi.reqMidiOutMt32 == 1; cfgUi.reqMidiOutMt32 = -1; A.midiOutApply(); saveConfig(A, exeDir, cfg, &machine); }
     if (cfgUi.reqMidiLead >= 0) {
         cfg.midiLeadMs = cfgUi.reqMidiLead; cfgUi.reqMidiLead = -1;
@@ -2087,10 +2058,9 @@ static void consumeSynthRequests(App& A, Frame& F) {
     ConfigUi& cfgUi = *F.cfgUi;
     // Panique : on la passe À TOUTES les destinations. Le MT-32 et le synthé GM
     // intégré sont des synthés à part (ils ne voient pas le flux de MidiOutHost) :
-    // leur panic() agit sur le moteur lui-même. Les contrôleurs étaient autrefois
-    // injectés par byteAt, dans le parseur du flux de l'ACIA — running status laissé
-    // sur $BF (la note suivante du programme devenait un contrôleur) et SysEx en
-    // cours coupé.
+    // leur panic() agit sur le moteur lui-même. ⚠ Ne pas injecter les contrôleurs par
+    // byteAt, dans le parseur du flux de l'ACIA : running status laissé sur $BF (la
+    // note suivante du programme devient un contrôleur) et SysEx en cours coupé.
     if (cfgUi.reqMidiPanic) {
         cfgUi.reqMidiPanic = false;
         midiOut.panic();
@@ -2286,8 +2256,8 @@ static void consumeApplyRequests(App& A, Frame& F) {
     }
 }
 
-// Requêtes de la fenêtre Configuration (hors profils). A9 : un groupe par
-// fonction, appelés dans l'ordre où ils étaient traités d'un seul tenant.
+// Requêtes de la fenêtre Configuration (hors profils) : un groupe par fonction ;
+// garder cet ordre d'appel.
 static void consumeConfigRequests(App& A, Frame& F) {
     consumeMachineRequests(A, F);
     consumeSerialNetRequests(A, F);
@@ -2316,7 +2286,6 @@ static void consumeProfileRequests(App& A, Frame& F) {
     std::string& reqMountB = F.reqMountB;
     bool& reqEject = F.reqEject;
     bool& reqEjectB = F.reqEjectB;
-    // ── Profils nommés (page « Profiles ») ─────────────────────────────
     // Borne : rien ne s'écrit sur le disque (invariant « la borne repart
     // identique »). La page grise déjà les boutons ; on double la garde ici,
     // seul endroit qui touche réellement au système de fichiers.
@@ -2421,8 +2390,7 @@ static void consumeProfileRequests(App& A, Frame& F) {
             audio.setMasterVolume(cfg.volume);
             driveSoundOn = driveSoundAvail && cfg.driveSound;
             drive.setEnabled(driveSoundOn);
-            // Retour arrière et avance MIDI : rejoués ici comme au démarrage — le
-            // profil les portait, la session gardait les anciens.
+            // Retour arrière et avance MIDI : rejoués ici comme au démarrage.
             A.rewind.setEnabled(cfg.rewind || A.rewindAt > 0);
             A.midiOut->setLeadMs(cfg.midiLeadMs);
             A.midiOut->setMtcRate(cfg.midiMtc);
@@ -2639,10 +2607,10 @@ static void drawDesktopChrome(App& A, Frame& F) {
     drawToolbar(A, F);
     drawStatusBar(A, F);
 
-    // --- Dockspace (après les barres, AVANT toute fenêtre ancrable) ------
+    // Dockspace : après les barres, AVANT toute fenêtre ancrable.
     renderDockSpace(A, A.dockOn);
 
-    // --- Fenêtre écran (base) + fenêtres masquables ----------------------
+    // Fenêtre écran (base) + fenêtres masquables.
     drawStScreen(A, screen, A.mouseCaptured, menuH + toolH, F.screenRegion);
 
     syncConfigUi(A, F);
@@ -2680,7 +2648,7 @@ static void drawDesktopChrome(App& A, Frame& F) {
     if (A.themeDirty) saveConfig(A, A.exeDir, A.cfg, &machine);
 }
 
-// --- Pages du menu borne (A9 : sorties de runKioskMenu, sans changement) --------
+// Pages du menu borne.
 // Ce que runKioskMenu lit des manettes et du clavier pour la page courante : les
 // FRONTS de (A) et (B), les directions tenues et le pas de répétition temporelle.
 struct KioskNav {
@@ -2734,15 +2702,12 @@ static void kioskPageBrowse(App& A, const KioskNav& nav) {
     }
     if (nav.ok) {
         if (A.browseSel == 0) {                    // valider CE dossier → l'ajoute
-            // REFUS de la racine et du dossier personnel : kioskScanDisks
-            // les parcourrait RÉCURSIVEMENT, sans limite de profondeur ni
-            // de temps, DANS le thread GUI — la borne se figerait plusieurs
-            // minutes à chaque ouverture du menu, sans aucun retour.
-            // Comparaison CANONIQUE des deux côtés : l'égalité de chemins
-            // brute se contournait par une simple barre oblique finale
-            // (« /home/x/ » ≠ « /home/x »), et /home — le PARENT de tous
-            // les dossiers personnels, donc pire encore — passait tout droit.
-            // On refuse donc aussi tout ANCÊTRE du dossier personnel.
+            // REFUS de la racine, du dossier personnel et de tout ANCÊTRE de celui-ci
+            // (/home, le PARENT de tous les dossiers personnels) : kioskScanDisks les
+            // parcourrait RÉCURSIVEMENT, sans limite de profondeur ni de temps, DANS le
+            // thread GUI — la borne se figerait plusieurs minutes à chaque ouverture du
+            // menu, sans aucun retour. Comparaison CANONIQUE des deux côtés : l'égalité
+            // brute se contourne par une barre oblique finale (« /home/x/ » ≠ « /home/x »).
             std::error_code cec;
             fs::path bp = fs::weakly_canonical(fs::path(A.browseDir), cec);
             if (cec) bp = fs::path(A.browseDir).lexically_normal();
@@ -2946,12 +2911,10 @@ static void runKioskMenu(App& A, Frame& F) {
     const std::string& exeDir = A.exeDir;
     const std::string& disksDir = A.disksDir;
     GLFWwindow* const window = A.window;
-    // La navigation du menu ne consulte QUE les manettes réellement affectées à
-    // un port ST (assign >= 0). Sans ce filtre, une manette explicitement mise
-    // sur OFF pilotait quand même le menu : un encodeur arcade dont l'axe Y
-    // repose de travers — le défaut même pour lequel la page JOYSTICKS existe —
-    // faisait défiler la sélection en continu, rendant le menu (et donc la page
-    // qui aurait permis de le corriger) inutilisable.
+    // Les AXES ne sont lus que des manettes réellement affectées à un port ST
+    // (assign >= 0) : un encodeur arcade dont l'axe Y repose de travers, mis sur OFF
+    // (le défaut même pour lequel la page JOYSTICKS existe), ferait sinon défiler la
+    // sélection en continu, rendant le menu et cette page inutilisables.
     int8_t navRoles[GLFW_JOYSTICK_LAST + 1];
     joyResolveRoles(A, navRoles);
     int8_t navAssign[GLFW_JOYSTICK_LAST + 1];
@@ -2960,11 +2923,10 @@ static void runKioskMenu(App& A, Frame& F) {
         return j >= 0 && j <= GLFW_JOYSTICK_LAST && navAssign[j] >= 0;
     };
     // Les BOUTONS de N'IMPORTE QUELLE manette naviguent, y compris une manette
-    // mise sur OFF. Le filtre par rôle ne s'applique qu'aux AXES (c'est un stick
-    // au repos décentré qui rend le menu fou, pas un bouton). Sans cette
-    // asymétrie, un opérateur qui passe sa seule manette sur OFF depuis la page
-    // JOYSTICKS — page dont c'est précisément la fonction — perdait TOUT contrôle,
-    // et le réglage étant persisté, la borne redémarrait verrouillée.
+    // mise sur OFF : c'est un stick au repos décentré qui rend le menu fou, pas un
+    // bouton. Sans cette asymétrie, un opérateur qui passe sa seule manette sur OFF
+    // depuis la page JOYSTICKS perdrait TOUT contrôle, et le réglage étant persisté,
+    // la borne redémarrerait verrouillée.
     auto padBtn = [&](int b) {
         if (A.heatHarness) return false;   // run piloté : manettes physiques coupées
         for (int j = GLFW_JOYSTICK_1; j <= GLFW_JOYSTICK_LAST; ++j) {
@@ -2997,7 +2959,7 @@ static void runKioskMenu(App& A, Frame& F) {
     }
     pOpen = openNow;
 
-    // SELECT (Back manette) ou K : ouvre/ferme DIRECTEMENT le bandeau Clavier &
+    // SELECT (Back manette) ou F12 : ouvre/ferme DIRECTEMENT le bandeau Clavier &
     // souris, même en cours de jeu (sans passer par la liste). Le jeu tourne
     // dessous → la touche envoyée agit tout de suite.
     static bool pSelect = false;
@@ -3052,9 +3014,9 @@ static void runKioskMenu(App& A, Frame& F) {
                           hostKeyDown(window, GLFW_KEY_PAGE_DOWN);
         // Répétition TEMPORELLE (pas au nombre d'itérations) : la boucle tourne
         // sans vsync et à vide quand le jeu est en pause → un compteur de trames
-        // défilerait à des centaines de pas/s (impossible de viser un item). On
-        // se cale donc sur l'horloge : 1 pas au front, puis délai avant répétition,
-        // puis un pas toutes les ~150 ms tant que la direction est maintenue.
+        // défilerait à des centaines de pas/s. Calée sur l'horloge : 1 pas au front,
+        // délai avant répétition, puis un pas toutes les ~150 ms tant que la direction
+        // est maintenue.
         static neost::NavRepeat navRepeat;
         const uint32_t seen = gate.filter(A.kioskDiskMenu,
                                           (upRaw ? 1u : 0u) | (downRaw ? 2u : 0u) | (leftRaw ? 4u : 0u)
@@ -3066,9 +3028,9 @@ static void runKioskMenu(App& A, Frame& F) {
         const bool step = navRepeat.tick(navHeld, std::chrono::duration_cast<std::chrono::milliseconds>(
                                                       clock::now().time_since_epoch()).count());
 
-        // Une page par fonction (A9) : chacune reçoit les fronts et directions
-        // lus ci-dessus. La chaîne reste exclusive : une page qui en ouvre une autre
-        // ne la traite qu'au tour suivant, comme avant le découpage.
+        // Une page par fonction : chacune reçoit les fronts et directions lus
+        // ci-dessus. La chaîne reste exclusive : une page qui en ouvre une autre
+        // ne la traite qu'au tour suivant.
         const KioskNav nav{ okNow && !pOk, caNow && !pCancel, up, down, left, right, pgUp, pgDn, step };
         const bool open = A.kioskDiskMenu;
         if      (!open)                             { /* fermé : relevé seulement */ }
@@ -3087,12 +3049,11 @@ static void runKioskMenu(App& A, Frame& F) {
 // Dessin : bandeau « machine gelée » et message transitoire du save-state.
 static void drawOverlays(App& A, Frame& F) {
     Machine& machine = *A.machine;
-    // A42 (2026-08-30) — BANDEAU PERMANENT « machine gelée ». Un CPU halté ne se
-    // VOIT pas : l'écran garde sa dernière image, le son se tait, et plus rien ne
-    // bouge — indiscernable d'un émulateur qui rame ou d'une démo qui attend une
-    // touche. Sans ce bandeau, l'utilisateur ne peut que rapporter « ça plante »,
-    // ce qui s'est produit sur No Cooper en Mega ST : double faute de bus, et
-    // FIDÈLE (Hatari halte sur la MÊME instruction, cf. docs/CASE_STUDIES.md).
+    // BANDEAU PERMANENT « machine gelée ». Un CPU halté ne se VOIT pas : l'écran garde
+    // sa dernière image, le son se tait, et plus rien ne bouge — indiscernable d'un
+    // émulateur qui rame ou d'une démo qui attend une touche. Un halt peut être FIDÈLE :
+    // No Cooper en Mega ST, double faute de bus (Hatari halte sur la MÊME instruction,
+    // cf. docs/CASE_STUDIES.md).
     // Affiché aussi en borne. Au bureau, les détails techniques restent repliés
     // sous le conseil et les actions immédiates.
     static std::string faultDisk;
@@ -3114,8 +3075,8 @@ static void drawOverlays(App& A, Frame& F) {
         const bool interactive = !A.kiosk && !A.fullscreen;
         const ImGuiIO& io = ImGui::GetIO();
         // Centré sur l'ÉCRAN ST, pas sur la fenêtre : au bureau l'écran n'occupe
-        // qu'une partie de celle-ci, et un bandeau centré sur la fenêtre recouvrait
-        // le menu et le panneau des disquettes (retour utilisateur du 2026-09-02).
+        // qu'une partie de celle-ci, et un bandeau centré sur la fenêtre recouvrirait
+        // le menu et le panneau des disquettes.
         // Repli sur le centre de la fenêtre tant qu'aucune trame n'a dessiné l'écran.
         const ImVec2 c = A.stRectValid
             ? ImVec2((A.stRectX0 + A.stRectX1) * 0.5f, (A.stRectY0 + A.stRectY1) * 0.5f)
@@ -3130,9 +3091,8 @@ static void drawOverlays(App& A, Frame& F) {
         ImGui::TextColored(theme::palette().danger,
                            ICON_FA_WARNING " The Atari program stopped responding.");
         // Diagnostic CIBLÉ quand l'adresse fautive est un périphérique absent du
-        // profil courant : dire QUOI manquait et QUOI choisir, au lieu du conseil
-        // générique. C'est ce qui manquait au rapport Stardust du 2026-09-02 —
-        // l'utilisateur a conclu à un bug de NeoST là où le halt était fidèle.
+        // profil courant : dire QUOI manque et QUOI choisir, au lieu du conseil
+        // générique — sinon un halt fidèle passe pour un bug de NeoST.
         MissingHw miss{};
         if (advised) {
             if (drawFloppyCompatibility(*profile, A.romsDir, interactive && !A.kioskLaunched))
@@ -3356,17 +3316,15 @@ static void handleDrops(App& A, Frame& F) {
     // .scsi va à son 5380 comme sur le TT.
     const bool falcon = machine.machineType() == MachineType::Falcon;
     auto& defaultDisk = tt ? F.reqMountScsi : falcon ? F.reqMountIde[0] : F.reqMountAcsi;
-    // --- Glisser-déposer : le TYPE du support décide de la destination ----
+    // Glisser-déposer : le TYPE du support décide de la destination.
     // Un DOSSIER = lecteur GEMDOS (C:), une image disquette = lecteur A (la deuxième
     // = lecteur B), une image de disque dur = ACSI, un TOS = ROM, une petite image =
     // cartouche. Traité ICI, juste avant la consommation des requêtes, pour que le
     // montage prenne effet dans la même trame. Ignoré en BORNE : sa config est figée
-    // (cf. saveConfig) et un visiteur n'a de toute façon pas de bureau d'où glisser
-    // un fichier.
+    // (cf. saveConfig).
     if (!A.dropped.empty()) {
         // Plusieurs disquettes d'un coup : la 1re en A, la 2e en B, le reste ignoré
-        // ET DIT. Avant, chaque image écrasait la requête de la précédente et seule
-        // la dernière était montée, sans un mot sur les autres.
+        // ET DIT (sinon chaque image écraserait la requête de la précédente).
         int floppies = 0;
         std::vector<std::string> ignored;
         auto addFloppy = [&](const std::string& d) {
@@ -3678,10 +3636,9 @@ static void consumeMediaRequests(App& A, Frame& F) {
         machine.fdc.eject();
         cfg.disk.clear(); saveConfig(A, exeDir, cfg, &machine);
     }
-    // Lecteur B : même discipline que A. Le cœur le gère depuis toujours
-    // (Fdc::loadImage(path, 1), option --diskb du headless) ; seule la GUI
-    // l'ignorait — or plusieurs jeux ne DÉMARRENT qu'avec leur disque 2 monté
-    // (Lethal Xcess) et les jeux 2 disquettes réclament d'en changer.
+    // Lecteur B : même discipline que A (Fdc::loadImage(path, 1), option --diskb du
+    // headless). Plusieurs jeux ne DÉMARRENT qu'avec leur disque 2 monté (Lethal
+    // Xcess), et les jeux 2 disquettes réclament d'en changer.
     if (!reqMountB.empty()) {
         if (inOtherDrive(reqMountB, 0)) {
             resyncDisk(1);
@@ -4129,7 +4086,6 @@ static void applyRequests(App& A, Frame& F) {
         }
     }
     F.reqLanguage = -1;
-    // Application des requêtes (en fin de boucle, hors rendu ImGui) :
     if (reqRebuild)   A.applyConfig();       // modèle/RAM/cœur/ROM → reconfig à chaud
     // Résolution du modèle choisi (Falcon) : la reconstruction à froid vient de remettre la
     // NVRAM d'usine (Bus::resetFalconIo) ; le mot vidéo du modèle y est écrit, puis un reset
@@ -4311,8 +4267,7 @@ static void sleepUntilNextFrame(App& A) {
 }
 
 // Un tour = entrées hôte → trames émulées dues → dessin → requêtes → présentation.
-// Chaque phase est une fonction ci-dessus ; l'ordre des appels EST celui de
-// l'ancienne boucle d'un seul tenant.
+// Chaque phase est une fonction ci-dessus ; garder l'ordre des appels.
 void appLoop(App& A) {
     [[maybe_unused]] const TimerResolution timerResolution;
     GLFWwindow* const window = A.window;
@@ -4353,7 +4308,7 @@ void appLoop(App& A) {
         // un saut vers le premier champ de la fenêtre au premier plan (Watch, débogueur,
         // inspecteur, configuration…) qui garderait ensuite le clavier, touches ordinaires
         // et texte compris. Un champ ne prend le clavier que cliqué ; en saisie, Tab passe
-        // toujours au champ suivant. Trouvé par le parcours watch-keyboard (2026-12-18).
+        // toujours au champ suivant.
         if (!ImGui::GetIO().WantTextInput && ImGui::IsKeyPressed(ImGuiKey_Tab, true)) ImGui::NavMoveRequestCancel();
         if (!A.kiosk && !A.fullscreen) {
             drawDesktopChrome(A, F);                               // plein écran : aucun chrome ImGui
@@ -4365,7 +4320,7 @@ void appLoop(App& A) {
         // GUI → kiosk → GUI rendrait toutes les fenêtres flottantes.
         if (A.kiosk || A.fullscreen) renderDockSpace(A, false);
 
-        // --- Kiosk : menu in-game (START manette ou Ctrl+Alt+F9), jeu en PAUSE ------------
+        // Kiosk : menu in-game (START manette ou Ctrl+Alt+F9), jeu en PAUSE.
         // Modèle « vraie machine » : (A) INSÈRE la disquette choisie SANS jamais
         // rebooter (le jeu en cours continue) ; (X) REDÉMARRE la machine (bouton
         // reset) → reboot sur la disquette insérée ; (Y) quitte avec confirmation.
@@ -4385,9 +4340,8 @@ void appLoop(App& A) {
         offerKeyboardJoystick(A);
         // Plein écran du bureau : la fenêtre couvre l'écran au-dessus des autres
         // (GLFW_AUTO_ICONIFY coupé), même quand une autre application, ou une autre
-        // instance de NeoST, a pris le clavier. Alt+Entrée partait alors à celle-là, et
-        // celle qu'on voyait ne sortait plus du plein écran. Perdre le focus la rend à
-        // sa fenêtre : ce qu'on voit est toujours ce qui reçoit les touches.
+        // instance de NeoST, a pris le clavier (Alt+Entrée irait à celle-là). Perdre le
+        // focus la rend à sa fenêtre : ce qu'on voit est toujours ce qui reçoit les touches.
         {
             const bool focused = hostWindowFocused(window);
             if (focused != A.hadFocus && neost::log::verbose())

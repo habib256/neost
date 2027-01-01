@@ -33,9 +33,8 @@ void SymbolTable::finalize() {
 bool SymbolTable::load(const std::string& path, uint32_t baseOffset, uint32_t addressMask) {
     std::ifstream f(neost::u8::path(path), std::ios::binary);
     if (!f) return false;
-    // ⚠ On ne vide PAS ici : un parsing qui échoue détruirait une table valide sans que
-    // l'appelant (la GUI ignore le retour) puisse le dire. On charge dans une table
-    // TEMPORAIRE et on n'échange qu'en cas de succès — cf. plus bas.
+    // ⚠ Ne pas vider ici : chargement dans une table TEMPORAIRE, échangée en cas de succès seulement. Un échec
+    // laisse la table courante intacte (la GUI ignore le retour).
 
     uint8_t magic[4] = {0, 0, 0, 0};
     f.read(reinterpret_cast<char*>(magic), 4);
@@ -48,7 +47,7 @@ bool SymbolTable::load(const std::string& path, uint32_t baseOffset, uint32_t ad
                   ? tmp.loadTosProgram(path, baseOffset)
                   : tmp.loadSymText(path);
     if (!ok) { lastError_ = tmp.lastError_; return false; }   // table courante intacte
-    *this = std::move(tmp);             // remplace (ne CUMULE pas : recharger doublait le compte)
+    *this = std::move(tmp);             // remplace, ne CUMULE pas
     return true;
 }
 
@@ -64,7 +63,6 @@ bool SymbolTable::loadSymText(const std::string& path) {
     while (std::getline(f, line)) {
         if (firstLine && line.compare(0, 3, "\xEF\xBB\xBF") == 0) line.erase(0, 3);
         firstLine = false;
-        // Retire un éventuel '\r' final (fichiers CRLF).
         if (!line.empty() && line.back() == '\r') line.pop_back();
         std::istringstream ss(line);
         std::vector<std::string> tok;
@@ -97,11 +95,8 @@ bool SymbolTable::loadTosProgram(const std::string& path, uint32_t base) {
     const std::streamoff sz = f.tellg();
     if (sz < 28) return false;
 
-    // On lit d'abord le SEUL en-tête, puis la seule table des symboles — jamais le fichier
-    // entier. Auparavant un `vector<uint8_t> buf(sz)` avalait tout avant même de vérifier
-    // le magic : un exécutable TOS de 3 Go (ou un fichier creux commençant par $601A)
-    // faisait 3,1 Go de RSS et 9,5 s de gel du thread GUI, et sous quota mémoire le
-    // std::bad_alloc n'était rattrapé par personne (SIGABRT).
+    // ⚠ Lire le SEUL en-tête, puis la seule table des symboles, jamais le fichier entier : un fichier de 3 Go (ou
+    // creux) commençant par $601A gèlerait le thread GUI, et personne ne rattrape std::bad_alloc.
     uint8_t hdr[28];
     f.seekg(0);
     f.read(reinterpret_cast<char*>(hdr), 28);
@@ -115,8 +110,7 @@ bool SymbolTable::loadTosProgram(const std::string& path, uint32_t base) {
     if (symStart + symSize > uint64_t(sz)) return false;   // en-tête incohérent
     if (symSize == 0) return true;                    // pas de symboles : succès « à vide »
     if (symSize % 14 != 0) return false;
-    // Plafond de bon sens : 14 octets par symbole, donc 64 Mo ≈ 4,8 millions de symboles.
-    // Au-delà, l'en-tête est fantaisiste — on refuse plutôt que d'allouer sur sa parole.
+    // Plafond : 64 Mo ≈ 4,8 millions de symboles de 14 octets. Au-delà, refus plutôt qu'allouer sur la parole de l'en-tête.
     static constexpr uint32_t kMaxSymTable = 64u * 1024u * 1024u;
     if (symSize > kMaxSymTable) return false;
 
@@ -150,12 +144,10 @@ bool SymbolTable::loadTosProgram(const std::string& path, uint32_t base) {
         const uint8_t* e = symBase + off;
         const uint16_t type = be16(e + 8);
         const uint32_t val  = be32(e + 10);
-        // Nom : 8 caractères, complétés d'espaces/zéros.
         char name[9] = {0};
         std::memcpy(name, e, 8);
         for (int i = 7; i >= 0 && (name[i] == ' ' || name[i] == '\0'); --i) name[i] = '\0';
         std::string sym(name);
-        // Nom étendu GST : l'entrée suivante (14 o) donne 14 caractères de plus.
         if ((type & 0x0048) == 0x0048) {
             const uint8_t* n2 = symBase + off + 14;
             char ext[15] = {0};
@@ -257,7 +249,6 @@ bool SymbolTable::addressOfLine(const std::string& spec, uint32_t& outAddr) cons
 std::string SymbolTable::nameFor(uint32_t addr, uint32_t* outOffset) const {
     if (syms_.empty()) return {};
     addr &= addressMask_;
-    // Dernier symbole d'adresse ≤ addr (syms_ trié par adresse).
     auto it = std::upper_bound(syms_.begin(), syms_.end(), addr,
                                [](uint32_t a, const Sym& s) { return a < s.addr; });
     if (it == syms_.begin()) return {};               // aucun symbole ≤ addr

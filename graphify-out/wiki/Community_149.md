@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **EscpPrinter.cpp** (28 connections) — `src/io/EscpPrinter.cpp`
+- **EscpPrinter.cpp** (29 connections) — `src/io/EscpPrinter.cpp`
 - **.endLine()** (8 connections) — `src/io/EscpPrinter.hpp`
 - **.put()** (7 connections) — `src/io/EscpPrinter.hpp`
 - **.dot()** (5 connections) — `src/io/EscpPrinter.hpp`
@@ -32,10 +32,10 @@
 - [Community 115](Community_115.md) (12 shared connections)
 - [Community 559](Community_559.md) (11 shared connections)
 - [Community 899](Community_899.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 - [Community 648](Community_648.md) (2 shared connections)
 - [Community 433](Community_433.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 41 (66%)
-- INFERRED: 21 (34%)
+- EXTRACTED: 42 (67%)
+- INFERRED: 21 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,37 +1,48 @@
 # Community 381
 
-> 15 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **LineRow** (8 connections) — `src/core/ElfDebug.hpp`
-- **Info** (8 connections) — `src/core/ElfDebug.hpp`
-- **Symbol** (5 connections) — `src/core/ElfDebug.hpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **files** (1 connections) — `src/core/ElfDebug.hpp`
-- **lines** (1 connections) — `src/core/ElfDebug.hpp`
-- **symbols** (1 connections) — `src/core/ElfDebug.hpp`
-- **addr** (1 connections) — `src/core/ElfDebug.hpp`
-- **end** (1 connections) — `src/core/ElfDebug.hpp`
-- **file** (1 connections) — `src/core/ElfDebug.hpp`
-- **line** (1 connections) — `src/core/ElfDebug.hpp`
-- **stmt** (1 connections) — `src/core/ElfDebug.hpp`
-- **addr** (1 connections) — `src/core/ElfDebug.hpp`
-- **name** (1 connections) — `src/core/ElfDebug.hpp`
+- **FloppyCompatibility** (29 connections) — `src/gui/MediaPages.hpp`
+- **optional** (1 connections)
+- **size_t** (1 connections)
+- **crc** (1 connections) — `src/gui/MediaPages.hpp`
+- **faultAddress** (1 connections) — `src/gui/MediaPages.hpp`
+- **faultPc** (1 connections) — `src/gui/MediaPages.hpp`
+- **filename** (1 connections) — `src/gui/MediaPages.hpp`
+- **minimumRam** (1 connections) — `src/gui/MediaPages.hpp`
+- **problemCountry** (1 connections) — `src/gui/MediaPages.hpp`
+- **problemEmuTos** (1 connections) — `src/gui/MediaPages.hpp`
+- **problemMachine** (1 connections) — `src/gui/MediaPages.hpp`
+- **problemTos** (1 connections) — `src/gui/MediaPages.hpp`
+- **size** (1 connections) — `src/gui/MediaPages.hpp`
+- **symptom** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedCountry** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedDescription** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedMachine** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedMono** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedRam** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedRomFile** (1 connections) — `src/gui/MediaPages.hpp`
+- **testedTos** (1 connections) — `src/gui/MediaPages.hpp`
+- **title** (1 connections) — `src/gui/MediaPages.hpp`
+- **verifiedUntil** (1 connections) — `src/gui/MediaPages.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/ElfDebug.hpp`
+- `src/gui/MediaPages.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 29 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

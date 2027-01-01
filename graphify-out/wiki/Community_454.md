@@ -1,47 +1,56 @@
 # Community 454
 
-> 14 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **BeamInspect.cpp** (22 connections) — `src/core/BeamInspect.cpp`
-- **runToward()** (13 connections) — `src/core/BeamInspect.cpp`
-- **Target** (6 connections)
-- **nextLine()** (4 connections) — `src/core/BeamInspect.cpp`
-- **nextVbl()** (4 connections) — `src/core/BeamInspect.cpp`
-- **reached()** (4 connections) — `src/core/BeamInspect.cpp`
-- **nextFrame()** (3 connections) — `src/core/BeamInspect.cpp`
-- **targetAhead()** (3 connections) — `src/core/BeamInspect.cpp`
-- **beamToPixel()** (2 connections) — `src/core/BeamInspect.cpp`
-- **pixelToBeam()** (2 connections) — `src/core/BeamInspect.cpp`
-- **registerName()** (2 connections) — `src/core/BeamInspect.cpp`
-- **string** (1 connections)
-- **List** (1 connections)
-- **Machine** (1 connections)
+- **.loadOverlayBytes()** (13 connections) — `src/io/StxImage.hpp`
+- **.findTrack()** (11 connections) — `src/io/StxImage.hpp`
+- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
+- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
+- **Track** (8 connections)
+- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
+- **STX et `.wd1772`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Formats d'image (ST, MSA, DIM, STX, IPF, CTR, STT)** (7 connections) — `docs/IMPLEMENTED.md`
+- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
+- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
+- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
+- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
+- **Sector** (4 connections)
+- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
+- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
+- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
+- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 594](Community_594.md) (5 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 625](Community_625.md) (3 shared connections)
-- [Community 471](Community_471.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 230](Community_230.md) (22 shared connections)
+- [Community 102](Community_102.md) (11 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 562](Community_562.md) (3 shared connections)
+- [Community 302](Community_302.md) (2 shared connections)
+- [Community 830](Community_830.md) (2 shared connections)
+- [Community 683](Community_683.md) (2 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
+- [Community 531](Community_531.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (85%)
-- INFERRED: 7 (15%)
+- EXTRACTED: 52 (59%)
+- INFERRED: 36 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

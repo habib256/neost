@@ -1113,7 +1113,7 @@ jobs:
           # échouer ce job le 2026-09-02 — et `publish` avec lui, puisqu'il dépend des
           # huit paquets. Le job a repassé tel quel au push suivant : c'était bien un aléa
           # réseau, pas une régression. C'est la MÊME leçon que l'`apt-get install` sans
-          # `update` de la 0.6.1 (cf. CHANGELOG) : une seule étape réseau sans filet suffit
+          # `update` de la 0.6.1 (cf. docs/archive/CHANGELOG_0.6.md, entrée du 2026-09-02) : une seule étape réseau sans filet suffit
           # à bloquer une release. On réessaie donc, en PURGEANT l'installation partielle
           # entre deux tentatives — sans quoi une extraction à moitié faite peut être
           # reprise telle quelle et échouer à l'identique.
@@ -1138,7 +1138,7 @@ jobs:
       # assets (déjà garantis par build_apk.sh), plus le manifeste (paquet,
       # activité lançable, arm64-v8a). Le CŒUR arm64, lui, est validé par
       # ailleurs : image et son identiques au bit près au x86-64 sous
-      # qemu-aarch64 (packaging/android/README.md § Vérifier sans appareil).
+      # qemu-aarch64 (packaging/android/README.md § Valider le cœur arm64 sous QEMU).
       - name: Vérifier le manifeste de l'APK
         run: |
           set -eu

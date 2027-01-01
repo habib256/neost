@@ -1,7 +1,4 @@
-// =============================================================================
-//  HostPath.cpp — implémentation. Voir HostPath.hpp pour la raison d'être.
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "util/HostPath.hpp"
 
 #include <cctype>
@@ -135,8 +132,7 @@ std::string lexicalAbsolute(const std::string& p, const std::string& cwd, Style 
 std::string currentDir() {
     char buf[4096];
     if (!neost_getcwd(buf, sizeof(buf))) return {};
-    // Sous Windows getcwd() rend des '\' : sans cette normalisation, tout chemin
-    // relatif préfixé du cwd ressortait en séparateurs mélangés.
+    // Sous Windows getcwd() rend des '\' : sans normalisation, séparateurs mélangés.
     return normalizeSeparators(std::string(buf), kNative);
 }
 
@@ -146,12 +142,10 @@ std::string makeAbsolute(const std::string& p) {
 
 }  // namespace neost::hostpath
 
-// --- Recomposition Unicode NFD → NFC (cf. HostPath.hpp) -----------------------
-// Table PORTÉE TELLE QUELLE de `mapDecomposedPrecomposed` (hatari/src/str.c:658-712) :
-// 53 couples (lettre ASCII, marque combinante U+03xx) → point de code précomposé
-// Latin-1. C'est volontairement le SEUL sous-ensemble couvert : ce sont les accents
-// qui existent dans le jeu de caractères Atari, et recomposer au-delà produirait des
-// noms que le TOS ne saurait de toute façon pas représenter.
+// Recomposition Unicode NFD → NFC (cf. HostPath.hpp).
+// Table portée telle quelle de `mapDecomposedPrecomposed` (hatari/src/str.c:658-712) :
+// 53 couples (lettre ASCII, marque combinante U+03xx) → précomposé Latin-1. Seul
+// sous-ensemble couvert, exprès : les accents du jeu de caractères Atari.
 namespace {
 struct Precomp { char base; unsigned short comb; unsigned short pre; };
 const Precomp kPrecomp[] = {
@@ -194,7 +188,7 @@ std::string neost::hostpath::precomposeUtf8(const std::string& s) {
     return out;
 }
 
-// --- Jeu de caractères de l'Atari ↔ UTF-8 (cf. HostPath.hpp) -----------------
+// Jeu de caractères de l'Atari ↔ UTF-8 (cf. HostPath.hpp).
 namespace {
 // [B] ATARIST.TXT (Unicode Consortium) ; ≙ [D] hatari/src/str.c:396-414 @ 36a8acf0.
 const unsigned short kAtariToUnicode[128] = {

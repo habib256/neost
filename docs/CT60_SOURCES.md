@@ -1,18 +1,34 @@
 # CT60 et CT63 du Falcon030
 
+Mesures, schémas, guides et routines du micrologiciel pour modéliser l’accélérateur CT60/CT63, que NeoST n’émule pas encore.
+À ouvrir avant tout travail sur l’item du [TODO](../TODO.md) § 10, « Falcon à 68060 : socle
+Moira puis CT60/CT63 ». Six parties : identifier la carte et ses révisions ; démarrage, plan
+d’adresses, flash, SDRAM et horloge ; arbitrage du bus, chronogrammes de Czuba, blitter et
+tampons de la VDI ; contrôleurs ABE-60 et SDR-60 ; tests du 68060 et du système ; cartes filles (CTPCI, SuperVidel, EtherNat).
+
 Pour une première intégration, partir d’une **CT60 à oscillateur fixe, sans carte fille**.
 Le démarrage du 68060, la lecture de la flash et la détection de la SDRAM se vérifient alors
-séparément. C'est une proposition de banc [F]. NeoST ne propose pas encore cette carte.
+séparément. C'est une proposition de banc [F].
 L’[étude r9](archive/ETUDE_ACCELERATEURS_FALCON_040_060.md) décrit le travail sur le cœur 68060.
 
-Collecte locale du 27 décembre 2026 dans `extern/datasheets/ct60/`, hors Git. Ouvrir
-`complements/index.html`. Les chemins ci-dessous partent de `complements/`, sauf les guides
-déjà présents à la racine. `sources.tsv` donne les URL, membres d’archives, transformations
-et empreintes SHA-256 entières. Certaines pages anciennes sont conservées sous forme de
+Collecte locale du 27 décembre 2026 dans `extern/datasheets/ct60/`, hors Git. Trois racines
+de chemins :
+
+| Racine | Contenu | Écrit ici |
+|---|---|---|
+| `ct60/` | Guides et schémas de Czuba (`CTHG.pdf`, `chg.pdf`, `chg_2010.pdf`, `CT63_schematics.pdf`) | nom de fichier nu des guides |
+| `ct60/complements/` | Tout le reste. Ouvrir `index.html`. `sources.tsv` donne les URL, membres d’archives, transformations et empreintes SHA-256 entières. | **chemin sans préfixe** (`Czuba/…`, `CT60TOS/…`, `fronts.tsv`) |
+| `ct60/controleurs/` | Matrices JEDEC d’ABE et de SDR. Ouvrir `index.html`. | préfixe `controleurs/` |
+
+Certaines pages anciennes sont conservées sous forme de
 texte avec leurs liens. Les répertoires de sources sont des sélections pour lecture.
 Ils ne forment pas une distribution à compiler. Aucune ROM Atari n’est fournie.
 Sept photos de Guillaume Tello ont des métadonnées EXIF tronquées. Les images se
 décodent entièrement et les fichiers sont conservés en l’état.
+
+Sauf mention contraire, les références à `sdram.S`, `xbios2.S`, `blitter2.S` et `ct60.h`
+désignent [CT60TOS à la révision 8e23f74e](https://github.com/mikrosk/ct60tos/tree/8e23f74e74af9e2f4b4bf83533d247dcdaf10187/flash.tos),
+copie locale `CT60TOS/flash.tos/` (`src/ct60tos/` pour les `.S`, `include/` pour les `.h`).
 
 ## Identifier la carte
 
@@ -22,37 +38,12 @@ décodent entièrement et les fichiers sont conservés en l’état.
 | [B] Czuba, [schéma CT63](https://mikrosk.github.io/ct60tos/ct60/CT63_schematics.pdf), 17 mars 2006, f. 1–3, `bc7431d8…` | Comparer les liaisons au connecteur et l’horloge avec la CT60. Le nom de fichier de CAO `CT60_3.sch` dans le PDF ne suffit pas à identifier la carte. |
 | [B] [Guide CT60 et CTPCI](https://mikrosk.github.io/ct60tos/ctpci/CTHG.pdf) de Rodolphe Czuba, rév. 8.0, janvier 2012, `CTHG.pdf`, `1e935c0b…` | Référence des pages suivantes. Comparer les anciens CHG 1.6 (janvier 2002, `Czuba-2002/`), 5.2 (`chg.pdf`) et 6.3 (`chg_2010.pdf`) avant de reprendre une adresse. |
 | [B] [CTCM](https://mikrosk.github.io/ct60tos/ct60/english/CTCM.htm) et CTHG p. 4, 10 | Le générateur programmable remplace l’oscillateur sur CT60. Le guide décrit une CT63 avec générateur intégré et sans port de mesure thermique CT60. |
-| [B] [CT63 rév. 2022 de Centuriontech](https://centuriontech.eu/product/ct63-rev-2022/) | Le fabricant propose aussi une version à quartz fixe de 66 MHz, à côté du CTCM 66–110 MHz. Il signale l’omission de la mesure de température sur le lot décrit. Vérifier la population de la carte. |
+| [B] [CT63 rév. 2022 de Centuriontech](https://centuriontech.eu/product/ct63-rev-2022/), page du fabricant, copie texte de la collecte `Centuriontech/CT63-2022.txt`, `a528a2f1…` | Le fabricant propose aussi une version à quartz fixe de 66 MHz, à côté du CTCM 66–110 MHz. Il signale l’omission de la mesure de température sur le lot décrit. Vérifier la population de la carte. |
 
 Conserver aussi le type de 68060, la valeur du PCR, les versions ABE et SDR, la fréquence
 du bus Falcon et le montage de son horloge. Les essais CT60e, les reconstructions CT63,
 les cartes avec CTCM et les Falcon accélérés à 25 MHz demandent chacun une identification.
 L’étiquette CT60e seule ne permet pas de choisir le décodage ou les temps d’attente.
-
-### Quel maître reçoit BG
-
-Le [fil de foft sur Exxos](https://www.exxosforum.co.uk/forum/viewtopic.php?p=91642#p91642)
-mène à une [reconstruction EAGLE de la CT63](https://github.com/smduncan/ct63/tree/1f573af813b809507bc9aad6bd7e4d50e6eb6648)
-[D]. Dans `CT63-EAGLE/`, `signaux-CT63.tsv` donne les 1 364 références de broches de
-`CT63_v1.0.sch` (`98ce5bcb…`). Pour chacune, le nom de la porte et de la broche permet
-de retrouver la pastille dans les connexions du boîtier. `brochage-compare.tsv` juxtapose
-les 288 broches des deux CPLD du CTHG p. 19 et les connexions de cette reconstruction.
-Les noms de repères diffèrent selon le dessin.
-
-[B] D’après les feuilles 1 et 2 du schéma Czuba de 2006 et le CTHG p. 19, garder trois
-chemins distincts à l’interface d’ABE-60 (IC9).
-
-| Côté | Demande | Accord ou retour |
-|---|---|---|
-| 68060, IC1 | BR0, T18 vers IC9.135 | BG0, IC9.23 vers T13 |
-| Connecteur 060, X3 sur le dessin de Czuba | BR1, A4 vers IC9.138 | BG1, IC9.19 vers A6 |
-| Connecteur Falcon, X2 sur le dessin de Czuba | BR2, A16 et IC9.106 | BG30, D22 et IC9.130. BGF, D20 et IC9.21. BGK, A3 et IC9.140. |
-
-**Écart vérifié sur les deux dessins.** Dans le fichier EAGLE, T13 et A6 partagent
-BG1 et la sortie BG0 n’aboutit à aucune autre broche. Retenir les deux accords séparés
-du schéma Czuba pour le banc. Les signaux TS (IC9.22 et IC10.117), TA (IC9.7 et IC10.4)
-et TEA (IC9.142) servent à dater la transaction sur le bus local. Le câblage ne donne
-pas à lui seul l’ordre de priorité des demandes simultanées.
 
 ## Démarrage et adresses
 
@@ -66,9 +57,12 @@ pas à lui seul l’ordre de priorité des demandes simultanées.
 | Carte et extensions | [B] CTHG p. 4–5. La sélection du port IDE principal écrit à `$F3000000` ou `$F3800000`. L’arrêt ATX par `$FA800000` ne doit agir que sur la machine invitée. Les registres CTPCI à partir de `$E0000000` appartiennent à la carte fille. |
 
 Attention à la liste générale `Registres/F30_REGS.txt`, v2.1, mars 2009, lignes
-977–979, `ab71a66f…`. Elle place les registres de la carte dans `$FFF00000–$FFFBFFFF`.
+977–979, `ab71a66f…`. Elle place les registres de la carte dans `$FFF00000–$FFFBFFFF` [E] :
+liste de seconde main, qui renvoie elle-même au guide (« SEE CHG for details »).
 Pour le décodage, suivre les adresses détaillées du CTHG et les instructions de
-CT60TOS. Un essai en écriture à `$F2xx0000` permet de distinguer les deux descriptions.
+CT60TOS : [B] CTHG p. 3–4, registres CT60/63 en `$F0000000–$FBFFFFFF`, dont `SDCNF` à
+`$F2000000` ; [C] `sdram.S:156`, `_sdcnf` = `0xf2000000` (CT60TOS @ `8e23f74e`).
+Un essai en écriture à `$F2xx0000` permet de distinguer les deux descriptions.
 
 ### Un identifiant de flash refusé
 
@@ -90,11 +84,10 @@ utilitaire est un résultat à conserver.
 
 ### CT60e et variantes du logiciel
 
-Les dix-sept images de `CT60e-JIL/` suivent le montage depuis les premiers essais
-de 2015 jusqu’à la [carte de mars 2017](https://web.archive.org/web/20210712003744id_/http://jil.guru/32bit/CT60e/images/CT60e/IMG_20170303_200528.jpg).
-Les empreintes SHA-1 des images correspondent au catalogue CDX d’Internet Archive.
-La capture de l’utilitaire de JIL documente l’affichage des sondes. Le protocole de
-lecture de ces sondes reste à retrouver.
+`CT60e-JIL/` : dix-sept images du montage, de 2015 à la [carte de mars 2017](https://web.archive.org/web/20210712003744id_/http://jil.guru/32bit/CT60e/images/CT60e/IMG_20170303_200528.jpg),
+empreintes SHA-1 conformes au catalogue CDX d’Internet Archive, dont la capture de
+l’utilitaire de JIL qui affiche les sondes. Le protocole de lecture de ces sondes reste à
+retrouver ([TODO](../TODO.md) § 10, sous « Falcon à 68060 : socle Moira puis CT60/CT63 »).
 
 [C] Les [références données par MiKRO sur Exxos](https://www.exxosforum.co.uk/forum/viewtopic.php?p=91644#p91644)
 permettent de distinguer trois versions avant de tester la programmation.
@@ -107,9 +100,7 @@ permettent de distinguer trois versions avant de tester la programmation.
 
 ### Détecter la SDRAM
 
-[C] Les références logicielles de cette section désignent [CT60TOS à la révision
-8e23f74e](https://github.com/mikrosk/ct60tos/tree/8e23f74e74af9e2f4b4bf83533d247dcdaf10187/flash.tos).
-Dans `CT60TOS/flash.tos/src/ct60tos/sdram.S` (`3b90301e…`), voir les lignes 65–68,
+[C] Dans `CT60TOS/flash.tos/src/ct60tos/sdram.S` (`3b90301e…`, CT60TOS @ `8e23f74e`), voir les lignes 65–68,
 132–159, 5142, 5344–5482 et 5842–5848. Le micrologiciel écrit un long nul à
 `$F2xx0000`. **C’est l’adresse qui configure SDR-60.** Le même octet `xx` est sauvegardé
 dans `memctrl+1`. Une simple variable qui mémoriserait la donnée écrite perdrait le réglage.
@@ -131,8 +122,10 @@ Deux cas synthétiques utiles, déduits de la routine [C], avec les autres champ
 | Même deuxième cas avec l’octet 12 à 1 | Retour −9, sans écriture de configuration par cette routine |
 
 Ces champs servent à tester le décodeur. Ils ne constituent pas une image SPD complète.
-La fiche Micron de la barrette 168 broches MT16LSDT6464A (`Composants/`, `680ec994…`,
-p. 6–7) complète le brochage. Les 15,360 ou 7,680 µs de CTHG p. 5 concernent la SDRAM
+[B] La fiche Micron de la barrette 168 broches MT16LSDT6464A, rév. D, mars 2005
+(`Composants/Micron_MT16LSDT6464A.pdf`, `680ec994…`, p. 6–7, schémas fonctionnels à un
+et deux rangs ; les tables de broches sont p. 2–5) complète le brochage. [B] CTHG p. 5 :
+les 15,360 ou 7,680 µs, choisis par le bit `rfrt` d’après l’octet SPD 12, concernent la SDRAM
 de l’accélérateur. Le [rafraîchissement de la carte mère](BUS_FALCON_MESURES.md) suit une autre cadence.
 
 ### Horloge programmable et remise à zéro
@@ -154,12 +147,12 @@ que le logiciel peut réappliquer au démarrage.
 
 [B] Dallas, [DS1085](https://static.chipdip.ru/lib/208/DOC012208512.pdf), édition 051506,
 p. 1, 3, 9–11 et 14, `034ca852…`. Avec WC à 0, l’écriture des registres est persistante
-par défaut. [C] `sdram.S:65–109,5058–5139` distingue les lectures à un octet (ADDR et
+par défaut. [C] `sdram.S:65–109,5058–5139` (CT60TOS @ `8e23f74e`) distingue les lectures à un octet (ADDR et
 OFFSET) de celles à deux octets. L’[utilitaire de configuration](https://github.com/mikrosk/ct60tos/blob/41cba8744db6622ec841ad608dd97eeee4fc6b75/cpx/src/ct60conf.cpx/ct60ctcm.c#L149)
 lit puis règle WC avant le reste (`ct60ctcm.c:149–205`).
 
-Ne pas confondre le générateur et le distributeur d’horloge IC3. Le schéma CT63,
-f. 1, indique un **CY2309SC-1H**. Voir [Cypress 38-07140 rév. I](https://media.digikey.com/pdf/Data%20Sheets/Cypress%20PDFs/CY2305%2C09.pdf),
+Ne pas confondre le générateur et le distributeur d’horloge IC3. [B] Le schéma CT63
+de Czuba, 17 mars 2006, f. 1, `bc7431d8…`, indique un **CY2309SC-1H**. [B] Voir [Cypress 38-07140 rév. I](https://media.digikey.com/pdf/Data%20Sheets/Cypress%20PDFs/CY2305%2C09.pdf),
 18 septembre 2008, p. 5 et 10, `1d97b430…`. La fiche du CY2309NZ conservée à côté
 concerne une variante différente.
 
@@ -187,7 +180,8 @@ Une ligne de curseur peut masquer un front. Les originaux priment sur la lecture
 Les lectures des registres du SDMA ne mesurent pas la durée d’une rafale audio ou SCSI.
 Les deux acquittements ne donnent pas la latence complète entre l’IRQ et la première
 instruction du gestionnaire. Pour départager les maîtres, aligner `Arbit_Start`,
-`Arbit_CT60-F30` et `Arbit_F30-CT60` sur BR, BG et BGK avant d’interpréter AS.
+`Arbit_CT60-F30` et `Arbit_F30-CT60` sur BR, BG et BGK avant d’interpréter AS
+([broches de ces signaux](#quel-maître-reçoit-bg)).
 
 [B] CTHG p. 9, 15–16. Le connecteur dispose d’une fenêtre de six horloges pour répondre
 à un accès Falcon. En SDRAM à cache en écriture différée, le guide donne pour une ligne
@@ -195,13 +189,38 @@ de 16 octets 6 horloges en écriture et 8 en lecture sur page ouverte, 10 et 12 
 de page. Ne pas appliquer ces durées aux cycles verrouillés, aux parcours de tables MMU ni aux
 accès ST-RAM. Vérifier la cohérence du cache lors d’un transfert par le DMA ou le blitter.
 
+### Quel maître reçoit BG
+
+Le [fil de foft sur Exxos](https://www.exxosforum.co.uk/forum/viewtopic.php?p=91642#p91642)
+mène à une [reconstruction EAGLE de la CT63](https://github.com/smduncan/ct63/tree/1f573af813b809507bc9aad6bd7e4d50e6eb6648)
+[D]. Dans `CT63-EAGLE/`, `signaux-CT63.tsv` donne les 1 364 références de broches de
+`CT63_v1.0.sch` (`98ce5bcb…`). Pour chacune, le nom de la porte et de la broche permet
+de retrouver la pastille dans les connexions du boîtier. `brochage-compare.tsv` juxtapose
+les 288 broches des deux CPLD du CTHG p. 19 et les connexions de cette reconstruction.
+Les noms de repères diffèrent selon le dessin.
+
+[B] D’après les feuilles 1 et 2 du schéma Czuba de 2006 et le CTHG p. 19, garder trois
+chemins distincts à l’interface d’ABE-60 (IC9).
+
+| Côté | Demande | Accord ou retour |
+|---|---|---|
+| 68060, IC1 | BR0, T18 vers IC9.135 | BG0, IC9.23 vers T13 |
+| Connecteur 060, X3 sur le dessin de Czuba | BR1, A4 vers IC9.138 | BG1, IC9.19 vers A6 |
+| Connecteur Falcon, X2 sur le dessin de Czuba | BR2, A16 et IC9.106 | BG30, D22 et IC9.130. BGF, D20 et IC9.21. BGK, A3 et IC9.140. |
+
+**Écart vérifié sur les deux dessins.** Dans le fichier EAGLE, T13 et A6 partagent
+BG1 et la sortie BG0 n’aboutit à aucune autre broche. Retenir les deux accords séparés
+du schéma Czuba pour le banc. Les signaux TS (IC9.22 et IC10.117), TA (IC9.7 et IC10.4)
+et TEA (IC9.142) servent à dater la transaction sur le bus local. Le câblage ne donne
+pas à lui seul l’ordre de priorité des demandes simultanées.
+
 ### Blitter et tampons de la VDI
 
 Sur Exxos, MiKRO distingue [l’existence du blitter](https://www.exxosforum.co.uk/forum/viewtopic.php?p=121444#p121444)
 et [son utilisation pour le logo](https://www.exxosforum.co.uk/forum/viewtopic.php?p=121455#p121455).
 Garder trois tests indépendants dans NeoST.
 
-1. [C] `ct60.h:33` et `sdram.S:346–355` à la révision `8e23f74e`. Le TOS lit le
+1. [C] `ct60.h:33` et `sdram.S:346–355`. Le TOS lit le
    paramètre 1, `CT60_BLITTER_SPEED`. Si le bit 0 est à 1, il positionne le bit 2 de
    `$FFFF8007` pour 16 MHz. L’autre branche saute cette écriture. Elle ne désactive
    pas le périphérique.
@@ -216,33 +235,37 @@ Garder trois tests indépendants dans NeoST.
    restauration des pointeurs. Tester les mêmes opérations en ST-RAM puis en SDRAM.
    Une copie VDI réussie ne démontre pas que le blitter lit directement la SDRAM CT60.
 
+## Contrôleurs ABE-60 et SDR-60 : versions, fichiers JEDEC, sources
+
 ### Révision des contrôleurs
 
-Le [journal de Czuba](https://mikrosk.github.io/ct60tos/ct60/english/update.htm) signale
+[B] Le [journal de Czuba](https://mikrosk.github.io/ct60tos/ct60/english/update.htm),
+`Czuba/ct60/english/update.htm.txt:12–37`, `1f63773f…`, signale
 une modification de l’arbitre local pour la coexistence des cartes PCI, du SDMA et du blitter.
-CTHG p. 26 mentionne une limite de 64 µs. La note de janvier 2012 pour ABE 7F et SDR 7D
-annonce 80 µs à 100 MHz et 120 µs à 66 MHz. Mesurer TEA sur une carte identifiée avant
+[B] CTHG p. 26 mentionne une limite de 64 µs pour le chien de garde qui émet TEA. [B] La note de
+janvier 2012 du même journal (lignes 12–23) pour ABE 7F et SDR 7D
+annonce 80 µs à 100 MHz et 120 µs à 66 MHz ; ses lignes 27–33 rattachent les 64 µs à la
+mise à jour qui remplaçait ABE 5M et SDR 5E, pour les accès PCI MEM et IO de la CTPCI. Mesurer TEA sur une carte identifiée avant
 de choisir un délai par défaut [F]. Ne pas attribuer automatiquement ces révisions aux GIF.
 
 ### Où en sont les sources ABE-60 et SDR-60
 
-Le 27 décembre 2026, aucun des deux projets de conception originaux n’a été retrouvé
-en accès public dans les fonds vérifiés. Trois annonces permettent de préciser la piste.
+État au 27 décembre 2026 : aucun des deux projets de conception originaux (sources ABEL)
+n’a été retrouvé en accès public dans les fonds vérifiés. Seuls les JEDEC ci-dessous et les
+ABEL de la CTPCI sont disponibles. La demande aux auteurs est au [TODO](../TODO.md) § 5.3,
+« Auteurs à solliciter ».
 
-- Le [20 février 2022](https://www.atari-forum.com/viewtopic.php?p=430363#p430363),
-  MiKRO annonce l’accord de Rodolphe Czuba pour publier les fichiers de la **CTPCI**.
-  Les 15 fichiers ABEL de [ctpci-dev.zip](https://github.com/mikrosk/ct60tos/blob/e7ce40ee7ed569b6c1c2d1390ee82b28a9bc4c02/ctpci/ctpci-dev.zip)
-  (`94cf066d…`) portent sur ce pont. Ils se trouvent dans `Options/CTPCI/Xilinx/`.
-- Le [16 novembre 2022](https://www.exxosforum.co.uk/forum/viewtopic.php?p=93961#p93961),
-  MiKRO dit avoir reçu de Czuba le source **SDR** au format ABL pour déboguer un problème
-  de SuperVidel. Il le décrit comme hors du domaine public. Il ne précise aucune version.
-  La [question de foft sur ABE](https://www.exxosforum.co.uk/forum/viewtopic.php?p=93973#p93973)
+- **CTPCI, publiée** ([MiKRO, 20 février 2022](https://www.atari-forum.com/viewtopic.php?p=430363#p430363),
+  avec l’accord de Rodolphe Czuba) : les 15 fichiers ABEL de [ctpci-dev.zip](https://github.com/mikrosk/ct60tos/blob/e7ce40ee7ed569b6c1c2d1390ee82b28a9bc4c02/ctpci/ctpci-dev.zip)
+  (`94cf066d…`), dans `Options/CTPCI/Xilinx/`, ne portent que sur ce pont.
+- **SDR, non publique** ([MiKRO, 16 novembre 2022](https://www.exxosforum.co.uk/forum/viewtopic.php?p=93961#p93961)) :
+  source ABL reçue de Czuba pour déboguer un problème de SuperVidel, décrite comme hors du
+  domaine public, version non précisée. **ABE** : la [question de foft](https://www.exxosforum.co.uk/forum/viewtopic.php?p=93973#p93973)
   reste sans réponse dans ce fil. Les [liens de MiKRO](https://www.exxosforum.co.uk/forum/viewtopic.php?p=98210#p98210)
   renvoient à des fichiers JEDEC.
-- Le [20 novembre 2026](https://www.exxosforum.co.uk/forum/viewtopic.php?p=148335#p148335),
-  exxos rapporte un accord pour fabriquer dix CT63 et évoque une modification éventuelle
-  par Czuba si ses anciens outils redémarrent. Rien dans ce message ne confirme la remise
-  des sources au fabricant.
+- **Fabricant** ([exxos, 20 novembre 2026](https://www.exxosforum.co.uk/forum/viewtopic.php?p=148335#p148335)) :
+  accord pour fabriquer dix CT63, modification éventuelle par Czuba si ses anciens outils
+  redémarrent. Rien n’y confirme la remise des sources au fabricant.
 
 ### Identifier les fichiers de programmation
 
@@ -262,9 +285,10 @@ dans `Czuba/ct60/` pour ABE 5M, SDR 5E, ABE 7F et SDR 7D.
 Les dates viennent de l’en-tête du programmateur. La comparaison porte sur les positions
 décrites par les enregistrements L, indépendamment du texte de l’en-tête. Les deux sommes
 JEDEC sont valides pour chaque fichier. Une différence de placement peut changer la
-matrice sans modifier le comportement. Pour comparer deux essais, conserver l’empreinte
+matrice sans modifier le comportement [F] : le trancher en reconvertissant les deux matrices
+en équations, ou par un essai des deux fichiers sur la même carte. Pour comparer deux essais, conserver l’empreinte
 du fichier programmé avec le numéro de version. Les valeurs intégrales figurent dans
-`versions.tsv`, les objets Git dans `historique.tsv`.
+`controleurs/versions.tsv`, les objets Git dans `controleurs/historique.tsv`.
 
 [B] Czuba, [CT60 Project Historical](https://mikrosk.github.io/ct60tos/ct60/english/Historical.htm),
 entrées de juillet et août 2003, novembre 2003 et mars 2005,
@@ -377,7 +401,8 @@ Nature ni la netlist du VIDEL. Pour le pont CTPCI, consulter les fiches PLX 9054
 
 ### EtherNat
 
-[B] [Nature](https://nature.atari.org/ethernat.html) utilise un LAN91C111 et un ISP1160.
+[B] [Nature](https://nature.atari.org/ethernat.html), copie texte `Notices/Nature-EtherNat.txt:8,11`,
+`132399a0…`, utilise un LAN91C111 et un ISP1160.
 La fiche [Microchip DS00002276A](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/00002276A.pdf),
 2016, § 8.4 p. 41, `fcbbe864…`, et la [révision SMSC 1.92](https://ftpmirror.your.org/pub/misc/bitsavers/components/standardMicrosystems/_SMSC/_dataSheets/LAN91C111_201106.pdf),
 27 juin 2011, p. 47, `f36e3f9a…`, indiquent que l’octet haut du registre de banque

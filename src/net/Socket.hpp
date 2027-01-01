@@ -2,9 +2,8 @@
 //  Socket.hpp — Aides sockets TCP/UDP bloquantes, partagées par les extensions
 //  réseau (modem Hayes sur l'USART du MFP, anneau MIDI UDP).
 //
-//  Volontairement minimal : un handle portable, une connexion à timeout, et de
-//  quoi émettre/recevoir sans bloquer indéfiniment. Aucun protocole applicatif
-//  ici — c'est la seule couche que le reste du projet partage.
+//  Un handle portable, une connexion à timeout, émission et réception bornées.
+//  Aucun protocole applicatif ici.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================

@@ -1,0 +1,8756 @@
+# Changelog archivé — NeoST 0.6 à 0.6.5
+Versions 0.6.5 (2026-11-13) à 0.6 (2026-09-01) et leurs chantiers datés du 2026-11-13 au 2026-08-25, dans l'ordre inverse ; texte d'origine, seules les cibles des liens sont recalées.
+Registre daté : chemins entre accents graves (depuis la racine du dépôt), symboles et §§ du TODO valent à la date de l'entrée. Version courante et index : [CHANGELOG.md](../../CHANGELOG.md) ; après : [0.7](CHANGELOG_0.7.md) ; avant : [0.5](CHANGELOG_0.5_et_avant.md).
+Les passages « Complément reversé le 2027-01-01 » et les sections « Reversé le 2027-01-01 » viennent de documents nettoyés ce jour-là : leur source est nommée, le texte archivé autour n'est pas modifié.
+
+## 0.6.5 — la dernière sur le Moira de NeoST (2026-11-13)
+
+Dernière version sur le cœur 68000 actuel : la suivante intégrera celui de POM68K. Elle reste
+la version de repli tant que le nouveau cœur n'a pas fait ses preuves, et la référence de la
+porte d'échange s'enregistre sur son commit.
+
+**Retour arrière** : un état par seconde gardé en mémoire, Ctrl+Alt+R recule (GUI de bureau,
+web, Android ; éteint par défaut). Les disquettes reculent avec la machine, fichier hôte
+compris.
+
+**Fidélité** : Closure ne montre plus de trames noires dans son grand logo (saut STOP sur la
+grille paire du 68000), et l'image du personnage ne clignote plus dans ses bordures (trames
+moyennes rendues bordées). Fin de trame du son DMA datée au dernier mot lu, RESET du son DMA,
+hardscroll LO/MED/LO et écritures `$FF8264` en pleine ligne selon le modèle du Shifter,
+compteur DMA sur 22 bits, lecture de `$0-$7` en ROM, IKBD `$19` et BREAK des puces série
+selon leurs fiches et la ROM 6301. Quartz au choix (`--quartz`, page Machine) d'après des
+relevés de vrais ST.
+
+**Jeux** : Lemmings joué jusqu'au niveau 2, Pacemaker, Obsession et Extase rejoints aux
+parcours contre Hatari, 27 en tout. Le son de 95 titres comparé à Hatari. TOS 1.06 US
+démarre ; les TOS TT/Falcon sont refusés proprement.
+
+**Usage** : choisir un modèle dans la configuration choisit aussi un TOS qui le fait tourner ; le zoom adaptatif ne cadre plus de bande noire au-dessus d'Enchanted Land ; douze dispositions de clavier de plus ; disquettes de menus nommées d'après le
+catalogue CompDisks ; explorateur de bitmaps dans le débogueur ; splitter clavier et MTC
+pour la station MIDI ; liste blanche de domaines pour le NAT et le modem ; la disquette
+STinG + EtherNEC est livrée ; page ROM et dongles sur Android ; un blit HOG long ne fige
+plus le web ni Android.
+
+**Robustesse** : deux chasses aux bugs (images forgées, GEMDOS hôte par processus, options
+strictes du headless, Windows au-delà de 4 Gio).
+
+**Sauvegardes** : format **v67** (v59 à la 0.6.4) ; les anciens états ne se rechargent pas.
+
+## Terminal sobre ; la page ROM choisit le modèle (2026-11-13)
+
+Demande de l'auteur : le terminal du GUI était trop bavard, et sa relecture a montré trois défauts.
+
+- **Bandeau puis terminal sobre.** Le GUI commence par « NeoST <version> » puis « GPL-3.0 - (c)
+  2026 VERHILLE Arnaud », puis une ligne de résumé (`[NeoST] STE | 1 MB | tos162uk.img (TOS 1.62,
+  50 Hz)`, `gui/MachineSummary.hpp`), une ligne par disquette (`[disk] A: <nom>`) ou Apply, et les
+  vrais avertissements. Le détail (rappels de callback audio, version GLSL, reprogrammations de
+  l'USART du MFP, décompression .msa, bascules borne/bureau, chemins complets) passe derrière
+  `--verbose` / `NEOST_VERBOSE=1` : un seul interrupteur, `util/Log.hpp`, ACTIF par défaut pour que
+  le headless, le web et Android ne changent pas (`tools/smoke_package.sh` lit « drive A: » et
+  « HDD GEMDOS »). Les décrochages du son ISOLÉS (bascule borne, Apply, chargement) ne sont plus
+  signalés ; trois de suite, oui.
+- **« Joystick: USB pad auto-detected (port 1) » était faux** : texte figé, affiché manette branchée
+  ou non. La ligne nomme désormais chaque manette présente et le port qu'elle pilote
+  (`resolveAssign`, mêmes rôles que la boucle), ou dit qu'il n'y en a pas.
+- **La page ROM choisit le modèle.** Choisir `tos102uk` avec STE coché faisait rétrograder la
+  machine à l'Apply (« TOS 1.02 only runs in ST mode — switching ste -> ST »), seul le terminal le
+  disait. `core/TosChoice` gagne l'inverse de `pickTosForMachine` : `pickMachineForTos` garde le
+  modèle s'il convient, sinon prend le plus proche (ST ↔ Mega ST, STE ↔ Mega STE, puis l'autre
+  famille) ; la page le dit. Sept tables de vérité au selftest (977 OK).
+- **« cartridge ejected: » sans nom** : c'était le pilote du disque dur GEMDOS, retiré et réinstallé à
+  chaque reconfiguration. Il n'est plus annoncé.
+- **Tampon audio : reprise sur coussin complet après une vraie coupure.** Les « ring underrun » de
+  la trace tombaient après une bascule borne/bureau ou un Apply (l'émulation s'arrête un instant)
+  et s'enchaînaient : la lecture reprenait toujours sur ~20 ms (« ring 1934 » floats), et
+  l'asservissement (≤ 0,8 % par trame) mettait ~8 s à regarnir les 85 ms — le moindre à-coup
+  recoupait le son. `neost::pacing::refillThreshold` : après ≥ 50 ms à sec, reprise sur le coussin
+  complet (l'attente se fond dans la coupure) ; un micro-décrochage garde la reprise courte. Fondus
+  de ~2 ms à la coupure et à la reprise (`fadeStereo`) : la coupure franche cliquait. Bureau
+  seulement ; Android reprenait déjà sur le coussin complet. Six tests au selftest (983 OK).
+- **Logo web** : les barres rouge et bleue montent à un tiers de la hauteur (escalier vers le centre).
+
+## Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13)
+
+- **Dongles joystick : seulement sur le bon port** (décision de l'auteur). Les deux ports joystick
+  ont le même connecteur, et chaque clé joystick se proposait et se branchait sur les deux, avec
+  « wrong port for this game » sur l'un — alors que le jeu n'en lit qu'un. `PortDevices::fits` ne
+  l'accepte plus que sur le port que sonde son logiciel : menus GUI, web et Android, `--plug`
+  (refus explicite), `disks/dongles.txt` et `neost.cfg`. Plus rien ne pouvant la brancher
+  ailleurs, aucun cas « mauvais port » à débrancher.
+- **Joystick au clavier : le tir passe sur Alt droit (Option droite sur Mac).** Le tir n'était
+  que sur le Ctrl droit (comme Hatari) ; un MacBook n'en a pas, le tir y était inaccessible
+  (signalé par l'auteur). Un tir au Ctrl gauche aurait privé le ST de sa touche Control tant que
+  l'émulation tourne : l'auteur a choisi l'Alt droit seul, présent sur tous les claviers.
+  `stjoy::kbdBit` et `stjoy::compose`, bureau et web ; les deux Ctrl et l'Alt gauche restent au ST. Alt+Entrée et
+  les accords Ctrl+Alt du frontend sont traités avant le détournement. Libellés, README, aide du
+  web et `docs/KIOSK.md` suivent.
+- **Page web** (captures de l'auteur) : la pastille « or drop a floppy on the screen » passe à la
+  ligne au lieu de déborder du cadre Floppies (`.badge.wrap`) ; le cadre Joystick affiche les
+  touches (flèches, Alt droit) quand le joystick clavier est actif (`#joyKeysHint`).
+  Nouveau logo choisi par l'auteur : une barre jaune inclinée pleine hauteur, deux barres à
+  mi-hauteur et deux pieds courts — un clin d'œil au Fuji sans en reprendre la silhouette (SVG
+  intégré, `.fuji`).
+
+**Complément reversé le 2027-01-01 — Android (retiré de `packaging/android/README.md`).** Android, page DONGLES (ajoutée le 2026-11-12) : une clé joystick n'est proposée que sur le port que sonde son jeu, depuis le 2026-11-13.
+
+## Web : Cubase Lite retiré du bundle (2026-11-13)
+
+- Décision de l'auteur : la disquette Cubase Lite se lance sous TOS 1.04 et ne fonctionne pas
+  sous EmuTOS, seul TOS du web (`NEOST_WEB_FREE_ONLY`) — le menu du web proposait donc un
+  logiciel qui ne démarre pas. Retiré de `NEOST_WEB_DEMOS` (`CMakeLists.txt`) ; le bundle
+  embarque EmuTOS, `diskA.st` et les trois démos. Les paquets bureau le gardent
+  (`packaging/stage_free_data.sh`), on peut y poser un TOS.
+
+## Reset à chaud : la trame reste sur la grille du bus (2026-11-13)
+
+- **Signalé par l'auteur : Spectrum 512 brouillé « en ST et en STE ».** Capture : l'abeille du
+  diaporama (`disks/etalons/spectrum_512_auto_diapo.st`) en traînées horizontales, sous 1040 STE /
+  TOS 1.62 UK. En headless, dans le GUI lancé à froid et chez Hatari, la même config rendait l'image
+  intacte (0,0 % d'écart, 15 000 trames). Le défaut ne venait que d'un **Apply en cours de route**
+  (ST/TOS 1.02 FR → STE/TOS 1.62 UK) : `reconfigure()` + `reset()` sur la machine vivante.
+- **Cause.** Après un reset, `Machine::beginFrame_` ré-ancrait la trame sur l'heure brute
+  (`frameStart_ = sched.now()`). Le CPU s'aligne sur une grille ABSOLUE de 4 cycles
+  (`Cpu68k::alignRamBus`) et la vidéo se date depuis `frameStart_` : le modèle suppose
+  `frameStart_ ≡ 0 (mod 4)`, ce que le démarrage à froid garantit (horloge à 0). Un reset à chaud
+  tombe en fin de trame, après un dépassement d'une instruction : bascule à la trame 500 ou 1000,
+  horloge ≡ 2 (mod 4), image brouillée ; à 999 ou 1001, ≡ 0, intacte. Trouvé par états hybrides
+  (sections du save-state échangées entre bascule et démarrage direct : seul l'échange
+  en-tête+CPU+ordonnanceur répare).
+- **Correctif.** Le ré-ancrage arrondit à la grille de 4 cycles SUIVANTE (au plus 3 cycles plus
+  tard, jamais dans le passé). Vaut pour tout reset à chaud : bouton Reset, Apply, borne.
+  Bascule à la trame 500 et 1000 : abeille intacte. Garde au palier `fast` :
+  `tools/check_frame_grid.py` (12 resets à chaud sous EmuTOS, toutes les trames à 0 mod 4 ; sans le
+  correctif, le reset de la trame 46 sort à 2 mod 4). Paliers `fast` et `full` verts.
+
+## Le modèle choisit son TOS (2026-11-13)
+
+- **Signalé par l'auteur : Systematic Error « plante en deux bombes en ST et en STE ».** En ST,
+  c'est fidèle : le secteur de boot (« Virus Protector v1.42 ») écrit `$FF8A28` (PC `$00AA6A`),
+  un registre du blitter qu'un ST n'a pas — erreur de bus, deux bombes, et Hatari affiche les deux
+  mêmes (ST, TOS 1.04). Le « STE » ne l'était pas : `neost.cfg` portait `machine=ste` avec
+  `tos102uk`, que `adjustMachineForTos` rétrograde en ST. En vrai STE (TOS 1.62, 1 Mo) la démo
+  tourne 5 000 trames sans une erreur de bus.
+- **Choisir un modèle choisit aussi son TOS** (page Machine). Si la ROM en attente ne fait pas
+  tourner le modèle, `core/TosChoice` prend dans `roms/` le meilleur candidat : même famille
+  (TOS Atari ou EmuTOS), même pays lu dans l'en-tête (`os_conf`), à défaut même fréquence, puis le
+  TOS d'origine de la machine (1.04/1.02/1.00 ; 1.62/1.06/2.06/2.05 ; 2.06/2.05). Sans candidat,
+  la ROM reste et la page le dit. Re-cliquer le modèle coché recale une config déjà enregistrée.
+  Sur `roms/` : tos102uk → STE tos162uk, → Mega STE tos206uk ; etos192us → STE etos256us ;
+  tos206fr → ST tos104fr. Tables de vérité au palier `fast` (`neost-selftest`).
+
+## Closure : bordures des trames moyennes ; zoom adaptatif d'Enchanted Land (2026-11-13)
+
+Deux défauts signalés par l'auteur juste avant la 0.6.5.
+
+- **Closure : l'image clignotait dans les bandes blanches, juste après la partie SYNC.** Scène de
+  l'image du personnage (trames 2603-3130) : elle déborde dans les bordures haute et basse. Mesuré par
+  `NEOST_FRAMING_DIAG=1` : 3 trames sur 8 sortaient en 640×200 **sans bordure**, les 5 autres en
+  416×276. Cause : `Shifter::beginFrame` verrouille le mode de la trame avant qu'elle ne coure ; une
+  trame qui démarre en moyenne ne prenait le chemin bas (bordé, résolution décidée ligne par ligne)
+  que si la trame précédente avait écrit une résolution autre que moyenne. Sinon, chemin moyenne,
+  qui n'a pas de bordure : le haut et le bas de l'image disparaissaient une trame sur trois, et le
+  buffer changeant de géométrie, le zoom adaptatif sautait avec lui. Une trame moyenne prend
+  désormais aussi le chemin bas quand la trame précédente a ouvert une bordure
+  (`glue_.bordersTrick`, `vOverscan` — sérialisés). Plus aucune trame 640×200 sur les 12 000 premières trames de la démo,
+  cadre fixe `top=0 h=276` de 2604 à 3846. [D] Hatari `conv_st.c:150-153`,
+  `convert/med640x32.c:19-31` @ f0736b24 : la conversion moyenne parcourt la même fenêtre bordée
+  que la basse. Reste [F] : la 1ʳᵉ trame qui ouvre ses bordures en moyenne les perd encore (le
+  pronostic porte sur la trame d'avant). Les lignes moyennes du chemin bas gardent la convention du
+  pixel pair (buffer à 1 px/cycle).
+  Une première tentative, côté cadrage seul (cadre retenu en unités physiques, débordement du
+  buffer peint aux frontends), stabilisait le zoom mais pas l'image : abandonnée, la cause était
+  dans le rendu.
+- **Enchanted Land : bande noire au-dessus de l'image.** Le jeu ouvre la bordure haute pour son
+  scrolling (`live=0+229`) mais laisse ses ~30 premières lignes noires ; le cadre les montrait sur
+  tous les écrans (capture de l'auteur, « GRAPHIXX BY »). `core/Framing.cpp` ignore désormais une
+  bordure haute ou basse **entièrement** noire, la zone active restant le plancher : Enchanted Land
+  retombe sur `top=29 h=200 w=320`. Tout ou rien, et pas en plein overscan (bordures latérales
+  ouvertes) : rogner ligne à ligne faisait « respirer » le zoom des scènes de Closure qui font
+  entrer leur image dans la bordure (trames 4178, 5703). Closure garde ses cadres d'avant.
+
+## Chasse aux P3 ; format d'état v67 (2026-11-12)
+
+- **Closure : plus de trames isolées dans le grand logo.** Signalé par l'auteur : de temps en temps,
+  une trame noire ou brouillée pendant le logo X-DISTING (~1 300-2 300), aucune chez Hatari.
+  Régression du 2026-10-22 (`2fc53a8`, réveil quantifié du STOP, trouvé par bissection) sur un
+  défaut plus ancien du saut d'attente STOP de `Cpu68k::run`, qui posait l'horloge du 68000 sur
+  l'échéance du Timer D, souvent impaire : la HBL réveillait le CPU un cycle trop tard, l'IACK
+  partait 4 cycles plus loin, et la file de compensation E-clock de la démo tombait à faux
+  (écriture `$FF820A` de la ligne 33 hors du cycle 468, qu'Hatari tient sur 513 trames sur 513).
+  Le saut avance désormais d'un nombre pair de cycles, une échéance impaire servie au cycle pair
+  suivant ([B] M68000UM Rev 8 § 8, [D] `fx68k.sv:177-197 @ 0602ee46`, [D] Hatari
+  `gencpu.c:7018 @ f0736b24`) ; `NEOST_STOP_PHASE=0` rend l'ancien saut. Correctif minimal du cœur
+  gelé (§ 9), justifié parce qu'il casse un titre. Trames fautives 52 / 96 / 85 → 0 (TOS 1.02 UK /
+  EmuTOS / `--fastfdc`). Nouvelle garde `tools/run_closure_intro_guard.py` au palier `full`
+  (trames 1 700-2 000 une à une, ~8 s) : l'étalon `closure` ne regardait qu'une image. `nocooper`
+  recalé d'une trame (6933 → 6932, référence inchangée). 27 parcours contre Hatari sans écart.
+
+Tous les P3 ouverts (⭘) du `TODO.md` attaqués en lots parallèles ; les ⏸ (matériel, source,
+cœur) restent en attente de leur ressource.
+
+- **GEMDOS hôte, Fforce.** `Fforce(std, handle du TOS)` sous redirection hôte n'en défait la
+  redirection que si le TOS l'accepte : la cartouche lui relance l'appel, comme pour Pexec ; un
+  EIHNDL laisse la sortie dans le fichier ([C] EmuTOS `fshand.c` ixforce @ 5679730f). Banc A/B
+  0x130-0x13B (TOS 1.04, 2.06, EmuTOS), total normalisé inchangé à 79 ; état v65 inchangé.
+- **GEMDOS hôte, dates des dossiers.** Dcreate date le dossier à l'heure du GEMDOS émulé, et la
+  date d'un dossier ne bouge plus quand on crée, détruit ou renomme une entrée dedans, comme sur
+  la FAT ([C] EmuTOS `fsdir.c` xmkdir @ 5679730f). `run_gemdos_clock.py` 16/16.
+- **Cartouche.** Une lecture courte de l'image est refusée, la cartouche précédente reste ;
+  selftest du port générique (tailles, .STC, $FF au-delà de l'image et sur /ROM3 vide).
+- **A39.** Bac à sable GEMDOS jugé couche par couche (12 cas ; la mutation du parseur, masquée
+  jusqu'ici par la garde terminale, est détectée).
+- **Réseau.** Liste blanche de domaines optionnelle pour le NAT et le modem
+  (`--net-allow-domains`, `net_allow_domains=`, champ « Allowed domains ») : REFUSED hors liste
+  ([B] RFC 1035 § 4.1.1), adresses apprises du DNS, refus journalisés. Test NAT [13] robuste sous
+  Winsock : le port « libre » venait d'un écouteur TCP seul, l'UDP pouvait être pris ; il est
+  désormais retenu seulement si TCP et UDP l'ont. `NEOST_SLIRP_TRACE` trace le DNS et les SYN/RST
+  d'un vrai STinG. Installation de STinG documentée ; correctif du cache DNS porté sur une
+  branche POM2 (`nat-dns-cache-from-neost`, non poussée).
+- **Documentation.** `HATARI_DIVERGENCES.md` rangé par sous-système (2 855 → 2 093 lignes, une
+  entrée par écart, la plus récente fait foi), récits des onze passes déplacés ici à leur date.
+  Les 38 rangées « Docs à corriger » et 36 « Prochains travaux » de l'audit de cartographie du
+  2026-07-08 recontrôlées une à une (verdicts dans l'archive). Nouveau
+  `docs/MAME_DIVERGENCES.md` : 41 écarts contre MAME `ce391499d37d` ; aucun où une source de
+  rang supérieur donne tort à NeoST, quatre où MAME a tort ([B] WD177X, Zilog UM0109, MC68901).
+- **Station MIDI.** Splitter clavier : chaque source MIDI IN hôte se découpe en zones (plage
+  de notes → canal, transposition), après le canal forcé et avant la fusion
+  (`src/audio/MidiZones.hpp`, 4ᵉ champ de `midi_in_devices=`, champ GUI, `--midi-in-zones`).
+  Homonymes sous ALSA : identifiant stable tiré de l'adresse USB du nom long de la carte
+  (`alsa:usb-…/port`), énumération commune `MidiAlsa.hpp` ; le backend ALSA n'était compilé par
+  aucun job : la CI l'installe et le vérifie (job GUI). MTC en sortie : code temporel tiré du
+  transport du ST (Start/Stop/Continue, SPP, horloge), Quarter et Full Frames 24/25/29,97 DF/30
+  ([B] spécification MTC de la MMA), `midi_mtc=`. Unitor et Midex : protocole introuvable, besoin
+  écrit ; Windows MIDI Services : port virtuel non retenu.
+- **STX.** Un WRITE SECTOR sur une piste réécrite par WRITE TRACK part en bloc NSCT : Hatari
+  (`stx.c @ f0736b24`, qui ne place un SECT que sur un secteur d'origine) relit désormais le
+  `.wd1772` de NeoST au lieu de le rejeter en entier ; les anciens fichiers se relisent.
+- **Lemmings.** Nouveau parcours `lemmings_level1_complete` (Digger, 10 lemmings sur 10 sauvés,
+  niveau 2 présenté), 0,0 % contre Hatari aux cinq étapes. `lemmings_first_level` passe au
+  décalage 0 : à 545, il ne passait qu'à 0,4 et 0,47 %.
+- **Traces de référence.** `tools/make_ref_traces.py` et `tests/traces/ref_traces.json` : traces
+  NeoST et Hatari de la même fenêtre pour `trace_diff`, sorties hors dépôt (`build/ref-traces/`).
+  Recettes : menu de Lemmings (divergence à l'instruction 10, IRQ clavier datée autrement) et
+  Arkanoid II en jeu ; des points de départ d'enquête, pas des défauts établis.
+- **Vidéo.** Hardscroll 4 px LO/MED/LO de Paulo Simoes porté selon le modèle du Shifter (phase
+  −D px modulo 16, plans tournés, compteur intact) : toutes les lignes concordent au banc fx68k
+  + GSTMCU sauf les lignes de bascule ; nouvel étalon `rtl_lomedlo`. STE : `$FF8264/65` écrit en
+  plein DE décale aussitôt le reste de la ligne (banc 60/64 contre 21 ; format d'état v66).
+  `blankline_stop_ste` et `blankline_node_late_ste` passent de `snapshot` à `rtl` ; le bord de fin
+  de STOP_MIDDLE concorde au modèle au pixel, contre les trois pixels de plus d'Hatari.
+  `GLUE_SWEEP.md` : causes de la DE précoce à 44 et du HSYNC parasite, lues dans le modèle. A/B :
+  4 932 captures identiques sur 344 scénarios (57 étalons, 96 disques × ST, STE, Mega STE).
+- **Son DMA STE.** L'instruction RESET met à 0 le début, la fin écrite et le compteur ; PLAY,
+  REPEAT et la fin latchée tiennent ([B] ST-4081 f. 13, 14, 17, `DmaSound::resbReset`). La fin
+  de trame (XSINT, Timer A, GPIP7) est datée au fetch du dernier mot, repoussé à la fin de DE
+  ([B] f. 20, événement `Scheduler::DMASND`), au lieu du HBL : jusqu'à 136 cycles plus tôt. Mega
+  STE inchangé. Étalons inchangés ; E605 STE, dont le lecteur enchaîne sur cette IRQ : WAV
+  légèrement différent après 36 s (2 à 6 % d'amplitude). Tenue du dernier échantillon : sources
+  relevées ([B] schéma STE C300780-001 f. 5), décision proposée, comportement inchangé.
+- **Horloges en option.** `--quartz pal|32042|32216|auto` (headless, `--from-cfg`), `quartz=` dans
+  `neost.cfg` et page Machine du GUI : quartz maître de 32,084988 MHz (défaut), 32,0424 ou
+  32,215905 MHz ([A] relevés HWTST : 8,010 MHz sur des STF et Mega ST, 8,054 MHz sur un Mega STE
+  NTSC) ; `auto` lit la région dans l'en-tête de la ROM ([C] `os_conf`). Le rapport CPU/MFP, SCLK
+  vers bus, IKBD, SCC, USB, le YM, la cadence réelle, l'audio et le MIDI hôte (MTC compris)
+  suivent le quartz (`neost::pacing::cpuHz()`/`busHzExact()`) ; tout ce qui se compte en cycles
+  reste. `--mfp-phase-seed N` : phase de l'horloge des timers MFP tirée d'une graine.
+  `run_hwtst_loop.py` retrouve le quartz choisi. Défauts inchangés (A/B arch-hash et audio
+  identiques) ; quartz et phase dans l'octet libre de `sessionConfig`. Course TOS 2.06 UK : 3/256
+  sous 7 phases, 0/256 sous les deux autres quartz.
+- **GUI et frontends.** Explorateur de bitmaps dans le débogueur (1/2/4 plans, palette courante
+  ou gris, zoom, « Follow screen » ; décodage dans `core/BitmapView`, lecture sans effet de bord
+  par `Bus::peekMapped8`). Pages Dongles du web et d'Android, format `dongles.cfg` partagé
+  (`io/DongleTable`) ; APK vérifié sur l'émulateur arm64 API 36 ; `build_apk.sh` ne signale plus
+  à tort « libneost.so absent ». A9 : pages du menu borne (`kioskPage*`) et requêtes de la
+  Configuration (`consume*Requests`) découpées, déplacements mécaniques. Anneau MIDI saisissable
+  dans la page MIDI (`midi_net=`). Banc JSPI sous Firefox 160 (WebDriver BiDi).
+- **Puces série.** `$19` de l'IKBD selon la ROM 6301 ([C] désassemblage MiSTery `IKBD.ASM` :
+  anti-rebond 4 et 9 ms, dixièmes de 101 ms, compteurs RX/TX/VX, directions opposées ignorées) ;
+  liaison ACIA→SCI dans les 8 formats du 6850 au /64 ([B] MC6850 § Word Select), erreur de trame
+  et BREAK vus par la ROM ([B] HD6301 p. 155, [C] $FF40 : commande avortée, sortie retenue
+  jusqu'à la ligne au repos, reset après ~205 ms de BREAK) ; BREAK reçu par l'USART du MFP en
+  bouclage ([B] MC68901 fig. 6-3, § 6.2.3) ; caractère nul de fin de BREAK du SCC ([B] UM0109
+  p. 58 et 98). Diagnostic Mega STE 11/11, 27 parcours sans écart. RTC : la fiche ne tranche rien
+  de plus.
+- **Format d'état v67.** v66 (`Shifter::scrollWrites_`, lot vidéo) et les champs du lot puces série
+  (anti-rebond `$19`, réveil SCI, BREAK du MFP) étaient arrivés tous deux en v66 : fusionnés en v67.
+  Restes de fusion corrigés : fin de trame DMA, MTC et tics 1 ms de l'IKBD sur l'horloge CPU en
+  service (`cpuHzInt()`), pas sur le quartz par défaut.
+- **Validation de l'ensemble** (main après les dix lots et Closure) : paliers `fast` et `full` verts, sans
+  étape amputée ; `neost-selftest` 958 OK. A/B contre le binaire d'avant la chasse (`8d96452`), 344
+  scénarios (57 étalons, 96 disques × ST/TOS 1.04, STE/TOS 1.62, Mega STE/TOS 2.06, une capture toutes les
+  250 trames) : exécution CPU identique sur 330 ; elle diverge sur 6 étalons (tous verts) et 8 disques STE
+  ou Mega STE, 4 par la fin de trame du son DMA (E605, Systematic Error, Lethal Xcess, Wings of Death) et 4
+  par le saut STOP (Enchanted Land, Nitro, DHS Just Musix 2 ×2). Captures identiques partout, sauf
+  `closure` (le correctif) et `nocooper` (une trame de décalage, recalée). Intro de Closure en TOS 1.02 UK :
+  18 trames sombres isolées sur 1 300-2 400 → 0, comme Hatari.
+- **Outils.** `compare_sound.py --mem` passe par `title_cmd.parse_mem` : même taille des deux
+  côtés, `--mem 0` ne devient plus « 0m ».
+
+**Complément reversé le 2027-01-01 — puce « A39 », `src/net` et bac à sable GEMDOS audités (2026-11-11 et 2026-11-12), acquis tel que le portait le TODO § 8 (retiré de `TODO.md`).**
+
+- **A39 — modules jamais audités** · P3 ◐ — `src/net` relu le 2026-11-11 ; le bac à sable GEMDOS est jugé
+  couche par couche depuis le 2026-11-12 (`--gemdos-selftest`, 30 cas : normalisation, parseur, garde
+  terminale, liens pendants et intérieurs). Reste à désigner le prochain module jamais audité.
+
+**Complément reversé le 2027-01-01 — puce « Réseau », récit des runs STinG du 2026-11-12 (retiré de `docs/EXTENSIONS.md`).**
+
+**Trace du fil** (2026-11-12) : `NEOST_SLIRP_TRACE=1` journalise sur stderr, au passage
+entre la NE2000 et le NAT, chaque requête DNS de l'invité (`id`, nom, type), sa réponse
+(RCODE, nombre de réponses, délai en ms) et les SYN/RST TCP. Avant, la variable ne traçait
+que la trame de `--nat-selftest`, rien du trafic d'un vrai STinG. Le même jour, quatre
+premiers runs (un processus neuf chacun, `--frames 3500`) : DNS bon les quatre fois, 581 ms
+au premier (cache de l'hôte froid), puis 12, 2 et 2 ms ; l'échec `err -17` n'est pas revenu.
+STinG rend `err -17` pour toute réponse inutilisable : un `REFUSED` de la liste blanche
+donne exactement ce code. Un prochain `err -17` se lira donc à la trace : RCODE 2 (SERVFAIL
+à l'échéance de 8 s ou faute de jeton), 3 (NXDOMAIN de l'hôte), ou aucune réponse. Ces
+runs ont aussi montré que la suite TCP dépend de l'hôte : quatre fois, le SYN vers
+`138.197.157.224:80` n'a reçu aucun SYN-ACK (le `connect` du binaire fraîchement compilé
+n'aboutissait pas — filtre applicatif de l'hôte, sans preuve), puis il a abouti au cinquième.
+Et theoldnet.com répond désormais `403 Forbidden` à une requête sans `User-Agent` (celle de
+`STGTEST.PRG` ; `curl -H "User-Agent:"` aussi), là où il rendait `200 OK` le 2026-11-04.
+
+## Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)
+
+- **RTL8019AS selon sa fiche.** [B] Realtek RTL8019AS LS003.8 (2000-08-20), rapatriée par
+  `setup_silicon_refs.sh` : identifiants « P »/« p » en page 0, CLDA, page 2 en lecture seule
+  (bits « Always 1 »), RCR.AR (trame courte rejetée), page 3 (9346CR, BPAGE, CONFIG0-4, CSNSAV,
+  INTR, PWRDN). `--enec-selftest` 28/28 ; STinG, USB4TOS verts.
+- **Horloge GEMDOS.** Un fichier créé sur le lecteur hôte prend la date et l'heure que tient le
+  GEMDOS de la ROM (deux mots de RAM, routines Tgetdate/Tgettime retrouvées par la table des
+  fonctions, sans table par version) : date de la ROM sur un ST sans horloge, « 2054 » de TOS
+  2.06 en ST, Tsetdate/Tsettime de l'invité. Nouveau banc hors palier `tools/run_gemdos_clock.py`
+  (C: contre A: dans le même run) : 16/16 TOS US, 11/11 autres pays, contre 6/16.
+- **STX.** Un WRITE TRACK sur une piste absente de l'image (pistes 80-82, face 1 d'une simple
+  face) la crée au lieu de LOST DATA ([B] WD177X-00 p. 1-13, contre [D] Hatari). Persistée en
+  blocs `NTRK`/`NSCT` du `.wd1772`, qu'Hatari saute au lieu de rejeter le fichier.
+- **`$FF860E` en écriture seule sur Mega STE** ([B] source du TOS, `bios/sparrow/flop.s`, Pratt
+  1990) : relu `$FF` au lieu de la valeur écrite (Hatari). Latch U407 alimenté par XRESET (schéma
+  Mega STE Rev 2). Diagnostic Mega STE 11/11.
+- **`$FF8920`** : source STE en plus du manuel TT, l'addendum développeur STE de mai 1989.
+- **RTC figée du headless** : 1er janvier 2026 et non 2006 (l'année compte depuis 1980).
+- **Android.** Page ROM (quatre EmuTOS, choix gardé dans `rom.cfg`, la machine suit la ROM) ;
+  clavier US et FR et changement de ROM exécutés sur l'émulateur arm64 API 36 ; « REWIND: OFF »
+  ne déborde plus. L'APK se construit maintenant sur ce poste (NDK 27, JDK 17).
+- **Web, JSPI essayé dans Chrome 157** (`tools/check_web_jspi.mjs`, CDP brut, hors palier) : le
+  rattrapage d'une instruction garée s'effondrait sous un rAF lent (`FramePacer::due` abandonnait
+  le retard avant de jouer : rAF à 10 Hz → 10 trames/s) ; il vaut maintenant celui de `runDue`,
+  4 trames par tour (40 trames/s). Une exception dans une trame arrête la machine sans figer la
+  page (reset, ROM ou moniteur la relancent ; un piège wasm reste fatal). Blit 4 096 × 1 000 mots :
+  245 trames à 60 Hz, 205 à 50 Hz, 292 en mono 71 Hz, au plus 17,8 ms entre deux rAF ; reset,
+  ROM et moniteur en plein blit appliqués sur-le-champ.
+- **Format d'état v65.** Registres RTL8019AS.
+
+**Complément reversé le 2027-01-01 — puce « Android », recette jouée (retiré de `packaging/android/README.md`).**
+
+**Recette jouée le 2026-11-12** (APK de la CI `ede89f6` pour le clavier US, puis un APK
+debug construit sur ce poste avec la page ROM) — EmuTOS 192 US : `Ctrl+R` ouvre
+« Switch resolution? », `Ctrl+O` sur l'icône DISK A ouvre la fenêtre du lecteur, `Ctrl+N` la boîte NEW FOLDER, où `A Q W Z M 1 2`
+s'inscrivent `AQWZM12`, `Échap` vide le champ et `Entrée` valide (sablier, dossier
+créé). Puis page ROM → `etos192fr` : redémarrage sur le bureau français, et les mêmes touches
+`A Q W Z M` s'inscrivent encore `AQWZM` sous le TOS français — la table AZERTY du pays
+a pris le relais (en positionnel pur, ce serait `QAZW,`). Relance de l'application :
+la ROM FR est reprise (`rom.cfg`). `etos256fr` démarre en STE (bureau à l'icône
+IMPRIMANTE), et le retour à `etos192us` repasse en ST. Captures : non versionnées.
+
+**Complément reversé le 2027-01-01 — puce « Android », « L'APK se construit maintenant sur ce poste » (retiré de `packaging/android/README.md`).**
+
+Sur le Mac de développement (2026-11-12), le SDK d'Android Studio
+(`~/Library/Android/sdk`) n'avait ni `sdkmanager` ni NDK : on y a déballé les
+*command-line tools* (`cmdline-tools/latest`, archive `commandlinetools-mac-*` de
+dl.google.com), puis installé `platforms;android-34`, `ndk;27.2.12479018` et
+`cmake;3.22.1` par `sdkmanager --sdk_root=$HOME/Library/Android/sdk`, sans aucun
+privilège. Le JDK 23 du système est trop récent pour Gradle 8.9 : un Temurin 17
+déballé n'importe où suffit (`JAVA_HOME=…/Contents/Home`).
+
+## Deux chasses aux bugs, neuf lots de correction ; format d'état v64 (2026-11-12)
+
+Douze agents en lecture seule (deux chasses), puis neuf lots en worktrees fusionnés.
+
+- **Vidéo STE.** NOSCROLL suit tout accès LDS à `$FF8264-5`, sans la fenêtre de 40 cycles
+  d'Hatari : un octet en `$FF8264` ne touche que le décalage ([B] schéma ST-4081 f. 3 et 10,
+  sha256 935c4dd9). Banc fx68k + GSTMCU : 62 913 px d'écart ramenés à la seule ligne
+  d'écriture ; A/B de 11 titres STE sur 12 000 trames, 0 image changée ; `scroll_336_late`
+  passe en `rtl`. L'instruction RESET remet `$FF820F`, la base vidéo et NOSCROLL ([B] f. 10/12),
+  pas le son DMA ([B] f. 13, contre `gstmcu.v:438`). `$FF820A` relit bien le bit de synchro
+  externe ([B] f. 10, MiSTery l'omet). Sur ST, plus de wait state en écriture sur `$FF8264/65`.
+- **MFP.** Le compteur d'un timer en délai ne se relit plus `$00` ni un cran trop tôt ([B]
+  MC68901 § 5.1.1) : arrondi au-dessus sur le reste exact, plafonné au compte de départ.
+  `mfp_poll` (snapshot) recalé, 352 px sur 25 lignes (TADR + 1). Premier front d'un timer juste
+  au-delà de 130 h émulées (débordement int64).
+- **ACIA, IKBD.** Un octet écrit sous master reset maintenu est jeté ([B] MC6850 p. 6, p. 8) ;
+  le statut IKBD rattrape le front TX avant d'être lu (le TOS voit TDRE plus tôt : empreintes
+  décalées dès le boot, images identiques sur 80 titres sur 82).
+- **Son.** `$FF8920` relit 0 et ignore l'écriture ([B] manuel TT p. 26) ; DAC Pro Sound sans
+  clic au chargement d'un état ni au branchement.
+- **Blitter.** `$FF8A24`/`$FF8A32` relisent l'adresse sur 24 bits ([D] `stBlitter.sv`).
+- **Disquette, ACSI.** `.dim` à en-tête non standard monté sans son en-tête ; une image dans un
+  seul lecteur, refusé au cœur (headless, serveur, web, `diskb=`) ; WRITE SECTOR/TRACK sans
+  disquette → WPRT ([B] WD177X-00 p. 1-9) ; STX/IPF protégées si le fichier hôte l'est ; le
+  retour arrière ne réécrit que ce qui diffère (un `.msa` n'est plus ré-encodé sans écriture) ;
+  l'image ACSI de chaque cible est vérifiée dans l'en-tête d'état. Fuzzer : `.wd1772` et FDC.
+- **GEMDOS hôte.** Un programme tué par Ctrl-C (xterm interne) ne lègue plus dossier, Fforce ni
+  fichiers ouverts au suivant ; un dossier courant détruit ne bloque plus la sauvegarde ;
+  Frename garde les attributs, y compris d'un fichier ouvert ; collisions de casse 8.3 ;
+  Fforce vers un handle fermé → EIHNDL ; `--gemdos-ro` (`gemdos_ro=1`) ; fichiers créés datés
+  par l'horloge émulée, Fwrite ne change plus la date : deux runs identiques donnent le même
+  état. Banc A/B : 79 écarts, inchangé.
+- **EtherNEC/NE2000.** Un accès mot n'est qu'un cycle `/ROM` (la trame partait deux fois) ;
+  TSR, RSR et CNTR0-2 lisibles, pages 2 et 3 isolées, STP bloque RX et TX, filtres AB/AM/PRO/MON
+  ([B] DP8390D § 10). NAT : cache DNS positif à 60 s, vidé au reset de la carte. Modem : `+++`
+  avec temps de garde. Clé cartouche et adaptateurs de port d'un autre état refusés.
+- **Machines.** Adresse de la ROM lue dans son en-tête (`os_base`) : TOS 1.06 US de 192 Ko ne
+  s'arrête plus au reset. TOS 3.0x, 4.x et 2.07 refusés (« TT/Falcon TOS not supported »).
+  Cartouches `.STC`. Densité FDC remise à DD au reset à froid [F].
+- **GUI, configuration.** 12 tables clavier par pays (ES, IT, SE/FI, CH, NO, DK, NL, CZ portés,
+  [D] Hatari `keymap.c`) ; une disquette passée en argument monte en A au lieu de devenir la ROM,
+  `rom=` retenu seulement après un chargement réussi ; `NEOST_GEMDOS_DIR`/`NEOST_ACSI_IMG` plus
+  persistés ; espaces de fin des chemins gardés, sauts de ligne refusés ; dossier GEMDOS disparu
+  démonté proprement ; le save state dit son motif partout. Android : clavier physique relayé.
+- **Headless, serveur.** Options strictes (code 2), `--until-pc` à l'instruction, médias et
+  sorties en échec → code 1, `--server` refuse ce qu'il ignorait ; `save`/`load` pendant un blit
+  HOG garé disent leur motif, `load` abandonne l'instruction garée. Web JSPI : rattrapage de
+  4 trames par tour, `parked_` remis sur exception.
+- **Outils, CI.** `trace_diff`, `compare_titles`, `run_hatari_suite`, `compare_screenshot`,
+  `title_cmd` sans faux vert ; 17 empreintes de rejeux recalculées (`--shot-every`), Lemmings
+  545 → 544 ; `hdiutil` repris trois fois ; PGO Pi sur 13 charges publiques ; smoke : l'invité lit
+  et écrit vraiment C: ; job `release-watch` et étape 6 de `docs/RELEASE.md`.
+- **Format d'état v64.** Empreintes ACSI, NE2000 TSR/RSR/CNTR, GEMDOS `ProcPaths::ran`, Shifter
+  `noscroll_`.
+
+**Complément reversé le 2027-01-01 — point « Outils, CI », job `release-watch` et étape 6 de `docs/RELEASE.md` (retiré de `docs/RELEASE.md`).**
+
+Pourquoi l'étape 6 exige les deux workflows : `Artefacts (release)` construit et smoke-lance les huit paquets à
+chaque push de `main`, et personne ne le regardait. Il est resté rouge plusieurs runs d'affilée le 2026-11-12
+(smoke des paquets, puis `hdiutil create` « Resource busy » sur macOS) sans que rien ne le signale.
+
+**Complément reversé le 2027-01-01 — puce « EtherNEC/NE2000 », comportements d'avant le correctif (fiche [B] DP8390D, National, juillet 1995, § 10) (retiré de `docs/EXTENSIONS.md`).**
+
+- Accès mot : avant, chaque octet rejouait l'accès : un `move.w` au port données consommait deux
+  octets, un `move.w` de `CR=$26` émettait la trame deux fois.
+- Lectures de la page 0 (`TSR`, `NCR`, `RSR`, `CNTR0-2`) : ces adresses rendaient `TBCR0` et
+  `RCR/TCR/DCR/IMR`.
+- Page 2 : ses écritures tombaient dans la page 0 (`CR=$A2` puis registre 3 écrivait `BNRY`).
+- NAT, cache DNS : avant le 2026-11-12, une adresse résolue ne périmait jamais.
+- Modem, `+++` : avant le 2026-11-12, trois `+` consécutifs suffisaient : tout `+++` d'un transfert
+  binaire (ZMODEM, archive) avalait ses trois octets et passait en mode commande au milieu du flux.
+
+**Complément reversé le 2027-01-01 — point « Outils, CI », « PGO Pi sur 13 charges publiques » (retiré de `docs/PERFORMANCE.md`).**
+
+- **Parcours PGO : charges publiques exigées** (2026-11-12). Jusqu'au 2026-11-12, toutes les charges sauf une exigeaient `tos102uk`/`tos162uk` ou un jeu privé : en CI, le profil livré dans les paquets Pi n'avait vu qu'un boot EmuTOS de 300 trames, sans que rien ne le signale. Depuis, chaque famille a une charge publique que `packaging/raspberry/pgo_train.sh` exige (`PGO_MIN_PUBLIC`). [Recette](../PERFORMANCE.md#5-la-recette-de-build--pgo--lto)
+
+## Headless : disquette A montée d'office, smoke des paquets (2026-11-12)
+
+- **Headless.** Sans `--disk`, `disks/diskA.st` est de nouveau montée d'office (décision
+  d'auteur, retour sur celle de la veille) : lecteur vide, EmuTOS attend le délai de la
+  disquette absente et n'atteint le bureau que vers la trame ~900 au lieu de ~400. Absente du
+  répertoire courant, le lecteur reste vide sans échec ; `--no-disk` le laisse vide. Ses
+  écritures restent en RAM (`Fdc::setDiskHostWriteBack`, par disquette, gardé par le retour
+  arrière) : le fichier suivi par git n'est plus modifiable par un run. `title_cmd` passe
+  `--no-disk` avec `--gemdos`, comme Hatari qui tourne lecteur vide.
+- **Smoke des paquets.** Le boot à 500 trames capturait un écran encore effacé depuis le
+  lecteur vide : le workflow « Artefacts (release) » était rouge sur tous les paquets de
+  bureau depuis `f54bb5e`, sans consommateur hors tag.
+
+## Blit HOG long sur le web et Android (2026-11-12)
+
+- **Android et ASan.** La coroutine de `runFrame` (`core/EmuFiber`) a un troisième dorsal : un
+  fil dédié de 16 Mio de pile, en alternance stricte avec l'hôte (un seul des deux tourne, la
+  main passe sous verrou deux fois par trame). Bionic n'a pas `makecontext`, et ASan ne suit pas
+  une bascule de pile : les deux prennent ce dorsal, ce qui le fait tourner en CI (job ASan,
+  `check_hog_park.py`). `-DNEOST_EMUFIBER_THREAD=ON` le force sur un bureau ; le banc hog-park y
+  passe en entier, `NEOST_HEADLESS=` pour le lui désigner. Coût mesuré sur 3 000 trames : nul
+  seul (2,00 s contre 2,01 s), 3 à 5 % avec 16 instances sur 8 cœurs.
+- **Web.** JSPI : la page appelle la trame par un export `WebAssembly.promising`, et
+  `EmuFiber::yield` suspend la pile wasm sur un import `WebAssembly.Suspending` ; la trame close
+  est livrée avant la suspension (son, image, cadence), la page relance la pile quand la suivante
+  est due. Asyncify était exclu : incompatible avec les exceptions wasm, dont Moira a besoin. La
+  trame est pilotée par une boucle `requestAnimationFrame` en JS pur : une frame wasm sous
+  l'export remettrait en sortie le pointeur de la pile « ombre » d'Emscripten au-dessus de la
+  pile suspendue, que les appels ré-entrants écraseraient. La pile garée ne se déroule pas sur
+  demande : reset, ROM, moniteur et montage avec reset reçus pendant le garage attendent le
+  déroulement (`Machine::requestParkedAbort`). Sans JSPI ou avec `?fiber=0`, exécution d'un seul
+  tenant. Vérifié sous Chrome 157 headless avec un blit de 4 096 × 1 000 mots sur STE :
+  245 trames livrées pendant le blit, aucun écart de plus de 17 ms entre deux rAF (483 ms
+  avec `?fiber=0`) ; un reset en plein blit l'abandonne, le TOS redémarre et le second blit va
+  à son terme. Les noms d'imports et d'exports ne sont plus minifiés
+  (`-sDECLARE_ASM_MODULE_EXPORTS=0`).
+- **Shell web.** Emscripten 6.0.8 réécrivait l'échappement hexadécimal du caractère nul d'une
+  regex du shell (nom de disquette déposée) en un vrai octet NUL : la regex invalide arrêtait
+  tout le script de la page construite localement. Classe réécrite sans cet échappement.
+
+## Blit HOG : la trame continue, l'hôte reprend la main (2026-11-11)
+
+- **Blitter.** Un blit HOG parti dans une instruction ne fige plus la trame : à la fin de trame
+  franchie pendant le blit, la suivante commence à son heure (HBL, Timer B, RENDER, VBL ; [D]
+  Hatari `blitter.c:356-375 @ f0736b24`). Avant, sur un blit de 4 trames, 3 VBL étaient perdues
+  et une arrivait 91 760 cycles en retard ; après, une VBL par trame, à 0-12 cycles de son
+  heure. A/B sur 86 images, STE et Mega STE : identique à l'octet.
+- **Blit HOG long.** `runFrame` rend la main à chaque trame : l'instruction est garée sur une
+  coroutine (`core/EmuFiber`, ucontext sous Linux et macOS, fibres sous Windows, 16 Mio de pile)
+  et reprise à l'appel suivant, sans patch de Moira (une version à deux fils doublait le temps
+  sous charge). Pendant ce temps, état, chargement, retour arrière, pas-à-pas et bascule kiosque
+  sont refusés avec un motif ; reset, reconfiguration et destruction abandonnent l'instruction
+  (`EmuFiber::Abort`, hors `std::exception`, traverse `Moira::execute`). Web, Android et ASan
+  gardent l'exécution d'un seul tenant (`NEOST_NO_FIBER=1` la force). `--reset-at N` au headless ;
+  `tools/check_hog_park.py` au palier fast. Porte `cpu_swap_gate` : 414/414 sans coroutine ; avec
+  elle, les empreintes hors trames garées concordent dans l'ordre avec l'exécution d'un seul
+  tenant.
+- Lethal Xcess, Just Musix, Stardust, Pirates et la suite Q du diagnostic Mega STE font des blits
+  HOG qui franchissent une fin de trame : leurs empreintes par numéro de trame hôte se décalent
+  après le premier blit. La référence de `cpu_swap_gate` s'enregistre après ce commit.
+- **Moira.** Le gel du cœur est levé par l'auteur (patch permis, resynchronisé ensuite avec
+  POM68K) ; ce lot n'en a pas eu besoin.
+
+## Handles GEMDOS hors de la plage du TOS ; format d'état v63 (2026-11-11)
+
+- **GEMDOS hôte.** Les handles hôte passent de 64..127 à 88..127 (40 fichiers ouverts) : TOS
+  1.04, 2.06, 3.06 et EmuTOS distribuent les handles 0..80 ([C] EmuTOS `bdos/fs.h` @
+  5679730f, `NUMSTD` + `OPNFILES` = 6 + 75). Avec la base d'Hatari, un programme qui ouvre
+  beaucoup de fichiers sur A: voyait ses handles 64..80 détournés vers le dossier monté.
+- **Cache Mega STE et DMA.** Vérifié, pas de défaut : chaque rafale DMA (disquette, ACSI, banc
+  Field Service) vide le cache avant d'écrire, sans instruction CPU entre les deux ([D] Hatari,
+  BGACK). Un auto-test le verrouille ; il échoue si le vidage ACSI est retiré.
+- **Format d'état v63.** Table des handles hôte à 40 entrées.
+
+## Restes de la chasse aux bugs ; format d'état v62 (2026-11-11)
+
+- **DMA disque/ACSI.** Tout cycle DMA est un cycle RAM ([D] `gstmcu.v:226 @ 4a6db7cc`) : jamais
+  la ROM ni la cartouche, et les vecteurs `$0-$7` sont la copie RAM, lue et écrite. Hatari lit le
+  plan du CPU et perd l'écriture.
+- **WRITE TRACK sur STX** relu comme la puce, avec l'analyse des .ST (`src/io/WrittenTrack`) :
+  marques derrière trois `$F5`, CRC relus, fenêtre de 43 octets ([B] WD177X-00 p. 1-9, 1-13,
+  1-18) ; les drapeaux STX suivent les défauts. A/B sur 80 images, ST et STE : identique.
+- **ACIA (STE).** Un octet impair à `$FFFC01-07` est un cycle de la puce, comme le câble le GST
+  MCU (sans UDS/LDS, VPA sur `$FFFC00-$FFFDFF`, [D] `gstmcu.v:175,181`) : l'écriture atteint le
+  registre pair (le 68000 recopie l'octet sur D8-D15, [D] fx68k), la lecture a son effet et rend
+  `$FF`, l'attente E-clock vaut pour toute la zone. Câblage des MC6850 confirmé par le schéma du
+  Sparrow (feuille 2/5). ST et Mega ST inchangés, [F].
+- **Clés cartouche.** Gardées au reset à chaud : le port n'a pas de ligne /RESET ([E] brochages
+  de 1986 et 1989). La clé Notator s'arme dans le cycle même d'un accès octet impair à `$FA00EB`.
+- **Microwire, cas Systematic Error.** La démo (Imagina, 1993) écrit le masque `$FF8924` en plein
+  décalage puis attend qu'il relise `$7FF`. Validée sur le fer, elle exclut une puce qui
+  prendrait le masque sans arrêter ni relancer le transfert ; ignorer (Hatari, NeoST) et arrêter
+  (MiSTery) la font tourner tous deux. Règle d'Hatari gardée en [F] ; auto-test de la séquence
+  exacte, recette dans `docs/CASE_STUDIES.md`.
+- **GEMDOS hôte, par processus (suite).** Redirections Fforce tenues par processus et recopiées à
+  la naissance de l'enfant ; un enfant de Pexec 3 garde le dossier de sa naissance. Fdelete et
+  Fcreate rendent EACCDN si un autre processus tient le fichier, sinon il est détruit et son
+  Fclose rend EINTRN. Fopen et Fdelete d'un dossier rendent EFILNF, Frename entre lecteurs
+  ENSAME, Dsetpath avec un joker EPTHNF (le retrait du masque de juillet, sans preuve, est
+  retiré) ; sous EmuTOS, les codes suivent la ROM. Attributs caché, système et archive persistés :
+  natifs sous Windows, attribut étendu `user.neost.tosattr` ailleurs, rien sous `--gemdos-ro`.
+  Banc A/B : de 113 à 79 écarts, tous propres au montage.
+- **Format d'état v62.** Redirections par processus et drapeau « détruit » par handle.
+- **CI.** `neost-modem-test` bâti avec `neost-headless` (les jobs NAT et ASan sortaient en
+  « Build requis ») ; la charge de référence du banc de débit nomme `disks/diskA.st`, sans quoi
+  le boot EmuTOS ralentit de ~20 % et mfp/boot sortait de la tolérance.
+
+**Complément reversé le 2027-01-01 — puce « Clés cartouche » (retiré de `docs/EXTENSIONS.md`).** Clé C-Lab : corrigé le 2026-11-11 ; avant, l'armement attendait le /UDS du cycle suivant.
+
+## Chantiers de la chasse aux bugs fermés ; format d'état v61 (2026-11-11)
+
+Les items *(proposé)* ouverts par la chasse du même jour, traités en six lots parallèles
+puis fusionnés ; deux décisions d'auteur (disquette du headless, pads STE).
+
+- **Plan mémoire.** Toute lecture CPU de `$0-$7` rend la ROM ([D] `gstmcu.v:189-195 @
+  4a6db7cc`) : un alias MMU ne la masque plus ; vidéo et son DMA lisent la copie RAM par
+  `Bus::ramCycleRead8/16`. Le blitter ne faute sur un accès mot que si ses deux octets fautent :
+  un blit vers le MFP lit et écrit l'octet impair ([B] MC68901 § 2.1.3.2, 2.1.3.4). Le bus
+  ouvert garde ses trois conventions, marquées [F].
+- **Son DMA.** Compteur sur 22 bits, qui boucle par `$000000` sans traverser ROM ni cartouche
+  ([D] `sndcnt.v:8-9`). `$FF8921` relu sous `0x83` : [B] manuel matériel du TT,
+  « 8920 RW 0000 0000 a000 00bb » (Hatari : `0x8F`, sans source).
+- **WD1772.** Un ID sans champ de données (STX, piste .ST réécrite) n'arrête plus Read
+  Sector : recherche relancée, RNF au cinquième index, doublon porteur de données lu ([B]
+  WD177X-00 p. 1-9 ; Hatari rend RNF aussitôt) ; Write Sector y écrit sa propre marque
+  (p. 1-12). WRITE TRACK sur .ST relu comme la puce : marque derrière trois `$F5`, CRC d'ID
+  et de données comparés à ce qui est écrit, fenêtre de 43 octets (p. 1-13, 1-18) ; le
+  registre de données reçoit chaque octet transféré (p. 1-3). A/B sur 21 images STX et Lethal
+  Xcess en jeu : identique au pixel.
+- **GEMDOS hôte, par processus.** Lecteur courant lu dans `p_curdrv`, dossier courant rangé
+  par basepage (hérité, rendu à Pterm) : un enfant qui fait Dsetpath ou Dsetdrv ne change plus
+  rien pour son parent. « X:NOM » part du dossier courant de X ([C] EmuTOS `proc.c` @
+  5679730f, et trois TOS exécutés). Fforce défait une redirection, Fdatime survit à un Fwrite,
+  attributs caché/système/archive retenus pour la session, alias 8.3 `~N`, Dgetpath en 8.3.
+  Pexec 0 sous TOS 1.00/1.02 ne fuit plus ~9 Ko par lancement. Banc A/B versé dans
+  `tools/run_gemdos_ab.py` : 209 → 86 écarts masqués.
+- **Format d'état v61.** Table des processus et des attributs GEMDOS, date et écriture par
+  handle, alias 8.3 par DTA.
+- **NE2000.** Le Remote DMA repart de PSTART en atteignant PSTOP ([B] DP8390D § 9.0, p. 15 ;
+  fiche épinglée dans `setup_silicon_refs.sh`). `nicReset()` vide le NAT à la mise sous
+  tension de la carte, pas au port reset du DP8390.
+- **NAT.** `extern/pom2nat` devient `extern/nat` : le NAT appartient à NeoST, issu de POM2.
+  Correctifs de l'audit repris de POM2 `4625ec82` : alias IPv6 récupérés, DNS IPv6 non
+  empoisonné par QR=1, `res_ndestroy` sous macOS, budget DNS commun aux deux proxys, TCP
+  inactif fermé après 2 h 04.
+- **Modem Hayes.** `ATDT` ne bloque plus le fil d'émulation (résolution et connexion sur un
+  fil hôte, issue livrée à la trame) ; tout caractère pendant la numérotation l'abandonne. La
+  chute de DTR suit `AT&D0-3` (défaut `&D2`, raccroche) ; le reset du ST, qui remet le port A
+  du PSG au repos, raccroche comme sur le fer. Lignes AT à commandes multiples.
+- **Anneau MIDI.** Datagrammes v1 (magie, session, séquence), octets d'une trame regroupés ;
+  source amont verrouillée, doublons et retards jetés. L'ancien format brut est refusé : les
+  deux bouts d'un anneau doivent être à jour.
+- **Pads STE.** Au repos par défaut, comme un STE sans joypad (décision d'auteur, [D] Hatari) ;
+  `--ste-pads`, `ste_pads=1` ou la page Joystick les branchent sur les joysticks ST.
+- **Headless.** Sans `--disk`, le lecteur A reste vide (décision d'auteur) : `disks/diskA.st`
+  n'est plus montée d'office depuis le répertoire courant ; le retour arrière et le séquenceur
+  MIDI la nomment. `--keys` et `--walk-mouse` tournent avant les sorties de fin de run :
+  état, son, sonde et capture décrivent le même instant. `--shot-every` : `P<F>.ppm` est
+  l'écran de `--frames F --screenshot` (l'index valait F−1).
+- **Harnais.** Un écart d'étalon accepté se tolère par sa zone (`tolerated_zones`,
+  `--tolerate`) : `blitter_timer` et `rtl_low_pal` à 0 px hors zone.
+- **Blit HOG long.** Pas de correctif : la seule voie exacte (fil-coroutine autour de
+  `runFrame`) est une décision d'architecture, au TODO avec un défaut trouvé en chemin — la
+  trame suivante n'est pas programmée pendant un blit HOG qui la chevauche.
+
+## Chasse aux bugs en quatre vagues ; format d'état v60 (2026-11-11)
+
+Dix-neuf audits en lecture seule (par dossier, puis transversaux : save-state, sanitizers,
+portabilité, fidélité des puces, harnais), chaque lot de correctifs relu par un audit séparé.
+
+- **Mémoire.** Une IPF forgée écrivait ~2³¹ cellules hors du tampon de piste (`gap3`, reste
+  calculé en 32 bits) : montage = SIGSEGV. Le rejeu Glue lisait `lines[]` jusqu'à `vdeOff`
+  (434 pour 315 entrées) quand `$FF8260=2` est tenu jusqu'en fin de trame.
+- **GEMDOS.** Double `fclose` de l'INF d'autostart à chaque `--auto` sous TOS ≥ 1.04. Un lien
+  pendant faisait sortir Fcreate du dossier monté ; Fdelete d'un lien supprimait sa cible. Une
+  évasion rend maintenant un chemin impossible (composant de 300 caractères) au lieu d'être
+  rabattue sur un homonyme de la racine. Banc A/B disquette contre dossier (TOS 1.04, 2.06,
+  EmuTOS) : Fdelete, Frename et Fopen en écriture refusent un fichier en lecture seule,
+  Dsetpath refuse un fichier, Fseek en mode inconnu rend EINVFN — 82 écarts, puis 70.
+- **Disquette.** Un lecteur devenu protégé en cours de commande n'est plus écrit : statut
+  WRITE PROTECT ([B] WD177X-00 p. 1-4). `.wd1772` réécrit par tmp + rename.
+- **Format d'état v60.** L'en-tête porte le modèle de clé, le périphérique de chaque port et
+  l'option FDC rapide : un état pris sous une autre configuration est refusé, avec un motif que
+  le GUI affiche. Les drapeaux du débogueur hôte sortent de l'archive (un chargement désarmait
+  les watchpoints ; deux sauvegardes du même état différaient selon qu'un point d'arrêt était
+  posé, ce qui faussait l'empreinte de `cpu_swap_gate`). `NEOST_V2` et `NEOST_LINELEN` ne sont
+  plus restaurés du fichier. Bornes ajoutées sur une douzaine de champs forgeables ; trois
+  gardes qui refusaient des états légitimes sont desserrées (ACSI, NE2000, blit long en hog).
+- **Retour arrière.** L'en-tête est validé avant de remonter la disquette de l'instantané.
+- **Débogueur.** Un point d'arrêt posé après un STOP retombait à chaque événement (1 745 arrêts
+  en 2 trames, 3 après) ; un pas-à-pas exécute toujours l'instruction courante.
+- **Puces.** ACIA 6850 : rien n'est reçu pendant un master reset tenu ([B] MC6850 p. 7-8, contre
+  Hatari). 68881 : un opérande non normalisé devant une transcendante gelait l'émulateur
+  (FMOVECR #9 puis FSIN). Son DMA : retard cumulé borné à 5 ms sous le servo du GUI, voies
+  gauche et droite non inversées après un passage mono → stéréo.
+- **MIDI.** SysEx jusqu'à 64 Kio (la banque de 32 voix d'un DX7, 4 104 octets, était tronquée
+  en sortie et perdue en entrée). La « panic » ne passe plus par le parseur du flux invité.
+- **GUI.** Même image refusée dans A et B ; profil dont la ROM manque refusé en bloc ; TOS 1.00
+  glissé reconnu comme ROM et non monté en ACSI ; modèle réel affiché quand la ROM en impose un
+  autre ; pause du débogueur signalée par un bandeau ; `neost.state` et `imgui.ini` à côté de
+  `neost.cfg`. Compilé, non exercé dans la fenêtre.
+- **Harnais.** `cpu_swap_gate.py`, `run_hatari_suite.py` et trois bancs rendaient un vert sur
+  zéro cas ; `check_ppm_nonuniform.py` comptait des octets ; le headless sortait en 0 avec un
+  média demandé introuvable. `tests.yml` devient appelable et `publish` en dépend.
+- **Windows.** `_FILE_OFFSET_BITS=64` (au-delà de 4 Gio une écriture ACSI visait le mauvais
+  secteur) et manifeste `activeCodePage` UTF-8. Compilé en croisé, non lancé.
+- **Android et web.** Écrits, vérifiés à la syntaxe seulement.
+
+## Retour arrière sur le web et Android (2026-11-11)
+
+- Web : interrupteur *Rewind* (éteint par défaut, 32 Mo), bouton *Back* et accord Ctrl+Alt+R ;
+  exports `neost_set_rewind` et `neost_rewind`. Essayé dans Chrome sans écran, piloté par CDP.
+- Android : bascule `REWIND: OFF/ON` (éteinte par défaut, 24 Mo) et action `REWIND` au menu ;
+  un refus s'affiche en pied de menu. Vérifié à la syntaxe seulement.
+- `union_demo` en 1 Mo : aucune trame Hatari identique, ni dans ±90 ni dans ±300.
+- Hygiène FujiNet : les deux mentions restantes (historique des versions de save-state, récit daté) sont assumées.
+- `src/net` relu (A39) : sous Windows, un `connect` refusé se signale dans `exceptfds` ; `tcpConnect`
+  ne regardait que `writefds` et un `ATD` vers un port fermé attendait 5 s. Compilé avec MinGW, non lancé.
+- `nocooper_greetings` ne peut pas raccourcir : chaque partie de la démo a une durée fixe, un appui
+  à 5000 ou à 9000 agit à la même trame 9600. L'appui à 24500 ne changeait aucune trame : retiré, 0 px.
+
+## Tous les auto-tests déclarent leur source (2026-11-11)
+
+- Les 14 tests de logique qui ne citaient rien portent leur grade : fiches MC68901 (RE, BREAK, UE),
+  MC6850, RP5C15 et Zilog UM0109 quand elles tranchent, MAME ou Hatari épinglés pour ce qu'elles
+  taisent. Quatre ne testent qu'un contrat de NeoST (adaptateur NAT, anneau MIDI, chargeur d'état,
+  aperçu Android) : `tools/classify_selftests.py` les range sous `[interne]`. Plus aucun test sans échelon.
+- Le départ du paquet souris $F8 sur ligne libre cite la ROM 6301 ($F542-$F57F, tampon de sortie par $FD34).
+- `Fdc::kMediaChangeVbl` (18 VBL) cite sa source, Hatari `floppy.h:20`, et dit que c'est un choix.
+- Couleur pendant BLANK sur ST : l'auteur garde la palette 0 tant qu'aucune mesure ne tranche.
+
+## Le son des titres comparé à Hatari (2026-11-11)
+
+- `tools/compare_sound.py`, hors paliers : même disque dans NeoST et Hatari, enveloppe RMS au meilleur
+  décalage. Sur 95 images, 60 s après le boot : ST 21 concordants, 1 écart expliqué (Dynamite Dux),
+  71 muets des deux côtés, 2 muets côté Hatari ; STE 24 concordants, 69 muets, 1 de chaque côté.
+  Niveau médian NeoST/Hatari : 0,985 et 1,0. `--launch` démarre le plus gros programme de la racine :
+  6 et 7 titres de plus, concordants.
+- `fuzcd084` s'arrête en double faute dans les deux émulateurs : Hatari se tait, NeoST laisse le YM
+  tenir ses registres. Super Sprint, à peine sonore, passe sous le seuil d'un côté ou de l'autre.
+- Dynamite Dux : images en phase, mais écritures YM différentes. Le morceau dépend de l'angle de
+  disquette tiré au démarrage : NeoST (graines 1, 4) et Hatari (graines 2, 3, 4) jouent la même
+  séquence. Pas un défaut ; pour comparer ce titre, il faut un tirage qui tombe du même côté.
+
+**Complément reversé le 2027-01-01 — muets une fois lancés, titres sans programme à la racine (retiré de `TODO.md`).** Première passe du 2026-11-11, ST et STE : parmi les muets, `--launch` en ajoute 6 et 7, concordants ; 17 et 16 restent muets une fois lancés, 48 et 46 n'ont pas de programme à la racine (amorçage ou dossier).
+
+## Borne : répétition par direction ; ménage (2026-11-11)
+
+- Menu de la borne : le front de navigation se juge par direction (`gui/NavRepeat.hpp`, testé).
+  Appuyer sur haut en tenant gauche attendait la fin de la pause de 400 ms.
+- `Ikbd.cpp` portait trois `8021248` en dur, contre la règle de `core/Pacing.hpp` : ils pointent
+  sur `kCpuHzInt`, valeur inchangée. Membres morts `srcW_`/`srcH_` retirés de `CrtEffectStack`.
+- TODO : « Horloge du WD1772 sur STE » était déjà faite depuis le 2026-11-05 ([B] schéma STe) et
+  « Fréquences exactes centralisées » depuis A28 : retirées.
+
+## EWeb dans NeoST (2026-11-11)
+
+- EWeb 1.0 (`EWEBST.PRG`, GPL v2) tourne sur STE 4 Mo sous EmuTOS, en monochrome, sur disque ACSI,
+  et affiche une page HTTP servie par l'hôte à travers le NAT, la NE2000 et STinG + `ENEC.STX`.
+  Aucun changement de NeoST. La passerelle AERA n'a servi qu'à un essai isolé, sans Docker ;
+  HTTPS reste à essayer. Recette au TODO.
+
+## Retour arrière (2026-11-11)
+
+- `core/Rewind` : un état par seconde en mémoire, 128 Mo au plus, les plus anciens évincés. Option
+  `rewind=` (éteinte par défaut, case dans la page Machine), Ctrl+Alt+R recule d'un cran et se
+  répète tant que l'accord est tenu ; entrée dans le menu.
+- Le save-state ne porte pas les disquettes : le FDC donne à chaque lecteur une génération, neuve à
+  chaque écriture, montage ou éjection, et l'anneau ne copie un média que s'il a changé. Reculer
+  remonte le bon média et **réécrit le fichier hôte à l'instant visé**.
+- Limites : aucun instantané pendant une commande sur un STX ; rien avec un disque dur (GEMDOS, ACSI,
+  UltraSatan, clé USB) ; une écriture STX ne se franchit pas.
+- `neost-headless --rewind-test`, palier fast : écriture, échange et éjection annulés en mémoire et
+  sur le fichier, état à l'octet près, partie rejouée identique. Le raccourci lui-même n'a pas été
+  essayé en session graphique. Passé sur les 95 images de la collection en ST et en STE, à deux
+  instants, STX compris : 380 cas sur 380. Cette passe a montré qu'exclure toute commande FDC privait
+  d'instantané les chargeurs qui lisent sans relâche (Epic, Enchanted Land, Super Hang-On, Vroom) :
+  `neost --rewind-at N` déclenche la même requête que l'accord : le GUI réel recule, et refuse bien
+  quand un disque GEMDOS est monté. Seule une commande sur un STX suspend désormais l'anneau. Le refus de franchir une écriture STX est
+  testé au niveau de l'anneau, avec une écriture simulée.
+
+## Relevés HWTST : horloges, son DMA et cache du Mega STE (2026-11-11)
+
+- Source : HWTST de ljbk, fil atari-forum t=24862 (2013-2016), relu par web.archive.org. Le
+  programme date la VBL en cycles CPU et chronomètre le CPU contre le quartz du MFP ; chaque
+  relevé nomme sa machine.
+- **Mega STE, cache** : la boucle d'HWTST va 2,1816 fois plus vite à 16 MHz avec cache (bullis1,
+  NTSC ; 2,1814 chez AtariZoll, PAL) et pas plus vite sans cache (0,9999). Dans NeoST, une boucle
+  de 22 cycles nominaux, arrondis à 24 sur le bus ST et 11 cycles bus en cache, donne 2,1818 et
+  1,0001. Nouveau verdict `hardware` au palier fast : `tools/run_hwtst_loop.py`. La boucle
+  d'HWTST n'est pas publiée : la sonde la reconstruit [F], et juge le rapport.
+- **Horloges** : STE et Mega STE PAL mesurés à 8,021 MHz, comme `kCpuHz`. Les STF PAL ont deux
+  quartz, 32,084988 et 32,0424 MHz (8,02 ou 8,01 MHz), et le Mega STE NTSC tourne à 8,054 MHz :
+  item « Horloges NTSC et quartz STF à 32,0424 MHz » au TODO. Rien ne change par défaut.
+- **Son DMA** : 50 065-50 068 Hz sur cinq STE et Mega STE, PAL comme NTSC : concorde avec
+  `kRate`. Le commentaire qui attribuait la cadence à un quartz de 25,175 MHz est corrigé.
+- Doc : la porte de l'échange compte 28 parcours, dont le diagnostic Magic Pockets ; Vroom n'en est
+  plus un.
+
+## `compare_titles` : entrées d'Hatari décalables ; essais de parcours (2026-11-11)
+
+- `--hatari-delay N` (et `--hatari-delay-from F`, aussi lus du manifeste des parcours) : retarde
+  de N trames les touches, la souris, le joystick et les changements de disquette d'Hatari, quand
+  son chargement a pris N trames de plus. NeoST n'est pas touché. N'a pas suffi pour CarVup, dont
+  la partie diverge encore : ces jeux tirent leur hasard du minutage fin, pas de la seule trame.
+- `rainbow_islands_4mb` : seul parcours en 4 Mo, deux STX et changement de disquette ; accord
+  Hatari à 9000 et 13000, partie non jugée. 24 parcours.
+- Essais : Rainbow Islands exige 4 Mo (remarque du mainteneur) et y entre en jeu en accord avec
+  Hatari ; Super Hang-On, Nitro, Dynamite Dux, Cybernoid II et CarVup divergent en partie.
+
+## Relevés de tiers : bus error sur ST, YM2149, wakestate (2026-11-11)
+
+- Sources relues avec scrapling par web.archive.org (atari-forum est fermé aux outils) et, pour le
+  bus, par DOIT_ST. Ce qui est vérifié est cité dans le code ; le reste reste au TODO.
+- **Bus error** : le délai de 64 cycles, jusque-là compté sur STE seulement, vaut aussi pour ST et
+  Mega ST ([B] « Atari MegaST Bus », 1991 : « The ST will automatically generate this signal if a
+  bus cycle does not complete within 64 clock cycles »). Le démarrage glisse sur 25 étalons
+  (empreintes), mais tous les étalons pixel restent verts. Mega STE : sans source.
+  La sentinelle `ipl` de la cartouche de diagnostic (auto-mesure, sans source) passe de 132 à 138 :
+  le bus error d'EmuTOS avant le test décale la phase de la boucle de 60 cycles. Recalée sur 138 ± 2 ;
+  la cartouche cassée (`--break ipl`) échoue toujours. Le commit `9038a09` était parti avec ce palier
+  rouge : corrigé dans le suivant.
+- **YM2149** : N. Pomarède, mesure sur STF (programme calé sur la vidéo, WAV), 9 juin 2017 :
+  `per`=0 ≡ 1 pour le bruit et l'enveloppe, bruit deux fois plus lent que le ton, écrire R13 relance
+  la forme et une nouvelle phase. NeoST concorde ; trois commentaires passent en [A], et l'item
+  « Période d'enveloppe YM à l'écriture de R13 » sort du TODO.
+- **Wakestate** : Troed, STFM, 24 avril 2014 : « Cold: WS3 … Warm: WS1 ». Première source du défaut
+  WS3, faible (une machine, sans comptage).
+- `docs/REFERENCE_LADDER.md` : les relevés bus error d'Hatari nomment bien leurs machines.
+
+## Disquettes de menus nommées (2026-11-11)
+
+- `src/io/CompDisks.cpp` lit le catalogue CompDisks (MIT, 4 515 disquettes) et retrouve une image :
+  nom exact sans casse ni extension, sinon même numéro et préfixe compatible (`fuzcd077.msa` →
+  « Fuzion Disk 77 »), rien en cas d'ambiguïté. Lecteur JSON limité à la forme du catalogue.
+- Page **Floppy** : l'équipe et le numéro s'affichent à côté du fichier, les jeux en info-bulle.
+  **Borne** : la ligne du bas donne le disque et ses jeux sous le curseur.
+- Paquets : `data/compdisks/` (catalogue, licence MIT, README) et l'entrée `THIRD-PARTY.txt`.
+- `neost-selftest` : 12 contrôles (correspondances, ambiguïté refusée, échappements JSON, catalogue
+  réel). Le menu Android ne lit pas encore le catalogue.
+
+## TT et Falcon : fiches épinglées, oracle Hatari au bureau (2026-11-11)
+
+- `tools/setup_silicon_refs.sh` épingle neuf documents : MC68030 (manuel et fiche), DSP56000/56001
+  (manuel et fiche), NCR 5380, MC146818A, TT030 Hardware Reference Manual (juin 1990), doc
+  développeur Falcon030 (octobre 1992 et janvier 1993, fichiers « original » d'archive.org). Le
+  MC68882 et le second MFP du TT reprennent les fiches déjà en place.
+- `docs/HATARI_AUTOMATION.md` : Hatari démarre en TT (68030, TT-RAM 16 Mo) et en Falcon (DSP émulé)
+  jusqu'au bureau GEM avec EmuTOS 1.4 512 Ko, en headless ; commandes, empreintes et limites. Rien
+  dans le code de NeoST.
+
+## Paquets : la disquette STinG + EtherNEC est livrée (2026-11-11)
+
+- `disks/sting_ethernec.st` entre dans les paquets (`packaging/stage_free_data.sh`, listes
+  blanches de `release.yml`) : la carte NetUSBee/EtherNEC et le NAT intégré ont enfin leur
+  logiciel côté ST. STinG 1.26 n'est **pas** GPL mais freeware (AtariUpToDate ; sources 1.26
+  chez th-otto) : décision du mainteneur de l'embarquer, nommé comme tel dans `THIRD-PARTY.txt`.
+  `ENEC.STX` v1.15 est GPL-2 (`COPYING.TXT` d'`etherne.zip`, sources dans son `SRC/`). L'item du
+  TODO, qui parlait de « pilotes libres GPL », sort.
+
+## Logithèque : Pacemaker, Obsession et Extase rejoués (2026-11-11)
+
+- `pacemaker_ste` : démo Paradox (1 Mo) sur STE/TOS 1.62, quatre scènes distinctes de 6000 à
+  12000, Hatari décalé d'exactement 9 trames à chaque capture.
+- `obsession_ste` : flipper Obsession, démo v1.1, lancée du bureau TOS 1.62 ; table qui défile en
+  mode démonstration, accord Hatari à décalage nul de 8000 à 12000. 26 parcours.
+- `extase_st` : écran titre animé d'Extase (Virgin), ST/TOS 1.02, décalage constant de 12 trames.
+  27 parcours. James Pond II, Arkanoid II, Simulcra et Metro-Cross restent au bureau ; Killing Game
+  Show ouvre une fenêtre ; Dogs of War attend Return ; Gods s'arrête à son titre.
+- Essayées sans suite : E605 (écran noir, identique chez Hatari), More or Less Zero (retour au
+  bureau après le disque 2), Cernit Trandafir (dossier AUTO seul), Just Musix 2 (disque de données).
+
+## A32 clos : le Shifter en trois classes (2026-11-11)
+
+- **`VideoGlue`** (`Shifter.hpp`, méthodes dans `VideoGlue.cpp`) possède l'état de la machine Glue,
+  regroupé en membre `glue_` (écritures freq/res datées, lignes, fenêtre `vdeOn`/`vdeOff`, curseur
+  LIVE, grille des débuts de ligne), et ses huit méthodes : `startHBL`, `updateGlueState`,
+  `updateGlueRes`, `liveGlueCatchUp`, `updateLiveStartHBL`, `liveLineDisplayed`, `vblankAtLine`,
+  `replayGlue`. Ce qu'elle sait de la trame (mode, fréquence, géométrie `VideoGeometry`) est
+  recopié par `Shifter::syncGlueFrame` à chaque verrou ; la machine est lue en direct ; le latch
+  336 px du STE lui est demandé par un rappel.
+- **`VideoCounter`** (ex-`VideoCounterState`) possède le compteur vidéo, ne l'écrit que par ses
+  méthodes et lit la Glue par `GlueView`.
+- **Le Shifter** garde les registres, la palette, le rendu, la datation des écritures, l'arrêt en
+  résolution 3 et les requêtes Timer B que `Machine` lui adresse.
+- Prouvé neutre : porte d'échange en accord à l'octet sur les 404 scénarios de la référence
+  `8090a2c` (étalons, parcours, collection ST/STE/Mega STE, Mega STE à 16 MHz), auto-test Glue
+  176/176, déterminisme, paliers fast. Un défaut de l'extraction (synchronisation posée avant que
+  `beginFrame` fixe la fréquence) ne se voyait pas sur les étalons : l'auto-test Glue l'a pris.
+- Reste, hors A32 : l'interface de puce vidéo que liront les frontends (`docs/HYPOTHESES_ST.md`).
+
+## A32 : l'état du compteur vidéo n'est plus écrit que par ses méthodes (2026-11-11)
+
+- Deuxième pas : la lecture du compteur (`VideoCounterState::read`) ne voit plus le Shifter que
+  par `GlueView`, une interface à valeurs simples (géométrie de trame, fenêtre verticale, octets
+  par ligne, rattrapage de la Glue LIVE, scroll). Le Shifter l'implémente ; `Shifter::videoCounter`
+  n'est plus qu'une enveloppe. Le masque 22 bits devient `VideoCounterState::kAddrMask`. Porte en
+  accord à l'octet sur les 404 scénarios de la référence `8090a2c`.
+
+- `VideoCounterState` (`src/core/Shifter.hpp`) porte ses écritures : `resetAll`, `beginFrame`,
+  `latchFrame`, `restart`, `advanceLine`, `applyWrite`, `setStopInc` et un réglage réservé aux
+  auto-tests de la Glue. `Shifter`, `VideoCounter.cpp` et `VideoGlue.cpp` ne touchent plus ses
+  champs qu'en lecture ; les valeurs qui dépendent de la Glue et du faisceau passent en paramètres.
+- Filet posé avant : référence de la porte d'échange sur `8090a2c` (404 scénarios, 145 122
+  empreintes), puis accord à l'octet après le changement ; auto-test Glue 176/176, palier fast vert.
+
+## Banc fx68k : bus prêté à un DMA ; restes vidéo requalifiés (2026-11-11)
+
+- `Vfx68k_bench --br T:N` : un maître prend le bus par BR/BG/BGACK. Sur `irq_mulu`, BR → BG en
+  2 cycles ; un prêt de 32 cycles retarde le CPU de 32-33 cycles pendant des accès serrés, et de 0
+  pendant un MULU. NeoST facture la rafale du DMA disque sans condition : écart relevé, reporté
+  au § 9 du TODO (l'arbitrage vit dans l'enveloppe du cœur). L'item « DMA disque sur le bus » sort.
+- MFP, restes de la fiche, et WS3 passent en ⏸ source : la fiche dit la règle de lecture de TxDR,
+  pas la date du front de DS face à l'horloge de NeoST ; le choix de WS3 attend des relevés.
+- « Restes vidéo au cycle » datait de juin : VBL à fin de trame + 64/68, fin de DE distincte du HBL
+  et lecture du compteur (RTL, STE) sont faites. Requalifié P3 ; restent ST/Mega ST et Timer C.
+
+## 0.6.4 — un filet avant le nouveau cœur (2026-11-11)
+
+Dernière étape avant la 0.6.5, qui précédera l'intégration du cœur 68000 de POM68K.
+
+**Fidélité** : les timers du MFP démarrent sur leur propre horloge, comme le dit la fiche ;
+Lethal Xcess sur STE retrouve sa bordure haute. Le MFP élit ses interruptions par priorité
+fixe, fige son compteur à l'arrêt et compte l'impulsion d'un changement d'AER. L'ACIA, le
+SCC et le WD1772 suivent leurs fiches sur des points restés à l'écart.
+
+**Souris** : le glisser-déposer passe au jeu ; Chessmaster se joue. Le headless et
+`compare_titles` partagent la même grammaire.
+
+**Jeux** : Lethal Xcess, Golden Axe (STE), Rick Dangerous et Pang rejoints aux parcours
+joués contre Hatari, 23 en tout. La double faute de TOS 2.06 UK au démarrage, avec ESPACE
+précoce, est expliquée : une course réelle de la ROM, sans défaut d'émulation.
+
+**Preuve** : la porte d'échange du cœur rejoue étalons, parcours, collection (ST, STE,
+Mega STE) et Mega STE à 16 MHz ; le banc 68000 confronte bus errors et double faute au RTL ;
+quatre étalons ne dépendent plus de la phase du démarrage ; la collection et les parcours
+passent sous ASan/UBSan sans violation ; toutes les citations de MAME portent leur révision.
+
+**Sauvegardes** : format **v59**, inchangé depuis la 0.6.3.
+
+## Citations MAME épinglées et relues (2026-11-10)
+
+- `tools/setup_silicon_refs.sh` épingle MAME `ce391499d37d` (master du 2026-11-10) : clone
+  superficiel sans blobs, réduit aux fichiers que `src/` cite, dans `extern/mame` (gitignoré).
+- Chaque mention de MAME sous `src/` (MFP, SCC, RTC, YM, FDC, MMU, IPF, FPU, MT-32) a été
+  relue à l'épingle et réécrite `fichier:ligne @ ce391499d37d`. Trois ne tenaient pas telles
+  quelles : MAME n'a pas de dialogue CIR (`Fpu.hpp`), arrondit e au plus près dans FMOVECR
+  (`Fpu.cpp`), et ne lève aucune interruption sous BREAK de l'USART (`Mfp.cpp`) ; les
+  commentaires le disent. L'ACIA n'avait aucune citation MAME. Commentaires seuls.
+
+## Logithèque : Rick Dangerous et Pang joués, lancés du bureau GEM (2026-11-10)
+
+- `rick_dangerous_boulder` : recette de `docs/SERVER.md` § 7 (cracktro, double-clic sur
+  `RICKLOAD.TOS` au bureau, intro, niveau 1 par feu pulsé), puis course et rocher. Accord avec
+  Hatari à décalage nul pendant la course, empreintes de trois scènes distinctes. 22 parcours
+  de compatibilité ; la porte d'échange le rejoue aussi.
+- `pang_st` : lancé au bureau par double-clic (lecteur A, puis PANG.PRG), écran des Replicants,
+  menu, partie au joystick (score, vie perdue). Accord Hatari à ±2 trames. 23 parcours.
+
+## Fiche du HD6301 rapatriée ; cadence du SCI de l'IKBD mise en question (2026-11-10)
+
+- `tools/setup_silicon_refs.sh` épingle le *HD6301/HD6303 Series Handbook* d'Hitachi (1989,
+  bitsavers, sha256 `dbee534e…`), document primaire de l'IKBD.
+- Sa table 2-6-1 (p. 153) donne 128 µs par bit à 7812,5 bauds avec un quartz de 4 MHz, soit
+  1026,7 cycles du CPU PAL ; NeoST et Hatari comptent 1024, en supposant un CPU à 8 MHz. Le
+  quartz de l'IKBD n'étant pas sourcé, rien ne change : question ouverte au TODO § 3.6.
+
+## Étalons sensibles à la phase E-clock : verrouillés sur le compteur vidéo (2026-11-10)
+
+- Mesure : en décalant la trame capturée de −4 à +4, seuls `spec512_bands`, `spec512_view`,
+  `blankline_blank_st` et `blankline_blank_ste` ne passaient qu'à une phase du cycle de 5 trames
+  (VBL prise depuis STOP, E-clock). Un cœur qui déplace la phase du boot les aurait fait rougir
+  sans défaut. Leurs générateurs se verrouillent désormais sur `$FF8209` (scrutation jusqu'à DE,
+  puis LSL.W de 6+2n cycles) : chaque trame est identique, dans NeoST comme dans Hatari.
+- `spec512_bands`, `spec512_view` : références Hatari reposées, identiques à NeoST dès la
+  première image comparée. `blankline_blank_ste` : écriture à la ligne 99, cycle 40, référence
+  inchangée. `blankline_blank_st` : cycle 28, le BLANK que l'étalon nomme ; Hatari identique aux
+  trames 360, 377, 380 et 391, l'étalon passe de `snapshot` à `hatari` (41 `hatari`, 12
+  `snapshot`). Les quatre passent aux neuf décalages. Le résolveur de branches des deux
+  générateurs spec512 ignorait `beq.s`, corrigé.
+
+## Porte d'échange : DMA disquette et blit sur ses registres, à 16 MHz (2026-11-10)
+
+- Suite `megaste` de `cpu_swap_gate.py` : 42 scénarios. S'ajoutent les sondes `fdc_read`,
+  `fdc_read_stx`, `fdc_write`, `blitter_hog`, `blitter_shared` et `blitter_hog_tas` de
+  `timing_extended.py`, à 16 MHz et 16 MHz + cache, et un blit sur ses propres registres
+  (demi-teinte `$FF8A00` écrite par le blitter, relue par le CPU puis par le blitter), à 8, 16
+  et 16 MHz + cache, HOG et partagé. Toutes atteignent leur label `success` : la vitesse se lit
+  dans leur durée (trame 4, 3 puis 2 pour le blitter en HOG).
+- Piège noté dans l'outil : sur Mega STE, une sonde qui attend l'IRQ du MFP par STOP ne se
+  réveille pas sans `$FF8E0D` (SCU) ; l'injection l'écrit avant la vitesse.
+
+## Déterminisme : refus explicite d'un état d'une autre version, gardé (2026-11-10)
+
+- `tools/run_determinism.py`, passe C : le save-state de la passe B, numéro de format décrémenté,
+  doit être refusé avec « unsupported format » et un code non nul. Vert (v58 refusé par v59).
+  C'est l'attendu de l'échange du cœur : l'auteur a retenu le refus explicite des anciens états
+  (2026-11-11), l'item « Sort des `.state` à l'échange » sort du TODO.
+
+## TOS 2.06 UK, double faute : jugée, course réelle et tirage discret (2026-11-10)
+
+- Même recette, NeoST 3 halts sur 256 graines, Hatari `f0736b24` 0 sur 1 024. Les trois halts
+  partagent une seule trajectoire de boot : le second passage exposé (`$E0FB76-$E0FB7E`, deux
+  par démarrage) tombe 86 cycles avant une VBL. Les passages ne prennent qu'une trentaine de
+  valeurs, alignées sur le Timer C, parce que la phase MFP/CPU est figée au reset. Course
+  réelle de la ROM, taux propre au réseau de trajectoires de chaque émulateur : aucun correctif.
+  L'item sort des bugs ouverts ; la phase du MFP au reset entre au § 3.2 (P3).
+
+## Sanitizers sur la collection privée et fuzzing prolongé (2026-11-10)
+
+- Build Debug ASan/UBSan (`build-asan`, options du job `sanitizers` de la CI) : les 94 images de
+  `disks/st` et `disks/stx` en ST/TOS 1.04 et STE/TOS 1.62, 2000 trames, ESPACE toutes les 400
+  trames dès 600 : **188 cas sur 188 sans violation**. La CI ne voit que trois démos : la
+  collection est privée, la passe se refait à la main.
+- Les 22 parcours de jeu et les 24 sondes Mega STE (suite Q du diagnostic comprise), avec les
+  commandes de `cpu_swap_gate.py` : **46 sur 46 sans violation**.
+- `neost-fuzz-disk` sous ASan/UBSan, graines 1 à 4, 200 000 itérations chacune : 0 violation
+  (le palier `fast` en fait 20 000 sur une graine).
+
+## Porte d'échange élargie : parcours, collection, Mega STE à 16 MHz (2026-11-10)
+
+- `tools/cpu_swap_gate.py` rejoue quatre suites, NeoST contre NeoST, sans Hatari ni Pillow :
+  les 56 étalons, les 22 parcours de jeu (même partie que `compare_titles`), chaque image de
+  `disks/st` et `disks/stx` en ST/TOS 1.04, STE/TOS 1.62 et Mega STE/TOS 2.06, et 24 sondes
+  Mega STE (blitter/IRQ et bus/cache à 8, 16 et 16 MHz + cache, suite Q du diagnostic).
+  `--show ID` imprime la commande d'un scénario pour la tracer ; un scénario disparu de la
+  référence échoue. Mesuré : 266 scénarios et 101 494 empreintes en 494 s sans le Mega STE,
+  accord avec soi-même ; `NEOST_MFP_BATCH=0` fait rougir les 22 parcours, en `machine`
+  d'abord. La suite Mega STE : 1 108 empreintes, déterministe.
+- `tools/title_cmd.py` : la ligne de commande NeoST d'un titre joué, sortie de
+  `compare_titles.py` pour que la porte rejoue la même partie ; `run_game_replay.py` expose
+  `compare_argv`. Parcours contre Hatari inchangés (clavier, souris, joystick rejoués).
+
+## Inventaire des hypothèses ST dans le code (2026-11-10)
+
+- `docs/HYPOTHESES_ST.md` : ce qui suppose un ST hors du cœur, relevé à `ee571b2` sans rien
+  changer, en six catégories avec `fichier:ligne` et effort. Le plus structurel :
+  `stmap::ADDR_MASK` (17 sites) et la frontière RAM de 4 Mo du `Bus`, le bloc RAM unique,
+  l'horloge unique à 8 MHz de l'ordonnanceur, le contrat des états d'attente du 68000, 124 tests
+  de `MachineType` dans 16 fichiers, le Shifter et la GLUE. Le Falcon reste en 24 bits
+  décodés ; le TT impose en plus 32 bits, la TT-RAM et un second MFP. L'item du TODO § 8 sort.
+
+## TODO : l'étalon Troed se clôt sur WSDETECT, l'UE du MFP était déjà corrigé (2026-11-10)
+
+- « ST-STE Hardware Test (Troed) » reste introuvable : deux recherches du 2026-11-10 ne
+  trouvent de Troed/SYNC que WSDETECT et synctable. WSDETECT est en place
+  (`tools/run_wsdetect.py`) ; l'item « Étalon Troed » sort du TODO, et la mention est
+  corrigée dans `docs/TEST_SOFTWARE.md` et `docs/REFERENCE_LADDER.md`.
+- « Délai de bus error sur ST, Mega ST et Mega STE » passe en ⏸ source : chzsoft.de n'a que
+  le GSTMCU du STE, ni GLUE ni MMU du ST, ni MCU du Mega STE.
+- « Fiche contre code, restes de l'audit » (MFP) listait encore l'effacement de UE, corrigé par
+  `0ce2471` le 2026-11-04, trois heures après la rédaction de l'item.
+
+## Banc fx68k : bus error et double faute (2026-11-10)
+
+- Les deux pilotes (`tools/fx68k_bench.cpp`, `tools/moira_bare_bench.cpp`) répondent par BERR
+  au lieu de DTACK dans `$E00000-$EFFFFF`. Côté Moira, la trame est celle de NeoST
+  (`raiseBusError`). Cinq programmes : `berr` (toutes les formes d'accès, An et PC relevés
+  après la faute), `double_fault`, `double_fault_trap`, `double_fault_addr`,
+  `double_fault_vec`. Banc : 34 variantes sur 48 en accord ; les 43 anciennes inchangées.
+- L'autovecteur reste hors de ce banc : sa synchronisation E-clock est dans l'enveloppe NeoST,
+  et le chemin complet est déjà jugé dans la machine par le banc CPU + GSTMCU. L'item « Banc
+  fx68k, étendre » sort du TODO.
+- Écarts consignés, aucun porté (cœur gelé, `TODO.md` § 9). fx68k et Hatari @ `f0736b24`
+  s'accordent contre Moira sur quatre points : pile impaire au TRAP (erreur d'adresse puis
+  arrêt, [B] M68000UM § 6.3.9), An mis à jour par `(An)+`/`-(An)` fautifs, PC empilé de 2
+  plus loin, PC proche du JMP quand son préfetch faute. Avec fx68k seul : 2 cycles de moins à
+  l'entrée de l'exception. → `docs/FX68K_BENCH.md` § *Bus error et double faute*
+
+## Doc : le TODO et les docs rangés par rapport à l'échange du cœur (2026-11-10)
+
+- `TODO.md` : trois temps — avant l'échange (§ 1 à 8), l'échange (§ 9, l'intérieur du cœur
+  gelé), le TT et le Falcon (§ 10). Nouveau § 1 en cinq lots, nouveau § 2 « Le filet de
+  l'échange ». Les questions du 68000, l'amont Moira, A33 et les points chauds du cœur
+  passent au § 9. Dans chaque section, le faisable précède les ⏸. Aucun item retiré ; six
+  items marqués *(proposé)* attendent la validation de l'auteur. Le lot 0 (ligne de
+  base) est la 0.6.3, déjà publiée ; son dossier rejoint `docs/archive/`.
+- `docs/IMPLEMENTED.md` : les cinq blocs « Compléments du … » de tête sont fondus dans la
+  section de leur puce, date après le titre ; le fourre-tout « Bus error & cartouches de
+  diagnostic » (79 entrées) est réparti en Bus, Blitter, Mega ST/STE, FPU, Ports et clés,
+  Passes d'audit, le reste rejoignant Audio, MFP, Clavier, Disquette, Vidéo et Frontend.
+  Déplacements seuls, contrôlés ligne à ligne.
+- `docs/HATARI_MAPPING.md` : les tables « Docs à corriger » et « Prochains travaux » du
+  2026-07-08 vont dans `docs/archive/` ; deux candidats encore ouverts entrent au TODO
+  (tenue du dernier échantillon DMA, hardscroll 4 px).
+- `docs/RELEASE.md` : dossiers 0.6.1 et 0.6.2 archivés. `docs/CYCLE_ACCURACY.md` § 4 : la
+  table ne liste plus que l'ouvert et renvoie au TODO par titre.
+- `CLAUDE.md` : un rôle par document, cinq docs orphelines ajoutées au hub, règle du gel.
+
+## Doc : TODO, README et CLAUDE réorganisés (2026-11-10)
+
+- `TODO.md` : prochaines actions à jour, état au 2026-11-10, bugs ouverts et campagnes ramenés à
+  quelques lignes (le récit reste dans `docs/CASE_STUDIES.md`), nouveau § 8 « Vers le TT et le
+  Falcon » (cœur POM68K, puces, suite AERA), EWeb et la passerelle au § 5, menus débloqués par
+  CompDisks au § 6.
+- `README.md` : « Real hardware is the reference » remplace « Hatari is the reference », selon
+  la méthode réelle (fiches et ROM d'abord, Hatari témoin exécuté) ; le NAT passe de la licence
+  à l'usage ; TT et Falcon annoncés comme horizon.
+- `CLAUDE.md` : table des docs en quatre groupes, cap TT/Falcon, outils hors paliers
+  (parcours, comparaison, A/B), médias privés et catalogue CompDisks.
+
+## A/B de la collection après les changements de timing du jour (2026-11-10)
+
+- Binaire de `355b6c0` (début de journée) contre `8efaa9b`, sur les 94 images de `disks/st` et
+  `disks/stx` (sous-dossiers compris), en ST/TOS 1.04 et en STE/TOS 1.62, SPACE répété, captures
+  aux trames 1000 à 4000 : **185 cas sur 188 identiques à l'octet**, aucun arrêt CPU apparu ni
+  disparu. Les trois écarts sont des phases d'animation : Time Bandit (38 px, fumée du titre),
+  Fuzion 078 et 084 (5 px, une étoile). Couvre l'arrêt et l'AER du MFP, l'élection par priorité
+  fixe, le départ des timers sur leur horloge, l'ACIA et le SCC. Aucune mesure matérielle.
+
+## `compare_titles` : la cause d'un échec n'est plus coupée (2026-11-10)
+
+- Une erreur d'Hatari ou de NeoST était tronquée à ses 300 premiers caractères, c'est-à-dire à la
+  ligne de commande : le code de sortie disparaissait. Elle rend désormais le code de sortie ou le
+  délai dépassé, et les dernières lignes du journal de l'émulateur concerné.
+
+## A15 clos : glisser-déposer à la souris, Chessmaster joué (2026-11-10)
+
+- Grammaire souris de `--mouse-at` et de `compare_titles.py --mouse` : `l/r/u/d` déplacent avec le
+  bouton gauche tenu, mêmes événements des deux côtés (`leftdown`, `mousemove`, `leftup` chez Hatari).
+- `chessmaster_st` joue son premier coup : e2-e4 au glisser-déposer, Chessmaster répond e7-e6 ;
+  accord Hatari à 5000 et 7000, empreintes NeoST des deux scènes. Un coup joué change 1,04 % de
+  l'image, au-dessus du seuil de 0,5 %. Les clics simples ne déplaçaient aucune pièce.
+
+## Logithèque STE : Lethal Xcess et Golden Axe gardés en partie (2026-11-10)
+
+- `lethal_xcess_ste` : en partie, bordure haute ouverte, trames 4000 à 5000 ; garde directe du
+  départ des timers MFP (l'ancien binaire s'y écartait de 37 %).
+- `golden_axe_ste` : même parcours que sur ST, disque B inséré, début du niveau 1, trames 7000 à
+  9000 ; la mêlée (0,97 % à 10000) n'est pas jugée, comme sur ST. L'écart STE du 2026-11-04 ne se
+  reproduit plus. 21 parcours de compatibilité au manifeste.
+
+## MFP : départ des timers sur leur horloge, Lethal Xcess STE réparé (2026-11-10)
+
+- Un timer MFP ne démarre plus qu'au front suivant de l'horloge des timers (MC68901 § 5.1.1) : son
+  délai varie d'une fraction de cycle MFP selon la phase, comme sur le matériel. Lethal Xcess, qui
+  calibre sa bordure haute sur cette gigue, garde son plein écran en partie et concorde avec Hatari
+  sans la rustine qu'Hatari lui réserve. Recette : `docs/CASE_STUDIES.md`.
+- Étalons : `mfp_poll` et `blitter_hog` passent de `hatari` à `snapshot` (ils sondent ce départ au
+  cycle près), `dmasnd_poll` est reposé, `nocooper` capture une trame plus tard à 0 px de sa
+  référence Hatari. Échelle : 40 `hatari`, 13 `snapshot`, 3 `rtl`.
+- `compare_titles.py --hatari-trace FLAGS` relève une trace Hatari avec les mêmes entrées.
+- Palier full vert, 19 parcours de jeu OK.
+
+## A43, SCC : All Sent en synchrone et SDLC (2026-11-10)
+
+- RR1 D0 (All Sent) se lit toujours à 1 en modes synchrone et SDLC (UM0109 RR1 p.180) ;
+  en asynchrone, il suit l'émetteur. Divergence volontaire avec Hatari, documentée.
+- La note sur WR4 D7-D6 en External Sync est requalifiée : variante de synchronisation,
+  pas multiplicateur d'horloge, non modélisée (grade F).
+- Le vecteur RR2 d'une condition spéciale sous réception désarmée reste ouvert : le manuel
+  ne dit pas sa priorité face aux autres sources.
+
+## A43, ACIA 6850 : TDRE sous master reset, MIDI au reset à chaud (2026-11-10)
+
+- Les deux ACIA lisent TDRE à 0 tant que la puce est tenue en master reset (CR1-0 = 11),
+  et à 1 dès la sortie : MC6850 § Interrupt Request p. 6 et § Counter Divide Select Bits.
+- L'ACIA MIDI n'est plus effacée par le reset à chaud de la machine : la puce n'a pas de
+  broche de reset (Pin Assignment p. 1), comme l'ACIA clavier. Un octet en cours d'émission
+  part ; la mise sous tension garde l'état d'Hatari.
+- Divergences volontaires avec Hatari, documentées. Tests ajoutés pour les deux ACIA ; les
+  attentes qui suivaient Hatari passent à la fiche. Palier full vert, 19 parcours de jeu OK.
+
+## A43, MFP : élection par priorité fixe, Fuzion à l'appui (2026-11-10)
+
+- Le canal MFP élu suit la priorité fixe de la fiche (MC68901 § 3.1), et non plus la
+  requête la plus ancienne d'Hatari (`mfp.c:998`, posée pour les Fuzion CD Menus 77,
+  78, 84). Le front IRQ reste daté de la plus ancienne requête éligible
+  (`Mfp::earliestEligible`).
+- Fuzion 77, 78, 84 (disques privés) : aucun plantage sous la priorité fixe, 3 menus ×
+  4 graines × 15 000 trames ; à l'image, seule la phase des VU-mètres bouge. Recette :
+  `docs/CASE_STUDIES.md` § Fuzion. `mfp_selftest` suit la fiche et vérifie la date du front.
+- Palier full vert, 19 parcours de jeu OK.
+
+## A43, MFP : impulsion de comptage au changement d'AER (2026-11-10)
+
+- En event-count, changer le bit de front compte une impulsion quand l'entrée vaut déjà
+  le nouveau bit : MC68901 janv. 1984 § 5.1.3 et détecteur XOR du § 4.2.2. Timer A (TAI,
+  AER bit 4) et Timer B (DE, AER bit 3). Divergence volontaire avec Hatari, documentée.
+- Tests : 5 assertions Timer A ; les 6 attentes Timer B qui suivaient Hatari passent à la
+  fiche. Palier full vert, 19 parcours de jeu OK ; la porte d'empreintes montre qu'aucun
+  étalon n'exerce ce chemin (état identique à l'octet).
+
+## Porte d'échange du cœur 68000 (2026-11-10)
+
+- `neost-headless --arch-hash-every N` : empreinte indépendante du cœur CPU, l'état
+  machine sans la section CPU ni l'en-tête de format, et l'état architectural du 68000
+  (`Cpu68k::archState`). Non perturbante : `--state-hash-every` inchangé avec ou sans.
+- `tools/cpu_swap_gate.py` : enregistre puis compare ces empreintes sur les 56 étalons
+  pixel (8 793 empreintes, ~1 min 30). Éprouvée : accord contre elle-même, écart vu sous
+  `NEOST_MFP_BATCH=0` (machine) et `NEOST_IPLDELAY=1` (machine et cpu).
+- `docs/CPU_SWAP_GATE.md` : procédure et contrat attendu du Moira de POM68K.
+  `run_etalons.py` expose `headless_cmd`, partagée avec la porte. Émulation inchangée.
+
+**Complément reversé le 2027-01-01 — commit et trames de l'épreuve (retiré de `docs/CPU_SWAP_GATE.md`).** La porte a été éprouvée le 2026-11-10 (commit `8dcbf65`) : accord contre elle-même ;
+`NEOST_MFP_BATCH=0` est vu en `machine` seul, sur plusieurs scénarios ; `NEOST_IPLDELAY=1`
+en `machine` et `cpu` dès la trame 10.
+
+## Magic Pockets STE et audit WD1772 sans ID (2026-11-10)
+
+- Magic Pockets : parcours droite/tir/saut conservé, trois captures identiques
+  à Hatari. Retour à gauche gardé séparément en diagnostic (29,63 % à 9000),
+  sensible à une pause de deux trames dans les entrées Hatari après chargement.
+  Aucun défaut matériel déduit, aucun changement du cœur ou du média.
+- WD1772 : piste réellement sans ID construite par WRITE TRACK de `$4E` ;
+  READ/WRITE SECTOR attendent déjà cinq index, posent RNF sans transfert DMA.
+  Dix assertions ajoutées sur ces deux commandes, groupe à 178 contrôles verts.
+  La face absente d’un `.st` reste une incertitude de représentation (grade F),
+  distincte de cette règle de la fiche (grade B). Timings inchangés.
+
+## Parcours souris et arrêt des timers MFP (2026-11-10)
+
+- **Logithèque** : Bubble Ghost quitte le titre et se joue dans la première salle ;
+  trois captures concordent exactement avec Hatari. Nouveau parcours distinct
+  `lemmings_first_level` : entrée à la souris puis marcheurs dans le premier niveau,
+  seuil 0,5 % et fenêtre ±30 conservés. Des empreintes des scènes inspectées gardent
+  ces parcours contre un faux succès au menu. Aucun niveau terminé n'est revendiqué.
+- **A43, MFP** : la dernière valeur 1 est conservée à l'arrêt des quatre timers,
+  conformément à MC68901 janvier 1984 § 5.1.1 et Fig. 5-3. Divergence volontaire
+  avec la recharge anticipée d'Hatari, documentée dans `docs/HATARI_DIVERGENCES.md`.
+  64 assertions ajoutées ; les contrôles d’arrêt et de reprise échouaient avant correction ; aucune mesure sur le fer.
+
+Validation : palier `fast` final vert (647 tests de logique), 56 étalons pixel
+verts et deux parcours souris rejoués. Les autres bancs de la passe `full` sont
+verts ; son unique échec pixel (`mfp_poll`, 16 px) venait de l'essai de modification
+de lecture, retiré avant ces validations finales. Références et seuils inchangés.
+
+## 0.6.3 — USB du NetUSBee et réseau intégré (2026-11-10)
+
+**NetUSBee USB** : deux ports pour clavier, souris HID ou disque USB sur image,
+branchables à chaud depuis Network, les profils et le headless. Les pilotes
+USB4TOS 68000 sont vérifiés de bout en bout : lecture/écriture GEMDOS sur disque,
+touche reçue par Bconin, paquet souris livré au TOS. Le contrôleur respecte une
+cadence USB de 1 ms, les compteurs EOT et l'alignement des transferts Philips.
+Les images peuvent être montées en lecture seule. Les limites matérielles
+restent explicites dans [`docs/NETUSBEE.md`](../NETUSBEE.md).
+
+**Réseau** : le NAT IPv4/IPv6 intégré remplace libslirp et ses dépendances.
+STinG/ENEC charge une page HTTP ; DNS, DHCP, TCP/UDP et publications de ports
+ont leurs contrôles locaux, dont un build sans sockets.
+
+**Fidélité et jeux** : corrections issues des fiches MFP, SCC, WD1772, ACIA,
+YM2149, et des bancs 68000/vidéo. Le démarrage de Vroom Elite sur STE est
+corrigé ; les défauts de médias ou les incertitudes relevées sur Vroom et
+Switchblade restent documentés, sans promettre une correction du logiciel.
+
+**Issue #44** : Spectrum 512 compare les machines disponibles et recense les
+ROM manquantes en SKIP (77). Une régression sur une machine exécutée reste
+un échec ; `--write-refs` refuse d'effacer une référence avec une couverture
+partielle. Treize cas contrôlent ce verdict sans ROM propriétaire.
+
+**Sauvegardes** : format **v59**, incompatible avec les anciennes sauvegardes.
+Les fichiers disque restent externes et ne sont pas rembobinés par un état.
+Le numéro **0.6.3** est demandé par le mainteneur malgré les fonctionnalités
+ajoutées (exception explicite à la règle MINOR de `docs/RELEASE.md`).
+
+## NetUSBee : périphériques USB et cadence du contrôleur (2026-11-10)
+
+`io/UsbDevice` fournit l'énumération standard, les rapports HID clavier/souris
+et le transport BOT/SCSI sur image. `Isp1160` traite les PTD ATL alignés sur
+quatre octets, les IN dont seul l'en-tête est écrit, le compteur de transfert
+et EOT, les erreurs et les NAK ; le hub racine gère connexion, puissance et
+reset. La cadence USB de 1 ms est indépendante de la vidéo. Les entrées passent
+par `Machine`, y compris clavier graphique et scripts, et leur relâchement
+conserve la destination de l'appui à travers un branchement.
+
+Validation : 39 contrôles au niveau cartouche et banc avec USB4TOS 098f002a
+(GEMDOS/Bconin/mousevec). Références Philips/USB, recettes et limites dans
+`docs/NETUSBEE.md`. L'ancienne affirmation d'une écriture du CR Ethernet par
+le latch USB est corrigée : il s'agit d'une lecture sans modification.
+
+**Complément reversé le 2027-01-01 — validation (retiré de `docs/NETUSBEE.md`).** Validé le 2026-11-10 sous macOS : `usbdisk PASS`, `usbkey PASS`, `usbmouse PASS`.
+
+## CI : registre fast et inclusion NE2000 explicite (2026-11-09)
+
+Le premier passage distant du port NAT révèle deux gardes qui n'avaient pas
+été exercées par le palier full local : le palier fast exige l'inscription
+exacte de chaque étape dans `fast_guards.json`, et le SDK Emscripten courant
+ne fournit pas indirectement `std::fill` aux modèles NE2000 et ISP1160. Les cinq contrôles
+NAT sont inscrits (sans déclenchement réel inventé), le registre reste valide
+avec les étapes réseau désactivées, et `<algorithm>` est inclus directement.
+Le même audit couvre les autres appels aux algorithmes standard du cœur
+(CPU, YM2149, Shifter et Machine) sans inclusion explicite. Le cœur Moira
+inclut aussi `<cstdlib>` pour les appels `std::getenv` de son instrumentation,
+y compris ceux des en-têtes d'implémentation ; aucune logique CPU ne change.
+Le job WASM fixe désormais Emscripten à la version 7.0.0 utilisée pour cette
+validation, plutôt que de suivre une version `latest` changeante.
+Les jobs Windows/Winsock, macOS Universal 2, Linux bionic/ARM64 et Android
+passent sur le commit du port ; les corrections sont validées séparément
+avant le nouveau passage CI.
+
+## NAT intégré : remplacement de libslirp par le réseau de POM2 (2026-11-09)
+
+Le backend réseau de POM2 est importé à `b07f3a0a`, avec ses tests et sa
+provenance sous `extern/pom2nat`. `NatBackend` l'adapte à la NE2000 sans
+modifier le cœur : IPv4/IPv6, DHCP, DNS asynchrone, TCP/UDP, fragments,
+sondes de fenêtre nulle et publications explicites de ports. Le GUI, les
+profils et le headless utilisent `nat` ; les anciennes options `--slirp*`
+et la clé `slirp=` restent acceptées. Les profils rejouent aussi le mode
+restreint, l'accès loopback et la liste de publications. Un port occupé
+refuse le backend entier, plutôt que d'appliquer une liste partielle.
+
+La dépendance libslirp/GLib et sa détection sont retirées. Le NAT est livré
+avec le réseau hôte des cibles de bureau, désactivé avec `NEOST_WITH_NET=OFF`
+et sur Android/WASM. La CI exécute les tests NAT, un build sans sockets,
+et les échanges Winsock dans le job Windows ; le packaging autorise désormais
+la DLL système `iphlpapi`. Le job NAT évite le miroir Ubuntu Azure qui avait
+consommé ses 30 minutes sans atteindre la compilation.
+
+Validation locale macOS : GUI/headless compilés en Release, 645 contrôles de
+configuration/logique, tests NAT/résolveur/adaptateur, test NAT ASan/UBSan,
+quatre contrôles via la NE2000 et STinG/ENEC résolvant localhost puis recevant
+une réponse HTTP locale. Le palier `full` passe, y compris les 56 étalons
+pixel disponibles et le boot GUI ; 12 étalons sur ROM propriétaire et neuf
+étapes dépendant de médias/RTL absents sont recensés comme non exécutés.
+L'adaptateur sans réseau est configuré, compilé et exécuté séparément.
+Graphify et son wiki sont rafraîchis par AST local sans API. Les nouveaux
+jobs CI et un LAN physique entre ordinateurs restent à exécuter.
+
+## Vroom Elite : intro rayée reproduite dans Hatari et sonde GLUE (2026-11-05)
+
+La trame rayée n'est plus un écart démontré propre à NeoST. Un balayage
+d'Hatari sur 1 000 trames sans entrée retrouve 20 fois la même séquence :
+basculement 60 Hz à 33:500, retour à 50 Hz à 34:40, compteur avancé de
+deux octets, attente du stabilisateur raccourcie de quatre cycles. Les
+captures aux VBL 8054/8055/8056 montrent l'intro lisible, rayée, puis lisible.
+
+La sonde `probe_vroom_intro_glue.py`, sans ROM ni données du jeu, rejoue
+les écritures dans GSTMCU et NeoST : 160/230 octets en séquence normale,
+162/184 en séquence tardive. Les limites du modèle et l'écart connu de
+quatre cycles sur la fin DE normale sont conservés. Aucun recalage du
+cœur ni modification des médias ; les mesures d'entrée VBL et de fréquence
+du défaut sur STE réel restent nécessaires pour une conclusion matérielle.
+
+Validation : sonde GLUE conforme aux observations, diagnostics intro
+rayée/rétablie et Game Over à zéro point reproduits. Les bancs et les
+56 étalons pixel du palier `full` passent. Le test GUI reste bloqué dans
+le sandbox macOS ; interrompu seul, il fait échouer l'orchestrateur. Le
+même boot de 400 trames et le contrôle de capture passent hors sandbox.
+Contrôles des verdicts de rejeu verts ; Graphify et wiki rafraîchis sans API.
+
+## Vroom Elite : cause des bombes après Game Over (2026-11-05)
+
+Le plantage à zéro point vient des données de scores de l'image Elite.
+Le chargeur copie un secteur brut dans le classement ; le jeu saute sa
+mise à jour si le score est nul, puis utilise une valeur invalide comme
+indice de glyphe et écrit à `$FFC97A`. Hatari avait marqué 60 points dans
+le premier témoin, ce qui masquait cette chaîne. Une course accélérant
+sans braquer reproduit aussi les deux bombes dans Hatari, sans modifier
+le disque ni la RAM du jeu. Les bandes diffèrent entre émulateurs : la
+nouvelle garde reste un diagnostic snapshot natif, hors compatibilité.
+
+Le diagnostic, CASE_STUDIES, TEST_SOFTWARE et le suivi des bugs sont
+corrigés. Aucun changement du cœur n'est justifié par ce cas ; le défaut
+d'intro reste ouvert. Réinitialiser directement le secteur sur une copie
+jetable casse aussi le chargement : aucun correctif de média n'est livré,
+et l'image originale reste intacte.
+
+## Vroom Elite : intro qualifiée et course couverte sous TOS 2.06 (2026-11-05)
+
+Le parcours STE 1 Mo sous TOS 2.06 UK atteint le menu JOYSTICK/AUTO,
+la grille puis la conduite : quatre captures à 0,02–0,18 % d'Hatari,
+fenêtre ±40 et seuil 0,5 % conservés. Les entrées souris/joystick sont
+décalées de 2224 trames par rapport au parcours 1.62 ; sans ce décalage,
+la démonstration automatique pouvait être prise pour une partie.
+Un pilotage adapté franchit un tour complet, puis ses commandes figées
+reproduisent exactement la capture finale depuis reset, sur 18 001 trames.
+Le nouveau snapshot complète celui d'Elite sous 1.62.
+
+L'intro rayée est isolée à la seule trame 8500 parmi 61 captures ; elle
+se rétablit dès 8501 sans nouvelle entrée. Les traces localisent des
+écritures de bordure avancées de quatre cycles, un retrait droit manqué
+et 184 octets consommés par ligne au lieu de 230. Le mécanisme est établi
+dans NeoST, sa conformité matérielle reste inconnue. Le cœur est inchangé.
+
+Un défaut distinct est conservé : l'ancien pilotage transposé finit en
+Game Over, puis NeoST affiche deux bombes tandis qu'Hatari atteint les
+scores. Trois diagnostics snapshot explicites gardent cet échec, la trame
+rayée et son rétablissement ; ils ne comptent pas comme compatibilité.
+Les médias et les références matérielles/RTL restent inchangés.
+
+Validation : nouveau rejeu comparé, tour snapshot et trois diagnostics
+rejoués avec succès. Les bancs du palier `full` passent ; l'orchestrateur
+termine en échec sur le GUI bloqué par le sandbox macOS, puis le même boot
+de 400 trames et sa capture non uniforme passent hors sandbox. Le contrôle
+du comparateur, sauté faute de Pillow dans le Python système, passe dans
+l'environnement de test équipé, ainsi que les contrôles des verdicts de
+rejeu. Ancres et chiffres de documentation vérifiés ; Graphify et wiki
+régénérés localement, sans API.
+
+## Vroom : conserver uniquement l'image Elite dans la ludothèque (2026-11-05)
+
+À la demande du mainteneur, l'image sans suffixe est supprimée de la
+ludothèque locale. Sa copie `[reloc fix]` rejoint les artefacts d'audit hors
+de `disks/`. Les six scénarios qui en dépendent sont conservés dans
+`tests/replays/archive/vroom_retired.json`, hors des suites actives ; leurs
+échecs documentés ne sont pas considérés comme corrigés. Les rejeux Elite
+restent actifs, dont le parcours natif d'un tour complet.
+Validation : suite `full`, boot GUI compris, deux rejeux Elite et un parcours
+snapshot Elite passent ; l'empreinte de sa disquette est inchangée.
+
+## Vroom STE : conduite vérifiée et verdicts du banc renforcés (2026-11-05)
+
+Croisement des deux images sous TOS 1.62 et 2.06, STE 1 Mo, huit graines par
+combinaison : l'image sans suffixe donne six échecs de chargement sous 1.62
+et un halt après l'arrêt audio sous 2.06. Elite atteint les huit menus sous
+1.62 ; sous 2.06, cinq menus avec les mêmes entrées, trois après des appuis
+supplémentaires. Une capture d'intro rayée reste à qualifier. Les médias et
+ROM restent inchangés ; ces essais ne prouvent pas la fidélité matérielle.
+
+Les deux images présentes atteignent une course pilotée, Elite sous TOS 1.62
+et l'image sans suffixe sous TOS 2.06. Les parcours longs franchissent un tour
+complet, puis continuent à rouler ; leurs 15 401 trames sont rejouées depuis le
+reset avec les mêmes captures finales. Deux gardes snapshot séparées des
+comparaisons Hatari : `tests/replays/vroom_laps.json`.
+L'objectif reste ouvert : cette dernière
+plante encore suivant le moment où l'on quitte le titre. Un nouveau cas isolé
+montre une IRQ Timer A en attente qui relance la musique après son arrêt, puis
+le chargement écrase son gestionnaire encore actif. La fiche Motorola ne permet
+pas d'effacer cette IRQ pour faire passer le jeu ; aucune modification du cœur.
+
+Le comparateur rejoue maintenant la souris, avec un déplacement configurable
+identique des deux côtés. Des empreintes des scènes inspectées empêchent un
+accord entre deux titres ou menus de valider une prétendue course. Le nouveau
+parcours Elite passe à 0–0,48 % ; deux diagnostics de l'autre image restent
+rouges, seuils conservés. Recettes et limites dans `docs/CASE_STUDIES.md`.
+Le comptage des pixels utilise aussi les trois composantes RGB : l'ancien
+arrondi en luminance pouvait cacher une petite différence bleue.
+Le banc lit désormais les fichiers aux dates exactes : demander 101/201
+lisait auparavant deux fois la trame 200, et une image absente pouvait être
+remplacée silencieusement par la dernière disponible. Les cinq rejeux Vroom
+conservent leurs verdicts. L'audit audio relève 19 changements d'échantillon
+avec seulement 72 cycles de dérive sur 2264 trames : l'écart de phase est
+principalement présent au démarrage de la musique, pas accumulé par le timer.
+La dernière lecture disquette porte déjà 236 036 cycles de décalage ;
+l'initialisation audio n'y ajoute que 12 cycles. La variante VBL rejetée
+reste bloquée dans l'intro Elite avec le parcours d'entrées complet.
+
+**Complément reversé le 2027-01-01 — histoire d'outillage du banc `compare_titles`, sortie de l'étude de cas Vroom (retiré de `docs/CASE_STUDIES.md`).**
+
+**Correction du banc** : les essais initiaux pouvaient rendre 0 % alors que
+les deux programmes restaient au titre ou au menu. `scene_hashes` exige
+désormais, pour ces nouveaux parcours, les captures NeoST inspectées (SHA-256
+des pixels RGB, **échelon snapshot**). Cette garde complète l'accord Hatari
+de grade D ; elle ne prouve pas le matériel. Une scène différente échoue
+même si Hatari affiche exactement la même mauvaise étape.
+Le comptage des pixels est corrigé séparément : le maximum des différences
+R/G/B remplace la conversion en luminance, qui arrondissait une différence
+bleue de 1 à zéro. Les chiffres Vroom ci-dessus restent inchangés ; les
+dimensions différentes sont refusées. `check_compare_titles.py` couvre ces
+cas et les transitions des boutons du pilote souris.
+
+Un second défaut du banc est reproduit avec le vrai headless sur EmuTOS :
+demander les trames **101 et 201** lisait deux fois `n_00200.ppm`. Le pas
+était calculé sur les différences entre dates, alors que le headless capture
+les multiples absolus du pas. De plus, une capture manquante était remplacée
+par la dernière image disponible avant même le contrôle du verdict.
+`neost_frames` prend maintenant le PGCD des dates absolues et
+`read_neost_frames` exige chaque fichier portant le numéro demandé.
+La contre-épreuve lit bien `n_00101.ppm` puis `n_00201.ppm` ; une capture
+finale absente échoue. Les dates du manifeste existant étaient divisibles par
+l'ancien pas : les cinq rejeux Vroom conservent leurs trois succès et leurs
+deux échecs, aux mêmes pourcentages.
+
+`compare_titles.py --mouse TRAME:SCRIPT` transmet `.LRUDlrud123` aux deux témoins.
+`--mouse-step 60` permet ici les gestes du menu ; les anciens pas de 8 restent
+le défaut. Les scripts qui se chevauchent sont refusés, boutons relâchés en
+fin de script. L'oracle ajoute seulement l'entrée relative `mousemove` à
+sa FIFO, comme son chemin hôte SDL. Aucun comportement de puce n'est changé.
+
+## Audit contradictoire du témoin VBL (2026-11-05)
+
+Confrontation aux schémas ST-4081 et au manuel 68000, puis substitutions
+isolées de VSYNC/verrou et variations de reset/E-clock. Un artefact du
+harnais est corrigé : l'absence de front de reset explicite créait une VBL
+initiale dans la variante asynchrone. Après correction, les variantes donnent
+les mêmes PC que le témoin courant. Les captures tronquées, CPU arrêté et
+arguments invalides sont désormais refusés par le pilote RTL.
+
+Les trois écarts NeoST restent ouverts ; les scores changent avec la phase
+E-clock. Le fonctionnement des jeux sur le matériel reste une contrainte :
+la variante qui bloque Vroom est rejetée. Aucun changement du cœur, aucun
+étalon réécrit. Neuf cas de refus contrôlés ; banc CPU+GSTMCU vert avec
+ses références inchangées. Recettes et limites : `docs/STCPU_BENCH.md`.
+
+## TOS 2.06 : contre-épreuves Timer C et VBL (2026-11-04)
+
+Timer C démarre déjà 88 cycles plus tôt dans NeoST que dans le témoin
+expérimental à phases disque et origine VBL alignées. Modifier sa conversion
+d'horloge ne résout pas la collision. La nouvelle sonde VBL indépendante du
+TOS relève 16/19 PC empilés identiques au modèle CPU + GSTMCU ; le préarmement
+hors STOP donne 19/19, mais conserve le halt TOS et bloque Vroom Elite.
+Ces variantes restent dans les binaires de diagnostic : aucun correctif
+non validé n'est ajouté au cœur. La sonde conserve un verdict rouge explicite.
+
+## TOS 2.06 : résidu avant AUTO localisé (2026-11-04)
+
+Le traceur ajoute `--phase preauto` (trame 340 → entrée AUTO) et un relevé
+JSON des points de passage, cycles et registres. Dans le témoin expérimental
+à phases disque et origine VBL alignées, l'attente disque expire 64 cycles
+plus tard sur le compteur système 200 Hz ; le balayage mémoire ramène l'écart
+à 60. Les 832 dernières instructions avant AUTO gardent cet écart constant.
+La prochaine mesure porte sur l'armement Timer C et sa chaîne d'interruption.
+Cœur inchangé ; collision toujours ouverte, aucune fidélité matérielle déduite
+de cet accord partiel entre émulateurs.
+
+Validation : captures reset, preauto et auto exécutées ; les deux fenêtres
+existantes reproduisent leurs écarts documentés. Les 31 tests du comparateur
+passent. Graphify et wiki régénérés ; aucune suite pixel relancée, cœur inchangé.
+
+## Comparaisons sans patch TOS et lecture des traces Hatari (2026-11-04)
+
+La reprise des traces depuis le reset révèle une lecture périmée du compteur
+événementiel Timer B : le front DE échu attendait encore le dispatch de fin
+d'instruction. Les accès MFP consomment désormais ce front avant de lire ou
+écrire les registres. Les 25 491 instructions du premier délai vidéo TOS 2.06
+suivent le même flux qu'Hatari ; les registres et cycles ne sont pas tous égaux.
+`trace_tos206_boot.py` rend les captures reset/AUTO reproductibles avec les
+configurations, commandes et empreintes. La collision finale de pile reste ouverte.
+Les contre-épreuves à phases disque alignées isolent aussi une dérive de l'origine
+VBL d'Hatari au milieu d'une instruction ; elle n'est pas portée dans NeoST.
+Après neutralisation dans une copie temporaire du témoin, 60 cycles restent à
+expliquer avant AUTO. Suite complète et 17 rejeux verts ; la graine 4 reste en échec.
+
+Les rejeux imposent maintenant `--patch-tos off --fast-boot off --fastfdc off`
+à Hatari. `audit_tos_patches.py` mesure ses changements ROM et RAM avant
+exécution : 21 captures sur sept versions natives ST/STE, sources inchangées.
+L'analyse de chaque famille de patch explique comment s'en passer dans
+`docs/HATARI_AUTOMATION.md` ; aucun patch n'est ajouté dans NeoST.
+
+Correction issue de cet audit : sélectionner TOS 2.05 avec un profil ST/Mega ST
+bascule maintenant vers STE. La ROM originale accède au son DMA dès `$E00096`,
+avant l'installation des vecteurs ; l'ancien profil partait en RAM vide et
+restait sur un écran uniforme. Le démarrage FR atteint désormais le bureau,
+capture identique au lancement STE explicite. Les profils STE/Mega STE sont
+conservés. Hatari contourne cette incompatibilité avec ses patchs `TP_ANTI_STE`.
+
+Le lecteur de traces ne compte plus l'aperçu `cpu_regs` d'Hatari comme une
+instruction exécutée et associe ces registres au PC suivant. Il ne confond
+plus un opérande `D0` avec sa valeur. Quatre contrôles ajoutés, 31 tests du
+comparateur et banc temporel verts. Les traces TOS 2.06 concordent sur
+1190 instructions avant l'entrée VBL fautive de NeoST : la collision reste
+ouverte.
+
+Lemmings : le faux échec pixel du menu est résolu. Les traces au premier
+passage en `$4370` donnent les trames 2615/3159, soit 544 de décalage de
+chargement. Avec la convention de capture (fin de trame NeoST, VBL Hatari),
+l'offset est 545 ; le pas 2 recherchait auparavant la mauvaise parité. Le
+rejeu transmet cet offset mesuré, sans changer le seuil 0,5 % ni la fenêtre
+±30. Les 16 autres rejeux sont verts sans patch TOS, puis Lemmings a été
+rejoué avec succès. Sa couverture reste le menu, aucune partie jouée.
+
+Validation finale : `run_all.py --tier full` entier vert, démarrage GUI inclus ;
+cinq captures Lemmings à 0 pixel, 31 tests du comparateur verts, audit des
+21 configurations terminé. Empreintes des ROM et disquettes originales
+inchangées. La collision rare TOS 2.06 n'est pas déclarée corrigée.
+
+**Complément reversé le 2027-01-01 — lecteur de traces (retiré de `docs/CASE_STUDIES.md`).** Le comparateur est `tools/trace_diff.py` ; le mélange Hatari qu'il sait désormais lire est `cpu_disasm,cpu_regs,cpu_video_cycles` : le dump de registres décrit le PC suivant et contient un aperçu désassemblé, qu'il ne faut pas compter comme une seconde instruction exécutée (étude de cas « TOS 2.06 : la VBL écrase le contexte sur la pile temporaire »).
+
+## FDC : cadence DMA et reproduction Switchblade (2026-11-04)
+
+Le vol de bus DMA immobilise le CPU, sans retarder le prochain octet du WD1772.
+NeoST conserve les 32 cycles de coût CPU par bloc de 16 octets, mais retire leur
+ajout aux échéances FDC : cadence DD de 4096 au lieu de 4128 cycles. Cette
+correction suit la fiche WD1772 et diverge volontairement du handler Hatari.
+Le précédent alignement sur Hatari ne constituait pas une preuve matérielle.
+
+Deux autres erreurs de domaine temporel sont corrigées : conversion de SCLK
+STE/Mega STE vers l’horloge bus, et attente d’index réarmée depuis l’horloge
+qui a servi à calculer le temps restant. Tests de cadence avec/sans CPU,
+conservation du vol de bus et dispatch d’index en retard ajoutés. Le banc
+intégré distingue cadence disque, temps de scrutation CPU et fin de commande ;
+les captures de référence Hatari ne sont pas réécrites.
+
+Switchblade, image originale, graine 8 : titre débloqué ; le rejeu permanent
+utilise désormais cette graine. TOS 2.06, graine 4 : double faute toujours
+reproduite, explicitement laissée ouverte. Aucun patch de ROM, de disquette
+ou de RAM invitée n’est ajouté.
+
+Validation : 64 graines Switchblade, 64 titres identiques à Hatari (0 pixel),
+rejeu à graine 8 vert ; 641 autotests logiques verts et banc temporel corrigé vert.
+Les autres bancs du palier full sont passés ; ses deux échecs de comparaison
+(FDC et snapshot audio) ont été corrigés puis leurs sous-suites rejouées. Le GUI,
+bloqué par le sandbox macOS, a été validé hors sandbox. Le snapshot audio a
+changé de 192 pixels avec la phase de boot : 100 mots cohérents, 29 paliers,
+progression 382→384 octets ; les bancs CPU+GSTMCU restent inchangés.
+**À ce stade du chantier : 16/17 rejeux verts, Lemmings en échec pixel**, seuil conservé à 0,5 % :
+menu atteint des deux côtés, aucun halt, mais 0,75 à 36,39 % d’écart avec la
+fenêtre originale. Une recherche diagnostique élargie à ±240 trames ne résout
+pas les différences. Résolu ensuite par l'alignement sur l'entrée du menu
+(voir « Comparaisons sans patch TOS » ci-dessus), pas par un changement du rendu.
+Aucun accord général de compatibilité n’est revendiqué.
+
+**Complément reversé le 2027-01-01 — reprise FDC du 2026-11-04, restes (retiré de `docs/TEST_SOFTWARE.md`).** Switchblade, graine NeoST 8 : balayage 1–64 également vert au titre, médias originaux. Lemmings : le rejeu couvre seulement le menu animé ; une partie à la souris reste à tester. Le halt TOS 2.06 à graine 4 reste ouvert, reproduit sur `diskA.st`.
+
+## Rejeux : médias intacts et refus des faux verts (2026-11-04)
+
+Le TOS et les disquettes de jeu ne sont pas corrigés ni remplacés pour faire
+passer la compatibilité. `compare_titles.py` conserve les journaux et vérifie
+les SHA-256 des sources avant/après, ROM, lecteur B et échanges de disquette
+compris. Une altération devient une erreur ; les écritures émulées restent
+dans les copies de travail.
+
+Un CPU arrêté ou une capture demandée absente invalide désormais un rejeu,
+même si les pixels comparés concordent. Les diagnostics d'échecs connus sont
+exclus du parcours par défaut et comptés à part avec `--only` ; le bruit Vroom
+ne compte plus comme un jeu compatible et son diagnostic a été reproduit sur
+l’image originale, désormais utilisée par le rejeu (graines 5/3, 0,0 % à 5200).
+Les IDs inconnus et les sorties anormales d'Hatari sont également refusés. Contrôles sans ROM
+ajoutés à `run_all.py` ; contre-épreuve avec le halt TOS 2.06 public, bien rejeté.
+
+Validation : 17 parcours de compatibilité, 0 échec, contrôle d'intégrité des
+médias actif ; diagnostic Vroom séparé. Palier `full` vert, GUI compris, et
+nouveaux contrôles de verdict verts. Cœur inchangé : cette passe corrige le
+harnais, pas les collisions rares encore consignées au TODO.
+
+## Vroom : cause de l'écran bruité sous TOS 2.06 (2026-11-04)
+
+Recette retrouvée dans les scripts temporaires : SPACE à partir de 1300, tenu
+12 trames, joystick à 1000. Les taux initiaux se reproduisent : 6/12 graines
+STE, 4/12 Mega STE sur la copie réparée. La VBL du jeu désélectionne le lecteur
+pendant le chargement ; le jeu ignore l'erreur et copie un tampon périmé sur
+l'image. Depuis le même état, annuler uniquement l'indicateur d'arrêt automatique
+en `$3A` suffit à obtenir le menu normal. Cœur inchangé ; fréquence sur le fer
+inconnue. Le mécanisme sort des bugs à expliquer → `docs/CASE_STUDIES.md`.
+
+`compare_titles.py --key-hold` et le champ `key_hold` des rejeux gardent la durée
+d'appui des deux côtés et dans le résumé JSON, avec le défaut inchangé de 8.
+`vroom_tos206_loader_collision` conserve l'échec connu sur la copie réparée,
+graines NeoST 2 / Hatari 3 : bruit identique, 0,0 % à 5200. Ce vert ne désigne
+pas une partie réussie. Les deux parcours Vroom TOS 2.06 existants passent avec
+leur durée par défaut ; durées nulles ou négatives rejetées.
+
+## TOS 2.06 : collision de pile au démarrage, indépendante de Vroom (2026-11-04)
+
+SPACE aux trames 100 et 300, STE 1 Mo, graine 4 : double faute avant toute
+instruction de Vroom, reproduite aussi avec la disquette publique `diskA.st`.
+La VBL écrase le contexte GEMDOS dans la basepage avant le passage sur la pile
+noyau. Depuis le même état, masquer seulement la fenêtre de changement de pile
+fait atteindre le bureau. Preuve ROM de grade C ; fréquence sur le fer inconnue.
+Recette et contre-épreuve dans `docs/CASE_STUDIES.md`. Cœur inchangé.
+
+L'ancien écran bruité reste à reproduire avec ses entrées exactes. Les nouveaux
+rejeux `vroom_tos206_ste` et `vroom_tos206_megaste` couvrent le menu puis l'entrée
+en course sur l'image originale, avec SPACE plus tardif et graines explicites.
+Validation : les deux rejeux passent, écart maximal de 0,0 % sur STE et 0,05 %
+sur Mega STE aux trois captures. Balayage public : 1 halt sur 64 graines ;
+contre-épreuve depuis le même état : halt sans masquage, bureau avec masquage.
+
+## Switchblade : cause de l'écran noir, et graines dans les rejeux (2026-11-04)
+
+La fusion de `nuit/todo` ajoute le PC au journal des fronts INTRQ et conserve
+les résultats historiques de ses balayages. La conclusion matérielle reste
+ouverte : les fréquences mesurées dans les émulateurs ne sont pas des mesures
+sur ST, et la correction ultérieure FDC/DMA débloque la graine 8.
+
+
+Le chargeur laisse `flock` nul : une VBL du TOS 1.04 UK lit le statut FDC et acquitte
+la fin du READ TRACK avant sa boucle d'attente. Depuis le même état sauvegardé,
+poser seulement l'octet `$43E` fait passer la graine 8. Le cœur reste inchangé :
+l'acquittement suit la fiche WD1772. La fréquence sur machine réelle reste inconnue
+→ `docs/CASE_STUDIES.md`.
+
+`compare_titles.py` accepte `--fdc-seed` et `--hatari-seed`, indépendants et consignés
+dans son JSON. Les rejeux acceptent les deux champs ; `switchblade_title_st` garde
+le parcours jusqu'au titre, sans prétendre couvrir une partie jouée.
+
+Validation : rejeux Switchblade et Vroom Elite verts ; étapes non graphiques du
+palier `full` vertes, dont les 56 étalons pixel et les bancs RTL. Le boot GUI est
+bloqué par les services macOS dans le sandbox ; relancé hors sandbox, il termine
+ses 400 trames et sa capture passe le contrôle. Binaires reconstruits avant verdict.
+
+## Bubble Ghost et Chessmaster, lancés sans passer par le bureau (2026-11-04)
+
+`--auto` les démarre sous TOS 1.04 ou plus, sans modifier les images, et `compare_titles` accepte `--disk-b`. Les deux entrent aux parties rejouées, sans joystick, et concordent à 0,0 % sur ST jusqu'aux écrans vus. Chessmaster plante sous TOS 1.62 chez NeoST comme chez Hatari, à la même instruction.
+
+## RTC : la fiche RP5C15 est rapatriée, le code la suit (2026-11-04)
+
+La fiche Ricoh RP/RF/RJ5C15 entre dans `setup_silicon_refs.sh`, à son empreinte. Relue contre `Rtc.cpp` : registres, masques, ADJ, Timer EN, année bissextile et RESET concordent, sans changement de code. Quatre points qu'elle ne dit pas sont marqués [F].
+
+## `--fdc-seed` : l'angle de la disquette se choisit (2026-11-04)
+
+Le disque réel n'a pas d'angle défini au démarrage, et NeoST n'en tirait qu'un seul. Xenon 2 charge son niveau en 332 à 684 trames selon cette graine, contre 348 à 692 sous Hatari selon la sienne : l'écart relevé venait de deux tirages → `docs/CASE_STUDIES.md`. Sans cette option, rien ne change.
+
+Balayage sur 89 disques, 5 graines, en ST et en STE : seul Vroom change de sort selon la graine. STinG et `ENEC.STX` chargent aussi sous TOS 1.02, 1.04, 1.62 et 2.06.
+
+Vroom reste ouvert : NeoST et Hatari le font planter selon la graine, un vrai STE non, d'après le mainteneur. Le mécanisme lu sous TOS 1.62 est une relocation de 2 octets lue comme 4 → `docs/CASE_STUDIES.md`.
+
+`tools/make_reloc_probe.py` fabrique une disquette qui mesure ce point sur machine réelle, sans le jeu.
+
+L'image `[cr Elite]` révélait un écart propre à NeoST sur STE : son intro plein écran ne rendait plus la main au programme principal. Corrigé : attente E-clock de l'ACIA datée au début du cycle bus, et VBL prise au dispatch hors STOP. SPACE mène au titre, à 0,0 % d'Hatari. Bancs RTL et sondes de timing restent verts → `docs/CASE_STUDIES.md`.
+
+`tools/fix_short_reloc.py` répare une copie en portant la taille du fichier à 2444 octets. Sur cette copie, 24 graines sur 24 passent sous TOS 1.04, 1.06 et 1.62 chez NeoST, contre 7 à 10 avant : la cause de ces échecs est démontrée dans les émulateurs. Le bruit sous TOS 2.06 survit et reste ouvert.
+
+## Pirates : l'écart d'intro est un tirage au hasard (2026-11-04)
+
+Le bruit noté côté Hatari ne se reproduit plus, et le reste de l'écart vient de XBIOS `Random`, semé sur `_hz200`. Le titre sort des bugs ouverts → `docs/CASE_STUDIES.md`. Les bits 3, 7 et 11 de la palette relue sur ST entrent au TODO.
+
+## WD1772 : écriture selon la fiche (2026-11-04)
+
+Le bit 6 retombe au départ d'un Write Sector, [B] p. 1-9. INTRQ 24 µs après le dernier CRC d'un Write Sector, et $F7 pour deux octets avec une seule DRQ en Write Track, [B] WD177X-00 p. 1-12, 1-13, 1-15. Images identiques sur 89 disques joués, sans savoir combien écrivent réellement sur disquette. La sonde `fdc_write` de l'oracle et `neost-stx-test` passent par ces lignes.
+
+## Bancs RTL en CI (2026-11-04)
+
+Nouveau job `rtl` dans `tests.yml` : Verilator 5.054 compilé puis gardé en cache, RTL aux épingles, six bancs. Premier passage vert sur `72ded68`, GCC et Linux, 27 minutes avec la compilation de Verilator : mêmes verdicts que sur macOS, et le job devient bloquant.
+
+## Suite d'Hatari : le port série aussi (2026-11-04)
+
+`run_hatari_suite.py` rejoue `serial/` sur MFP, MIDI et SCC : les 44 octets sortent justes. `--scc-dump` capture le canal B du SCC.
+
+## L'option `NEOST_WITH_IMGUI` est retirée (2026-11-04)
+
+Elle ne compilait plus depuis longtemps, et toute la GUI dépend d'ImGui. Sans ImGui, il reste `neost-headless`.
+
+## Restes de fiches, sur les disques d'abord (2026-11-04)
+
+- **MFP** : UE s'efface après un cycle de TC, [B] MK68901 p. 17, MC68HC901 § 7.3.2, et non après un bit entier.
+- **SCC, No Vector** : le vecteur reste figé sur l'IUS jusqu'à Reset IUS, [B] UM010902-0609 p. 44.
+- **SCC** : Reset Underrun est sans effet transmetteur coupé, et Send Abort vide le tampon TX et lève Underrun/EOM, [B] UM010902-0609 p. 141-142.
+- **WD1772, `$D8`** : la fiche dit que seul `$D0` rend son interruption effaçable. Appliqué à la lettre, Super Hang-On s'écarte de 99 % à la trame 500. Essayé puis retiré, écart marqué `⚠ [B]`.
+- **ACIA, octet en vol au master reset** : essayé puis retiré, le SCI du 6301 continue d'émettre et un modèle juste demande un champ d'état de plus. Écart marqué, aucun titre touché.
+- A/B sur 89 disques joués : images identiques avec les corrections gardées.
+
+## Passe STX, et A32 : l'état du compteur vidéo en membre (2026-11-04)
+
+- **Passe STX au joystick** : 11 disques contre Hatari, 10 à 0,0 % aux écrans vus. Avec le disque B, Golden Axe, Lethal Xcess, Wings of Death et Rainbow Islands se jouent des deux côtés. Les écarts qui restent sont des parties qui divergent. Golden Axe et Wings of Death rejoignent `run_game_replay.py`.
+- **A32** : `VideoCounterState vc_` regroupe les 8 champs du compteur vidéo. Empreintes d'état identiques au binaire d'avant sur 6 cas, démos à bordures et moteur plein écran compris.
+
+## STinG : le GET HTTP réel passe (2026-11-04)
+
+- STinG 1.26 et le vrai `ENEC.STX` résolvent theoldnet.com et reçoivent `HTTP/1.1 200 OK` par `--slirp`, 4 runs sur les 5 du jour. Le premier a échoué en DNS, cause inconnue.
+
+**Complément reversé le 2027-01-01 — adresse résolue et code d'erreur (retiré de `docs/EXTENSIONS.md`).** Rejoué le 2026-11-04 avec `disks/sting_ethernec.st` : `DNS=138.197.157.224`, puis `HTTP/1.1 200 OK` depuis theoldnet.com, sur 4 runs de suite. Le premier run du jour avait échoué en DNS (`err -17`), sans que la cause soit identifiée ni l'échec reproduit.
+
+## WSDETECT : un juge de la GLUE qui ne doit rien à Hatari (2026-11-04)
+
+- **`tools/run_wsdetect.py`**, palier `fast` : le détecteur de wakestate de Troed/SYNC, disque CC0, sous EmuTOS. NeoST rend les longueurs que son source annonce : 162, 54, 206, 204 octets en WS1 à WS4, 180 sur STE et Mega STE, 206 sur Mega ST. Aucun relevé de ce disque sur machine réelle n'est au dépôt.
+- **`tools/run_sting_boot.py`**, palier `fast` : STinG 1.26 et le vrai `ENEC.STX` chargent et activent le port sur la NE2000, sans réseau. En `--slirp-restricted`, 279 paquets sortent sans perte et la résolution échoue faute de réseau, comme prévu. Le GET HTTP réel n'a pas été rejoué.
+
+## `compare_titles` : deux fausses alarmes en moins (2026-11-04)
+
+- **Eliminator-Nebulus** : ses 69 % venaient du pas de 2 trames de la passe, sur un dégradé qui bouge à chaque trame. Avec un pas de 1, il est à 0,2 % au plus.
+- **Moyenne résolution pure** : NeoST sort 640×200, Hatari 832×552 avec bordures. L'outil ne cadrait pas, d'où les 49 % de Killing Game Show et les 14 % de Gods. Notator et Killing Game Show tombent à 0,0 %. Une passe ST complète ne signale plus que des parties qui divergent, Eliminator-Nebulus et Xenon 2.
+- **Notator 3.0** atteint son interface, avec et sans clé : cette copie crackée n'en a pas besoin.
+
+## MFP confronté à ses fiches, et parties jouées au joystick (2026-11-04)
+
+- **Le MFP est audité contre MC68901, MC68HC901 et MK68901** : 189 commentaires gradés, 11 désaccords relevés. Quatre sont corrigés :
+  - En event-count, I3 et I4 gardent leur interruption. Seule la fiche de 1984 disait le contraire, contre les deux autres, le RTL et Hatari.
+  - Le reset garde TADR à TDDR et les compteurs. Il efface SCR, UCR, RSR et arrête l'USART.
+  - Une erreur de réception part sur Buffer Full quand son canal est désactivé.
+  - Le bit 0 d'UCR se lit à zéro, et SCR masque ses bits inutilisés.
+  Le reste est dans le TODO. Aucun étalon ne bouge : aucun logiciel du catalogue n'exerce ces cas, ce sont des preuves de fiche.
+- **`compare_titles --joy`** : la même suite de masques joystick des deux côtés. 49 disques sur ST, clavier et joystick jusqu'à la trame 8000, sans plantage propre à NeoST. 40 restent sous 3 % à tous les écrans vus. Les écarts lus sont du jeu qui diverge (Buggy Boy, Xenon 2, Captain Blood, circuits de Super Sprint, cartes de Teenage Queen, messages de Super Hang-On et de Gods), du cadrage de l'outil (Killing Game Show), ou la lecture du tir sur Flood.
+- **Étalon `rtl_med_pal`** : moyenne résolution contre le modèle GSTMCU, 0 pixel d'écart sur 640×200.
+
+## Audit des fiches : YM2149, WD1772, ACIA, et empreinte d'état (2026-11-04)
+
+- **Passes tenues au joystick** : 49 disques sur ST, 63 sur STE, 61 sur Mega STE, sans plantage propre à NeoST aux écrans vus. Sur Mega STE, la comparaison est plus bruitée : le TOS 2.06 démarre ~170 trames plus tard que sous Hatari, qui patche sa somme de contrôle.
+- **`tools/run_game_replay.py`** : neuf parties jouées contre Hatari, sous 0,5 % à toutes les trames relevées, changements de disquette compris. Sur ST : Buggy Boy, Lemmings, Chase HQ, Flying Shark, Shadow Warrior jusqu'au combat. Sur STE : Stardust en partie, Just Musix 2, Super Sprint. Sur Buggy Boy, la course entière est identique à 0,0 %, accident compris. Hors paliers, à lancer à la main avec un Python qui a Pillow : il faut les disques privés.
+- **Quatre puces de plus confrontées à leur fiche** : YM2149, WD1772, MC6850, Z85C30. Leurs écarts sont marqués `⚠ [B]` sur place.
+- **SCC** : une lecture du port donnée ne remet plus le pointeur de registre à zéro, [B] UM010902-0609 p. 28 et 30. Hatari le remet. Diagnostic Mega STE et étalons inchangés.
+- **WD1772, six points de fiche corrigés** : Restore (DR et sens), Seek Error selon V, STEP sortant en piste 0, $Dx au repos, bit CRC d'un ID faux. Le test : 80 disques joués, images identiques avant et après. Aucun logiciel du catalogue n'en dépend, donc ce sont des preuves de fiche.
+- **ACIA, IRQ tenue haute pendant le master reset** : fiche et RTL d'accord, Hatari la laisse lever sous `CR=%x01xxx11`. 80 disques joués, images identiques.
+- **ACIA, RDRF après overrun** : la lecture à la lettre de la fiche bloque cinq jeux. Essayée puis retirée, consignée dans `docs/REFERENCE_LADDER.md`.
+- **Filtre C10 du STF** : il coupe maintenant à 7,7 et 2,1 kHz, les valeurs du circuit. Les coefficients d'Hatari sont calculés pour 44,1 kHz et appliqués à 250 kHz, soit 43 et 11 kHz. Le STF sonne donc moins clair. Non écouté sur machine réelle.
+- Le test `tests/ym_c10_noise_logic.cpp` garde les deux : un ton à 10,4 kHz sort à 36 % de son amplitude sous C10.
+- **Bruit du YM à R6 = 0** : égal à R6 = 1, comme Hatari dit l'avoir mesuré. Son code tirait le LFSR 2× trop vite.
+- **`--state-hash-every N`** hache l'état complet. `tools/run_determinism.py` vérifie deux passes et une reprise de save-state, au palier `fast`. Il a fait figer l'horloge de l'UltraSatan, seule date hôte restée dans l'état.
+- **`tools/classify_selftests.py`** lit l'échelon que chaque test de logique déclare.
+
+## GLUE du STE sur écran entier à 60 Hz (2026-11-04)
+
+- **Le balayage GLUE repasse sur une trame à 60 Hz**, dans une seconde référence. Il trouve un décompte hérité d'Hatari : ses constantes d'octets supposent une ligne de 56 à 376, alors qu'à 60 Hz elle va de 52 à 372. Hatari n'annule que les deux masques posés ensemble ; un aller-retour par 50 Hz en cours de ligne en laisse un seul, et 2 octets d'écart avec le modèle.
+- **Le décompte part maintenant des fenêtres sur écran entier à 60 Hz, STE et Mega STE** : 664 écarts de bascule sur 1024 avant, 0 après. 42 écarts restent sur 2560, tous en haute résolution, inscrits. Le Mega STE reprend la correction par analogie, sans modèle propre.
+- **Aucun effet sur le logiciel réel** : 40 titres, jeux STE et démos, ROM américaine, 3000 trames, images identiques avant et après. Aucun programme connu n'exerce donc ce chemin, et le banc reste sa seule preuve.
+
+## Banc fx68k : tous les modes d'adressage, et --key dans la passe de jeux (2026-11-04)
+
+- **Banc fx68k** : huit programmes de plus, MOVE, ALU, MOVEM, sauts, RESET, RTR, traps et ligne A/F en utilisateur, sur tous les modes d'adressage. Plus de 6 700 accès, tous en accord une fois corrigé un seul défaut : la lecture en plus de MOVEM en relatif PC annonçait FC données au lieu de programme.
+- **`compare_titles --key`** entre dans les jeux : 51 disques sur ST, espace pressé jusqu'à la trame 8000. 45 sous 1 % d'écart avec Hatari. Les autres : animations aléatoires, cadrage de l'outil en moyenne résolution, et deux sans capture Hatari, à revoir.
+
+## Spectrum 512 : le logiciel réel juge le pixel, et contredit le RTL (2026-11-04)
+
+Le format Spectrum 512 documente à quel pixel chaque couleur de la ligne s'applique. Le vrai visualiseur tourne dans NeoST, et chaque pixel est comparé au décodage de l'image, sans émulateur ni RTL en jeu.
+- **13 images exactes à 0 pixel** sur 63 680 chacune : 7 sur ST, 6 sur STE. Quatre pixels d'avance sur la palette, comme le modèle, en donneraient de 10 à 1 118 de faux selon l'image.
+- **Le modèle a tort sur la palette** : son Shifter change la couleur 4 pixels trop tôt. Question close, code inchangé.
+- **Règle ajoutée** à `docs/REFERENCE_LADDER.md` : un écart de date d'écriture contre le RTL ne se porte pas sans démos ou images réelles.
+
+## Le 68000 et le faisceau sur STE : les RTL réunis, et la prise d'interruption (2026-11-04)
+
+Nouveau banc : le même programme sur fx68k + GSTMCU et dans NeoST, qui relève le compteur vidéo en RAM. 48 544 lectures comparées à l'octet.
+- **Compteur vidéo et phase de l'E-clock** : 47 999 lectures sur 48 000 identiques dès le premier passage. La relation CPU-faisceau, calée sur Hatari, est confirmée par un modèle du circuit.
+- **Prise d'interruption sur STE, corrigée** : la broche HBL ou VBL monte au cycle exact et `POLL_IPL` la voit, au lieu d'un commit au dispatch d'événement. MULU passe de 63 à 256 lectures exactes sur 256, la boucle courte de 216 à 256.
+  Le mécanisme existait en essai (`NEOST_PIN_ARM`), écarté en juillet parce qu'il s'écartait d'Hatari.
+- **Portée** : STE à 8 MHz. ST et Mega STE gardent le commit d'Hatari, faute de modèle. Écart accepté face à Hatari : première IRQ de `timer_b_event`, 14 cycles. Aucun étalon ne bouge.
+- **Le pixel** : une vraie écriture du CPU à chaque date de la ligne, 60 sur 64 identiques à la trame entière. Sur les 4 autres, le modèle réagit à `$FF820A` 3 cycles avant NeoST.
+  Avancer de 4 cycles donne 62 sur 64, et casse DHS More or Less Zero et Double Rez Trouble, écrites sur de vrais STE : le logiciel réel prime, la date reste celle d'Hatari. Question ouverte.
+- **Compteur du son DMA sur STE** : il suit la FIFO dès la fin de DE, au lieu de bondir au HBL. `dmasnd_poll`, qui figeait l'ancien comportement, est reposé. L'IRQ de fin de trame reste datée au HBL.
+- **`$FF820F`** : écriture prise jusqu'à 8 cycles avant la limite d'Hatari, 64 dates sur 64 identiques au pixel. Démos inchangées.
+- **Reset STE** : item clos sans code. `$FF8901` et la base vidéo sont effacés par /RESET sur le modèle (`gstmcu.v:401-438`), ce que NeoST faisait déjà ; la note « gardé par PORB » était fausse.
+- **Save-state** : version 58.
+
+**Complément reversé le 2027-01-01 — puce « Prise d'interruption sur STE, corrigée » ; « écarté en juillet » = le 2026-07-02 (retiré de `docs/STCPU_BENCH.md`).**
+
+**La prise d'interruption ne concordait pas.** Avant correction : boucle courte 216 sur 256, MULU 63 sur 256. NeoST, comme Hatari, levait l'IPL au dispatch d'événement, à la frontière d'instruction, et la commitait aussitôt. Le RTL échantillonne la broche à un point précis de l'instruction, avant le long calcul de MULU : une IRQ qui monte après ce point attend l'instruction suivante.
+
+| Interruption | Avant, comme Hatari | RTL, et NeoST maintenant sur STE |
+|---|---|---|
+| Broche | Levée au dispatch d'événement, frontière d'instruction | Levée au cycle exact, en cours d'instruction (`armHblPinAt`), vue par `POLL_IPL` |
+| Commit | HBL et VBL commitées au dispatch | Aucun, sauf HBL pendant un STOP |
+
+Le mécanisme existait, en essai (`NEOST_PIN_ARM`), écarté le 2026-07-02 parce qu'il s'écartait d'Hatari. Ce banc mesure leur désaccord. `POLL_IPL` de Moira concorde avec le témoin sur ces cas : le « +3 » de `FX68K_BENCH.md` n'apparaît pas dans NeoST à cette résolution de 4 cycles.
+
+## La GLUE du STE confrontée au modèle, impulsion par impulsion (2026-11-04)
+
+Nouveau banc : une impulsion 60 Hz ou haute résolution à chaque phase de la ligne, sur le modèle GSTMCU et dans la machine GLUE de NeoST, sans CPU. 1654 sur 1664 concordent,
+DE et octets, dont tous les retraits usuels. Les fenêtres de cette machine, port d'Hatari, n'avaient jamais été confrontées à un modèle du circuit.
+- **Trois seuils corrigés sur STE** : `Line_Set_Pal` à 58 ; haute résolution posée à 4 sans retrait gauche ; posée dans (40, 48] et retirée à 56 sans `NO_DE`.
+- **Écart accepté avec Hatari**, consigné. Aucun étalon ne bouge, démos STE repassées sans changement.
+- **Non traité** : 10 impulsions inscrites en référence, dont le DE précoce à 44. Largeurs au-delà de 32 hors verdict. Le ST garde la table d'Hatari, faute de modèle.
+
+## Le bus du STE lu sur la netlist ST-4081 (2026-11-04)
+
+Deux questions P1 restaient alignées sur Hatari, sans source. La netlist et une sonde du modèle GSTMCU les tranchent.
+- **Contention vidéo et son sur la RAM** : il n'y en a pas au-delà du créneau de 4 cycles sur STE. `RAMCYC` ne dépend que de `RAMSEL` et `CYCSEL`.
+  Mesuré aussi : même latence de DTACK, DE actif ou non, son DMA à 50 kHz ou non. MAME modélise une contention : non retenue.
+- **`$FF8920-3F`** attend maintenant le créneau de la RAM sur STE ; **`$FF820A`** ne l'attend plus. Aucun étalon ne bouge.
+- **Banc GSTMCU** : branché au palier `full`, avec un contrôle de latence par zone.
+- **Non tranché** : l'arbitrage du DMA disque, et le ST et le Mega STE, qui n'ont pas de netlist disponible.
+
+## Banc du blitter contre `stBlitter.sv`, et la netlist ST-4082 (2026-11-04)
+
+Nouveau banc : le blitter de NeoST contre fx68k et `stBlitter.sv` câblés sur un même bus, accès par accès, sur 78 programmes.
+Les données écrites concordaient déjà, et le mode HOG au cycle près. Le mode partagé cachait des défauts qu'aucun étalon `hatari` ne pouvait voir.
+- **Partage du bus** : fenêtre de comptage de 2 cycles au lieu de 4 ; un accès CPU retenu compte parmi les 64 du CPU ; le crédit de
+  cycles recouverts n'absorbe plus cet accès, qui durait 0 cycle. Une boucle d'EXG donne 64 accès par tranche, et non 63.
+- **SMUDGE en HOP 0** lit la source, **l'adresse source** avance avec la lecture et se relit juste en plein mot.
+- **Sources** : la netlist ST-4082 lue d'abord (compteur cadencé par AS, HOP<1> OU SMUDGE), puis le RTL. La largeur de la fenêtre reste
+  sans relevé sur machine.
+- **Écart accepté avec Hatari** : 122 px sur `blitter_timer`, et les sondes `blitter_shared_large` et `blitter_shared_ram`.
+- **Save-state** : version 57, le champ `fetchSrc_` disparaît.
+- **Garde sans Verilator** : `tests/blitter_share_gap_logic.cpp` dans le selftest. Le banc tourne au palier `full`.
+
+**Complément reversé le 2027-01-01 — état d'avant le correctif du 2026-11-04 (colonnes « Avant ») (retiré de `docs/STBLITTER_BENCH.md`).**
+
+- **Ce qui concordait avant correction** : les données écrites partout — les 16 opérations logiques, les 4 HOP, FXSR, NFSR,
+  SMUDGE, lignes de 1 et 2 mots, incréments négatifs ou impairs, masques qui forcent la lecture, pause et reprise — et le mode
+  HOG au cycle près. Après correction : 78 programmes sur 78 concordent avec les créneaux, accès, données et dates.
+- **Cinq défauts, état d'avant** :
+
+| Défaut | Avant | RTL, et NeoST depuis le 2026-11-04 | Source |
+|---|---|---|---|
+| SMUDGE en HOP 0 | Source non lue | Source lue, résultat inchangé | [B] feuille 1, HOP<1> OU SMUDGE |
+| Adresse source relue en plein mot | Avance en fin de mot | Avance avec la lecture | [D] `bltCounters` |
+| Fenêtre qui coûte un accès à la tranche | 4 cycles après le 64ᵉ accès CPU | 2 cycles : seul l'accès qui suit sans cycle interne compte | [D] fx68k + `stBlitter.sv` ; [B] feuille 1 pour le compteur, § 5.2.2 pour le mécanisme |
+| Accès CPU retenu par la prise de bus | Hors des 64 du CPU | Compté : tout front d'AS compte | [B] feuille 1, compteur cadencé par AS, remis à zéro par BUSY |
+| Crédit de cycles recouverts | Absorbait l'accès retenu, qui durait 0 cycle | Ne couvre que des cycles internes | [D] banc `gap2_exg` |
+
+  Netlist : ST-4082 « BLT CELL », 15 sept. 1988 (`4082.pdf`, sha256 `bfb30f91…`), révision du ST non repérée. Correction par la
+  règle 2 de `docs/REFERENCE_LADDER.md` : la netlist d'abord, puis le RTL d'un bloc « fort », à titre provisoire.
+- **Tranches, à +k cycles entre deux accès du CPU, avant et après** :
+
+| Accès CPU suivant | Tranche après le correctif | Avant le correctif |
+|---|---|---|
+| +0 (NOP) | 63 accès | 63 |
+| +2 (EXG) | 64 accès | 63 |
+| +4 et au-delà (ADDQ.L, LSL) | 64 accès | 64 |
+
+- **Écart accepté avec Hatari, chiffres** : 122 px sur `blitter_timer` (tolérés par leur zone, x 48-55 et y 32-128 du buffer,
+  pas par leur nombre), 20 cycles de durée pour `blitter_shared_large` et 8 pour `blitter_shared_ram`. Les autres étalons et la
+  suite d'Hatari restent à leur verdict.
+
+## Cernit Trandafir, et le changement de disquette daté (2026-11-04)
+
+DHS Cernit Trandafir n'attendait pas sur le bureau par défaut d'émulation : il exige 2 Mo, et demande son disque 2 vers la trame 3000.
+- **`--disk-at N FILE`** (headless) change la disquette du lecteur A à la trame N, comme le menu de la GUI.
+- **`--swap TRAME:DISQUE`** (`tools/compare_titles.py`) fait le même geste des deux côtés, par `setopt --disk-a` côté Hatari.
+- **Résultat** : disque 2 inséré à la trame 3200, les huit écrans vus jusqu'à la trame 20000 sont à 0,0 % d'écart avec Hatari.
+
+## Manifeste des étalons au 2026-11-04 et auto-test `glue_selftest_attr` (A16b, 2026-08-28)
+
+Reversé le 2027-01-01 depuis `docs/TEST_SOFTWARE.md` (texte d'origine). Note d'intégration : énumération périmée (le manifeste compte 97 entrées, dont 86 étalons machine ; union_demo, cuddly_demos et nocooper sont versionnés). TEST_SOFTWARE.md ne garde que l'explication du champ env.
+
+Étalons intégrés aujourd'hui : **glue_selftest** (+ `glue_selftest_attr`), **spec512_selftest**, **bus_selftest**,
+**mfp_selftest**, **serloop_selftest**, **msa_selftest**, **enec_selftest**, **gemdos_selftest**,
+**usatan_selftest**, **netusbee_selftest** (P0, logique pure),
+**EmuTOS STE boot**, **spectrum512_diapo** + **spectrum512_diapo2** (ST) +
+**spectrum512_diapo_ste** (STE, scramble FIDÈLE == oracle Hatari STE), **overscan_top**,
+**trace_odd**, **scroll_8264** / **scroll_8265** (scroll fin STE), **nocooper** et
+**nocooper_greetings** (V2, réf. oracle archivée), **closure**, et les sondes générées
+(`spec512_bands`/`spec512_view`, `freq_switch`, `scroll_336*`, `blitter_timer`/`blitter_hog`,
+`mfp_poll`, `dmasnd_poll`, `vblank_on`/`off`, 16 `blankline_*`) ; fetch auto : **Cuddly Demos**
+(`disks/etalons/cuddly_demos.msa`), **No Cooper** (`disks/etalons/nocooper.msa`),
+**union_demo** (`optional` : SKIP tant que la disquette n'est pas rapatriée).
+Soit **66 entrées** dans `tools/etalons.json` (2026-11-04) : 11 auto-tests et **55 étalons machine**, dont
+le `_comment` du fichier rappelle la couverture réelle.
+L'auto-test `glue_selftest_attr` (A16b, 2026-08-28) : le MÊME auto-test Glue
+rejoué avec le verrou `NEOST_LINELEN_ATTR=0` (grille fixe, l'A/B depuis que V3 est le défaut, 2026-09-01). Un chemin que
+personne n'exécute pourrit — celui-là segfautait depuis des semaines sans qu'aucun palier
+ne puisse le voir. Un champ `env` du manifeste sert à ça : rejouer un auto-test sous un
+verrou d'émulation, pour ~0,1 s.
+
+## Étalons de boot : chaque TOS présent, Mega ST compris (2026-11-04)
+
+Huit étalons `boot_tos*` comparent le bureau à l'Hatari épinglé : TOS 1.00, 1.04 et 1.06, Mega ST sous TOS 1.02 et 1.04, TOS 1.62,
+2.05 et 2.06. Les huit sont à 0 px. Le manifeste passe à 55 étalons machine, dont 42 `hatari`.
+- **TOS 2.06 arrive plus tard au bureau que sous Hatari**, d'environ 170 trames. Ce n'est pas un défaut : Hatari saute le contrôle
+  de somme de la ROM par un patch, et les boucles du test mémoire ont les mêmes périodes des deux côtés (`docs/HATARI_DIVERGENCES.md`).
+- **TOS 2.05 attend environ 100 s sur un écran blanc** des deux côtés. La première capture, à la trame 780, était uniforme :
+  son 0 px ne validait rien, et `--verify-refs` l'a refusée. L'étalon regarde maintenant le bureau, à la trame 5180.
+- **Portée** : ces étalons disent que chaque TOS démarre au bureau. Ils ne disent rien des programmes lancés ensuite sur ces machines.
+
+## STE : démos à résolution mêlée, et une passe sur les titres (2026-11-03)
+
+La campagne sur les démos STE livrées par Cursor (`disks/st/demos`) a trouvé de vrais défauts. DHS Double Rez Trouble (STE,
+Sommarhack 2025) sortait illisible, et More or Less Zero décalé de 8 px.
+- **Compteur vidéo écrit en bordure droite** : gardé en adresse absolue, comme `pVideoRasterDelayed` d'Hatari. L'écart
+  relatif ajoutait 8 octets par ligne, car le compteur avance encore jusqu'à la fin de ligne.
+- **Trame démarrée en moyenne résolution avec des lignes basses** : décodée entière en 2 plans, sans bordures. Elle passe
+  maintenant par le chemin bas, qui décide ligne par ligne comme `Video_StoreResolution`.
+- **Lignes left+2 STE** : le décalage de 8 px était compté deux fois, et les lignes moyennes recevaient la calibration
+  d'un autre cas (plans mal appariés, texte dédoublé).
+- **Fenêtre verticale réelle** pour les écritures de compteur, `$FF820F` et scroll : le test portait sur les 200 lignes
+  nominales. DHS Sea of Colour, à 276 lignes, cassait le bas de ses écrans.
+- **Blitter vers les registres vidéo** : ses accès ajoutaient l'état d'attente du CPU, soit 688 cycles de retard sur 192 lignes.
+  La bordure basse de Sea of Colour était manquée ; ligne 262 cycle 496 maintenant, comme Hatari.
+- **Moyenne des lignes en moyenne résolution** : exacte par composante, elle perdait un bit.
+- `tools/compare_titles.py` : NeoST contre Hatari sur de vrais disques, captures par le débogueur car l'AVI d'Hatari s'arrête
+  au premier changement de résolution. Étalons libres `doublerez_ste` et `doublerez_tall_ste` : 0 px d'Hatari. Le second
+  mesure 52 % d'écart sans ces corrections.
+
+## 68000 : STOP et ordre des accès alignés sur fx68k (2026-11-03)
+
+Le banc différentiel a localisé des écarts de Moira que la durée totale des instructions masquait.
+- **STOP durait 0 cycle** depuis le 2026-10-22 : retirer le préfetch a retiré ses 4 cycles, et `CYCLES_IP` ne
+  compte rien en mode précis. [B] M68000UM § 8.11 : 4(0/0). Une IRQ déjà pendante part maintenant au même cycle que
+  fx68k et Hatari : l'écart « Hatari met 12 » du 2026-10-22 était ce défaut.
+- Mot bas d'abord sur MOVEM.L -(An), ADD/SUB/ADDI/SUBI/ADDQ/SUBQ.L en mémoire et ADDX/SUBX.L ; préfetch du DBcc expiré
+  à l'adresse de branchement ; lecture en plus de MOVEM.L après le dernier mot ; JSR préfetche avant d'empiler ; ordre
+  de la trame de groupe 0 ; 2 cycles au reset.
+- Nouveau programme `rmw_long` : toutes les écritures longues sur six modes. Banc : 26 variantes sur 35. Palier `full` :
+  étalons pixel inchangés, à 0 px de leurs références. Reste la date limite de la broche IPL.
+
+## MFP : modes pulse des timers A/B, d'après la fiche (2026-11-03)
+
+Hatari et NeoST traitaient les contrôles 9-15 comme le mode délai, ce que la fiche contredit.
+- [B] MC68901 § 5.1.2 : TAI/TBI autorisent le comptage au niveau de leur bit d'AER. Hors impulsion le
+  compteur est figé et TxDR le charge ; les canaux de I4/I3 répondent au front opposé, I3/I4 perdent leur
+  interruption mais restent lisibles. Entrer dans le mode ou en sortir peut lever le canal.
+- TBI suit le DE réel (source d'ordonnanceur `TBI_EDGE`, armée en mode pulse seulement). `.state` v56.
+- 33 contrôles puce nue et des contrôles machine entière pour les trois fréquences. Palier `full` vert. Aucun
+  logiciel réel connu ne l'exerce : ce n'est prouvé que contre la fiche.
+- Event-count (2026-11-04) : les canaux de I4/I3 répondent aussi à TAI/TBI, [B] § 5.1.3. Aucun des 83 disques du catalogue n'y
+  est exposé. TBI n'est suivi que si le canal I3 est activé : les jeux à rasters ne paient rien.
+
+## Banc Moira↔fx68k : le 68000 nu contre le RTL, et le TODO rangé sur le cap (2026-11-03)
+
+**Le cœur 68000 n'avait jamais été confronté à autre chose qu'Hatari et aux totaux de
+Musashi.** fx68k était épinglé et cité, jamais simulé.
+- `tools/run_fx68k_bench.py` : le même programme sur fx68k (Verilator 5.054, pilote
+  `tools/fx68k_bench.cpp`) et sur Moira nu (cible `neost-moira-bare`, Moira tel que NeoST le
+  compile), RAM plate et interruptions vectorisées par le banc ; comparaison accès bus par
+  accès bus (nature, puis intervalle), IACK daté à part, swaps et accès unilatéraux
+  resynchronisés. Dix programmes, 34 variantes (IRQ et STOP balayés sur huit phases, rejoués
+  avec le port WinUAE `ipl_fetch`). Verdicts posés dans `tests/reference/fx68k_bench.json`,
+  palier `full`, SKIP sans Verilator. → `docs/FX68K_BENCH.md`
+- **18 variantes sur 34 concordent** : durées des instructions ordinaires, MUL/DIV, TAS, trace,
+  trames d'exception. Neuf écarts de Moira nu localisés, sans ajustement :
+  date limite de la broche IPL (+3 cycles), réveil du STOP (+1), STOP avec IRQ pendante (4 cycles
+  plus tôt, la décision du 2026-10-22 est rouverte), mot bas écrit d'abord chez fx68k et Hatari,
+  préfetch du DBcc expiré, lecture en plus de MOVEM.L, ordre de JSR, trame de l'erreur d'adresse,
+  2 cycles manquants au reset. → tableau et témoins dans `docs/FX68K_BENCH.md`.
+- **Corrigé le jour même, après un premier push** : une variable locale masquait `skip()` et
+  faisait planter le SKIP sans Verilator, donc le palier `full` de la CI ; les `--irq` partaient du
+  début du reset, où les cœurs diffèrent de 2 cycles, ce qui inversait la conclusion sur la prise
+  d'IPL (annoncé « 22/34, Moira trop tôt à 2 phases sur 8, `NEOST_IPLFETCH` casse le reste »,
+  faux) ; plusieurs citations de figures et un renvoi au § 8 du manuel étaient faux, et des
+  renvois à yacht.txt jamais vérifiés sont remplacés par le microcode et Hatari. `--ipl-sweep` ajouté,
+  microcode épinglé par `setup_silicon_refs.sh`.
+- **Passe sur les jeux et démos du disque privé**, NeoST contre l'Hatari épinglé : 70 disques au boot
+  (trame 3000), puis 44 titres lancés ou franchis au clavier (trame 5500), images comparées à l'œil.
+  Aucun plantage ni écran différent de nature, sauf l'intro de Pirates [cr Delight] (`TODO.md` § 3). Portée :
+  intros et titres ; aucune partie jouée, le son non comparé. Moira n'étant pas modifié, cette passe
+  fixe l'état de référence, sans juger les écarts du banc.
+- Conventions de datation écrites dans les deux pilotes ([B] M68000UM § 5.1 : AS à S2) ;
+  `fx68kAlu.sv:313` bute sur un `unique case` avant reset (`--no-assert-case`).
+- `check_doc_claims.py` recompte les deux chiffres du banc depuis la référence.
+
+**`TODO.md` réorganisé sur le cap « meilleur émulateur ST/STE/Mega STE »** : quatre axes
+(silicium par puce · logithèque · harnais et échelle · livraison), les décisions prises pour
+égaler Hatari marquées **aligné Hatari** sous leur puce, les restes de `CYCLE_ACCURACY.md` § 4
+qui n'y figuraient pas (restes vidéo au cycle, `dmasnd_poll` resté snapshot, fréquences
+exactes), la divergence D1/D2 assumée, la couverture ROM des étalons et la campagne STE
+(Obsession, Pacemaker, E605, DHS) inscrites. Les titres de l'ancien fichier ont été comparés
+au nouveau ; les § 2 et 3.1 anciens sont dissous sous les puces, le § 3.2 ⏸ aussi.
+
+## Harnais : une échelle des références, et le TODO réorganisé vers le silicium (2026-11-03)
+
+**Le harnais présentait l'accord avec Hatari comme un verdict de vérité.** 32 étalons sur 43
+se comparaient à un « oracle » Hatari, 11 à une self-capture, aucun à une mesure.
+- `ref_kind` a six échelons (`hardware`, `primary`, `rom`, `rtl`, `hatari`, `snapshot`) ;
+  `oracle` devient `hatari`. Une valeur absente ou inconnue est refusée au chargement,
+  `--oracle` n'écrase pas un échelon supérieur, et le décompte s'affiche à chaque exécution.
+  → `docs/REFERENCE_LADDER.md`
+- **Les 8 verdicts `buserror-*` étaient déjà au sommet** : `tests/buserror/results` d'Hatari
+  est relevé sur de vraies machines. C'est le seul contact avec le matériel, par un tiers.
+- `tools/setup_silicon_refs.sh` épingle fx68k et MiSTery, cités jusque-là sans révision. Les
+  citations du TODO ont été vérifiées à l'épingle (`gstshifter.v:264` était en fait `:263-265`).
+- **Fiches et schémas ASIC de Christian Zietz rapatriés** dans `extern/datasheets` (gitignoré,
+  vérifiés par empreinte). Première lecture : la fiche MC68901 contredit le repli en mode délai
+  des modes pulse ; le schéma 4118 invoqué pour le blanking est celui de la Panther.
+- `tools/run_gstmcu_bench.py` simule le GSTMCU + Shifter STE de MiSTery sous Verilator 5.054 sur un
+  écran connu : 0 pixel faux, et la couleur réelle pendant BLANK enfin lisible (noir dans ce modèle).
+  Le banc amont remontait R/W avec AS et perdait toute écriture de `$FF8260` (M68000UM § 4.1.2).
+- **Premiers étalons `rtl`** : `rtl_low_pal`, `rtl_low_ntsc` (`tools/make_rtl_screen.py`), 0 pixel actif
+  faux contre le modèle GSTMCU. Dates de HSync, BLANK, DE et VBLANK égales à `kSte`. Seul écart :
+  les lignes sous BLANK, noires dans le modèle, couleur 0 chez NeoST et Hatari.
+- Règle de citation dans les commentaires (`CLAUDE.md`), posée sur deux sites pilotes (A43).
+- `docs/CYCLE_ACCURACY.md` § 5-6 : les décisions justifiées par « ferait diverger de l'oracle »
+  sont rouvertes (contention vidéo, vol de cycles DMA, modes pulse), sans changement de code.
+- `TODO.md` : registre des questions sur le silicium, séparé de ce qui exige une machine ;
+  A12 sort du « matériel », car il valide les machines hôtes. Entrée soldée en se dissolvant
+  dans ce registre : « Pistes MiSTery/netlist », « RTL MiSTer comme référence ».
+
+## Oracle Hatari : RNG portable, CI Linux verte (2026-10-28)
+
+**L'oracle hebdomadaire échouait sur `fdc_read_stx`** (« trace Hatari différente de la
+référence commise ») : Hatari régénéré sous Linux décalait les rafales d'un tour de
+scrutation (24 cycles) par rapport à la référence posée sous macOS. Rien côté NeoST :
+`HATARI_SEED=1` fige la graine, mais `Hatari_rand()` n'est que `rand()` de la libc, et
+glibc et macOS en tirent deux suites différentes — donc deux positions angulaires
+initiales de la disquette (`fdc.c`, `IndexPulse_Time`). Le premier passage CI de la
+sonde STX (ajoutée le 2026-10-20) l'a révélé, sur un cache Hatari expiré.
+- `tools/hatari_neost_oracle.patch` : `src/utils.c` recopie bit à bit le générateur de
+  Park et Miller de la libc macOS (vérifié identique sur 40 M tirages, graines limites
+  comprises). Références macOS inchangées (`run_timing_oracle.py --oracle-check` 20/20) ;
+  la clé de cache CI suit le hash du patch, l'oracle est rebâti.
+- Étape suivante, jamais atteinte jusque-là : `tests/reference/megaste_bus_hatari.json`
+  (posée le 2026-10-19) ne portait pas l'empreinte de `src/floppies/stx.c`, ajoutée le
+  2026-10-20 à la liste commune des sources Hatari → « sources Hatari incompatibles ».
+  Re-posée : une ligne ajoutée, mesures inchangées (égalité exacte, 8 sondes).
+- Le job ASan du 2026-10-27, lui, n'avait pas échoué : miroir apt à 43 ko/s (30 min) →
+  plafond de 45 min atteint. Relancé.
+
+## Web : la première touche tuait l'émulateur (2026-10-27)
+
+**Toute lettre, chiffre ou Espace tapé dans la page figeait la démo WASM** (image arrêtée
+sur le démarrage EmuTOS, statut resté « Ready »). `scancodeFor` (`gui/StKeys`, partagé
+avec le web depuis `2902e2c`) appelait `glfwGetKeyName`, qui dans le port GLFW
+d'Emscripten n'est pas un `nullptr` mais un stub `abort("glfwGetKeyName not
+implemented.")`. Sous Emscripten, les lettres tirent leur caractère du `keyCode` (qui
+suit la disposition hôte : AZERTY sous TOS FR conservé), le reste est positionnel.
+Reproduit et vérifié en Chrome headless (CDP `Input.dispatchKeyEvent`).
+- **Garde au lien** `cmake/CheckWasmStubs.cmake` : la construction `neost-web` échoue si
+  `index.js` lie un stub « (is) not implemented » (mutation-testée sur 4 variantes).
+- `shell.html` : `Module.onAbort` affiche le plantage au lieu de laisser « Ready » ;
+  images `.ipf` acceptées (dépôt et menu).
+- `neost-headless` recompile sans `NEOST_WITH_NET` (WASM, Android cœur seul) : include
+  `MidiInHost` sorti du `#ifdef` (régression `949c718`).
+- File audio web estimée bornée à 1 s (débordement d'`int` page jamais cliquée).
+- Le cœur WASM a été comparé au natif (4 machines, 3 démos, SAFE_HEAP + contrôle de
+  pile) : image et son identiques à l'octet, aucun défaut propre à wasm32.
+
+## Autostart `--auto`, EMail 1.56, chasse aux bugs (2026-10-24)
+
+`neost-headless --auto PRG` lance un programme après le boot, comme `hatari --auto` :
+port d'`inffile.c` (INF virtuel servi au Fopen du desktop, cartouche système posée même
+sans `--gemdos`). Vérifié avec **EMail 1.56** (GPL v2, `disks/EMAIL156.ST`) sur un ST
+1 Mo monochrome sous TOS 1.04, TOS 2.06 et EmuTOS : le programme démarre, l'assistant de
+compte s'ouvre à la souris et accepte la saisie (en basse résolution, EMail refuse
+lui-même : « needs a screen 640 pixels wide »). Défaut d'Hatari non reproduit : son INF
+virtuel est tronqué de la longueur de la ligne de fenêtre ajoutée
+(`docs/HATARI_DIVERGENCES.md`).
+
+Chasse aux bugs sur les chantiers du 2026-10-22 :
+- **FDC, pistes .ST reformatées hors géométrie** (`stOverride`) : READ SECTOR,
+  WRITE SECTOR et READ ADDRESS servaient le premier ID de même numéro, et non celui
+  trouvé sous la tête (IDs dupliqués). READ ADDRESS rendait aussi RNF pour une taille
+  `$06`. Positions des IDs corrigées des `$F7`. Tests ajoutés (4 échecs avant correction).
+- **Délai IPL opt-in (`NEOST_IPLFETCH`, `NEOST_IPLDELAY`) à 16 MHz** : deux restes du
+  `× cpuMul` retiré le 2026-10-22 (`neostUpdateIpl`, `setMegaSteSpeed`). Le seuil
+  doublait en exécution continue mais pas après rechargement d'un save-state.
+- **IKBD `$18` (souris joystick)** : la milliseconde du 6301 était arrondie à 8 021
+  cycles ; la phase des tics dérivait de 0,248 cycle/ms et perdait une période entière
+  en ~4 s. Tic k calculé exactement depuis l'origine (test : +1 020 cycles à 60 s avant).
+- **`--mouse-at`** : un script terminé sur un appui relâche le bouton à la trame
+  suivante (un double-clic de bureau ouvrait plusieurs fenêtres).
+- **Save-state pendant la lecture de l'INF virtuel** : refus explicite au lieu de
+  « cannot inspect open file ».
+
+## Suite Hatari : `cpu` et `gemdos` lus sur la console (2026-10-24)
+
+`neost-headless --console-log FILE` (avec `--gemdos`) copie le texte qu'un programme écrit
+sur la console — `Cconout`, `Cconws`, `Fwrite` sur le handle 1 non redirigé (trap #1),
+`Bconout` sur CON (trap #13, via un nouvel observateur de TRAP de `Cpu68k`) — sans rien
+intercepter : l'équivalent de la console de `--tos none` d'Hatari. Les appels venus de
+la ROM sont écartés (pas de double compte GEMDOS→BIOS, pas de bruit du desktop), et
+une sortie redirigée par `Fforce` n'est pas relevée (`p_devx[1]` de la basepage pour un
+fichier du TOS, table des handles forcés de `GemdosHd` pour un fichier hôte). Contrôlé par
+un PRG ad hoc sous EmuTOS, TOS 1.04 et TOS 2.06.
+`tools/run_hatari_suite.py` y lit le verdict de `cpu/int_test.tos` (30 tests d'instructions
+entières) et de `gemdos/gmdostst.tos` (3 groupes sur le disque hôte) : 12/12, sans écart.
+`xbios` et `mem_end` restent hors banc : ils testent des extensions d'Hatari (`Dbmsg`,
+`Scrdmp` intercepté), pas du matériel ST.
+
+Passe headless sur treize disquettes nouvelles (Bruce Lee, Barbarian Palace et Psygnosis,
+Hammerfist IPF, IK+, Jambala, Just Buggin', six menus Techno Force) : toutes démarrent et
+atteignent jeu, démo ou menu. Jambala (« Grandslam presents ») et le menu Techno Force 11
+(défilant sur fond blanc) attendent une action, à l'identique de l'oracle Hatari.
+
+## HBL sur la longueur de ligne live, événement échu servi à la frontière (2026-10-22)
+
+Dernier résidu de la sonde Super Hang-On : 53 chaînes où la HBL n'était pas encore
+pendante au `stop`, toutes dans la première trame après reset. Le HBL suivant était
+replanifié sur la longueur de ligne verrouillée en début de trame (508 pour une trame
+démarrée à 60 Hz) alors que le Timer B suivait la grille réelle (512) : dérive de
+4 cycles par ligne. Le HBL suit désormais les registres live, comme le compteur `hsc` du
+GST MCU (fréquence seule : la résolution lue à l'instant du HBL de NeoST piégeait les
+impulsions hi-res de retrait gauche). Second défaut : un événement déjà échu à une frontière
+d'instruction était servi une instruction trop tard (élection MFP différée en fin de lot).
+Troisième : la fin de trame n'intégrait l'écart d'une ligne qu'à son HBL de fin — pour la
+DERNIÈRE ligne, celui-ci tombe à la frontière et l'écart était perdu (trame de reset 60 Hz
+passée à 50 Hz : 4 cycles trop courte, HBL de la ligne 262 perdu, tout le reste décalé de
+−4 vs Hatari — sonde `timer_b_event` à Δ=6). `frameEnd_` suit désormais la longueur de la
+ligne en cours dès qu'elle est connue.
+Sonde : 0 chaîne anormale, première VBL au même cycle qu'Hatari — ce qui tourne la phase
+E-clock des étalons ancrés VBL+STOP et déplace les boots : six étalons recalés sur une trame
+bit-identique. Mis au jour au passage : sur STE, une écriture 60 Hz aux cycles 32-36 donne
+une image qu'Hatari ne produit jamais (ouvert, TODO 4.1).
+
+## STOP 4(0/0), réveil quantifié, STE « no DE » tardive d'après la netlist (2026-10-22)
+
+- **STOP** : plus de cycle bus de préfetch pendant `STOP` (4(0/0) sur le silicium) et
+  prise d'interruption quantifiée sur l'itération de 4 cycles (fx68k, ré-exécution de
+  l'opcode chez Hatari). Conséquence : une IRQ pendante au `stop` part à STOP+8 — Hatari
+  met 12 ; les deux émulateurs ne concordent plus sur ce segment, le silicium prime.
+- **STE** : une impulsion hi-res retirée entre les cycles 40 et 56 donne « no DE » + ligne
+  224 (netlist du GST MCU), là où Hatari et NeoST rendaient STOP_MIDDLE + 512 ; étalon
+  `blankline_node_late_ste` en référence NeoST.
+
+
+Le résidu de +4 cycles entre NeoST et Hatari sur les chaînes d'interruption venait de
+Moira, pas de l'IACK : une IRQ déjà pendante et démasquée par `stop #$2100` partait à
+STOP+4 au lieu de STOP+8 (le 68000 teste l'interruption avant d'écrire le masque, puis
+ré-itère STOP ; fx68k et le cœur d'Hatari concordent). Corrigé dans la copie vendorisée
+(`Moira::stopGraceUntil`, `.state` v55). La constante IACK MFP, montée à 16 le 2026-08-06
+pour égaler Hatari sur Super Hang-On, compensait ce défaut : elle revient à 12. Sonde
+cartouche sur la chaîne de Super Hang-On : NeoST = Hatari sur chaque segment.
+
+Ce que le 16 masquait, et qui est traité : la fin de trame n'était pas raccourcie quand une
+ligne l'était (VBL servie 224 cycles en retard après une ligne « no DE » hi-res tardive,
+`blankline_node_late_st` 10 714 px → 0) ; les sondes FDC de l'oracle temporel comptent
+deux artefacts d'Hatari (CRC à 513 par `rint` sur SCLK STE, GPIP5 daté au dispatch) →
+tolérance 8, rien à porter ; `blankline_blank_st` passe en référence NeoST (Hatari décale de
+4 px les pixels d'une ligne left+2, cf. `overscan_top`) ; `dmasnd_poll` et `nocooper`
+re-posés (phase de boot), invariant de `dmasnd_poll` revérifié ; bancs Mega STE à 12+4.
+
+## Troisième passe MiSTer : STE_Test test F, touche tenue au reset, pads, IKBD (2026-10-22)
+
+- **FDC** : un WRITE TRACK que le .st ne sait pas représenter (IDs hors géométrie,
+  tailles, IDs étrangers) n'est plus rejeté par LOST DATA ; la piste est gardée en mémoire
+  et relue selon ses IDs, comme sur un WD1772. Le test F de STE_Test v1.9 passe (« Disk
+  A: DS / Disk B: DS »).
+- **IKBD** : touche tenue pendant le reset → le relâchement de la première touche du
+  balayage de la ROM part avant `$F1` ($F086-$F0DC) ; les interruptions 1 ms du 6301
+  (128/215 µs, +12 µs horloge réglée) allongent l'échantillonnage de `$18`.
+- **Pads STE** : sélection validée par l'écriture de `$FF9203`, coupée au reset et par sa
+  lecture (netlist du GST MCU).
+- **CPU** : délais IPL opt-in (`NEOST_IPLDELAY`, `NEOST_IPLFETCH`) comptés en cycles CPU,
+  comme l'échantillonnage IPL du 68000 (fx68k).
+- **IACK Mega STE** : séquence d'exception confirmée par fx68k (identique à Moira) et
+  constante IACK MFP de 16 confirmée (12 casse quatre étalons oracle) ; le résidu du banc
+  Mega STE reste à expliquer.
+- `.state` v54.
+
+## Chasse aux bugs sur les changements du jour (2026-10-22)
+
+Trois relectures indépendantes (IKBD ; Bus/CPU/STE ; blitter, `.state` et tests) :
+- IKBD : touche `$74/$75` perdue avec `$07 $04` quand le paquet `$F8` partait d'abord ;
+  `$74` doublé en mode flèches ; mouvement cumulé pendant `$18`/`$19` (le port 0 n'y compte
+  plus d'impulsions) ; réentrance des émetteurs souris sans ordonnanceur ; code 6301 custom
+  servi pendant `$18`/`$19` ; actions boutons `$07` réservées à une souris active (la
+  ROM ne passe pas par $F371 en `$17`).
+- Bus : la cartouche système du HD GEMDOS ne déménage plus avec gamecart (un programme
+  qui posait `$FF9000` tuait GEMDOS) ; `peek8` (désassembleur, `--trace`) suit gamecart ;
+  relectures du son DMA tirées de la netlist réservées au STE.
+- `.state` v53 (le format v52 avait changé sous le même numéro) ; contrôles de chargement de
+  `monitorFrozen_`, `kjStart_/kjLast_`, `pauseKeep_` ; `Blitter::ioRaw_` retiré.
+- Tests rendus discriminants (capacité exacte d'une réponse tronquée, assemblage SCI après
+  la fenêtre de reset, chargement mot du blitter) ; non-régressions ajoutées.
+
+## IKBD : émission « dès que la ligne est libre » et `$18` aux cycles de la ROM (2026-10-22)
+
+- Paquets souris `$F8`, flèches `$0A` et surveillance `$17` à taux 0 partent dès que la
+  ligne IKBD→ACIA se libère, comme la ROM ($F54A), au lieu d'attendre la scrutation de
+  150 000 cycles ; le mouvement sous le seuil reste cumulé.
+- `$18` échantillonne le feu à chaque tour de la boucle de la ROM (177/180 µs, cycles
+  HD6301 comptés sur $F13A-$F8D1), registre à décalage réel ; clavier non scruté.
+- `$19` scruté toutes les 1 ms.
+- Bancs puce nue réalignés ; nouveaux contrôles (octet `$18` mixte, flux continus).
+
+## IKBD sur la ROM 6301, blitter et STE sur les netlists Atari, délai de bus error (2026-10-22)
+
+Seconde passe sur les sources matérielles (ROM 6301 désassemblée, netlists Atari du GST MCU
+et des blitters 4051/4082, archive de Christian Zietz) :
+
+- **IKBD** : octets de mode `$C9/$CA` de la ROM ; fenêtre de reset (un octet retenu, deux
+  perdus) à la place des quatre quirks d'Hatari — Just Buggin' vérifié ; tampon de sortie de
+  21 octets ; PAUSE qui laisse partir les octets déjà en file ; `$09` garde la position,
+  `$0D` en mode absolu seulement avec événements cumulés, `$0E` passe en absolu ; `$16`,
+  `$1A`, `$94` ; modes `$18` (surveillance du tir) et `$19` (joystick en flèches) émulés ;
+  valeurs extrêmes (taux, seuil, pas, échelle, mois 0).
+- **Blitter** : registres mot chargés sur écriture mot seule et relus vivants ; `$FF8A3D`
+  bits 4-5 à 0 ; reset à chaud limité à BUSY/HOG.
+- **STE** : bus error après le chien de garde `/BERR` (~64 cycles) ; écritures des pads
+  `$FF92xx` en bus error ; `$FF8901` sur 4 bits ; fin du son DMA relue figée par trame.
+- Bancs puce nue réalignés sur la ROM et les netlists, nouveaux contrôles (`$0D`, `$0E`,
+  `$16`, `$18`, `$19`, `$94`, fenêtre de reset, échelle par défaut). Barbarian et Vroom :
+  images identiques à la version précédente sur les scénarios rejoués.
+
+## STE d'après la netlist du GST MCU, IKBD d'après sa ROM, blitter d'après Cwik (2026-10-22)
+
+Point de départ : revue de l'émulateur ASE (thebitculture/ase), puis fouille du cœur FPGA
+MiSTery, de sa ROM 6301 désassemblée et des netlists Atari du GST MCU (archive ASIC de
+Christian Zietz). Ce qui change, **sur preuve matérielle** :
+
+- **Décodage STE (netlist 4081)** : fenêtre ROM limitée à $E00000-$EBFFFF ; /ROM5, /ROM6
+  ($D00000-$D7FFFF) et /ROMP ($FE0000-$FE1FFF) lisent le bus ouvert au lieu de fauter ;
+  registre « gamecart » `$FF9000` (déplace le port cartouche en $D80000-$DFFFFF) ; `$FF8001`
+  relu sur 4 bits, configuration « 11 » = 2 Mo. Mega STE inchangé.
+- **IKBD (ROM 6301)** : `$15` rend aussi le port 0 au joystick (souris muette) ; `$92` ne
+  rapporte que la désactivation par `$12` ; une commande de mode souris arrête la
+  surveillance `$17`. Le comportement de `$88` souris coupée est confirmé.
+- **Blitter (RTL Cwik)** : la ligne GPIP3 suit BUSY (pause et reprise) et marque une
+  impulsion à chaque écriture de `$FF8A3C` en plein blit.
+- `.state` v52 (champs `Ikbd::mouseOn_`, `Bus::gameCart`) : les sauvegardes v51 sont refusées.
+
+Vérifications : IK+ (`disks/ik_plus.STX`) plante sur STE/TOS 2.06 en lisant `$FC000C`,
+comme l'oracle Hatari et comme le prévoit le schéma — cas classé FIDÈLE ; la rafale blitter
+« 63 accès » d'Hatari correspond au compteur `tmoCntr` du RTL. Pistes de preuve moyenne non
+portées → `TODO.md` § 8. Idées de fonctions d'ASE (empreinte machine, relecture d'entrées,
+retour arrière, explorateur de bitmaps) → `TODO.md`.
+
+## Images IPF (SPS/CAPS) dans les lecteurs A et B, sans libcapsimage (2026-10-22)
+
+Les disquettes `.ipf` se montent comme les `.st`/`.msa`/`.dim`/`.stx` (détection par
+contenu, glisser-déposer, ludothèque, `--disk`, `insert` du serveur). *Hammerfist*
+(Vivid Image, 1990) démarre sous TOS 1.02 et va jusqu'au jeu.
+
+- **Voie choisie** : décoder l'IPF en **flux de cellules MFM** puis le **lire une fois
+  comme le WD1772** et monter le résultat sur le chemin STX existant, plutôt qu'écrire
+  un moteur `_MFM`/DPLL complet (Hatari, via libcapsimage). Le chemin STX porte déjà
+  tout ce qu'un programme observe (IDs réels, CRC, record type, fuzzy, timing par bloc,
+  rotation par piste, overlay `.wd1772`) et il est éprouvé par les étalons.
+- `src/io/IpfImage.{hpp,cpp}` : étage 1 adapté de MAME `ipf_dsk.cpp` (BSD-3, O. Galibert ;
+  bornes ajoutées partout, modulo signé des gaps « à rebours ») ; étage 2 propre à NeoST,
+  règles de synchro de MAME `wd_fdc.cpp` (3×`$A1`, fenêtre DAM 28-43 octets, pas de
+  resynchro dans les données, dump READ TRACK avec resynchro `$4489`/`$5224`).
+- `StxImage::Track::revolutionBytes` : durée réelle du tour (somme des cellules), lue en
+  priorité par `bytesPerTrackStx` et `computeFloppyDensity`.
+- `Fdc::loadImage` : branche IPF ; compagnon `.wd1772` aussi pour `.ipf` (extension
+  insensible à la casse). Journal de montage : pistes, IDs, CRC d'ID/données, champs
+  absents, marques F8, secteurs faibles et minutés.
+- Filtres d'extension (`MediaScan`, glisser-déposer, ludothèque GUI, menu Android).
+- Tests : `tests/ipf_image_logic.cpp` dans `neost-selftest` (IPF forgée : CRC32 des blocs
+  et de DATA, troncature, rotation sur l'index, IDs/positions/données, CRC d'ID et de
+  données, F8, DAM absente, weak bits → fuzzy, densité variable → table de timing, dump
+  READ TRACK, montage + READ SECTOR par le DMA) ; `neost-fuzz-disk` fuzze aussi l'IPF
+  (graine valide + variante « CRC réparés », contrat : IPF acceptée ⇒ STX accepté).
+  Mutations de l'image *Hammerfist* sous ASan/UBSan : aucun défaut.
+- **Limites** (docs/IMPLEMENTED.md § Disquette) : pas de DPLL vivant, weak bits limités
+  aux octets de données, SCP/KryoFlux absents. Oracle Hatari local sans capsimage : pas
+  de comparaison possible.
+- Licences : README et `packaging/licenses/THIRD-PARTY.txt` (texte BSD-3 de MAME).
+
+## 0.6.2 — plus près du silicium (2026-10-20)
+
+Sept semaines de fidélité matérielle depuis la 0.6.1. Ce que l'utilisateur y gagne :
+
+- **Pilotage externe déterministe** : mode `--server`, scripts joystick, sondes mémoire,
+  exploration d'états — un même script rejoue la même partie au cycle près
+  (`docs/SERVER.md`). Disquette à chaud et lecteur B débranché depuis le serveur.
+- **Puces série et clavier refaites au plus près du matériel** : USART du MFP, SCC du
+  Mega STE, ACIA MIDI et clavier, protocole IKBD (dont `$09`, `$88`, `$9A`, monitoring
+  joystick sous PAUSE), horloge RTC. Les programmes 6301 custom sont reconnus :
+  *Froggies over the Fence* tourne sur ses trois disquettes.
+- **Disquettes et disques durs** : protections STX plus fidèles (écriture de secteurs,
+  READ TRACK, champs traversant l'index, pistes HD), WD1772 (protection en écriture testée
+  après la montée du moteur), ACSI qui respecte le compteur DMA.
+- **FPU 68881** : fonctions transcendantes bit-exactes, décimal empaqueté corrigé.
+- **Vidéo** : STE 336 px, compteur vidéo replié sur 22 bits, astuce « Shifter arrêté »
+  (`$FF8261`, résolution 3), valeurs de repos du GPIP mesurées sur matériel.
+- **Mémoire** : nouvelles configurations **2176 Ko** et **2,5 Mo**.
+- **Son** : le grésillement PSG de *Super Hang-On* est corrigé ; le son DMA STE démarre
+  à l'échantillon exact de l'écriture PLAY.
+- **Confort** : Alt+Entrée bascule le plein écran avec capture de la souris, sensibilité
+  de la souris réglable, disque hôte GEMDOS fiable (fichiers accentués sous macOS, plus
+  d'appel servi deux fois), courbure CRT par défaut plus discrète (0.025).
+- **Robustesse** : un `.state` forgé ne peut plus faire déborder le rendu ni planter le
+  disque GEMDOS. Le format passe en **v51** : **les états antérieurs sont refusés**.
+- Deux grandes chasses aux bugs multi-agents et un audit complet docs ↔ code.
+
+## Bug hunt 11ᵉ passe : 24 correctifs sur six sous-systèmes, save-state v51 (2026-10-20)
+
+Six lots fusionnés (branche `fix/bug-hunt-11`). Chaque correctif a un test qui échoue sans lui,
+sauf les seuils `NEOST_IPLFETCH`, qui dépendent d'une variable lue au lancement. Paliers `fast`
+et `full` verts sur chaque lot. Les écarts assumés vis-à-vis d'Hatari sont consignés dans
+[`docs/HATARI_DIVERGENCES.md`](../HATARI_DIVERGENCES.md).
+
+- **CPU (Moira, vendorisé)** : ANDI/ORI/EORI #,SR, ANDI/ORI/EORI #,CCR et MOVE to CCR
+  rechargent les deux mots de préfetch après l'écriture de SR/CCR (`fullPrefetch`, comme
+  MOVE to SR la veille ; microcode et Hatari CE). Un `ANDI #$DFFF,SR` en `$7FA` refait pc0+4
+  en mode utilisateur et prend la bus error en `$7FE`, comme le 68000. `triggerBusError` levé
+  hors de `moira->execute()` (accès hôte) ne lance plus d'exception et n'enregistre aucune
+  faute : l'accès est abandonné avec une valeur neutre. Les seuils `NEOST_IPLFETCH4/2` restent
+  écrits dans l'état, mais le load les ignore et les recalcule d'après la configuration du
+  processus (format inchangé sur ce point).
+- **Vidéo, Shifter arrêté (res 3)** : le stop et le retour doivent tomber sur la même ligne.
+  Un arrêt à cheval sur le HBL décalait jusque-là chaque ligne de −4/−8/−12 px. La date
+  d'écriture suit la grille réelle `glueLineStart_` (≙ `Video_ConvertPosition`) : plus de
+  dérive de 4 cycles par ligne de 508 cycles. La ligne noire est posée si un intervalle res 3
+  couvre toute la fenêtre DE, et non plus au commit du HBL, qui noircissait la ligne précédente.
+- **IKBD** (protocole Atari, défauts d'Hatari non repris) : `$09` remet à zéro la position
+  absolue interne. `$88/$89/$8A` avec la souris coupée renvoient 8 octets, avec le dernier mode
+  souris choisi. `$9A` distingue l'interrogation (`$15`) des joysticks désactivés (`$1A`).
+  `$17` sous PAUSE OUTPUT (`$13`) ne met plus d'échantillon en file.
+  `Blitter::reset` relâche GPU_DONE (GPIP3) : plus de blit fantôme après un reset à chaud en
+  plein blit. Le bouchon RS-232 (`Mfp::loopback_`) n'est plus sérialisé, comme les bouchons
+  MIDI et SCC.
+- **Disquette / ACSI** : la protection en écriture est testée après la montée en régime et
+  le délai E pour WRITE SECTOR, avant l'attente de l'index pour WRITE TRACK (organigrammes
+  WD177x, MAME). Le compteur de secteurs DMA borne les transferts ACSI (count×512 octets,
+  rien à compte nul, décompte par bloc de 512 o). En STX HD, la durée standard d'un secteur
+  est divisée par la densité. Un WRITE SECTOR STX sur un secteur à CRC données faux écrit un
+  champ neuf ; Hatari refusait l'écriture tout en annonçant un succès.
+- **Son DMA STE et save-states** : chaque événement DMA porte l'index d'écriture de l'anneau
+  de capture (`capW`). Un PLAY ou un changement de MODE en milieu de trame prend effet à son
+  échantillon, et non plus dès le début de la trame (bruitage avancé jusqu'à 20 ms). Un
+  `.state` forgé est refusé dans deux cas où il plantait : géométrie Shifter différente de
+  `geometryFor(frameMode_)` (débordement de `renderLine`) et cache DTA GEMDOS vide avec un
+  lecteur monté.
+- **Hôte** : `--dump-at` ne termine plus le processus sur `$FF8604`/`$FF9200` (garde
+  CPU) et garde `bus.read8`, qui relit les puces (un passage à `peek8` aurait rendu `$FF`
+  sur toute la MMIO et cassé les recettes de diagnostic). La barre d'état du GUI affiche la RAM réelle (« 2176 KB »,
+  « 2.5 MB ») et `mem=` est ramené à sa forme canonique. En mode serveur, le joystick tenu
+  est amorcé depuis la machine (`--joy`, `--load-state`), et le `load` d'un état importé
+  reprend le joystick tenu que porte l'état. `--from-cfg` rejoue `ultrasatan=`/`sd2=`,
+  `dongle=`, `auto_dongle=` et les cinq ports. La NE2000 a sa PROM d'adresse station (MAC
+  doublée, signature `WW`, lecture seule) ; sa MAC par défaut est `02:4E:53:54:00:01`,
+  localement administrée. `--key-hold` refuse N < 1, valeur avec laquelle la touche n'était
+  jamais relâchée.
+- **Save-state v51** : ligne du dernier changement de résolution Shifter et intervalles
+  d'arrêt, `lastMouseMode_`/`joysticksEnabled_` IKBD, `DmaEvent.capW` ; `Mfp::loopback_`
+  retiré. Les états v50 sont refusés.
+
+## Effet CRT : courbure (barrel) par défaut à 0.025 (2026-10-20)
+
+- `CrtParams::barrel` passe de 0.05 à **0.025** ; le plafond du parseur `neost.cfg`
+  (`crt_barrel`) suit le slider (0.30 au lieu de 0.2 : une valeur réglée au-delà de 0.2
+  était ramenée à 0.2 au rechargement). Une valeur déjà enregistrée dans `neost.cfg` reste prioritaire.
+
+## Audit doc↔code, compteur vidéo 22 bits, `$FF8261`/res 3, repos GPIP matériel, RAM 2,5 Mo (2026-10-20)
+
+- **Audit de la documentation contre le code** : une vingtaine de documents recalés
+  (inventaires Hatari, IMPLEMENTED, CYCLE_ACCURACY, guides de paquets…), quelque
+  400 références `fichier:ligne` et symboles revérifiées ; `check_doc_anchors.py` et
+  `check_doc_claims.py` verts.
+- **B15 — compteur vidéo sur 22 bits** (`kVideoAddrMask` = $3FFFFF, ST/Mega ST/STE/
+  Mega STE, = `DMA_MaskAddressHigh` $3F d'Hatari) : repli à l'avance de ligne, au restart,
+  en lecture/écriture `$FF8205/07/09`, à la capture par ligne et sur chaque mot fetché.
+- **`$FF8261` et Shifter arrêté (res 3)** : port de `Video_WriteToShifterRes`. Écriture
+  octet `$FF8261` = résolution du Shifter seul ; `move.w` vers `$FF8260` : octet bas
+  ignoré ; lectures = valeur Shifter. res 3 posé au cycle ≥ 64 et retiré ≥ 72, au plus
+  32 cycles après → lignes suivantes décalées de 0/4/8/12 px, compteur −0/−2/−4/−6
+  octets ; ligne restée arrêtée = noire, bordures intactes. glue-selftest +36 vérifs.
+  Aucun logiciel réel ne l'exerce ; incertitudes consignées (noir vs couleur 0, lecture
+  octet `$FF8261`, STE, persistance inter-trame).
+- **Étalons `blankline_*_ste` sous `etos256fr`** (TOS 2.06 PAL) : sous `etos192fr` ils
+  étaient rétrogradés en ST. Revalidés contre Hatari f0736b24 en STE : 0 px partout ;
+  `node_late` diffère enfin du `_st` (préchargement STE) ; `blank` capture la phase NO_DE
+  (trame 402), les phases `left+2` divergeant de 204 px (artefact A40 d'Hatari) ; `stop`
+  reste un snapshot.
+- **GPIP bits 6 (RI) et 3 (GPU_DONE) au repos d'après le matériel** : `$FFFA01` = $F9
+  sur ST sans blitter, $F1 avec blitter (Hatari $B1, artefact de reset `mfp.c:523`).
+  Sources : STe Field Service Manual §2.12.5, fiche MC1489, MAME `rs232.cpp`, lecture
+  STFM réel $E9, README STBlitter (pull-up R4). Le bouton Ultimate Ripper asserte
+  désormais RI. Test S Field Service Pass, suite Q MegaSTE 11/11. Bit 3 au repos avec
+  blitter non mesuré.
+- **CPU3** : `iplDeferred` (mode `NEOST_IPLFETCH`) sérialisé, refusé hors [-1,7] ;
+  format de sauvegarde **v50**.
+- **RAM 2176 et 2560 Ko** (`2176k`, `2560k`/`2.5m`) : `ramBanks` et `$FF8001` ($08/$09)
+  comme Hatari, dans `--mem`, `neost.cfg`, le GUI, le shell web et le contrôle de
+  save-state. Sur STE sous TOS 2.06, phystop reste $400000 (banque 1 calquée sur la
+  banque 0), comme le rapportent les témoignages (SIMMFIX) ; à confirmer sur vrai STE.
+
+**Complément reversé le 2027-01-01 — puce « GPIP bits 6 (RI) et 3 (GPU_DONE) au repos » (retiré de `docs/HATARI_DIVERGENCES.md`).** La convergence de `$FFFA01` vers $B1 (valeur d'Hatari), tentée, n'avait pas sauvé Closure (`docs/CLOSURE_CHANTIER.md`, cycle 3).
+
+## Étalon `usatan_netusbee` : image SD régénérée à chaque passage — issue #42 (2026-10-20)
+
+- **Pas une régression de l'USART** : 699e696 a modélisé le vrai transport TX du MFP
+  ET corrigé la routine `emit` de `USTEST.PRG` (attendre BE au lieu d'écraser l'UDR).
+  `disks/etalons/usatan_sd.img` est gitignoré et n'était généré que s'il manquait :
+  une image construite avant 699e696 écrasait le TDR et ne transmettait plus que
+  `N-\n` (reproduit à l'octet près avec le générateur de 86a9975).
+- `run_selftests.py` régénère désormais à chaque passage tout étalon généré **non
+  versionné** (30 ms, déterministe) ; les étalons versionnés gardent la règle
+  « absent seulement ».
+
+## IKBD : programmes 6301 custom enfin reconnus — Froggies tourne sur ses 3 disquettes (2026-10-20)
+
+- **Défaut corrigé** : l'empreinte qui identifie un programme 6301 custom était un
+  vrai CRC32, alors que la table des valeurs connues vient d'Hatari, dont la fonction
+  (`utils.c:crc32_add_byte`) teste `(c & 0x80) ^ (crc & 0x80000000)`, en pratique un
+  OU. Aucun programme réel n'était reconnu (Froggies, Transbeauce 2, Dragonnels,
+  Chaos A.D., Audio Sculpture) ; les tests passaient sur des charges forgées pour la
+  mauvaise fonction. Fonction reprise à l'identique, vérifiée contre `utils.c`
+  compilé ; les tests installent désormais le handler directement.
+- **Froggies Over The Fence** : sous EmuTOS la démo plante (son `Rwabs` rend `E_CHNG`,
+  Hatari pareil) ; sous TOS 1.02 FR elle tourne, menu piloté comme chez Hatari (A/B
+  au pointeur près), trois disquettes validées avec changement à chaud.
+- **Médias privés restaurés** depuis le support de sauvegarde (TOS Atari, jeux,
+  cartouches) : le palier `full` exécute à nouveau les trois `spectrum512_diapo*` et
+  la suite Q du diagnostic MegaSTE (11/11, VME absent) ; seul Cubase Lite manque.
+- **Lethal Xcess** : le titre « buggé » n'est pas reproduit, 0 px contre l'oracle.
+
+**Complément reversé le 2027-01-01 — nature de l'empreinte (retiré de `docs/HATARI_DIVERGENCES.md`).** L'entrée refermée « Empreinte des programmes 6301 propres » (§ 6 ACIA, IKBD, MIDI ; haute ; 2026-10-20) précisait : clé d'identification, pas du matériel.
+
+## FPU transcendantes bit-exact, suite Hatari rejouée, nouveaux étalons et sondes (2026-10-20)
+
+- **FPU : les 19 transcendantes en étendu 80 bits.** Port de `softfloat_fpsp.c`
+  (algorithmes FPSP, A. Grabher / Previous) dans `src/io/SoftFloatFpsp.hpp` ; plus aucun
+  calcul en `double` hôte. 1 050 564 comparaisons CIR contre le vrai FPSP d'Hatari
+  compilé (16 combinaisons précision × arrondi, seuils de branche ±1 ulp), 0 écart ;
+  la mutation `std::sin` est détectée. Les six oracles FPU, jusque-là lancés par aucun
+  palier, tournent au `full` (`tools/run_fpu_oracles.py`).
+- **Suite de tests d'Hatari rejouée sous NeoST** (`tools/run_hatari_suite.py`, palier
+  `full`) : `cycles`, `blitter` et `buserror` sur ST, Mega ST, STE, MegaSTE, lancés depuis
+  `C:\AUTO` d'un disque hôte, résultats comparés aux attendus d'Hatari : 10/10.
+  `screen/flixfull.prg` : capture identique à la référence décalée de 4 px, à trancher.
+- **Étalon `spec512_view`** : visualiseur façon Spectrum 512 généré (48 couleurs par
+  ligne, rafales `movem.l`), oracle Hatari à 0 px re-dérivé deux fois ; remplace le
+  motif des trois `spectrum512_diapo*` adossés à une ROM Atari.
+- **Sonde `fdc_read_stx`** : piste Pasti à descripteurs (IDs à angles non standard,
+  `ReadTime` 20 000 µs) ; banc temporel à 20 sondes, `stx.c` épinglé dans la référence.
+  L'écart d'angle de rotation entre émulateurs n'est pas une divergence : l'angle
+  initial est tiré au hasard des deux côtés.
+- **GEMDOS** : audit des codes d'erreur face à `gemdos.c` (portage 1:1). Corrigé : tampon
+  ou nom de fichier dans le port cartouche, refusé à tort. Consignés : défauts d'Hatari
+  non reproduits (Fwrite de taille négative, Pexec tronqué), écarts communs face au TOS.
+- **MFP** : tables de vérité puce nue du mode délai pour les quatre timers.
+- **A9 : `appLoop` découpée.** Une `struct Frame` porte les variables de trame, et
+  28 fonctions statiques (entrées, trames dues, dessin, requêtes, présentation) sont
+  déplacées mécaniquement : `appLoop` passe à 51 lignes, la plus grosse pièce restante
+  est `runKioskMenu` (380). Captures `--shot-window` identiques à l'octet avant/après,
+  en bureau et en borne. `-DNEOST_WITH_IMGUI=OFF` était déjà cassé avant (consigné).
+- **A38** : registre `tools/fast_guards.json` des 21 étapes du palier `fast` (dernier
+  déclenchement réel daté), étape non inscrite refusée, mur et contrôles muets depuis
+  180 jours affichés par `run_all.py`.
+
+## DIVU/DIVS rétabli, écriture DMA disquette comparée, outils AppImage épinglés (2026-10-20)
+
+- **DIVU/DIVS : cycles internes avant le préfetch (68000).** Le correctif du fork
+  Moira `e4da365` (2026-06-17) avait été perdu à la vendorisation du 2026-06-25 :
+  sous `NEOST_RAM_SLOT` (défaut), un DIV exécuté en RAM sortait jusqu'à 4 cycles
+  trop tôt. Port de l'amont `f90fc50`, conforme à Hatari CE (`op_80c0_13_ff`).
+  Nouvelle sonde `cpu_div_ram` : 14 itérations DIVU et 9 DIVS fausses avant,
+  0 cycle d'écart sur 46 après. Palier `full` vert, étalons pixel à 0 px.
+- **Sonde `fdc_write`** (WRITE SECTOR DMA) : rafales vues au compteur `$FF860D`,
+  statut contrôlé, secteur relu sur l'image NeoST. Intervalles et fin identiques
+  à Hatari à la résolution du banc (un tour de scrutation, 22 cycles). Écart
+  relevé, non tranché : la première rafale arrive ~9 500 cycles plus tard chez
+  NeoST (angle de rotation à l'armement). Banc temporel : 19 sondes, les 17
+  références existantes inchangées.
+- **A35 soldé.** Pin Moira `1efd6946` vérifié chez l'amont. `Cputester` écarté
+  (disquettes Amiga pour vAmiga) ; `tools/run_moira_runner.sh` bâtit le `Runner/`
+  amont (Moira contre Musashi) sur la copie vendorisée : tous modèles PASSED,
+  mutation ALU rejetée.
+- **AppImage : outils épinglés et vérifiés.** `make_appimage.sh` prend linuxdeploy
+  au tag immuable `1-alpha-20251107-1` (comme `Dockerfile.bionic`) et vérifie le
+  SHA256 de linuxdeploy, appimagetool et du runtime aarch64, par architecture ;
+  le cache local n'est réutilisé que s'il vient du même binaire. Le `continuous`
+  de linuxdeploy republié le 2026-08-01 n'est plus utilisé sur arm64.
+- **TODO réorganisé** : uniquement l'ouvert, priorisé (P1-P3), une section par
+  puce, attentes externes à part (1 171 → ~300 lignes). Shadow Warriors passe en
+  attente de média (disque absent de ce poste).
+
+## Sondes `blankline_*` : pose et revalidation (2026-10-19 et 2026-10-20)
+
+Reversé le 2027-01-01 depuis `docs/TEST_SOFTWARE.md` (texte d'origine). Note d'intégration : récit daté retiré de TEST_SOFTWARE.md, qui ne garde que le tableau des sondes. ref_kind d'alors : depuis, blankline_stop_ste et blankline_node_late_ste sont en rtl et blankline_blank_ste capture la trame 400 (tools/etalons.json). La phrase sur la palette 0 est périmée : BLANK et VBLANK sortent noirs (src/core/Shifter.cpp:1937).
+
+`tools/make_blankline_test.py` génère huit secteurs de boot autonomes libres,
+sur EmuTOS PAL : `blankline_{blank,node,node_late,stop}_{st,ste}`.
+Le motif RAM contient des longs successifs : un compteur vidéo qui avance
+sur une ligne NO_DE ou se fige sur une ligne BLANK décale les pixels suivants.
+Le fond vert distingue la palette 0 du noir. Aucune écriture palette dans
+le handler : les sondes NO_DE et STOP_MIDDLE exercent le déclenchement du
+rendu final sans extension de bordure, absent avant correction.
+
+L'impulsion tardive atteint la fenêtre NO_DE du STF mais pas celle du STE
+(préchargement déjà commencé). STOP_MIDDLE raccourcit DE et consomme 54 octets.
+Les huit variantes `_ste` tournent sous `etos256fr` (EmuTOS 256 Ko PAL, TOS 2.06)
+depuis le 2026-10-20 : sous `etos192fr` (TOS 1.04), `Machine::adjustMachineForTos`
+les rétrogradait en ST et leurs références copiaient celles des `_st`. Revalidées
+contre Hatari (épingle f0736b24, `--machine ste`) : `node`, `nosync(_cancel)` et
+`sync_high(_cancel)` à 0 px et identiques aux `_st` (timings communs, attendu) ;
+`node_late` à 0 px et différent du `_st` (10 714 px : préchargement STE) ; `blank`
+capture la trame 402 (phase NO_DE, 0 px) — sur STE aucune phase ne donne le BLANK
+du STF, et les phases `left+2` (32/36 cycles) divergent de 204 px sur une ligne,
+artefact de recopie A40 d'Hatari ; `stop` reste un snapshot inchangé (Hatari STE :
+3 px documentés).
+La VBL depuis STOP laisse plusieurs phases de quatre cycles : `oracle_scan`
+cherche uniquement une image identique, sans tolérance pixel, pour les six
+sondes BLANK/NO_DE. Elles sont des oracles Hatari. Les deux STOP_MIDDLE sont
+des snapshots NeoST : Hatari rend trois pixels de plus au dernier groupe
+de plans (même résultat sur 61 captures par machine). Aucune référence
+Hatari n'est admise avec une tolérance pour absorber ce résidu. Le masquage
+par palette 0 est une convention comparative ; sa couleur physique n'est
+pas validée par l'accord avec Hatari. NO_SYNC/SYNC_HIGH ne sont pas couverts
+par ces huit premières sondes.
+
+## NO_SYNC/SYNC_HIGH : sondes ST/STE et gardes d'annulation (2026-10-19)
+
+- Confronter les branches NO_SYNC/SYNC_HIGH et leurs annulations au pin
+  Hatari : elles sont déjà portées, aucun changement du code d'exécution.
+- Étendre `make_blankline_test.py` avec huit sondes de boot : deux tricks et
+  leurs annulations, sur ST/STE. Le motif RAM distingue une ligne simplement
+  masquée d'une avance vidéo indue ; la ligne ajoutée en bas est visible.
+- Ajouter 52 contrôles Glue : masque NO_DE/NO_COUNT conservé après un retour
+  hi→lo sur la ligne suivante, stride nul puis normal, Timer B inhibé,
+  extension/annulation basse, total de 32 000 octets et accord live/replay.
+  Les deux grilles passent (156/157 contrôles), STE : 157.
+- Trois mutations rejetées : extension perdue (8 sondes), extension non
+  annulée (4), NO_COUNT ignoré lors du retour hi→lo (2). Les témoins annulés
+  réécrivent la même couleur pour exposer l'extension résiduelle au pixel,
+  sans changer les références correctes ni les huit anciennes disquettes.
+- Les huit oracles correspondent à zéro pixel et sont redérivés identiques
+  lors d'un second passage `--oracle-check`. Palier `full` réussi : 38 étalons
+  pixel disponibles, contrôles logiques/temporels et boot GUI de 400 trames.
+  Cubase Lite, diagnostic MegaSTE et quatre étalons propriétaires restent
+  non exécutés faute de médias. Graphify et wiki actualisés localement.
+- La concordance comparative ne tranche pas les signaux physiques HSYNC/VDE
+  ni la couleur du blanking ; mesure sur Atari toujours ouverte.
+
+## Lignes masquées : appliquer NO_DE et STOP_MIDDLE sans palette (2026-10-19)
+
+- Corriger le déclenchement du rendu final : une ligne masquée sans écriture
+  palette ni bordure élargie conservait ses pixels nominaux, malgré une avance
+  vidéo correcte. Les masques déclenchent maintenant le replay Glue ; le
+  signal d'extension utilisé par le cadrage adaptatif est conservé.
+- Ajouter onze contrôles Glue : stride BLANK/NO_DE/STOP_MIDDLE, pixels et
+  absence d'extension. Deux assertions échouent avant correction dans chacune
+  des deux grilles ; 104/105 contrôles passent après, et 105 sur STE.
+- Nouveau générateur libre `make_blankline_test.py` : BLANK, NO_DE, impulsion
+  tardive discriminant STF/STE et STOP_MIDDLE, soit huit sondes sur EmuTOS PAL.
+  Six correspondent à Hatari à zéro pixel ; STOP_MIDDLE reste en snapshot,
+  avec trois pixels de résidu au dernier groupe de plans sur ST comme STE.
+  Aucun réglage pour absorber cet écart sans preuve matérielle.
+  NO_SYNC/SYNC_HIGH et la couleur physique du blanking restent à qualifier.
+- Trois mutations rejetées : ancien déclenchement (4 sondes), BLANK figé
+  (2), NO_DE avançant (4). Les six références oracle sont redérivées sans
+  changement lors d'un second passage `--oracle-check`.
+- Le palier `full` valide les contrôles d'émulation, les 30 étalons pixel
+  disponibles et le boot GUI de 400 trames. Son unique échec était le compteur
+  du manifeste resté à 26 : corrigé à 34, contrôle des chiffres relancé et
+  réussi ; ancres documentaires valides. Cubase Lite, diagnostic MegaSTE et
+  quatre étalons propriétaires restent non exécutés faute de médias.
+
+**Complément reversé le 2027-01-01 — texte d'origine de l'entrée refermée de l'inventaire, § 2 Vidéo (retiré de `docs/HATARI_DIVERGENCES.md`).**
+
+- **NO_DE / BLANK / STOP_MIDDLE sans palette** · moyenne · 2026-10-19 — `Shifter::finishFrame`
+  (`Shifter.cpp`) ne lançait `Shifter::renderGlueFrame` que sur bordure élargie, écriture
+  palette ou VBlank : les masques restaient invisibles (`blankline_node_st` : 157 px sur la
+  ligne masquée). Rendu désormais déclenché aussi par NO_DE/BLANK/STOP_MIDDLE ;
+  `bordersTrick_` garde son sens de cadrage. ≙ `Video_CopyScreenLineColor @ f0736b24` : NO_DE
+  saute la lecture et l'avance RAM, BLANK efface après lecture, STOP_MIDDLE raccourcit.
+  `BORDERMASK_EMPTY_LINE` et `BORDERMASK_BLANK_LINE` ne sont plus produits à ce pin : aucun
+  port de leurs branches mortes. Gardes : onze contrôles GLUE, sondes `blankline_*`.
+
+## Bordure basse : garde du rendu après effacement RAM (2026-10-19)
+
+- Vérifier le prochain point vidéo de la feuille de route : la capture live
+  du retrait bas était déjà portée, via le commit HBL et le replay des captures.
+- Ajouter six contrôles Glue : capture à la ligne 280, conservation des pixels
+  après effacement RAM et idempotence du commit, avec/sans retrait bas.
+  Les deux grilles passent ; limiter les captures aux lignes actives fait
+  échouer les contrôles de capture et de pixels dans les deux variantes.
+- Corriger les entrées périmées de la feuille de route (capture basse et BL5).
+  Aucun changement du comportement d'exécution ni nouvelle preuve matérielle.
+- Validation : Glue ST avec les deux grilles (93/94 contrôles), STE (94),
+  contrôles headless et étalons disponibles du palier `full` réussis. Le boot
+  GUI bloqué par les services macOS sous sandbox a été interrompu puis rejoué
+  hors sandbox : 400 trames, capture non uniforme valide. Le rapport `full`
+  initial conserve cet échec de lancement. Cubase Lite, diagnostic MegaSTE
+  et quatre étalons pixel propriétaires non exécutés faute de médias.
+
+## IACK MegaSTE : expérience d'horloge et sonde matérielle (2026-10-19)
+
+- Isoler le domaine d'horloge de l'attente MFP dans une copie diagnostique
+  d'Hatari : le résidu IACK→handler passe de +11/+12 à +3/+4 cycles bus à
+  16 MHz. Douze configurations, deux captures par cible et 64 copies retenues.
+  Aucune constante ni code d'exécution NeoST modifié pour forcer l'égalité.
+- Ajouter `make_mfp_iack_probe.py` : PRG TOS relogeable, disquette AUTO et
+  cartouche de contrôle, trois phases 8 MHz / 16 MHz / 16 MHz avec cache.
+  Timer A et première écriture palette du handler servent de repères.
+  `run_mfp_iack_probe.py` vérifie les 72 IRQ par phase et la fin du programme
+  via cartouche et AUTO MegaSTE ; le refus explicite sur ST et STE passe.
+  Trois gardes supplémentaires refusent les faux succès des rapports.
+- Le [protocole de capture](../MFP_IACK_MEASUREMENT.md) sépare réponse
+  DTACK du MFP, synchronisation de carte et accès CPU. Mesure sur Atari réel
+  toujours en attente ; aucun nouveau fichier de référence temporelle.
+
+## Cuddly Fullscreen, diagnostic CPU et Alt+Entrée (2026-10-19)
+
+- Corriger la géométrie vidéo à la VBL : une impulsion hi-res de bordure
+  traversant X=0 faisait alterner trames PAL et mono dans Cuddly Fullscreen.
+  La VBL anticipée de 48 032 cycles interrompait le rendu utilisant A7 comme
+  table et provoquait une double faute. La partie autonome passe désormais
+  1 800 trames sans halt. Six contrôles de transition PAL/mono échouent avant
+  correction et passent après ; les véritables modes mono sont conservés.
+- Le diagnostic CPU conserve aussi les erreurs d'adresse et les fautes
+  imbriquées. L'ancienne bannière de Cuddly accusait une sonde blitter du boot,
+  sans rapport avec le plantage. Reset efface ce diagnostic.
+- Supprimer F8 des raccourcis hôte : la touche rejoint le clavier Atari.
+  Alt+Entrée reprend l'Atari depuis le menu borne et conserve ailleurs la
+  bascule plein écran. Appui, répétition, relâchement et Ctrl+Alt+F vérifiés.
+- Palier `full` réussi sur les médias disponibles, GUI incluse, Closure et
+  NoCooper à zéro pixel d'écart ; mêmes médias absents que ci-dessous.
+  Selftest : 613 OK, 0 FAIL ; 207 contrôles CPU/blitter et 399 contrôles
+  machine/FDC/VBL passent. L'écart IACK MegaSTE reste à mesurer sur matériel.
+
+## Préfetch après SR et retour F8 (2026-10-19, remplacé ci-dessus)
+
+- 68000 : recharger les deux mots de préfetch après MOVE vers SR, selon la
+  transcription du microcode matériel. L'ancien code relisait deux fois le
+  second mot et conservait un opcode périmé. Deux régressions reproduites
+  avant correction ; 203 contrôles CPU/blitter passent après correction.
+  Les fenêtres CPU partagées MegaSTE à 16 MHz concordent, cache inclus.
+  La latence IACK MFP reste à qualifier sur matériel.
+- F8 ferme le menu borne et reprend directement l'Atari. Hors menu, il garde
+  sa bascule bureau/borne ; Ctrl+Alt+F reste disponible pour cette bascule.
+- Palier `full` réussi sur les médias disponibles, GUI comprise ; Closure
+  et NoCooper : zéro pixel d'écart. Cubase Lite, diagnostic MegaSTE et quatre
+  étalons pixel propriétaires restent non exécutés. Les 21 tests des
+  comparateurs passent ; les callbacks F8 (menu, hors menu, relâchement,
+  répétition) et Ctrl+Alt+F ont été vérifiés dans un harnais local.
+
+## MegaSTE : cycles CPU internes après IACK (2026-10-19)
+
+- Corriger la conversion d'horloge des quatre cycles internes après IACK :
+  ils restent des cycles CPU à 16 MHz. Les attentes périphériques restent en
+  cycles bus. MFP : 36 cycles CPU au lieu de 40 pour le bloc courant ; même
+  séparation pour HBL/VBL, avec résultats à 8 MHz conservés.
+- Deux échecs vidéo reproduits avant correction, zéro après ; 199 contrôles
+  CPU/blitter sous ASan/UBSan. Le banc MegaSTE v3 contrôle aussi les 72 blocs
+  IACK de chaque capture NeoST : huit configurations à 16 MHz échouent avant
+  correction. Les 21 tests des comparateurs passent.
+- L'alignement RAM masque ce gain dans les dates des douze copies mesurées.
+  La qualification temporelle globale reste ouverte, sans compensation ajoutée
+  pour rejoindre Hatari modifié. Détails : `docs/HATARI_MEGASTE_AUDIT.md`.
+- Palier `full` réussi sur les médias disponibles, GUI 400 trames comprise.
+  Cubase Lite, diagnostic MegaSTE et quatre étalons pixel propriétaires restent
+  non exécutés faute de médias.
+
+## Blitter : cohérence BUSY/GPU_DONE et validation matérielle (2026-10-19)
+
+- Maintenir BUSY jusqu'à la restitution du bus et le changer avec GPU_DONE.
+  NeoST exposait pendant quatre cycles BUSY=0 et une ligne MFP encore active.
+  Quatre cas reproduisent le défaut avant correction (CPU 8/16 MHz, HOG/partagé).
+- La sonde MegaSTE v2 refuse une IRQ pendant BUSY directement dans le handler,
+  même si les comptes et les bornes semblent corrects. Les douze configurations
+  NeoST passent ; le pin Hatari conserve dix échecs, dont six pièges IRQ/BUSY.
+- Le vrai Atari prime dans les documents de référence ; la concordance Hatari
+  ne suffit pas à valider un comportement. La garde BUSY s'appuie sur le manuel
+  Atari du blitter. Les écarts temporels globaux restent à qualifier.
+
+## MegaSTE : PRE_START et audit global blitter/IRQ (2026-10-19)
+
+- Corriger le démarrage blitter à 16 MHz : cinq cycles bus depuis le callback
+  médian de l'écriture CPU, au lieu de sept ; six à 8 MHz. Quatre échecs avant
+  correction, zéro après, 127 contrôles CPU/blitter réussis sous ASan/UBSan.
+- Nouveau banc `run_megaste_blitter_checks.py`, intégré à `full` : douze
+  configurations HOG/partagé, ROM/RAM, 8/16 MHz et cache. Deux captures par
+  cible, données et IRQ vérifiées, 64 mesures soumises à des bornes physiques.
+  Les douze cas NeoST passent ; 18 tests des comparateurs réussissent.
+- Audit indépendant du pin Hatari : cycles DMA non convertis à 16 MHz et IPL
+  CPU périmé en mode partagé, confirmé aussi à 8 MHz. Dix cas canoniques
+  échouent ; aucune référence temporelle n'en est tirée. Deux corrections
+  diagnostiques isolées rétablissent les bornes, avec des écarts résiduels
+  d'environ 12–24 cycles. Détails : `docs/HATARI_MEGASTE_AUDIT.md`.
+- `full` passe sur les données disponibles, GUI 400 trames comprise ; Cubase
+  Lite, diagnostic MegaSTE et quatre étalons pixel propriétaires restent absents.
+
+## MegaSTE 16 MHz : bornes bus et cohérence cache/DMA (2026-10-19)
+
+- Aligner les misses RAM au **début** du cycle CPU 16 MHz, avant SYNC(2),
+  comme `wait_cpu_cycle_*_megaste_16` d'Hatari. Les quatre cycles CPU
+  supplémentaires du bus RAM passent par `sync`, sans saut direct de l'horloge.
+  Byte, word, long et write-through conservent leur largeur réelle dans le hook.
+- Choisir hit/miss avant les cycles et conserver la valeur d'un hit déjà lu :
+  une tranche blitter peut invalider le cache et remplacer la RAM pendant
+  l'accès. Invalider le cache **avant** les cycles d'arbitrage du blitter,
+  afin que les événements servis pendant ceux-ci ne voient pas un cache périmé.
+- Nouveau banc libre `run_megaste_bus_oracle.py` : **11 sondes**, 64 mesures
+  après huit échauffements, données vérifiées. Égalité exacte contre deux
+  captures Hatari identiques ; intervalles CPU 16 MHz divisés par deux pour
+  comparer aux cycles bus 8 MHz de NeoST. Références publiques, intégrées au
+  palier `full` et à la CI oracle, sans IRQ ni DMA dans ces sondes CPU/cache.
+- **95 contrôles** CPU/blitter réussis sous ASan/UBSan, dont les quatre phases
+  RAM, les voies byte/word/long, le write-through et le hit chevauchant la DMA.
+  Le mutant rétablissant l'ancien alignement/relecture échoue neuf fois ; celui
+  invalidant le cache après l'arbitrage échoue une fois. Quatorze tests des
+  comparateurs réussis, incluant refus d'un cycle d'écart et du facteur deux.
+- Palier `full` vert : 613 verdicts logiques, 17 sondes temporelles STE conservées,
+  11 sondes MegaSTE, étalons disponibles et GUI 400 trames. Cubase Lite,
+  diagnostic MegaSTE et quatre étalons pixel propriétaires non exécutés faute
+  de médias. La comparaison temporelle globale blitter/IRQ à 16 MHz reste
+  ouverte : les prototypes Hatari ont produit des IRQ supplémentaires et une
+  incompatibilité de domaine temporel DMA à examiner, aucune exception admise.
+
+**Complément reversé le 2027-01-01 — mesure historique de la bascule CPU 8/16 MHz (retiré de `docs/IMPLEMENTED.md`).**
+
+Mesure historique retirée d'IMPLEMENTED.md « Bascule CPU 8/16 MHz MegaSTE » : elle date d'avant la correction des bornes RAM
+du 2026-10-19 et d'avant l'écart voulu du 2026-12-26 (ROM, cartouche et E/S au rythme du bus de 8 MHz,
+src/core/Cpu68k.cpp, `readMste16Mhz`). Texte d'origine :
+
+IO « FAST »** sans wait state (mesuré sur vrai STF par Hatari) → 2× plus rapides ; […] Validé par
+ROMs de test synthétiques (mesure historique avant correction des bornes RAM
+du 2026-10-19, boucle `nop`+`bra` comptée sur 10 trames, Moira) :
+**ROM 16 MHz = 2.000×**, **RAM 16 MHz sans cache = 0,88×** (aucun bénéfice, le bus
+8 MHz domine — fidèle au matériel), **RAM 16 MHz + cache = 2.000×**.
+
+## Blitter RAM et HOG : résidu pixel BL5 clos (2026-10-19)
+
+- **68 → 0 pixel** contre Hatari sur `blitter_timer` : les 100 valeurs TADR
+  et les données copiées concordent. Le hook avant accès reçoit l'adresse de
+  chaque mot et aligne le début du cycle RAM, avant SYNC(2). L'alignement au
+  callback médian ajoutait une attente après une tranche blitter ; les traces
+  isolaient quatre cycles supplémentaires par copie. Aucune compensation ajoutée.
+- HOG passe par PRE_START comme le partagé : reprise sous-instruction, verrou
+  TAS et recouvrement CPU communs. Le budget reste illimité jusqu'à la fin du
+  transfert. Le banc de puce nue avec Scheduler attend désormais cette échéance.
+- `blitter_timer` promu en **oracle** : PNG produit par Hatari au pin f0736b24,
+  ancien snapshot retiré, deux captures Hatari identiques et redérivation des
+  deux étalons blitter réussie à zéro pixel.
+- Banc temporel étendu de 12 à **17 sondes** : HOG MULU, démarrage TAS dans les
+  deux modes et mêmes programmes exécutés en RAM ST. Fin observée à +4 cycles,
+  IRQ à +2 en ROM / +4 en RAM, travail CPU identique ; bornes ±4 conservées.
+  Dix tests du comparateur et 66 contrôles TAS/reprise sous ASan/UBSan réussis.
+  Un mutant rétablissant l'alignement médian échoue sur la sonde RAM (+8 cycles,
+  borne ±4), ce qui vérifie le garde-fou contre cette régression.
+  Palier `full` réussi : 613 verdicts logiques, étalons disponibles et boot GUI
+  400 trames. Cubase Lite, diagnostic MegaSTE et quatre étalons pixel propriétaires
+  non exécutés faute de médias. MegaSTE 16 MHz/cache reste à qualifier.
+
+**Complément reversé le 2027-01-01 — texte d'origine de l'entrée refermée [BL5] de l'inventaire, § 8 (retiré de `docs/HATARI_DIVERGENCES.md`).**
+
+- **[BL5] Datation des blits** · clos le 2026-10-19 — reprise PRE_START pendant
+  l'instruction, callbacks de début/fin de cycle bus, exclusion de l'accès initiateur,
+  recouvrement des cycles CPU internes jusqu'au prochain accès (hooks Moira par cycle bus, ≙
+  `Blitter_Check_Simultaneous_CPU`, `blitter.c:1641` ; crédit CPU sérialisé en v49) ; GPU_DONE
+  émis après restitution du bus ; alignement RAM avant `SYNC(2)` sur l'adresse réelle de chaque
+  mot. Dix sondes blitter au pin (ROM/RAM, HOG/partagé, tailles, MULU, TAS), 64 copies après
+  huit échauffements : fin +4 cycles, IRQ +2 en ROM / +4 en RAM, compte CPU identique ; dix-sept
+  sondes sans exception KNOWN ni décalage incorporé aux références. L'écart synthétique partagé
+  « +60 cycles / IRQ +42 / trois tours CPU » est corrigé (quatre échecs reproduits avant, 155
+  contrôles CPU/blitter après sous ASan/UBSan) ; la garde ISR Mega STE v2 refuse une IRQ
+  pendant BUSY ; le rebase préserve le dispatch DMA par accès sans double facturation ; le
+  verrou TAS couvre le read-modify-write et se libère avant le préfetch ; les traces portent les
+  instructions réelles, et les continuations d'IRQ/RTE ne comptent plus comme travail CPU ;
+  crédit CPU sérialisé en v49, avec test de reprise TAS D0 → BRA dans les deux modes. Les
+  68 derniers pixels venaient de l'alignement RAM calculé au callback médian, après une
+  éventuelle tranche DMA ; le crochet Moira reçoit l'adresse réelle de chaque mot et aligne le
+  début de l'accès avant `SYNC(2)`, sans nouvelle constante. 100 relevés TADR et données
+  copiées identiques ; `blitter_timer` : 68 → 0 px (0/114 816), deux oracles identiques,
+  `blitter_timer.png` produit par `--oracle`, promu en oracle Hatari reproductible. HOG passe
+  par le PRE_START et le recouvrement communs au lieu de tourner dans l'écriture du registre ;
+  les anciens essais qui ajoutaient un simple délai au chemin synchrone ne réfutent pas ce port. Les estimations et réfutations du 2026-08-26 sont historiques (`CHANGELOG.md`).
+
+## Blitter partagé : reprise CPU, bornes bus et traces strictes (2026-10-19)
+
+- L'écart synthétique partagé **+60 cycles / IRQ +42 / trois tours CPU** est
+  corrigé. Cinq sondes blitter (HOG, partagé 16×1/8/16 mots et MULU), 64 copies
+  chacune : fin observée **+4 cycles**, IRQ **+2**, travail CPU identique à
+  Hatari. Douze sondes au total passent la même politique stricte par défaut,
+  sans exception KNOWN et sans décalage ajouté aux références Hatari.
+- PRE_START est servi pendant l'instruction, par un dispatch ciblé du blitter.
+  Hooks Moira avant/après chaque cycle bus, exclusion de l'accès pendant lequel
+  la tranche a commencé, recouvrement CPU interne jusqu'au prochain accès.
+  Traduction du callback d'écriture placé au milieu du cycle Moira (deux cycles
+  déjà consommés). GPU_DONE émis après restitution du bus. Le rebase préserve
+  le dispatch DMA par accès de BL4 sans double facturation du quantum.
+- Verrou TAS mémoire explicite, libéré avant préfetch et sur exception ; le
+  helper PRE_START ne sert pas les autres sources, la DMA les sert à son rythme
+  par accès comme auparavant. Le crédit CPU/blitter est sauvegardé en **v49**,
+  avec rejet explicite des v48 et antérieures. Test réel TAS D0 → snapshot →
+  BRA ; le mutant sans sauvegarde de crédit perd deux cycles et échoue.
+- Trace émise par `willExecute`, avant l'instruction réelle. L'ancien appel
+  après `execute()` créait de fausses entrées sur IRQ/STOP et comptait parfois
+  deux fois un PC au retour de RTE. Registres, dates et compteurs décrivent
+  désormais les instructions réellement exécutées.
+- Étalon pixel `blitter_timer` : comparaison contemporaine, ancienne référence
+  **259 px** contre Hatari, nouvelle capture **68 px** (33 lignes TADR, un tick,
+  données copiées identiques). Deux oracles successifs identiques à zéro pixel.
+  Snapshot NeoST reposé avec cette justification ; résidu BL5 pixel et
+  recouvrement du chemin HOG encore ouverts, aucune promotion en oracle.
+- Validation : douze sondes Hatari strictes, dix tests du comparateur et
+  33 contrôles blitter sous ASan/UBSan réussis. Palier `full` vert sur les
+  données disponibles ; Cubase Lite, diagnostic MegaSTE et quatre étalons
+  pixel propriétaires non exécutés faute de médias redistribuables.
+
+## Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)
+
+- **Les 38 cycles initiaux MFP étaient un artefact d'horodatage.** Le compteur
+  Moira inclut les 40 cycles de reset, hors Scheduler, puis le rebase IACK
+  absorbe cette différence. Une soustraction armement→première IRQ traversait
+  deux repères. `Tracer` utilise désormais `Cpu68k::traceClockNow`, dans le
+  domaine Scheduler. Aucun changement du timing matériel des timers : écart
+  réel mesuré de 2 cycles sur les quatre sondes, borne ramenée de 40 à 4.
+- **Timer B événement vidéo** : 256 IRQ sur les fronts DE, après deux VBL de
+  stabilisation PAL. Phase identique à Hatari, première IRQ à +2 cycles.
+- **DMA FDC** : lecture physique d'un secteur synthétique de 512 octets,
+  32 rafales de 16 octets, contrôle intégral des données/statut WD1772 et
+  IRQ de fin. Dates des rafales et travail CPU entre elles identiques à Hatari ;
+  dernière rafale→IRQ à −2 cycles. Borne de poll 24 cycles, IRQ 4 cycles,
+  compte des tours CPU exact pour détecter aussi une perte du stall.
+- **Blitter** : 64 copies 16×8 mots HOG et partagées, après huit échauffements,
+  vérification des données, durée, IRQ GPIP3 et tours de poll CPU. HOG à
+  +4 cycles (IRQ +2) ; partagé à **+60 cycles, IRQ +42, trois tours CPU de plus**.
+  Ce résidu BL5 est affiché **KNOWN**, avec une garde séparée précise ;
+  `--strict` le refuse. Sa cause reste ouverte, sans calage matériel.
+- Neuf sondes, références Hatari au pin vérifiées par deux captures identiques,
+  schéma de références v2, empreintes FDC/blitter/disquette synthétique ajoutées.
+- Validation : dix tests du comparateur, redérivation oracle et palier `full`
+  réussis selon la politique **KNOWN** documentée ; `--strict` échoue bien sur
+  le seul cas blitter partagé. 613 verdicts logiques verts, cycle-bench inchangé,
+  étalons pixel disponibles à 0 différence et boot GUI réussi. Cubase Lite et
+  diagnostic MegaSTE sautés faute de données propriétaires.
+
+## Références temporelles Hatari : timers et son DMA STE (2026-10-19)
+
+- Cinq cartouches synthétiques libres, pré-TOS : timers MFP A/B/C/D avec
+  prescalers différents et son DMA STE répétitif (fin de tampon → TAI).
+  Référence : Hatari `f0736b24`, CPU cycle-exact à 8 MHz, EmuTOS 256 Ko FR.
+- 256 entrées IRQ par sonde après 32 interruptions de stabilisation : période
+  dominante, phase cumulée et première IRQ depuis l'armement. Résolution
+  explicitement bornée à 4 cycles pour les timers et 512 pour le son DMA ;
+  démarrage MFP avec écart mesuré de 38 cycles, borne séparée de 40 cycles.
+- Références générées uniquement depuis deux captures Hatari identiques ;
+  empreintes des cartouches, de la ROM et des sources Hatari enregistrées.
+  Contrôle NeoST au palier `full`, redérivation non destructive en CI oracle.
+- Comparateur éprouvé par mutations (IRQ perdue, dérive lente, première IRQ
+  retardée) et traces incomplètes ; `trace_diff --periods` refuse un repère absent.
+  DMA disquette et contention blitter restent hors de ce banc.
+- Validation : cinq sondes (1 280 entrées IRQ) vertes en redérivation Hatari,
+  sept tests du comparateur réussis et palier `full` réussi, avec les étapes
+  Cubase Lite et diagnostic MegaSTE sautées faute de données propriétaires.
+
+## Reprise GEMDOS HD et souris Desktop (2026-10-19)
+
+- **A13** : handles GEMDOS restaurés avec leur numéro, mode, basepage,
+  position et Fforce ; chemins courants, caches de recherches DTA et suivi
+  Pexec également repris. Réouverture sans troncature, y compris Fcreate.
+  Fichiers ouverts vérifiés par taille/horodatage, montage identique exigé,
+  chemins confinés. Descripteurs préparés puis remplacés en une fois après
+  validation de tout l'état ; échec = RAM/puces/handles courants conservés.
+  Save échoué signalé au GUI et au serveur, ancien slot serveur conservé.
+- **Souris Desktop** : option Input `Desktop mouse (GEM, no capture)`,
+  persistée (`desktop_mouse=1`). Repérage unique du tableau ABI Line-A en
+  RAM, sans adresse propre à un TOS ni écriture directe de ses variables.
+  Coordonnées tenant compte du zoom, des UV, des bordures et de la courbure
+  CRT ; retour de position GEM et paquets IKBD pour l'alignement. Clics mis
+  en file à leur position, relâchement hors image, annulation à la perte de
+  focus et aux changements de mode. Capture relative toujours disponible.
+- **Format v48** : état GEMDOS ajouté en fin de flux ; v47 et antérieurs
+  refusés explicitement. Le contenu des fichiers hôtes reste hors snapshot :
+  une modification des fichiers ouverts empêche de reprendre l'ancien état.
+- **Validation ciblée** : reprise dans une instance neuve, handles réutilisés,
+  modes rb/rb+/wb+, Fforce, DTA, Pexec, fichier absent/modifié et rollback tardif ;
+  géométrie et clics, pilote EmuTOS réel couleur/mono. Probe GUI isolée réussie :
+  dessin/hover, callbacks GLFW, position GEM, curseur non capturé et relâchement
+  hors image. Source ABI : EmuTOS `bios/lineavars.S`, `vdi/vdi_asm.S`.
+- **Validation finale** : 81 contrôles GEMDOS et 64 souris, tous verts sous
+  ASan/UBSan avec Machine/GemdosHd instrumentés. Compilation et 613 verdicts
+  logiques réussis ; palier `full` vert, dont 22 références pixel inchangées
+  et démarrage GUI. Véritable état v47 antérieur refusé explicitement.
+  Quatre étalons propriétaires, Cubase Lite et diagnostic MegaSTE sautés
+  faute de données locales. Ancres, chiffres, inventaire des variables et diff verts.
+
+## IRQ clavier : échéance série conservée jusqu’au MFP (2026-10-19)
+
+- **Datation** : GPIP4 suit désormais le cycle TDR→TSR et le stop RX,
+  au lieu du cycle tardif de dispatch. Un accès CR/TDR rattrapant plusieurs
+  bits publie l’IRQ TX dès le START ; le délai MFP de quatre cycles part
+  de ce front. AER/DDR et OU câblé avec MIDI conservés ; CR/RDR restent
+  datés au cycle de l’accès CPU. Aucun changement de format v47.
+- **Banc ciblé** : 77 contrôles, dix échecs avant correction, zéro après
+  sous ASan/UBSan avec IKBD et MFP instrumentés. RX/TX, retards 0/1/3/4/40,
+  rattrapages MMIO, MIDI, DDR, AER et changements CR exercés.
+- **Régression** : 14 bancs IKBD instrumentés, 6 655 contrôles verts ;
+  compilation et 610 verdicts logiques réussis. Véritable état v47 antérieur
+  chargé puis réécrit byte-identique. Omission de classement de
+  `NEOST_KBD_TRACE` réparée dans `tools/env_locks.json` ; contrôle dédié vert.
+- **Validation finale** : palier `full` réussi après correction de l’inventaire,
+  dont 22 références pixel inchangées et démarrage GUI. Quatre étalons
+  propriétaires, Cubase Lite et diagnostic MegaSTE sautés faute de données.
+  Ancres, chiffres et diff vérifiés.
+
+## Trace clavier permanente (2026-10-19)
+
+- **`NEOST_KBD_TRACE=1`** : journal stderr daté en cycles bus, des scancodes
+  hôtes aux lectures RDR. Inclut CR/TDR, octets SCI et commandes complètes,
+  mise en file firmware, rejets, overruns, stop SCI invalide et resets.
+  Échéances théoriques conservées dans les callbacks série tardifs ; aucun
+  journal par bit ni à chaque scrutation SR. Anciens diagnostics conservés.
+- **Usage** documenté dans `DEV.md` ; souhait retiré de `TODO.md`.
+  Variable classée comme trace dans `tools/env_locks.json` (complété dans le
+  lot IRQ clavier). Aucun champ émulé ni format de sauvegarde modifié.
+- **Validation** : compilation réussie ; 609 verdicts logiques verts avec
+  trace désactivée puis activée, dont rejets, overruns et stop SCI invalide.
+  État complet et image byte-identiques avec/sans trace depuis un snapshot
+  commun. Comparaisons pixel disponibles réussies ; démarrage GUI bloqué
+  par le sandbox macOS : instance arrêtée, même contrôle GUI rejoué hors
+  sandbox avec succès (400 trames, capture non uniforme). Quatre étalons
+  propriétaires, Cubase Lite et diagnostic MegaSTE sautés faute de données.
+
+## Transit CPU→SCI interrompu par un reset (2026-10-19)
+
+- **Réception reconstruite** : progression des bits du TSR ACIA conservée,
+  SCI remis en attente de start, prochain front réancré au reset. Un zéro
+  du fragment peut devenir un nouveau start ; huit données puis un stop
+  valide livrent l’octet réassemblé. Stop nul rejeté, bits de repos MARK et
+  TDR suivant pris en compte, conformément aux automates Hatari.
+- **Ordonnancement** : rattrapage local des bits, événements aux frontières
+  utiles sans callback permanent par bit. Effets firmware datés au stop SCI,
+  y compris lors d’un accès CPU ou dispatch tardif ; priorité conservée aux
+  échéances firmware déjà en cours. Tranche bornée au /64 8N1.
+- **États v47** : progression TX et assemblage SCI sauvegardés ; anciens
+  états refusés explicitement. Registres ACIA et TDR conservés au reset.
+- **Validation ciblée** : neuf échecs sur treize observations fonctionnelles
+  avant correction. Nouveau banc de 6 017 contrôles verts : oracle SCI,
+  effets des commandes reconstruites, snapshots DATA/STOP, resets répétés et
+  rattrapage tardif. Treize bancs IKBD, soit 6 578 contrôles, passent sous
+  ASan/UBSan avec Ikbd/Mfp instrumentés. Revue indépendante sans défaut restant.
+- **Validation finale** : compilation et 609 verdicts logiques réussis ; tous
+  les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE v47 identique ; véritable
+  état v46 antérieur refusé explicitement. Quatre étalons propriétaires,
+  Cubase Lite et diagnostic Mega STE sautés faute de données locales.
+  Ancres, chiffres et diff vérifiés.
+
+## Fidélité matérielle, suite : registres ACIA au reset clavier (2026-10-19)
+
+- **Reset matériel IKBD** : registres CR/SR/RDR, erreurs, TIE, TDR/TSR et
+  initialisation du diviseur ACIA conservés, conformément à ACIA_Reset Hatari.
+  SCI sortant annulé séparément, puis boot ROM ; causes IRQ republiées après
+  reset du MFP. L’ancienne remise à zéro des registres ACIA était incorrecte.
+- **Portée** : échéance TX existante conservée dans le modèle caractère.
+  Réancrage du timer ACIA et réception physique du fragment CPU→SCI engagé
+  restent ouverts ; aucune conformité globale du reset série revendiquée.
+- **Validation ciblée** : nouveau banc de 30 contrôles, douze échecs avant,
+  zéro après. Douze bancs IKBD, 561 contrôles verts sous ASan/UBSan avec
+  Ikbd/Mfp instrumentés. Deux anciennes assertions exigeant l’annulation TX
+  et la restauration TDRE corrigées ; aucune autre attente modifiée.
+- **États v46 conservés** : aucun nouveau champ ni format.
+- **Validation finale** : revue indépendante sans défaut concret, compilation
+  et 608 verdicts logiques réussis ; tous les paliers disponibles de `--tier full`
+  passent, dont 22 étalons pixel inchangés et démarrage GUI. Aller-retour Mega
+  STE identique et véritable état v46 antérieur accepté. Quatre étalons
+  propriétaires, Cubase Lite et diagnostic Mega STE sautés faute de données.
+  Ancres, chiffres et diff vérifiés.
+
+## Fidélité matérielle, suite : CRC READ ADDRESS et initialisation ACIA clavier (2026-10-19)
+
+- **READ ADDRESS** : erreur CRC ID publiée après le sixième octet transféré,
+  avant completion/IRQ. CRC de données seul exclu ; FIFO, registre secteur et
+  délais conservés. Correction selon WD1772/MAME, Hatari partageant l’omission.
+- **IKBD** : sortie firmware rejetée avant initialisation effective du diviseur
+  ACIA, sans conserver octet ni délai global. CR00 identique initial ne l’arme
+  pas ; master reset conserve l’initialisation. Aucun ancien banc adapté.
+  Formats physiques hors /64 8N1 et conservation CR/SR/pipeline au reset
+  matériel restent ouverts ; ancienne affirmation de conformité CR/SR corrigée.
+- **États v46** : booléen d’initialisation sauvegardé après le contrôle ACIA ;
+  anciens états refusés explicitement, sans migration implicite.
+- **Validation ciblée** : READ ADDRESS 17 contrôles, trois échecs avant puis
+  zéro ; IKBD 22 contrôles, onze échecs avant puis zéro. Totaux instrumentés
+  ASan/UBSan : 1 593 contrôles FDC/STX et 531 IKBD, tous verts. Revue indépendante
+  des deux correctifs sans défaut concret.
+- **Validation finale** : compilation et 607 verdicts logiques réussis ; tous
+  les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE v46 identique ; véritable
+  état v45 antérieur refusé avec diagnostic de version. Quatre étalons
+  propriétaires, Cubase Lite et diagnostic Mega STE sautés faute de données.
+  Ancres, chiffres et diff vérifiés.
+
+## Fidélité matérielle, suite : champs STX traversant l’index (2026-10-19)
+
+- **READ TRACK circulaire** : fusion des overlays SECT lorsque ID, DAM,
+  données ou CRC traversent la fin d’un dump complet. Ancre validée dans le
+  dump avant modulo, parcours et CRC dans l’ordre circulaire, enregistrement
+  strictement inférieur à un tour. Collisions physiques et collisions en
+  chaîne rejetées avant application ; voisin indépendant, octets extérieurs,
+  image source, longueur et timings conservés.
+- **Dumps tronqués** : comparer taille annoncée et taille écrêtée ; refuser
+  le franchissement d’une fin artificielle, sans perdre les fusions contiguës.
+  Header, recherche IDAM et recherche DAM sont bornés au bout physique dans
+  ce cas. Témoin discriminant avec DAM isolée au début et champ valide en fin.
+  Synchronisation non nulle, fuzzy, CRC discordants et associations ambiguës
+  restent exclus ; aucune formule SyncPos inventée ni moteur MFM général.
+- **Validation ciblée** : 319 contrôles, 24 échecs avant et zéro après
+  sous ASan/UBSan. Retirer la borne du scan écrêté provoque quatre échecs ;
+  supprimer la distinction de fin artificielle en provoque huit. Quatorze
+  bancs FDC/STX, soit 1 576 contrôles, verts avec Fdc/StxImage instrumentés.
+  Deux revues indépendantes sans défaut concret après correction des bornes.
+- **États v45 conservés** : aucun champ ni format ajouté ; tampon préparé
+  au même stade avant DMA et sérialisé comme auparavant. Contenu média hors
+  état, sans retour en arrière ; métadonnée NDAM et anciens fichiers conservés.
+- **Validation finale** : compilation et 605 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE identique et véritable
+  état v45 antérieur accepté. Quatre étalons propriétaires, Cubase Lite et
+  diagnostic Mega STE sautés faute de données locales. Ancres, chiffres et
+  diff vérifiés.
+
+
+## Fidélité matérielle, suite : READ TRACK STX après écriture de secteur (2026-10-19)
+
+- **Fusion locale SECT** : READ TRACK utilise une copie de l’image de piste
+  décodée, puis applique DAM/données/CRC des overlays identifiés sans ambiguïté.
+  L’image d’origine, les octets extérieurs, les ID/CRC voisins, les gaps, la
+  longueur et les timings restent préservés. Extension NeoST au-delà du
+  retour brut d’Hatari, sans reconstruction globale ni moteur MFM général.
+- **Conditions conservatrices** : synchronisation zéro, position alignée,
+  ID exact avec CRC valide, DAM unique avant le prochain IDAM, données et CRC
+  d’origine concordants, champ complet et contigu. Fuzzy, décalages, wraps,
+  troncatures et associations ambiguës restent inchangés. Remplacements
+  candidats se chevauchant rejetés avant application ; cible refusée sans
+  bloquer une zone indépendante.
+- **Banc public** : 154 contrôles, 13 échecs avant et zéro après sous
+  ASan/UBSan avec Fdc/StxImage instrumentés. Dump de 6 272 octets comparé
+  intégralement avec adresse DMA, écritures A8/A9, voisin et gaps, remontage,
+  témoins de refus et overlay indépendant. Treize bancs FDC/STX, soit
+  1 257 contrôles, verts sous ASan/UBSan. Deux revues sans défaut concret.
+- **États v45 conservés** : aucun champ ni format ajouté. La copie est
+  préparée au RUN_RT_INDEX dans le tampon déjà sauvegardé, avant le DMA ;
+  les médias et overlays restent hors état. Invalidation des overlays après
+  WRITE TRACK conservée.
+- **Validation finale** : compilation et 604 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE identique et véritable
+  état v45 antérieur accepté. Quatre étalons propriétaires, Cubase Lite et
+  diagnostic Mega STE sautés faute de données locales. Ancres, chiffres et
+  diff vérifiés.
+
+
+## Fidélité matérielle, suite : WRITE SECTOR STX normal ou supprimé (2026-10-19)
+
+- **Choix A8/A9** : bit0 de la commande engagée choisit FB normal ou F8
+  supprimé. Marque stockée dans l’overlay SECT et restituée dans RECTYPE,
+  READ TRACK reconstruit et son CRC. A9→A8→A9 remplace la métadonnée d’un
+  overlay existant ; commande opposée pendant DMA ignorée selon le modèle
+  WD1772. Référence MAME `wd_fdc.cpp`, WRITE_BYTE_DONE.
+- **Persistance** : extension optionnelle de cinq octets `NDAM` + marque
+  après les données SECT, longueur ajustée, en-tête .wd1772 v1.0 conservé.
+  Émise seulement pour F8 ; ancien SECT sans extension = FB. Tag inconnu,
+  extension incomplète ou marque invalide ignorés avec bornage du bloc.
+  Selon le lecteur Hatari, les données restent lisibles mais la métadonnée
+  est ignorée ; une réécriture par Hatari/ancien NeoST peut la perdre.
+- **Validation ciblée** : banc de 226 contrôles, 30 échecs avant et zéro
+  après sous ASan/UBSan. Douze bancs FDC/STX, soit 1 103 contrôles, verts
+  avec Fdc/StxImage instrumentés. Revue indépendante du format et de la commande
+  engagée sans défaut concret.
+- **États v45 conservés** : aucun nouveau champ d’archive. La commande et
+  sa phase DMA sont sauvegardées ; les images et overlays restent hors état,
+  sans retour en arrière du contenu média. Le test restaure une commande
+  A9 interrompue avec le même média monté. READ TRACK d’un dump MFM brut
+  reste sans fusion SECT ; ST/MSA/DIM sans DAM persistante, pas de moteur
+  MFM ajouté. Refus WRITE sur secteur CRC inchangé.
+- **Validation finale** : compilation et 603 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE identique et véritable
+  état v45 antérieur accepté. Quatre étalons propriétaires, Cubase Lite et
+  diagnostic Mega STE sautés faute de données locales. Ancres, chiffres et
+  diff vérifiés.
+
+
+## Fidélité matérielle, suite : réécriture normale d’un secteur STX supprimé (2026-10-19)
+
+- **STX WRITE SECTOR normal** : un overlay SECT impose la marque FB au
+  statut READ SECTOR (RECTYPE effacé) et au READ TRACK reconstruit, même
+  lorsque la source/TRCK portait F8. CRC de la piste reconstruite régénérée
+  sur FB. Le statut source reste intact : anciens états v45, snapshots et
+  .wd1772 conservés sans nouveau champ ni format. Banc : 56 contrôles,
+  neuf échecs avant et zéro après. Onze bancs FDC/STX, soit 877 contrôles,
+  verts sous ASan/UBSan avec Fdc/StxImage instrumentés.
+- **Portée** : correction du modèle WRITE normal existant selon MAME
+  `wd_fdc.cpp` (DAM FB pour commande normale) ; choix A9 supprimé toujours
+  hors modèle. Refus WRITE sur CRC inchangé. READ TRACK d’un dump MFM
+  brut reste sans fusion SECT, seule la reconstruction est corrigée.
+  Revue indépendante sans défaut concret.
+- **Audits SCC et DMA son** : aucun nouvel écart démontré dans les chemins
+  ciblés WR0/WR1/RX/reset et FIFO/trame/XSINT/registres/Microwire. Aucun
+  patch supplémentaire ni banc redondant ajouté pour ces composants.
+- **Validation finale** : compilation et 602 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE identique et véritable
+  état v45 antérieur accepté. Quatre étalons propriétaires, Cubase Lite et
+  diagnostic Mega STE sautés faute de données locales. Ancres, chiffres et
+  diff vérifiés.
+
+
+## Fidélité matérielle, suite : pistes STX, Error Reset et octets Microwire (2026-10-19)
+
+- **STX WRITE TRACK** : marque de secteur supprimé F8 conservée dans le
+  statut RECTYPE et dans READ TRACK reconstruit, avec CRC régénérée sur la
+  marque choisie. Snapshot et fichier compagnon .wd1772 préservés. Extension
+  de réinterprétation NeoST : Hatari restitue le flag en READ SECTOR mais
+  reconstruit encore FB en READ TRACK ; aucun flux physique exact revendiqué.
+  Banc : 52 contrôles, neuf échecs avant et zéro après. Dix bancs FDC/STX,
+  soit 821 contrôles, verts sous ASan/UBSan avec Fdc/StxImage instrumentés.
+- **SCC First et Error Reset** : le retrait du premier caractère en erreur
+  efface son IP, sans le transmettre au suivant. Enable Next explicite et
+  lecture verrouillée sans retrait conservés. UM0109 p.47/p.142.
+  Banc : 106 contrôles, 20 échecs avant et zéro après ; ensemble des 32 bancs
+  SCC ciblés réussi sous ASan/UBSan.
+- **Microwire DATA octet** : fusion avec la donnée visible décalée, sans
+  ressusciter l’autre octet d’une ancienne commande terminée. Commande LMC
+  effective vérifiée avec et sans Scheduler ; staging mot/long, déclenchement
+  octet haut isolé, rejet occupé et rattrapage tardif préservés.
+  Banc : 22 contrôles, 11 échecs avant et zéro après ; quatre bancs DMA,
+  soit 329 contrôles, verts sous ASan/UBSan avec DmaSound/Bus/Cpu68k instrumentés.
+- **États v45 conservés** : aucun champ ni format compagnon ajouté.
+  Revue croisée des trois correctifs sans défaut. Dernière mention périmée
+  de filtres RBJ/HPF mal placé rectifiée dans le mapping : filtres Savinkoff
+  et routage déjà présents, aucun nouveau port de filtre.
+- **Validation finale** : compilation et 601 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE identique et véritable
+  état v45 antérieur accepté. Quatre étalons propriétaires, Cubase Lite et
+  diagnostic Mega STE sautés faute de données locales. Ancres, chiffres et
+  diff vérifiés.
+
+
+## Fidélité matérielle, suite : capacité ACSI et verrou RX SCC (2026-10-19)
+
+- **ACSI au montage** : refus des images dépassant UINT32_MAX secteurs
+  de 512 octets avant conversion, au lieu de tronquer la taille. Maximum
+  représentable : 2 Tio moins 512 octets. Limite des compteurs NeoST,
+  sans nouvelle limite matérielle revendiquée. Boîtier UltraSatan conservé
+  sans carte après refus. Banc sparse POSIX : 39 contrôles, 11 échecs avant
+  et zéro après, sans allocation de blocs de données ; Windows/FS non sparse
+  sautés. Six bancs ACSI, soit 301 contrôles, verts sous ASan/UBSan ciblés.
+- **SCC WR1** : transition First/Special ↔ Special Only conserve le verrou
+  d’erreur et l’IP spécial déjà acquis. Error Reset libère le caractère ;
+  modes Disabled/All inchangés. UM0109 p.146 et MAME. Banc : 56 contrôles,
+  six échecs avant et zéro après ; ensemble des 31 bancs SCC ciblés
+  réussi sous ASan/UBSan.
+- **États v45 conservés** : aucun champ ajouté. Revue indépendante des
+  deux correctifs sans défaut. Audit MFP/RTC conforme dans le périmètre
+  examiné ; candidat RTC pair réfuté par le filtre existant `claimsRtc`,
+  aucun changement de ces composants.
+- **Validation finale** : compilation et 598 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE identique et véritable
+  état v45 antérieur accepté. Quatre étalons propriétaires, Cubase Lite et
+  diagnostic Mega STE sautés faute de données locales. Ancres, chiffres et
+  diff vérifiés.
+
+
+## Fidélité matérielle, suite : bornes ACSI et IRQ RX/GPIP (2026-10-19)
+
+- **ACSI READ/WRITE** : compte comparé sans conversion signée aux secteurs
+  restants ; début d’image de plus de 1 Tio accessible, borne stricte de fin
+  conservée. Deux comparaisons corrigées, aucun élargissement de compteur.
+  Banc : 88 contrôles, 22 échecs avant et zéro après. Image sparse logique
+  1 Tio + 2 Ko, occupation physique finale 8 Ko ; sonde préalable des trous
+  et nettoyage automatique. Banc sauté sous Windows ou FS non sparse.
+  Cinq bancs ACSI, soit 263 contrôles, réussis sous ASan/UBSan ciblés.
+- **SCC RX All/Special** : FIFO vide efface IP/IRQ même si RR1 conserve
+  une erreur collante. Le prochain caractère reste spécial jusqu’à Error Reset ;
+  modes First/Special verrouillés conservés. UM0109 p.47–48/p.179 et MAME.
+  Banc : 48 contrôles, 12 échecs avant et zéro après ; ensemble des 30 bancs
+  SCC ciblés réussi sous ASan/UBSan.
+- **GPIP7** : XSINT passe par la composition complète du niveau avant
+  détection de front. Bouton Multiface maintenant la pin basse : plus d’IRQ
+  parasite ; DDR/AER et transitions après libération préservés. Pas de nouveau
+  modèle électrique. Banc : 82 contrôles, quatre échecs avant et zéro après ;
+  18 bancs MFP, soit 8 746 contrôles, réussis sous ASan/UBSan.
+- **États v45 conservés** : aucun nouveau champ. Revue croisée des trois
+  corrections sans défaut. Datation AER à deux cycles différée faute de
+  qualification primaire suffisante. Anciennes mentions de hook RESET et
+  de transit/réponses IKBD absents rectifiées dans le mapping : déjà portés,
+  aucun nouveau changement de ces composants.
+- **Validation finale** : compilation et 596 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE identique et véritable
+  état v45 antérieur accepté. Quatre étalons propriétaires, Cubase Lite et
+  diagnostic Mega STE sautés faute de données locales. Ancres, chiffres et
+  diff vérifiés.
+
+
+## Fidélité matérielle, suite : destination ACSI, reset blitter et lectures SCC (2026-10-19)
+
+- **ACSI WRITE différé** : cible et secteur engagés conservés lorsque le
+  paquet suivant sélectionne une autre cible avant ouverture DMA. Supprime
+  une corruption reproduite de la mauvaise image disque. Destination normale
+  ou UltraSatan figée ; échec de seek sans écriture au curseur résiduel.
+  Banc public MMIO : 61 contrôles, dix échecs avant et zéro après sous
+  ASan/UBSan, avec deux petites images, voisins, DMA/IRQ, UltraSatan et
+  snapshot en vol. Quatre bancs ACSI ciblés, soit 175 contrôles, réussis.
+  Revue indépendante sans défaut.
+- **Blitter** : reset chaud conserve les seize mots halftone et le pipeline
+  source, conformément à Hatari ; transfert annulé et commandes réinitialisées.
+  Initialisation froide déterministe NeoST conservée, aucune nouvelle preuve
+  power-on matérielle. Banc : 22 contrôles, 18 échecs avant et zéro après ;
+  quatre bancs ciblés, soit 518 contrôles, verts sous ASan/UBSan.
+- **SCC Z85C30** : WR7’ D6 donne les cinq lectures étendues des registres
+  WR3/4/5/7’/10 via RR9/4/5/14/11, sans consommer RX ni IRQ. WR15 D0 ne
+  sélectionne que les écritures WR7’. Texte spécifique UM0109 p.157–158 retenu
+  malgré l’en-tête général ambigu sur D2 ; aucun autre feature WR7’ ajouté.
+  Banc : 121 contrôles, 67 échecs avant et zéro après ; 29 bancs SCC ciblés
+  réussis sous ASan/UBSan. Revue croisée conforme.
+- **États v45** : ajout de la cible et du LBA du WRITE ACSI différé, huit
+  octets. Anciens états v44 explicitement refusés pour éviter une reprise
+  avec destination de transfert incorrecte.
+- **Validation finale** : compilation et 593 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE v45 identique et véritable
+  état v44 antérieur explicitement refusé. Quatre étalons propriétaires,
+  Cubase Lite et diagnostic Mega STE sautés faute de données locales.
+  Ancres, chiffres et diff vérifiés.
+
+**Complément reversé le 2027-01-01 — puce « Blitter », reset à chaud (retiré de `docs/HATARI_DIVERGENCES.md`).**
+
+Texte d'origine de l'entrée refermée « Reset à chaud » de HATARI_DIVERGENCES § 8. Elle est périmée : depuis le 2026-10-22, `Blitter::reset(false)` n'efface que BUSY et HOG (`reg_[0x3C] &= ~0xC0`, `src/core/Blitter.cpp`), les autres commandes ne sont plus remises à zéro :
+
+- **Reset à chaud** · 2026-10-19 — conserve la RAM halftone et le pipeline source (≙
+  `Blitter_Reset`), annule le transfert, remet les commandes à zéro ; initialisation froide
+  déterministe NeoST sans mesure de la valeur matérielle à la mise sous tension.
+
+
+## Fidélité matérielle, suite : contrôle BRG et miroirs du Bus (2026-10-19)
+
+- **SCC WR14** : modifier seulement les bits D1..0 BRG conserve l’Auto
+  Echo RX direct RTxC/TRxC ; autres changements WR14 et RX BRG/DPLL gardent
+  leur invalidation. Une trame écho interrompue par arrêt BRG ne redevient
+  plus intacte à la reprise ; prochain caractère capturé normalement. Durée
+  de reprise abstraite inchangée, aucun moteur bit à bit. Banc : 106 contrôles,
+  56 échecs avant et zéro après ; ensemble des 28 bancs SCC ciblés réussi
+  sous ASan/UBSan. Référence Zilog UM0109 p.166/p.172.
+- **API Bus** : masque 24 bits avant raccourcis blitter atomiques mot/long.
+  Miroirs préservant contrôle/skew simultanés, largeur MMIO restaurée et
+  rebouclage en RAM. Défaut démontré pour l’API Bus directe et les outils :
+  Moira masquait déjà chaque accès CPU, aucun nouveau défaut CPU revendiqué.
+  Banc : 68 contrôles, 29 échecs avant et zéro après ; quatre bancs ciblés,
+  soit 859 contrôles, verts sous ASan/UBSan avec Bus/Blitter/Cpu68k instrumentés.
+  Revue croisée sans défaut.
+- **États v44 conservés** : aucun champ ajouté. Audit IKBD conforme dans
+  le périmètre commandes/rapports/modes/FIFO examiné ; aucun changement IKBD.
+- **Validation finale** : compilation et 590 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE identique et véritable
+  état v44 antérieur accepté. Quatre étalons propriétaires, Cubase Lite et
+  diagnostic Mega STE sautés faute de données locales. Ancres, chiffres et
+  diff vérifiés.
+
+**Complément reversé le 2027-01-01 — puce « API Bus » (retiré de `docs/HATARI_MAPPING.md`).** Les fonctions corrigées sont `Bus::write16/write32`, qui normalisent l'adresse avant le raccourci blitter atomique ; le CPU Moira normalise déjà chaque cycle.
+
+
+## Fidélité matérielle, suite : rattrapage Microwire et écho RX direct (2026-10-19)
+
+- **Microwire** : retard consommé sur la grille d’origine de huit cycles,
+  au plus seize fronts. Data/Mask sont actualisés avant accès MMIO ; une
+  écriture après fin physique est acceptée, pendant transfert elle reste
+  ignorée. Départ depuis liveNow+8, mot haut/bas préservé, commande décodée
+  une seule fois après les seize pas selon le modèle Hatari. Aucun dispatch
+  global ajouté. Banc : 51 contrôles, 31 échecs avant et zéro après sous
+  ASan/UBSan ciblés. Trois bancs DMA, soit 307 contrôles, et deux bancs PSG
+  réussis avec DmaSound/YM2149/Bus/Cpu68k et les tests instrumentés.
+- **SCC WR12/13** : régler TC du BRG conserve l’Auto Echo RX engagé
+  lorsque RX utilise RTxC/TRxC directs. Invalidation BRG/DPLL conservée,
+  cadence du BRG et Zero Count inchangée. Référence Zilog UM0109 p.166–168.
+  Banc : 72 contrôles, 32 échecs avant et zéro après ; ensemble des 27 bancs
+  SCC ciblés réussi sous ASan/UBSan.
+- **Documentation audio** : anciennes mentions de signe LMC manquant,
+  shelves RBJ et HPF sur le seul YM rectifiées. Signe DMA négatif, shelves
+  Savinkoff premier ordre et HPF du mélange STE étaient déjà présents ;
+  aucun nouveau changement de ces filtres ni de leur routage.
+- **États v44 conservés** : aucun champ ajouté. Revue croisée Microwire
+  sans défaut ; audits RTC/SCU/StePads sans nouveau défaut confirmé, aucun
+  correctif sur ces composants.
+- **Validation finale** : compilation et 588 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE identique et véritable
+  état v44 antérieur accepté. Quatre étalons propriétaires, Cubase Lite et
+  diagnostic Mega STE sautés faute de données locales. Ancres, chiffres et
+  diff vérifiés.
+
+
+## Fidélité matérielle, suite : IRQ MIDI, horloge TX et registres RTC (2026-10-19)
+
+- **SCC WR11** : changer uniquement la source d’horloge TX D4..3 conserve
+  l’Auto Echo RX engagé. Source et cadence RX indépendantes, vrais changements
+  RX toujours invalidants. Référence Zilog UM0109 p.166–167 ; aucun moteur
+  DPLL ajouté. Banc : 198 contrôles, 96 échecs avant et zéro après ; ensemble
+  des 26 bancs SCC ciblés réussi sous ASan/UBSan.
+- **RTC TEST/RESET** : Eh/Fh en écriture seule selon Ricoh EK-086-9908 p.7.
+  Les lectures ne relisent plus les commandes ; zéro selon la convention
+  MAME, sans mesure des bits flottants sur matériel. Commandes RESET, phase
+  et alarmes inchangées ; aucun mode d’inspection TEST inventé. Banc : 45
+  contrôles, 33 échecs avant et zéro après. Six bancs RTC, soit 798 contrôles,
+  réussis sous ASan/UBSan intégral ciblé.
+- **IRQ MIDI→MFP** : RX hôte cadencé à son échéance, TDR→TSR au front
+  de chargement et bouclage au dernier stop. Le délai MFP de quatre cycles
+  commence au front série, sans être décalé par le retard du callback. Setter daté
+  via le détecteur GPIP commun, sans contourner AER/DDR ou le clavier partagé.
+  CR/RDR et autres setters gardent leur date d’accès. Banc public : 59 contrôles,
+  neuf échecs avant et zéro après sous ASan/UBSan ciblés. Revue croisée sans
+  défaut ; aucun changement du dispatch CPU.
+  Ensemble de 26 bancs MIDI/MFP, soit 9 342 contrôles, réussi sous
+  ASan/UBSan avec MidiAcia.cpp et Mfp.cpp instrumentés.
+- **États v44 conservés** : aucun champ ajouté ; anciens octets TEST/RESET
+  gardés dans l’archive. Revues primaires et bancs publics avant/après.
+- **Validation finale** : compilation et 586 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE identique et véritable
+  état v44 antérieur accepté. Quatre étalons propriétaires, Cubase Lite et
+  diagnostic Mega STE sautés faute de données locales. Ancres, chiffres et
+  diff vérifiés.
+
+
+## Fidélité matérielle, suite : durée RX et stops TX du SCC (2026-10-19)
+
+- **RX asynchrone SCC** : un seul stop vérifié, indépendamment du choix
+  1/1,5/2 stops dans WR4 pour TX. Les délais et IRQ de réception hôte ne
+  s’allongent plus avec les stops émis. TX conserve ses durées programmées.
+  Référence Zilog UM0109 p.93 et p.151 ; le transport d’octets ne fournit
+  aucun gap ni nombre de stops physiques du périphérique source.
+- **Auto Echo** : octets RX huit bits sans parité admis avec les trois
+  sélecteurs de stops TX. Changer uniquement ces bits entre modes asynchrones
+  conserve l’écho RX engagé ; passage synchrone, parité et horloge conservent
+  leur invalidation. Aucun décodage de fragments physiques ajouté.
+- **Validation ciblée** : nouveau banc 54 contrôles, 22 échecs avant et zéro
+  après sous ASan/UBSan ; ensemble des 25 bancs SCC ciblés réussi. Trois
+  anciens bancs adaptés pour distinguer durées TX et RX. Revue croisée ayant
+  identifié le cas stopTX modifié en vol, corrigé et revérifié sans défaut.
+- **États v44 conservés** : aucun champ ajouté. Échéance RX déjà engagée
+  conservée, périodes suivantes calculées avec un stop. Audits MFP et FDC/DMA
+  sans nouveau défaut borné démontré ; aucun correctif sur ces deux composants.
+- **Validation finale** : compilation et 583 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE identique et véritable
+  état v44 antérieur accepté. Quatre étalons propriétaires, Cubase Lite et
+  diagnostic Mega STE sautés faute de données locales. Ancres, chiffres et
+  diff vérifiés.
+
+
+## Fidélité matérielle, suite : priorité INTACK et géométrie WRITE TRACK (2026-10-19)
+
+- **SCC INTACK** : le scan des demandes s’arrête au premier IUS. Une
+  source bloquée ne reçoit plus d’IUS fantôme lors d’un acquittement matériel
+  ou logiciel RR2 ; préemption par une source supérieure préservée. Lecture
+  vectorielle de polling inchangée. Référence Zilog UM0109 p.41–42 ; le
+  raccourci MAME softRR2 n’est pas repris. Banc : 48 contrôles, 12 échecs
+  avant et zéro après ; ensemble des 24 bancs SCC ciblés réussi sous ASan/UBSan.
+- **MFP VR** : bits2..0 réservés lus zéro et ignorés à l’écriture, selon
+  Motorola MC68HC901UM §4.1.3 et MAME. Base vectorielle et S conservés,
+  valeurs brutes d’anciens états masquées à la lecture. Banc : 268 contrôles,
+  225 échecs avant et zéro après ; 17 bancs MFP, soit 8 664 contrôles,
+  réussis sous ASan/UBSan ciblés.
+- **WRITE TRACK ST** : C/H vérifiés contre la tête physique et la face
+  sélectionnée ; numéros de secteurs uniques. Flux non représentable en ST
+  rejeté avec LOST_DATA avant toute copie. Empêche l’écrasement d’une autre
+  piste/face ou la validation d’une piste à secteur manquant. Réinterprétation
+  NeoST conservée, STX inchangé ; les champs d’ID n’actionnent pas STEP/SIDE.
+  Banc : 155 contrôles, 21 échecs avant et zéro après. Suite FDC/STX ciblée :
+  769 contrôles réussis sous ASan/UBSan, Fdc.cpp et StxImage.cpp instrumentés.
+- **États v44 conservés** : aucun champ ajouté. Revues croisées MFP/FDC
+  sans défaut ; CIP USART reste différé faute de phase de début de bit modélisée.
+- **Validation finale** : compilation et 582 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et démarrage GUI. Aller-retour Mega STE identique et véritable
+  état v44 antérieur accepté. Quatre étalons propriétaires, Cubase Lite et
+  diagnostic Mega STE sautés faute de données locales. Ancres, chiffres et
+  diff vérifiés.
+
+
+## Fidélité matérielle, suite : MIE SCC, boucle USART et secteurs mixtes (2026-10-19)
+
+- **SCC MIE/IUS** : désarmer MIE conserve les interruptions en service ;
+  aucun nouvel IUS n’est acquis pendant MIE=0, par IACK matériel ou lecture
+  RR2 avec Software INTACK. Reset Highest IUS reste utilisable masqué.
+  Référence Zilog UM0109 p.161 et MAME ; corrige aussi un raccourci Hatari.
+  Banc public : 74 contrôles, 24 échecs avant et zéro après ; ensemble des
+  23 bancs SCC ciblés réussi sous ASan/UBSan.
+- **USART MFP, boucle interne** : TSR H/L=11 route TX achevé vers RX sans
+  fixture externe, déconnecte l’entrée SI/RC hôte même si TE=0 et conserve
+  l’observation de SO. RE respecté, prise externe sans double livraison.
+  Le mode courant sélectionne le mux au stop abstrait, selon MAME ; aucune
+  reconstruction des bits/trames traversant une commutation H/L. Référence
+  Motorola §2.10/§7.3.2. Banc : 47 contrôles, six échecs avant et zéro après ;
+  16 bancs MFP, soit 8 396 contrôles, réussis sous ASan/UBSan ciblés.
+- **WRITE SECTOR STX→ST** : après identification d’un secteur STX de 1 024
+  octets, sélectionner un lecteur ST en cours de transfert ne déborde plus
+  sur le secteur voisin. Écriture ST plafonnée à 512 octets, y compris au
+  dernier secteur ; DMA engagé de 1 024 octets conservé. Référence Hatari
+  FDC_WriteSector_ST / Floppy_WriteSectors. Banc public : 36 contrôles,
+  sept échecs avant et zéro après. Suite FDC/STX ciblée : 614 contrôles
+  réussis sous ASan/UBSan, avec Fdc.cpp et StxImage.cpp instrumentés.
+- **États v44 conservés** : aucun champ ajouté ; les modes de contrôle et
+  interruptions en service étaient déjà sérialisés.
+- **Validation finale** : compilation et 579 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et le démarrage GUI. Aller-retour Mega STE identique et véritable
+  état v44 antérieur accepté. Quatre étalons propriétaires, Cubase Lite et
+  diagnostic Mega STE sautés faute de données locales. Revue croisée sans
+  défaut ; ancres, chiffres et diff vérifiés.
+
+
+## Fidélité matérielle, suite : overrun MFP et reset SCC par canal (2026-10-19)
+
+- **USART MFP** : l’overrun conserve le RDR et attend sa lecture pour publier
+  OE et RXERR. Lire RSR avant UDR ne perd plus l’erreur en attente ; une fois
+  OE publié, réception bloquée jusqu’à lecture RSR. RE=0 et reset effacent
+  les deux étapes. Règle commune aux octets hôtes et au bouclage, selon
+  Motorola MC68HC901UM §7.2.2 et MAME ; réacquisition physique au milieu
+  d’une trame toujours hors modèle.
+  Banc overrun : 51 contrôles réussis ; 15 bancs MFP, soit 8 349 contrôles,
+  passent sous ASan/UBSan ciblés. Deux anciennes attentes de statut corrigées.
+- **Datation RX** : RXFULL utilise l’échéance du caractère, au lieu de
+  l’heure tardive de service du callback. L’IRQ d’overrun suit l’accès UDR
+  qui publie OE ; les deux événements conservent leur propre chronologie.
+  Banc de datation RXFULL : 16 contrôles, trois échecs avant et zéro après
+  sous ASan/UBSan ciblés.
+- **SCC WR9** : reset limité aux IP/IUS du canal visé. Un reset A ne perd
+  plus les IP de B ; l’IUS du canal remis à zéro cesse de bloquer les
+  demandes suivantes. FIFO, vecteur et IUS de l’autre canal préservés.
+  Référence Zilog UM0109 p.160 et MAME ; le raccourci encore présent dans
+  Hatari n’est pas repris. Banc public : 23 contrôles, sept échecs avant,
+  zéro après ; ensemble des 22 bancs SCC ciblés réussi sous ASan/UBSan.
+- **États v44** : un booléen supplémentaire pour l’overrun MFP en attente
+  de lecture UDR ; le changement SCC n’ajoute aucun état. Ancien format v43
+  refusé explicitement.
+- **Audit ACSI** : aucune nouvelle correction sur commandes/sense des petites
+  images ; limite de comparaison signée constatée à partir de 1 Tio, hors
+  priorité de cette passe. Mentions périmées du suivi IRQ_HDC et du reset
+  MIDI rectifiées dans la table de correspondances.
+- **Validation finale** : compilation et 576 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et le démarrage GUI. Aller-retour Mega STE v44 identique et refus
+  explicite d’un véritable état v43 antérieur vérifiés. Quatre étalons
+  propriétaires, Cubase Lite et diagnostic Mega STE sautés faute de données.
+  Revue croisée MFP sans défaut ; ancres, chiffres et diff vérifiés.
+
+
+## Fidélité matérielle, suite : rattrapage long du RTC (2026-10-19)
+
+- **RP5C15 Mega ST/STE** : suppression du plafond à 90 000 secondes dans
+  l’avance explicite et le rattrapage paresseux ; les jours passés entre deux
+  sessions ne sont plus perdus. Calcul par retenues, fins de mois et cycles
+  de 100 ans, sans travail proportionnel au nombre de secondes.
+- **Sémantique conservée** : temps émulé déterministe, modes 12/24 h, compteur
+  bissextile indépendant, année sur deux chiffres et weekday ; chiffres MMIO
+  atypiques traités comme les pas scalaires, étages non atteints préservés.
+  Phase calculée sans débordement signé même pour un intervalle extrême.
+- **Validation ciblée** : 104 contrôles de longues durées, 241 comparaisons
+  avec les pas unitaires et 14 contrôles de phase/arrêt/sauvegarde réussis
+  sous ASan/UBSan. Anciens bancs RTC banque et TIMER EN également réussis.
+  Avant correction : 40 échecs sur le premier banc, 82 sur le différentiel
+  et débordement signé détecté.
+- **États v43 conservés** : aucune donnée sérialisée ajoutée. Sorties
+  CLKOUT/ALARM et modes d’inspection TEST toujours hors modèle.
+- **Validation finale** : compilation et 573 verdicts logiques réussis ; suite
+  `--tier full` disponible réussie, dont 22 étalons pixel inchangés et démarrage
+  GUI. Aller-retour Mega STE identique et véritable état v43 antérieur accepté.
+  Quatre étalons propriétaires, Cubase Lite et diagnostic Mega STE sautés faute
+  de données locales. Ancres et chiffres de documentation vérifiés.
+
+
+## Fidélité matérielle, suite : recherches de dossiers GEMDOS et erreurs DTA (2026-10-19)
+
+- **Fsfirst/Fsnext** : `.` et `..` désormais retournés dans les sous-dossiers,
+  si masque et attributs les sélectionnent, comme Hatari/FAT. Racine sans
+  entrées point et autres `.nom` toujours filtrés ; `..` conservé tel quel dans
+  le nom DTA, au lieu de `+.`. Ancienne divergence de présentation supprimée,
+  inventaire auparavant contradictoire rectifié. Banc public 44 contrôles,
+  20 échecs avant et zéro après sous ASan/UBSan ciblés ; parent et confinement,
+  masques et lecteur décalé après ACSI vérifiés.
+- **Erreurs de recherche** : `stat` ENOENT reste une entrée à sauter ; autre
+  erreur renvoyée en EINTRN, au lieu d’une fausse fin ENMFIL. Reproduction
+  portable ENOTDIR en remplaçant le dossier recherché par un fichier entre
+  deux appels. Banc DTA indépendant : 299 contrôles, un échec avant et zéro
+  après sous ASan/UBSan ciblés.
+- **DTA** : recherches entrelacées, même adresse réutilisée, jeton copié et
+  magie étrangère traités comme Hatari ; index invalides et mémoire invalide
+  couverts. Croissance vérifiée avec 260 recherches (cache initial 256), pas
+  de nouvelle affirmation sur le bouclage à 16 384. Revue croisée sans défaut.
+- **Audit charset** : conversion désactivée par défaut dans Hatari aussi ;
+  l’option activable reste absente de NeoST, ce n’est pas un défaut de parité
+  des valeurs par défaut. Aucune conversion Unicode ajoutée dans cette passe.
+- **États v43 conservés** : enum de résultat interne sans donnée sérialisée
+  supplémentaire ; recherches/handles GEMDOS restent hors sauvegarde.
+- **Validation finale** : compilation et 570 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE identique et véritable état v43
+  antérieur accepté. Quatre étalons propriétaires, Cubase Lite et diagnostic
+  Mega STE sautés faute de données locales. Ancres et chiffres vérifiés.
+
+
+## Fidélité matérielle, suite : coexistence des lecteurs ACSI et GEMDOS (2026-10-19)
+
+- **Dossier GEMDOS simple** : lecteur placé après les partitions ACSI,
+  réévalué au montage/reset/boot via un provider commun dans Machine. Monter
+  ACSI après le dossier ne conserve plus une redirection C: périmée. Lettres
+  explicites des sous-dossiers C..Z inchangées ; bootdev et appels des disques
+  physiques laissés au TOS. Aucun remap pendant les traps ordinaires.
+- **Cas limites** : montage refusé sans perdre les handles du montage courant.
+  Si C..Z est saturé au reset, configuration et cartouche conservées mais
+  table GEMDOS vide ; retrait ACSI puis reset rétablit le dossier. Nouveau banc
+  public : 61 contrôles, 30 échecs avant correction et zéro après, dont routage
+  Fopen/Fread, provider Machine réel, reset et récupération. ASan/UBSan sur le
+  banc et neuf unités de production, reste du cœur optimisé.
+- **Comptage ACSI déjà conforme** : nouveau banc 31 contrôles ASan/UBSan verts,
+  racines DOS/Atari sur huit cibles, slots UltraSatan vides/peuplés, remount et
+  image raccourcie. Pas d’exploration XGM ni de détection byte-swap ajoutées,
+  comme l’appel ACSI Hatari ; restauration de la position FILE relue dans le code.
+- **Interface** : lettres GEMDOS effectives, affichage ACSI et dossier distincts,
+  avertissement de chevauchement seulement sur une intersection réelle ; état
+  « aucune lettre disponible » explicite et éjection toujours accessible.
+  La barre ne relit pas les tables de partitions à chaque image affichée.
+- **Démarrage réel EmuTOS** avec une image FAT16 et un dossier hôte : `_drvbits`
+  passe de $07 (ABC) avant à $0F (ABCD) après, dossier remappé en D: et C:
+  disponible pour l’image ACSI. Même recette et binaire prépasse conservés.
+- **États v43 conservés** : aucune nouvelle donnée sérialisée ; GEMDOS actif
+  reste hors sauvegarde selon le contrat existant.
+- **Validation finale** : compilation et 568 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE identique et véritable état v43
+  antérieur accepté. Quatre étalons propriétaires, Cubase Lite et diagnostic
+  Mega STE sautés faute de données locales. Ancres et chiffres vérifiés.
+
+
+## Fidélité matérielle, suite : Mediach en VBL réels et reset PSG (2026-10-19)
+
+- **FDC changement de média** : les phases durent désormais 18 vrais VBL,
+  reçus de `Machine::onVbl`, au lieu de délais fixés en cycles à partir de
+  l’ancienne fréquence. Première action puis dernière action opposée conservées,
+  avec frontières 18/36 indépendantes des changements PAL/NTSC/monochrome.
+  Sonde MMIO avant/après PAL→mono : 18 contrôles, un échec reproduit puis
+  zéro sous ASan/UBSan. Banc Machine : 393 contrôles, dont vrais callbacks VBL
+  et alternance des trois modes, réussis dans l’agrégat global.
+  Ancien banc 31 contrôles adapté pour injecter explicitement les VBL ; neuf
+  bancs FDC/ACSI/STX, 661 contrôles ASan/UBSan réussis. Le reset FDC conserve
+  compteur et phases selon le contrat existant : pas d’équivalence avec le
+  reset global vidéo Hatari revendiquée.
+- **PSG reset** : R7 revient à zéro selon Hatari/MAME, ancien $FF retiré.
+  Nouveau banc 48 contrôles, six échecs avant correction ; avec le banc ombres
+  PSG, 80 contrôles ASan/UBSan verts, Bus/YM et bancs réinstrumentés, reste du
+  cœur optimisé. Silence exact legacy/push après chauffe, files vidées,
+  registres, latch, ports, strobe et snapshot qualifiés.
+- **Atomicité TAS/blitter** : déjà assurée par l’absence de dispatch CPU au
+  milieu de l’instruction. Nouveau banc avec vrais TAS mémoire/registre,
+  15 contrôles ASan/UBSan ciblés verts, y compris BLITTER échu entre lecture
+  et écriture. Pas de garde ou d’état de production artificiel ajouté ; propriété
+  à préserver si le dispatch CPU évolue.
+- **E605/Tekila** : exceptions reconnues par opcodes, FIXME/partielles dans
+  Hatari ; absence confirmée mais aucun défaut matériel NeoST démontré. Aucun
+  hack ni getter de contexte CPU ajouté sans reproduction des programmes.
+- **États v43** : compteur VBL FDC ajouté (+8 octets) et fins des phases
+  réinterprétées en indices VBL ; véritable état v42 prépasse conservé.
+- **Validation finale** : compilation et 566 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE v43 identique et véritable état
+  v42 antérieur refusé explicitement. Quatre étalons propriétaires, Cubase Lite
+  et diagnostic Mega STE sautés faute de données locales. Ancres et chiffres
+  documentaires vérifiés.
+
+
+## Fidélité matérielle, suite : état MMIO son DMA et qualification du Bus (2026-10-19)
+
+- **Son DMA $FF8920** : octet scratch lisible désormais sauvegardé, y compris
+  non nul et vers une instance neuve. Nouveau banc public STE/Mega STE :
+  26 contrôles, quatre échecs avant correction ; avec le banc mono, 256 contrôles
+  ASan/UBSan réussis. Reset du composant conserve l’octet comme avant, sans
+  nouvelle affirmation sur le cycle complet d’extinction/rallumage Machine.
+  Source : ioMemTabSTE sans interception, IoMem inclus dans le snapshot Hatari.
+- **Décodage MFP déjà porté** : pairs fautifs en byte, filler $FF dans les mots/
+  longs partiels, impairs $31–$3F void. Nouveau banc public 363 contrôles verts,
+  avec Bus/Mfp et banc instrumentés ASan/UBSan, reste du cœur optimisé.
+  Aucun correctif de production MFP ajouté pour cet ancien candidat périmé.
+- **Ombres PSG déjà portées** : nouveau banc 32 assertions, dont MOVEP.W/L
+  réellement exécutés par Moira ; accès byte, mots/longs via Bus, quatre miroirs,
+  latch brut/masqué, ports et strobe unique qualifiés. Cycles d’attente et MOVEM
+  non mesurés. Harness ASan/UBSan lié au cœur optimisé non réinstrumenté.
+  Candidat 26 clos, aucune modification YM/Bus nécessaire.
+- **Audit DMA** : absence de refill à la lecture du compteur, masque haut $3F
+  des adresses et lecture zéro du contrôle pair déjà conformes dans le périmètre
+  revérifié. Candidats 30/31/32 et cartographie corrigés.
+- **États v42** : un octet ajouté à l’archive son DMA ; référence v41 conservée
+  avant modification pour vérifier le rejet explicite de l’ancien format.
+- **Validation finale** : compilation et 563 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE v42 identique et véritable état
+  v41 antérieur refusé explicitement. Quatre étalons propriétaires, Cubase Lite
+  et le diagnostic Mega STE sautés faute de données locales. Ancres et chiffres
+  documentaires vérifiés.
+
+
+## Fidélité matérielle, suite : Timer B, changements de média et statut EOM (2026-10-19)
+
+- **FDC changements rapides de média** : première action conservée puis dernière
+  action opposée, répétition de la première annulant la seconde. Remplacement
+  direct par éjection/insertion ; WPRT transitoire sans protection réelle de
+  l’image. La fenêtre était déjà de 18 durées de trame par phase : ancienne
+  mention « quatre trames » corrigée. Échéances en cycles conservées, sans
+  garantie de 18 VBL réels si la fréquence change en vol. Nouveau banc public
+  31 contrôles ; neuf bancs FDC/ACSI/STX, 661 contrôles ASan/UBSan réussis.
+- **SCC WR0 Reset Tx Underrun/EOM** : champ supérieur décodé indépendamment
+  des commandes et pointeurs, y compris les combinaisons. Statut brut effacé
+  aussi en asynchrone selon l’exception détaillée RR0 du manuel Zilog p.176 ;
+  verrou External/Status conservé et aucun front IRQ descendant inventé.
+  Nouveau banc : 18 échecs avant correction ; vingt et un bancs SCC ciblés
+  ASan/UBSan verts. Hunt reste à intégrer avec le synchroniseur complet.
+- **Timer B AER3** : anciens fronts échus servis à leur date avant mutation,
+  puis nouveau front strictement futur sur la ligne courante, sinon suivante.
+  Début puis fin de la même ligne possibles, pas de tic rétroactif ; grille Glue,
+  masquage vertical et source du mode délai conservés. Banc synthétique
+  50/60 Hz et monochrome : 101 contrôles, baseline initiale 54 dont 21 échecs.
+  Instrumentation ASan/UBSan du banc et de six unités de production ; reste du
+  cœur lié depuis la bibliothèque optimisée, donc instrumentation partielle.
+  Aucune validation du jeu Seven Gates revendiquée.
+  Rechargement de l’échéance dérivée corrigé lorsque l’horloge CPU est en avance
+  sur l’ordonnanceur : ancienne expression réintroduite, un échec discriminant
+  au premier dispatch restauré. Callback vidéo non sérialisé, recâblé au chargement.
+- **États v41** : seconde phase et échéance FDC ajoutées, soit 24 octets
+  pour les deux lecteurs.
+- **Validation finale** : compilation et 560 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE v41 identique, véritable état v40
+  antérieur refusé explicitement. Quatre étalons propriétaires, Cubase Lite et
+  le diagnostic Mega STE restent sautés faute de données locales. Ancres et
+  chiffres documentaires vérifiés.
+
+
+## Fidélité matérielle, suite : bouclage local SCC et fronts BUSY (2026-10-19)
+
+- **SCC Local Loopback** : TX livré au sink et à RX interne, RxD externe
+  ignoré selon Zilog p.69/MAME. Entrer dans le mode invalide le caractère hôte
+  en cours, même après retour avant le stop, sans vider la FIFO déjà complétée.
+  Priorité Auto Echo et convention de prise externe sans double RX conservées.
+  Nouveau banc : 12 échecs avant, zéro après ; vingt bancs SCC ciblés ASan/UBSan
+  verts. Anciennes fixtures corrigées : déconnexion locale explicite pour
+  tester RxD externe, sortie TxD attendue en plus du retour interne. L’agrégat
+  global a identifié deux fixtures supplémentaires de format/FIFO, adaptées
+  puis vérifiées elles aussi sous ASan/UBSan.
+- **BUSY Centronics** : transitions envoyées au détecteur GPIP0 avec AER/DDR/IER,
+  même niveau sans effet. Nouveau banc 63 contrôles ASan/UBSan réussis, six
+  échecs avant ; régressions MFP 35 et BREAK 309 vertes. XSINT/DDR et Timer A
+  étaient déjà conformes dans le périmètre revérifié ; documentation corrigée.
+- **Audit ACSI source ROM** : cas inaccessible avec les tailles RAM exposées
+  (256 Ko à 4 Mo). Le registre DMA masque les adresses TOS E00000/FC0000 vers
+  200000/3C0000, comme Hatari. Douze contrôles MMIO temporaires ASan/UBSan
+  ST/STE/MegaSTE réussis. B6 reclassé, aucune extension de Bus/RAM ni test
+  permanent redondant ajouté pour cet audit.
+- **États v40 conservés** : aucun nouveau champ sérialisé.
+- **Validation finale** : build et 557 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE identique et état v40 antérieur
+  accepté. Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE
+  restent sautés faute de données locales. Ancres et chiffres documentaires vérifiés.
+
+
+## Fidélité matérielle, suite : BREAK MFP, écho SCC et erreurs ACSI (2026-10-19)
+
+- **MFP BREAK asynchrone** : intervalles de caractère sans octet livré ; TXERR
+  si UE et IPR le permettent, TSR et BE antérieurs conservés. TE coupé finit
+  à la frontière avant END/AT sans stop de fin, TDR retenu. Reprise après un
+  stop modélisé d’une période TX, puis TDR ou UE si vide ; durée déduite de
+  MC68HC901 p.7-8 et ancrage MMIO explicites, phase TC initiale encore abstraite.
+  Fins TX déjà échues servies avant contrôle pour ne pas masquer UE après coup.
+  Nouveau banc 309 contrôles, ancien BREAK 38 et six régressions ASan/UBSan
+  verts. Deux défauts reproduits : absence de cadence et UE masqué par BREAK tardif.
+- **SCC Auto Echo hôte** : octets 8N1/8N2 sans parité renvoyés au stop RX
+  abstrait, sans TSR et indépendamment de RXEN/DCD. Réception CPU qualifiée
+  séparément, FIFO pleine sans effet sur l’écho. Changement de mode/format/
+  horloge en vol invalide l’écho courant ; snapshots conservent ces états.
+  Nouveaux tests : 20 échecs avant ; seize bancs SCC ASan/UBSan verts après.
+  Pas de bits physiques/parité inventés ni récursion par la prise externe.
+  Deux limites historiques Local Loopback sont désormais explicites : sortie
+  TxD non livrée au sink et source RxD externe acceptée malgré le mux local.
+- **ACSI hors RAM** : drapeau DMA mémorisé et READ en CHECK CONDITION,
+  sans modifier REQUEST SENSE du disque ; WRITE conserve le statut comme Hatari.
+  Adresse avance et IRQ différée préservées. Nouveau banc public 18 contrôles,
+  un échec avant ; huit bancs FDC/ACSI/STX, 630 contrôles ASan/UBSan verts.
+  Source WRITE en ROM toujours hors du correctif.
+- **États v40** : séquence BREAK MFP et trois états de trame écho/RX SCC ajoutés.
+- **Validation finale** : build et 555 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE v40 identique et véritable v39
+  refusé. Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE
+  restent sautés faute de données locales. Ancres et chiffres documentaires vérifiés.
+
+
+## Fidélité matérielle, suite : piste STX effacée et qualification BREAK/Echo (2026-10-19)
+
+- **STX piste effacée** : WRITE TRACK sans secteur exploitable impose une
+  vue vide au lieu de ressusciter les secteurs originaux, même après remontage
+  du `.wd1772`. Nouveau banc public : 14 contrôles, six échecs avant correction ;
+  612 contrôles FDC/ACSI/STX ASan/UBSan réussis, plus round-trip de piste à trois
+  secteurs. Choix D1/D2 conservés, sans garantie de READ TRACK brut exact.
+- **MFP BREAK** : B ne commande que l’asynchrone (MC68901UM §7.3.2).
+  En repli synchrone 8N1, il ne bloque plus TDR ni UE ; changer UCR peut
+  libérer le TDR retenu sans modifier le TSR actif. 36 contrôles BREAK et
+  six régressions ASan/UBSan verts ; cinq échecs initiaux. Cadence IRQ BREAK
+  et underrun à sa libération asynchrone restent hors modèle.
+- **SCC Auto Echo** : WR14 D3 déconnecte le TSR du sink et des bouclages,
+  avec priorité sur Local Loopback (Zilog p.69–70/p.172). TDR/TSR, statuts et
+  IRQ continuent de fonctionner ; exception DCD de D3+D4 conservée. Quatorze
+  échecs du nouveau banc avant correction ; quinze bancs SCC ASan/UBSan verts.
+  Le pont physique RxD→TxD n’est pas reconstruit : Auto Echo reste partiel.
+- **États v39 conservés** : aucun nouveau champ sérialisé.
+- **Validation finale** : build et 552 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE identique et état v39 antérieur
+  accepté. Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE
+  restent sautés faute de données locales. Ancres et chiffres documentaires vérifiés.
+
+
+## Fidélité matérielle, suite : phase des départs série et statuts SCC (2026-10-19)
+
+- **MIDI TX au repos** : TDR chargé au prochain front de la phase CR, sans
+  ajouter arbitrairement une période complète depuis l’écriture MMIO. Reprise
+  BREAK et changement de diviseur réutilisent le même calcul ; données et
+  format du TSR restent mémorisés. Anciennes attentes temporelles corrigées,
+  avec BREAK toujours placé avant le front dans son scénario d’annulation.
+  Nouveau banc 76 contrôles, suite MIDI 619 contrôles ASan/UBSan réussis.
+  Ancien état v39 à stop décalé : stop engagé conservé, TDR suivant réaligné.
+- **IKBD TX usuel** : départs /64 8N1, TDR suivants et reprise BREAK alignés
+  sur la même phase CR. Changer le diviseur recale le TDR en attente sans
+  déplacer le stop du TSR engagé. Nouveau banc : 20 contrôles ASan/UBSan
+  réussis, 17 échecs avant correction ; cinq régressions également vertes.
+  Formats non usuels et phase SCI exacte toujours limités explicitement.
+- **SCC statuts** : Sync/Hunt forcé à zéro sans IRQ quand /SYNC sert à
+  l’oscillateur en asynchrone ou External Sync ; BREAK nul en synchrone hors
+  SDLC, même si une ancienne image était verrouillée. Niveaux bruts préservés,
+  pas de recherche de synchronisation ni détection d’abort physique ajoutées.
+  Référence : Zilog UM0109 p.58–59 ; revues croisées sans défaut concret.
+  Nouveau banc : 24 échecs avant correction ; quatorze bancs SCC ASan/UBSan verts.
+- **États v39 conservés** : aucun nouveau champ sérialisé.
+- **Validation finale** : build et 549 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE identique et véritable état v39
+  antérieur à cette tranche accepté. Quatre étalons propriétaires, Cubase Lite
+  et le diagnostic Mega STE restent sautés faute de données locales.
+  Ancres et chiffres documentaires vérifiés ; aucune référence pixel modifiée.
+
+
+## Fidélité matérielle, suite : fronts BREAK et reconfiguration série (2026-10-18)
+
+- **SCC BREAK** : assertion et fin conservées même pendant un verrou externe
+  déjà fermé (Zilog p.58). WR0 sert les polarités mémorisées ; répétitions
+  coalescées, sans FIFO RX ni framing inventés. Nouveau banc : 14 échecs
+  initiaux ; treize bancs SCC ASan/UBSan réussis, revue croisée sans défaut restant.
+- **MIDI diviseur en vol** : fronts TSR restants recadencés lors du changement
+  CR0..1, données et format conservés. Aucun nouveau champ MIDI. Nouveau banc :
+  162 contrôles réussis ; suite MIDI de 543 contrôles sous ASan/UBSan verte.
+  Ancienne attente de durée figée corrigée, suite du scénario décalée sans
+  retour en arrière du Scheduler. Chargement TDR au repos now+bit encore approximatif.
+- **IKBD reprise BREAK** : phase réancrée au changement de diviseur CR, pour
+  la liaison usuelle /64 8N1. Échéances TX déjà franchies traitées avant les
+  écritures CR/TDR, sans annuler un TSR engagé ni écraser son ancienne donnée.
+  Nouveau banc 18 contrôles ASan/UBSan réussis, plus régressions CPU série,
+  format ACIA, PAUSE et capacité (27/19/33/24). Formats non usuels, départ
+  TX ordinaire et phase SCI exacte toujours hors de cette tranche.
+- **États v39** : fronts BREAK SCC et phase de reprise IKBD sauvegardés.
+- **Validation finale** : build sans avertissement, 546 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et le démarrage GUI. Aller-retour Mega STE v39 identique et véritable
+  v38 refusé. Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE
+  restent sautés faute de données locales. Ancres et chiffres documentaires vérifiés.
+
+
+## Fidélité matérielle, suite : retenue RTC, verrous SCC et reprise MIDI (2026-10-18)
+
+- **RTC TIMER EN** : une retenue du diviseur est conservée pendant l’arrêt,
+  puis délivrée immédiatement à la reprise. Phase sous-seconde continue et
+  retenue saturante, sans rattrapage des secondes arrêtées (Ricoh p.7).
+  RESET/ADJ annulent cette retenue, déduction du reset des étages documentée
+  sans mesure matérielle revendiquée. 35 contrôles timer et 359 banque passent
+  sous ASan/UBSan ; baseline timer : 21 échecs. Anciennes attentes d’arrêt corrigées.
+- **SCC External/Status** : WR15 contrôle les verrous indépendamment de
+  WR1 D0, qui masque uniquement l’IP (Zilog p.56–57, MAME WR1). La
+  réactivation retrouve un verrou fermé, même pour un Zero Count expiré.
+  Anciennes fixtures de broches brutes désarment explicitement WR15.
+  Nouveau banc : 12 échecs avant correction ; douze bancs SCC ASan/UBSan verts.
+- **MIDI BREAK** : reprise au prochain front ancré au dernier changement
+  de diviseur CR, conservé dans les états. 73 contrôles nouveaux, 37 échecs
+  avant ; six bancs MIDI, 380 contrôles ASan/UBSan réussis. La durée du TSR
+  actif et le chargement TDR au repos gardent leurs approximations existantes.
+- **États v38** : retenue RTC et phase de reprise BREAK MIDI ajoutées.
+- **Validation finale** : build sans avertissement, 543 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et le démarrage GUI. Aller-retour Mega STE v38 identique et véritable
+  v37 refusé. Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE
+  restent sautés faute de données locales. Ancres et chiffres documentaires vérifiés.
+
+## Fidélité matérielle, suite : banques RTC et parité SCC (2026-10-18)
+
+- **RTC RP5C15** : banque 1 indépendante du calendrier, alarmes et RESET
+  isolés, réservés ignorés, CLKOUT mémorisé sans sortie. ADJ arrondit à la
+  minute avec retenue et remise à zéro sous-seconde ; format matériel 12/24 h
+  avec écritures partielles conservées et API DateTime 24 h. Compteur bissextile
+  indépendant du chiffre d’année. Ricoh EK-086-9908 p.6–7 ; sonde TOS conservée.
+  359 contrôles sous ASan/UBSan réussis, contre 169 échecs avant correction ;
+  ancien banc des secondes également vert. Sorties ALARM/CLKOUT et TEST absents.
+- **SCC RX court** : la parité émise connue des bouclages de même largeur
+  est restituée après les données 5/6/7 bits, conformément à WR4 p.152.
+  Valeur figée au chargement TSR, conservée en FIFO et dans les sauvegardes.
+  L’API d’octets hôtes ne fournit aucune parité physique ; formats discordants
+  et erreurs de parité/framing restent hors du modèle. Nouveau banc : 16 échecs
+  avant correction ; après, nouveau banc et dix régressions SCC sous ASan/UBSan verts.
+- **Audit FDC** : aucun défaut supplémentaire démontré pour WRITE SECTOR /
+  WRITE TRACK après changement de protection ou éjection. Dix contrôles
+  temporaires sous ASan/UBSan réussis ; contrôle WPRT à l’index pour WRITE TRACK
+  conforme à Hatari. Aucun comportement ni test permanent ajouté pour cet audit.
+- **États v37** : banque RTC de treize octets et parité du TSR SCC sauvegardées.
+- **Validation finale** : build sans avertissement, 539 verdicts logiques réussis ;
+  tous les paliers disponibles de `--tier full` passent, dont 22 étalons pixel
+  inchangés et le démarrage GUI. Aller-retour Mega STE v37 identique et véritable
+  v36 refusé. Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE
+  restent sautés faute de données locales. Ancres et chiffres documentaires vérifiés.
+
+## Fidélité matérielle, suite : Zero Count, effacement UE et sélection FDC (2026-10-18)
+
+- **SCC Zero Count** : compteur avant /2 et WR4, période (TC+2)/source et
+  retenue rationnelle. TC modifié effectif au prochain reload, phase inchangée
+  par WR4/WR11. RR0 suit une pulse d’un cycle source, non latchée et masquée
+  par WR15 ; IRQ mémorisée malgré un dispatch CPU tardif. Zilog p.57/71/177
+  et MAME contredisent ici l’ancien raccourci d’Hatari. Les assertions héritées
+  du raccourci sont corrigées : 96 réussies, plus nouveau banc et neuf bancs
+  SCC sous ASan/UBSan. Ancien code : 4010 échecs du nouveau banc.
+- **MFP underrun** : une lecture conserve UE tant qu’une période TX complète
+  n’a pas passé depuis son apparition ; lecture éligible restitue UE puis
+  l’efface. Débits engagés et phase conservés. Seuil de la trame et seuil de
+  l’erreur séparés pour traiter une ancienne UE effacée pendant la trame
+  suivante. Ce scénario révélé en revue échouait avant correction. 88 contrôles
+  clear, 74 TX et 31 underrun sous ASan/UBSan réussis ; 30 échecs sur les
+  79 contrôles initiaux avant port. Banc Bus/Machine adapté au délai matériel.
+- **FDC sélection live** : les secteurs ST/MSA/DIM sont revérifiés contre la
+  géométrie du lecteur actuellement sélectionné. Changer pour un média ayant
+  moins de secteurs renvoie RNF, sans lire ni écraser la face/piste suivante.
+  STX conserve sa délégation. Nouveau banc 22 contrôles, quatre échecs avant
+  correction ; six bancs FDC/ACSI, 598 contrôles, réussis sous ASan/UBSan
+  (FDC et bancs instrumentés, reste de la bibliothèque précompilé standard).
+- **États v36** : fraction/pulse Zero Count SCC et deux échéances UE MFP
+  sauvegardées ; contrôles d’archives et offsets des bancs adaptés.
+- **Validation finale** : build et 537 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE v36 identique et véritable v35
+  refusé. Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE
+  restent sautés faute de données locales.
+
+## Fidélité matérielle, suite : cadence BRG et frontières série/disquette (2026-10-18)
+
+- **SCC caractères BRG** : rapport exact PCLK/RTxC, WR12/13 et WR4, sans
+  arrondi du baud ni seuil à 1 baud. Fractions TX/RX existantes réutilisées ;
+  constantes et formats changés au prochain caractère. Cas TC maximal et /64,
+  retenue sur 128 caractères, snapshots et longue suspension BREAK vérifiés
+  sous ASan/UBSan, avec huit bancs SCC de régression. Timer Zero Count entier
+  inchangé. **États v35** : gardes étendues à PCLK et longues suspensions, sans
+  nouveau champ ni précision sous-bit de BREAK.
+- **USART underrun** : tant que UE reste mémorisé, les fins de transmissions
+  suivantes ne redemandent pas TXERR. UDR conserve UE ; lecture TSR ou TE=0
+  le réarme. Nouveau banc 31 contrôles sous ASan/UBSan, contre deux échecs
+  initiaux ; anciens turnaround 110 et TX 72 passent. Le délai minimal d’un
+  front TX avant effacement UE par lecture reste non modélisé.
+- **FDC INDEX** : éjection du lecteur actif supprime immédiatement sa phase ;
+  insertion moteur lancé en amorce une nouvelle. Le lecteur non sélectionné
+  ne change pas la phase active. Banc FORCE INTERRUPT : 35 contrôles, deux
+  échecs avant correction ; avec sélection/timing/registres/ACSI, 576 contrôles
+  réussis. FDC et cinq bancs instrumentés ASan/UBSan, reste de la bibliothèque
+  précompilé standard. FORCE INTERRUPT, IRQ forcée et statut I/II étaient déjà
+  conformes à Hatari ; aucun nouveau champ FDC.
+- **Validation finale** : build et 534 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE v35 identique et véritable v34
+  refusé. Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE
+  restent sautés faute de données locales.
+
+## Fidélité matérielle, suite : horloges SCC et fin USART au repos (2026-10-18)
+
+- **Horloges directes SCC** : RTxC/TRxC utilisent le rapport rationnel exact,
+  sans troncature de chaque bit. Retenues TX/RX indépendantes par canal,
+  différence des plafonds cumulés correcte même au retour du reste à zéro.
+  Reconfiguration au caractère suivant, reprise après silence ancrée sur
+  l’horloge vive ; reprise BREAK sans consommer une nouvelle fraction.
+  Banc sur les deux canaux et sources, diviseurs 1/16/32/64, 128 caractères
+  consécutifs, snapshots et reconfiguration ; sept bancs SCC sous ASan/UBSan
+  réussis. Ancien calcul en échec sur les échéances directes. BRG/Zero Count
+  entier inchangé, BREAK sans phase exacte de bit. **États v34** pour les fractions.
+- **USART MFP END/AT** : arrêter au repos pose END immédiatement ; AT active
+  RE et se désarme. En vol, effets conservés à la fin du caractère. IRQ END sur
+  nouveau front seulement, à la date MMIO ou au stop théorique. TDR retenu,
+  RDR et données reçues conservés. 110 contrôles sous ASan/UBSan plus anciens
+  bancs USART 1162 et TX 72 ; six échecs sur le sous-ensemble initial avant correction.
+- **Audit IKBD** : `$18` et `$19` restent des NOP, comme dans Hatari ; `$19`
+  consomme sept octets en tout et `$99` est un alias de rapport, sans support
+  keycode. La documentation n’annonce plus ces modes comme implémentés.
+  Aucun changement de comportement ni banc redondant ajouté pour cet audit.
+- **Validation finale** : build et 531 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE v34 identique et véritable v33
+  refusé. Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE
+  restent sautés faute de données locales.
+
+## Fidélité matérielle, suite : BREAK SCC et frontières des tampons série (2026-10-18)
+
+- **SCC SEND BREAK** : TSR suspendu, TDR retenu, reprise du temps restant.
+  Un caractère interrompu n’est pas livré comme un octet intact. Rattrapage
+  des fins déjà passées avant une écriture WR5 tardive, avec conservation de
+  la phase du caractère suivant. Banc deux canaux et régressions SCC sous
+  ASan/UBSan ; ancien comportement : 18 échecs avant les contrôles finaux.
+  La revue a ajouté deux scénarios tardifs qui détectaient quatre erreurs de
+  rattrapage, corrigées. Limites : résolution au caractère, sans phase de bit,
+  erreurs RX synthétiques ni auto-clear X21. Indication RR0 bouclée immédiate
+  conservée. **États v33** pour suspension et temps restant.
+- **USART MFP** : écritures RSR limitées à RE/SS, plus F/S en synchrone ;
+  les bits de statut matériel ne peuvent plus être créés par logiciel. Droits
+  TSR déjà corrects, revérifiés. 1162 contrôles sous ASan/UBSan contre 234
+  échecs avant correction ; anciens bancs RX enable et TX passent aussi.
+- **Capacité IKBD** : les 1024 places firmware comptent uniquement les octets
+  en attente, sans inclure le SCI ni le RDR ACIA. Admission des paquets entiers
+  et overrun aval préservés. Archives dépassant la capacité rejetées avant
+  lecture de la file, soustraction protégée. Nouveau banc 24 contrôles sous
+  ASan/UBSan contre 15 échecs avant correction ; sept anciens bancs, 447
+  contrôles, toujours verts.
+- **Validation finale** : build et 529 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE v33 identique et véritable v32
+  refusé. Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE
+  restent sautés faute de données locales.
+
+## Fidélité matérielle, suite : arrêt SCC, PAUSE IKBD et statut RX MFP (2026-10-18)
+
+- **SCC TX Enable** : WR5 bit3 bas laisse finir la trame engagée à son échéance
+  initiale ; le TDR attend sans écraser le TSR. CTS, RTS différé, All Sent et
+  IRQ conservés. Banc deux canaux sous ASan/UBSan, snapshot et reset compris ;
+  ancien comportement : 20 échecs avant les derniers contrôles CTS/IRQ.
+- **IKBD PAUSE** : registre SCI sortant distinct de la file firmware. $13 retient
+  les prochains départs, laisse finir l’unique octet en vol. $11 et master reset
+  ACIA conservent sa phase ; boot ROM conserve l’octet, reset matériel l’annule.
+  Hatari ne précharge pas de second octet pendant la trame : l’ancienne note
+  « jusqu’à deux octets » est corrigée. Nouveau banc 33 contrôles et six anciens
+  bancs 414 contrôles passent sous ASan/UBSan ; ancien handler : dix échecs sur
+  les trente contrôles initiaux.
+- **MFP RX** : RE=0 efface RSR, Buffer Full et overrun, sans effacer les données
+  ni les IRQ MFP pendantes. UDR vide restitue toujours le registre RX, sans
+  exposer un ancien octet TX. Banc 18 contrôles sous ASan/UBSan, contre quatre
+  échecs avant correction. La reprise au milieu d’un caractère reste une limite
+  explicite du transport par octets ; aucun abandon arbitraire ajouté.
+- **États v32** : départ TX SCC et registre SCI IKBD sauvegardés.
+- **Validation finale** : build et 526 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE v32 identique et véritable v31
+  refusé. Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE
+  restent sautés faute de données locales.
+
+## Alt+Entrée : plein écran et capture souris (2026-10-18)
+
+- Alt+Entrée (pavé numérique compris) bascule entre écran ST plein écran avec
+  souris capturée et fenêtre restaurée avec curseur hôte. Taille et position
+  sont conservées, delta souris recalé, raccourci consommé côté hôte.
+- Build et aller-retour GUI vérifiés : capture, libération, géométrie et
+  conservation du réglage joystick clavier.
+
+## Fidélité matérielle, suite : formats série MFP, SCC et MIDI (2026-10-18)
+
+- **USART RX MFP** : mots hôtes de 5..8 bits alignés à droite, bits inutilisés
+  à zéro. Largeur fixée au départ du caractère, conservée en vol et dans les
+  sauvegardes ; repli synchrone huit bits explicite. 6167 contrôles sous
+  ASan/UBSan, contre 1091 échecs avant correction. Aucune erreur de parité ou
+  framing inventée depuis le callback d’octet ; bouclage ordonnancé déjà masqué.
+- **SCC TX** : WR5 « cinq bits ou moins » décode 1..5 bits depuis le TDR ;
+  masquage aussi en 6/7 bits. Données et longueur sont fixées au chargement
+  TSR ; la durée suit cette longueur. Banc sur les deux canaux sous ASan/UBSan,
+  snapshots et TDR reconfiguré compris ; ancien comportement : 14 échecs.
+- **MIDI TX** : huit formats ACIA (7/8 données, parité, 1/2 stops), diviseurs
+  /1, /16, /64. Données masquées et échéance active mémorisent le format du
+  TSR ; le prochain TDR prend la nouvelle configuration. BREAK reprend au
+  front du diviseur sélectionné. 183 contrôles sous ASan/UBSan, contre 96
+  échecs avant correction ; anciens bancs pipeline et BREAK toujours verts.
+  Source RX hôte conservée à 31250 bauds 8N1, sans erreurs physiques simulées.
+  Les anciens tests de pipeline programment explicitement /16 8N1.
+- **États v31** : largeur RX MFP et longueur du TSR SCC sauvegardées.
+- **Validation finale** : build et 523 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE v31 identique et véritable v30
+  refusé. Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE
+  restent sautés faute de données locales.
+
+## Fidélité matérielle, suite : rapport USART exact et filtrage SCC/IKBD (2026-10-18)
+
+- **USART MFP** : TX/RX utilisent directement le rapport Timer D/UCR exact.
+  Les débits non entiers ne dérivent plus à cause du débit entier informatif.
+  La fraction survit aux changements de débit, le caractère engagé reste stable,
+  et l’arrêt du Timer D conserve la configuration effective du transport.
+  107 contrôles clock, 104 RX et 72 TX passent sous ASan/UBSan. L’ancien
+  calcul échoue sur six contrôles, dont 2000 échéances erronées par direction.
+  **États v30** pour le facteur d’horloge exact ; fronts physiques non simulés.
+- **SCC WR3 Sync Character Load Inhibit** : retrait des caractères égaux à WR6
+  avant FIFO, overrun et IRQ, y compris en asynchrone selon le manuel Zilog.
+  SDLC exclu, exception Bisync 12 bits. Banc sur les deux canaux sous ASan/UBSan ;
+  retirer le filtre provoque 28 échecs. Aucun synchroniseur de bits ajouté.
+- **IKBD $07+$17** : MouseAction et position absolue précèdent le monitoring
+  joystick. La cadence de $17 reste commune après changement de mode, jusqu’au
+  boot ROM qui rétablit 150000 sans déplacer l’échéance. Base fixe 8021247 comme
+  Hatari. Nouveau banc 17/17 et anciens monitoring 73/73, autosend 22/22 sous
+  ASan/UBSan ; ancien handler monitoring : dix échecs du nouveau banc.
+- **Validation finale** : build et 520 verdicts logiques réussis ; tous les
+  paliers disponibles de `--tier full` passent, dont 22 étalons pixel inchangés
+  et le démarrage GUI. Aller-retour Mega STE v30 identique et véritable v29
+  refusé. Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE
+  restent sautés faute de données locales.
+
+## Fidélité matérielle, suite : diviseur USART, BREAK MIDI et RTS SCC (2026-10-18)
+
+- **USART MFP** : UCR7 sélectionne /1 ou /16, jusqu’à 307200 bauds. Retrait
+  du plancher RX de 640 cycles et des arrondis tty hôte ; TX/RX suivent le
+  débit matériel. Reconfiguration au caractère suivant. 90 contrôles passent
+  sous ASan/UBSan ; 22 échouaient avant correction. Mode synchrone en repli
+  8N1 /16 ; débits non entiers encore tronqués.
+- **MIDI BREAK** : le TSR actif finit, le TDR reste en attente et reprend au
+  front de bit suivant. Réception et IRQ préservées, sans forme d’onde bit à bit.
+  36 contrôles sous ASan/UBSan, dont le partage GPIP4 clavier/MIDI ; neuf
+  contrôles échouaient avec l’ancien comportement.
+- **SCC RTS** : en asynchrone Auto Enables, la désactivation attend le dernier
+  stop, TDR compris. Le bouclage CTS suit la sortie physique plutôt que WR5.
+  Banc sur les deux canaux, snapshots et RR0 verrouillé ; 14 contrôles
+  échouaient avant correction. **États v29** pour cette sortie physique.
+- **Validation** : build, 518 verdicts logiques et tous les paliers disponibles
+  de `--tier full` passent. Les 22 références pixel restent inchangées ; boot
+  GUI réussi. Aller-retour Mega STE v29 identique et véritable v28 refusé.
+  Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE restent
+  sautés faute de données locales.
+
+## Fidélité matérielle, suite : USART TX, phase MIDI et Auto Enables SCC (2026-10-18)
+
+- **USART MFP TX** : TDR écrasable et TSR en vol, durée selon UCR et baud,
+  sortie et bouclage à la fin du caractère. Buffer Empty et IRQ TXEMPTY suivent
+  le transfert TDR→TSR ; underrun/EOT, désactivation différée et reprise du TDR
+  sont distingués. Échéances et retenue fractionnaire sauvegardées. 72 contrôles
+  passent sous ASan/UBSan, plus les contrôles Bus/Machine ; l’ancien transport
+  échoue sur 14 des 24 contrôles initiaux. Phase du premier front TC, mode
+  synchrone, horloge /1 et forme d’onde BREAK restent approximatifs. Le puits
+  hôte reste un callback d’octet sans horodatage ; les IRQ conservent leur date.
+- **Bancs série** : les générateurs FPU, diagnostic, UltraSatan et GEMDOS IRQ
+  activent désormais UCR/TE et scrutent TSR7 avant chaque UDR. Ils ne peuvent
+  plus compter sur le puits série instantané. Images commises régénérées ;
+  les 54 groupes FPU sont inchangés.
+  La cartouche IPL lisait hors Display Enable avec son ancien délai et confondait
+  numéro de ligne avec latence (octet bas du compteur). Mesure désormais en DE,
+  adresse modulo 160 : colonne 132 sur les deux moteurs. Ajouter deux NOPs
+  décale à 136 et fait échouer la bande 130–134 ; `--break ipl` échoue aussi.
+- **MIDI RX** : armement initial sur l’horloge CPU vive, poursuite sur l’échéance
+  précédente et conservation de phase aux resets/remplacements de source.
+  Les resets rapprochés ne peuvent plus affamer l’entrée. 25 contrôles passent
+  sous ASan/UBSan, contre 21 échecs quand ces seuls changements sont retirés.
+- **SCC WR3 Auto Enables** : CTS qualifie l’émission, DCD la réception, après
+  les bits logiciels. Le TSR engagé se termine si CTS tombe ; le TDR attend.
+  DCD coupe le caractère en cours sans purger la FIFO ni les futurs octets hôtes.
+  Qualification sur broches brutes, indépendante du verrou RR0 ; exceptions
+  local loopback/auto echo selon Zilog/MAME. La désactivation RTS asynchrone
+  différée jusqu’au dernier caractère reste ouverte dans le câblage de banc.
+- **États v28** : pipeline USART TX et nouvelle échéance SERIAL_TX.
+  Véritable état v27 refusé ; aller-retour Mega STE : écran et état identiques.
+  Build et 515 verdicts logiques réussis ; 26 contrôles USART via Bus/Machine.
+  Cartouche, 54 groupes FPU, UltraSatan/NetUSBee et stress GEMDOS IRQ passent
+  avec les nouveaux émetteurs des programmes de test.
+- **Validation finale** : tous les paliers disponibles passent, dont 22 étalons
+  pixel sans recalibrage et le démarrage GUI. Quatre étalons propriétaires,
+  Cubase Lite et le diagnostic Mega STE restent sautés faute de données locales.
+
+## Fidélité matérielle, suite : réception MIDI, cadence USART et formats SCC (2026-10-18)
+
+- **MIDI RX** : un seul RDR pour les caractères achevés. Le registre à décalage
+  ne constitue pas une seconde case de réception. Un octet reçu pendant RDRF est
+  perdu ; l’erreur pendante devient OVRN à la lecture de RDR, et SR→RDR acquitte
+  le statut. Registre persistant, master reset, cadence source 2560 cycles,
+  sauvegarde et IRQ partagée avec le clavier couverts par 26 contrôles ASan/UBSan.
+  L’ancien modèle à deux caractères achevés et sans OVRN est abandonné.
+- **USART MFP RX** : durée selon UCR (5 à 8 données, parité et 1/1,5/2 stops),
+  cadence ancrée sans dérive après dépassement CPU, reste fractionnaire exact.
+  L’échéance du caractère en cours survit à une reconfiguration, la suivante
+  utilise le nouveau format. Phase entière + reste sauvegardés, sans timestamp
+  Q32 limité aux premières minutes. 104 contrôles ASan/UBSan passent, dont
+  restauration, longue durée et états forgés ; 95 échecs avec l’ancien calcul
+  parmi les 98 premiers contrôles. Le débit /16 existant et le repli synchrone
+  8N1 historique sont conservés ; ce n’est pas une simulation bit à bit.
+- **SCC asynchrone** : bits inutilisés de RR8 forcés à un selon WR3 (Zilog
+  UM010904, p.148), au moment de la réception. Une réécriture du format conserve
+  les octets déjà dans la FIFO. 83 contrôles passent sous ASan/UBSan, contre
+  39 échecs avant. Deux canaux, formats, FIFO, cadence et bouclage couverts.
+- **Anneau MIDI** : l’ancien remplissage du RDR par trame aurait limité l’entrée
+  réseau à un octet par trame après correction du registre. Le tampon de gigue
+  alimente maintenant `MIDI_RX` au débit du câble ; UDP reste collecté par trame.
+  En cas de choix simultané, l’anneau ouvert remplace les appareils MIDI IN hôtes,
+  avec journal explicite. Contrôle UDP local : 20 octets ordonnés en 51200 cycles.
+- **États v27** : RDR/OVRN MIDI et phase fractionnaire de réception USART MFP.
+  Véritable état v26 refusé ; aller-retour Mega STE v27 : écran et état
+  sérialisé identiques. Build et 511 verdicts logiques réussis ; 30 contrôles
+  MIDI passent par Bus/Machine, dont RDR, OVRN et la ligne GPIP4.
+- **Validation finale** : tous les paliers disponibles passent, dont 22 étalons
+  pixel sans changement de référence et le démarrage GUI. Le raccordement réseau
+  est validé séparément après rebuild headless : contrôle UDP local sous ASan/UBSan
+  et lancement CLI en boucle locale. Quatre étalons propriétaires, Cubase Lite et
+  le diagnostic Mega STE sont sautés faute de données locales.
+
+## Fidélité matérielle, suite : émission MIDI, break clavier et overrun USART (2026-10-18)
+
+- **MIDI OUT** : TDR et TSR distincts. TDRE remonte au chargement du TSR après
+  un bit de 256 cycles, l’octet atteint le puits ou le bouclage au bit de stop.
+  Une écriture prématurée remplace le seul TDR en attente. TIE ne règle que
+  l’IRQ, les horodatages reflètent l’échéance série même après un callback tardif.
+  Modèle /16 8N1 ; autres formats, diviseurs et break MIDI restent ouverts.
+  Réception MIDI inchangée. 37 contrôles ASan/UBSan passent ; rétablir l’ancien
+  transport produit huit échecs. Sauvegarde en cours d’envoi, resets et rejet des
+  échéances forgées couverts ; repli synchrone conservé pour les puces sans horloge.
+- **Break ACIA clavier** : le TSR engagé se termine, le TDR attend pendant le
+  break puis repart au prochain front /64. 19 contrôles passent (six échecs avant),
+  ainsi que les 27 contrôles de transit existants, sous ASan/UBSan. La ligne
+  physique basse, la récupération des erreurs de trame et les autres formats
+  nécessitent une simulation bit à bit ; ils restent ouverts.
+- **USART MFP** : la réception hôte ne remplace plus l’octet non lu en cas
+  de débordement et ne repose plus RXFULL. Le nouvel octet est perdu et RXERR
+  signale l’erreur, comme le chemin de bouclage existant et les sources Hatari/MAME.
+  Dix contrôles passent sous ASan/UBSan, contre deux échecs avant correction.
+  La datation existante des erreurs RSR est conservée.
+- **États v26** : TDR/TSR MIDI et échéances série ajoutés.
+  Un véritable fichier v25 est refusé ; aller-retour Mega STE v26 : écran et
+  état sérialisé identiques. Build et 508 verdicts logiques réussis, dont 18
+  contrôles MIDI via Bus/Machine sur ST et Mega STE.
+- **Validation finale** : tous les paliers disponibles passent, dont les 22 étalons
+  pixel sans recalibrage et le démarrage GUI. Quatre étalons propriétaires,
+  Cubase Lite et le diagnostic Mega STE sont sautés faute de données locales.
+
+## Fidélité matérielle, suite : transit clavier et FIFO SCC (2026-10-18)
+
+- **CPU→IKBD** : le parseur ne reçoit plus les commandes au moment de l’écriture
+  CPU. Un TDR et un TSR reproduisent la liaison clavier /64 8N1 : TDRE au prochain
+  tick bit de 1024 cycles, octet reçu au stop. Une écriture prématurée remplace le
+  TDR, sans corrompre le TSR en cours. TIE ne contrôle que l’IRQ. Resets,
+  dépassements d’échéance et restauration couverts par 27 contrôles, ASan/UBSan
+  propres ; rétablir le seul ancien transport provoque 13 échecs.
+  Les autres formats/diviseurs ACIA et le break restent ouverts. Les bancs de
+  firmware injectent désormais les octets à la sortie du récepteur série ; les
+  bancs de transport et Machine passent par les registres CPU.
+- **SCC** : FIFO matérielle RX de trois octets, distincte de la file hôte.
+  Ordre, débordement remplaçant l’octet le plus récent, erreurs par emplacement,
+  RR1 persistant, interruptions premier/tous/spécial, verrouillage et Error Reset
+  suivent le manuel Zilog UM0109 et MAME. Un RR1 persistant ne fait pas perdre
+  un caractère propre. Rebouclage, deux canaux, reset, réception temporisée et
+  restauration couverts ; ASan/UBSan propres. Hatari garde son modèle mono-octet.
+- **FPU — audit sans correctif** : 739328 comparaisons CIR avec SoftFloat Hatari
+  sur FSQRT, FGETEXP, FGETMAN, FMOD, FREM, FSCALE, FCMP et FTST : aucun écart.
+  Le nouveau banc `tools/test_fpu_arithmetic_oracle.py --check-mutation` vérifie
+  résultats, exceptions, CC, quotient et conservation du registre destination ;
+  une mutation FCMP sur les zéros signés provoque 32 échecs. Mini-ROM inchangé,
+  54 groupes. Transcendantes hôte et k dynamique restent ouverts.
+- **États v25** : registres et phase du transport clavier, FIFO/erreurs SCC.
+  Véritable fichier v24 refusé explicitement ; aller-retour Mega STE : écran et
+  état identiques. Build et 504 verdicts logiques réussis.
+- **Étalon DMA** : `dmasnd_poll` change de phase de démarrage (872 pixels).
+  Seul l’ancien transport clavier rétabli récupère l’ancienne référence à zéro.
+  Cent images consécutives identiques, huit répliques des 100 mots cohérentes,
+  progression de 382 octets et 39 paliers conservés. Refaire le remplissage FIFO
+  à la lecture produit une rampe sans palier, 100 valeurs distinctes et 1760 pixels
+  divergents. Référence renouvelée, mesures détaillées dans le manifeste.
+- **Validation finale** : tous les paliers disponibles passent, dont 22 étalons
+  pixel et le démarrage GUI. Quatre étalons propriétaires, Cubase Lite et le
+  diagnostic Mega STE sont sautés faute de données locales.
+
+## Fidélité matérielle, suite : série SCC, autosend IKBD et FINTRZ (2026-10-18)
+
+- **SCC Mega STE** : caractères TX/RX temporisés selon format et horloge sélectionnés,
+  TDR/TSR distincts et IRQ TX au transfert vers TSR. Le second octet attend le premier ;
+  All Sent ne monte qu’après vidage. Réception hôte cadencée et bouclage livré en fin TX.
+  Tests sur les deux canaux, callbacks Machine après changement de profil, reset,
+  pause d’horloge, restauration et échéance dépassée ; ASan/UBSan réussis.
+  FIFO RX matérielle et SDLC, DPLL et série hôte réelle restent ouverts.
+- **IKBD** : autosend normal sur timer libre de 150000 cycles bus, au lieu du VBL.
+  Réarmement sur l’échéance précédente, conservée pendant les resets rapprochés.
+  Souris et joystick auto, pause, garde initiale et monitoring séparé : 22 contrôles
+  réussis, contre 12 échecs avant correction. Le transit CPU→IKBD reste approximatif.
+- **FPU FINTRZ** : les exceptions de l’arrondi forcé vers zéro étaient perdues.
+  INEX2/SNAN parviennent maintenant à FPSR et au Response CIR. 1156 comparaisons
+  FINT/FINTRZ contre SoftFloat Hatari passent ; rétablir l’ancien code provoque
+  354 échecs. Mini-ROM série étendu de 52 à 54 groupes pour garder INEX2 et SNAN.
+- **États v24** : échéances SCC TX/RX et autosend, ainsi que file RX SCC.
+  Les anciens formats sont refusés explicitement.
+  Un véritable fichier v23 est refusé ; l’aller-retour Mega STE v24 reproduit
+  exactement l’écran et l’état sérialisé. Build et 502 verdicts logiques réussis.
+- **Validation finale** : tous les paliers disponibles passent, dont les 22 étalons
+  pixel (références inchangées) et le démarrage GUI. Quatre étalons propriétaires,
+  Cubase Lite et le diagnostic Mega STE sont sautés faute de données locales.
+
+## Fidélité matérielle, suite : attentes FDC et monitoring joystick (2026-10-18)
+
+- **FDC/DMA** : attentes de 4 cycles CPU selon les handlers Hatari : écriture
+  $8604/$8606, lecture $8604 hors compteur DMA. Statut DMA et adresses sans attente ; densité Mega STE avec attente ; accès octet fautif rejeté avant facturation. À 16 MHz, 4 cycles
+  CPU valent 2 cycles bus ; cette conversion suit la source, sans mesure physique.
+  310 contrôles CPU réels passent, contre 58 échecs avant correction.
+- **Ancrage FDC** : déjà conforme (`due + stall + delay`), contrairement au vieux
+  mapping. Une mutation réancrant sur l’heure courante produit 10 échecs ciblés.
+- **IKBD $17** : taux de monitoring joystick respecté par un timer dédié,
+  indépendant du VBL et de la vitesse CPU ; taux zéro ramené à un. 73 contrôles
+  passent (52 échecs avant), ainsi que 16 contrôles Machine et ASan/UBSan.
+  Autosend général, MouseAction et mise à jour souris restent au VBL ; la
+  configuration mixte $07+$17 n’est pas rendue exacte par ce lot. La base centrale
+  8021248 Hz diffère de 1 Hz de la constante Hatari (≤3 cycles au taux maximal).
+- **Audio mono** : moyenne L/R en flottant, sans troncature des demi-échantillons.
+  230 contrôles passent, contre 33 échecs avant. Le drainage après STOP était déjà
+  présent. Cette ancienne API n’est utilisée par aucun frontend actuel ; aucun
+  changement audible revendiqué dans le GUI ou WASM, qui utilisent le stéréo.
+- **État v23** : période et échéance joystick sauvegardées. Véritable état v22
+  refusé explicitement ; aller-retour Mega STE identique (écran et état).
+  Build et 500 verdicts logiques réussis.
+- **Étalons** : les attentes FDC décalent le démarrage de Cuddly de dix trames :
+  70 images consécutives restent identiques ; seule la date de capture change.
+  `dmasnd_poll`, snapshot figé sans oracle reproductible, change de phase (1280 px) :
+  débit de 382 octets conservé, 40 paliers, sauts 6/8 après le premier saut de 10.
+  Référence renouvelée après preuve A/B (sans attentes FDC : ancienne référence
+  exacte) et mutation : remplir le FIFO à la lecture supprime tous les paliers
+  et produit 1608 pixels divergents. Mesures détaillées dans le manifeste.
+- **Validation finale** : tous les paliers disponibles passent, dont 22 étalons
+  pixel et le démarrage GUI. Quatre étalons propriétaires, Cubase Lite et le
+  diagnostic Mega STE restent sautés faute de données locales.
+
+## Fidélité matérielle, suite : réponses IKBD et accès MMIO (2026-10-18)
+
+- **IKBD** : délai firmware avant les réponses horloge, joystick, souris absolue,
+  configuration et Froggies. Attente globale en bits, indépendante du CPU 8/16 MHz,
+  puis transmission série existante. Les plages aléatoires Hatari sont remplacées
+  par leur valeur centrale ; la phase SCI sous-octet reste approximative.
+  Pause, tampon plein, octet en vol, resets et restauration sont couverts :
+  256 contrôles réussis, dont 62 échecs fonctionnels avant correction et trois
+  gardes supplémentaires d’état ; ASan/UBSan passent.
+- **Blitter BL-R** : miroir brut des registres mot, comme le tampon IoMem Hatari.
+  Les lectures octet voient ce miroir ; lectures mot/long le rafraîchissent.
+  Une écriture octet rejetée ne change pas le registre matériel, mais reste dans
+  le miroir. Reconstruction des adresses longues sur écriture mot partielle.
+  Reset chaud préserve le miroir ; reset froid l’efface. Ce comportement est
+  comparé aux handlers Hatari, sans nouvelle mesure sur silicium.
+- **Densité disque** : $FF860E/F est actif uniquement sur Mega STE ; les accès
+  permis sur les autres modèles sont void. Banc Blitter/MMIO : 413 contrôles réussis.
+  $FF8A3E/F était déjà conforme ; une garde remplace l’ancienne entrée périmée.
+- **FDC** : mise à jour de l’index avant tous les accès aux registres WD1772,
+  hors compteur DMA et ACSI. Banc : 89 contrôles, 19 échecs avant et zéro après.
+  Le push PSG lecteur/face était déjà porté ; sélection tardive et changement
+  de face sont désormais gardés.
+- **État v22** : attente IKBD et miroir Blitter sérialisés. Un véritable état v21
+  est refusé explicitement ; aller-retour Mega STE identique (écran et état).
+  Build et 496 verdicts logiques réussis.
+- **Closure** : les délais IKBD déplacent la phase de son écran alterné. Capture
+  passée de 10500 à 10501 trames, référence inchangée. Causalité vérifiée en
+  neutralisant uniquement les délais (0 px à l’ancienne date) ; scan de 120 trames,
+  chaque trame paire reste à zéro pixel de la référence. Le changement FDC n’est
+  pas causal (A/B séparé).
+- **Suite complète** : tous les paliers disponibles passent, dont 22 étalons
+  pixel et le démarrage GUI. Quatre étalons propriétaires, Cubase Lite et le
+  diagnostic Mega STE restent sautés faute de données locales.
+
+## Fidélité matérielle, suite : registres DMA et miroirs SCC (2026-10-18)
+
+- **DMA ST/Mega ST** : retenues des bits 7/15 lors des écritures d’adresse,
+  avant le masque matériel. Le reset FIFO conserve l’erreur DMA et annule les
+  octets restant à transférer ; le reset matériel chaud/froid efface l’erreur.
+  Banc MMIO : 77 contrôles réussis, dont interruption d’un WRITE SECTOR.
+  Première version du banc : 19 échecs avant correction, zéro après.
+- **SCC** : miroirs RR6/RR7 et choix WR15 propres au canal ; vecteur actualisé
+  et soft IACK du miroir RR2. Correction conforme Zilog/MAME d’un défaut partagé
+  par Hatari. 98 contrôles réussis (16 échecs avant correction), ASan/UBSan passent.
+- **Changement de profil** : le BRG reste câblé lorsque la machine passe de ST
+  à Mega STE. Banc d’intégration : 12 contrôles, 4 échecs avant et zéro après.
+- **MMU** : les deux absences indiquées dans le mapping étaient périmées.
+  Le trou STF $40000–$7FFFF et le reset froid de $FF8001 étaient déjà présents.
+  292 contrôles ajoutés ; retirer les comportements provoque respectivement
+  188 et 8 échecs. Constructeur/reconfigure gardent leur préconfiguration assumée.
+- **Validation intégrée** : 493 verdicts logiques sans échec ; aller-retour de
+  sauvegarde Mega STE identique (écran et état). Format v21 inchangé.
+  Suite `full` réussie : 22 étalons pixel disponibles et démarrage GUI passent.
+  Quatre étalons propriétaires, Cubase Lite et le diagnostic Mega STE restent
+  sautés faute de données locales.
+
+## Fidélité matérielle, suite : ACSI, SCC et VBlank (2026-10-18)
+
+- **ACSI** : IRQ post-DMA différée de 1000 cycles CPU, conversion 8/16 MHz et
+  rééchelonnement lors d’une bascule Mega STE. Acquittements de commande conservés.
+  65 vérifications dédiées ; délai hérité d’Hatari, sans essai d’Idris OS.
+- **SCC** : générateur BRG et interruptions ZeroCount, horloges PCLK/RTxC,
+  multiplicateurs, latch, priorités, resets et phase sauvegardée. 56 vérifications.
+  La cadence reste indépendante de la vitesse CPU ; TX/RX restent instantanés.
+- **Vidéo** : comparateurs VBlank et remise à ON au VSYNC, palette 0 et stride
+  des lignes masquées. Deux étalons Hatari libres : `vblank_on` passe de 640 pixels
+  divergents à zéro ; `vblank_off` garde le cas où le comparateur est évité.
+  Auto-tests Glue : 64 assertions ST et 88 STE, zéro échec.
+- **État v21** : nouvelles échéances ACSI/SCC et périodes BRG ; rejet explicite
+  d’un véritable état v20. Aller-retour Mega STE : écran et état identiques.
+
+## Fidélité matérielle, suite : précision et décimal du 68881 (2026-10-18)
+
+**FMOVE/FABS/FNEG.** Les unaires appliquent maintenant la précision FPCR, avec
+la plage d'exposant simple/double et les exceptions OVFL/UNFL/INEX2. NaN/SNaN,
+zéros signés, infinis et dénormalisés suivent les fonctions SoftFloat d'Hatari.
+
+**FMOVECR.** Les offsets indéfinis utilisent les onze motifs silicium
+`fpp_cr_undef`, leurs ajustements de mantisse et les codes de condition particuliers.
+Les wrappers d'arrondi préservent les NaN et les zéros non canoniques et normalisent
+les dénormalisés. Les constantes restent en plage d'exposant étendue.
+
+**Décimal empaqueté.** Nouveau `SoftFloatDecimal.hpp`, port des conversions
+`softfloat_decimal.c` et de l'emballage 96 bits `fp_to_pack/from_pack` : 17 chiffres,
+quatre arrondis, k positif ou ≤ 0, grands exposants, NaN/SNaN. Plus de passage
+par `strtod` ou `snprintf`. INEX1 entrant et INEX2 sortant sont conservés jusqu'au
+Response CIR, avec la priorité correcte si l'opération lève une autre exception.
+La revue a trouvé deux familles de décalages indéfinis dans les chemins amont :
+zéro décimal avec exposant non nul et étendu non canonique. Le premier garde son
+signe ; le second produit OPERR+NaN en sortie P. Ces gardes sont testées séparément
+de l'oracle. Le k dynamique reste fixé à 17 (registre CPU Dn inaccessible).
+
+**Bancs conservés dans le dépôt**, compilant les véritables fonctions de l'oracle
+épinglé `f0736b24` dans un répertoire temporaire, sans ROM propriétaire :
+
+- `tools/test_fpu_unary_oracle.py --check-mutation` : **1 443 cas, zéro écart** ;
+  rétablir l'ancien comportement produit 507 échecs.
+- `tools/check_fmovecr_oracle.py` : **2 048 cas, zéro écart**, valeur étendue et FPSR.
+  Les mutations table/ajustements/CC/NaN sont détectées. Les offsets $40–$7F
+  exercent la fonction ROM par CIR ; le décodeur F-line d'Hatari est hors de ce banc.
+- `tools/test_fpu_decimal_oracle.py --sanitize` : **161 348 contrôles, zéro échec**,
+  comparaisons de conversion/emballage et gardes sous UBSan. Une revue indépendante
+  de 668 cas limites passe aussi ASan/UBSan.
+
+La mini-ROM CIR passe de **23 à 52 groupes de tests**, y compris la livraison
+INEX1, sa combinaison avec INEX2, les priorités SNAN/OPERR, l'effacement EXC et
+l'accumulation AEXC. La ROM suivie a été régénérée et comparée à une génération
+indépendante. Aucun champ d'état FPU ajouté ; le format reste v20.
+
+**Validation globale** : build Release puis `tools/run_all.py --tier full` réussis
+sur macOS arm64, boot GUI inclus (hors bac à sable macOS). Les 52 groupes FPU et
+les 20 étalons pixel disponibles passent. Quatre étalons pixel, Cubase Lite et le
+diagnostic MegaSTE restent non exécutés faute de données propriétaires.
+
+## Fidélité matérielle : vidéo STE 336 px, précision FMOVECR, géométrie FDC (2026-10-18)
+
+**Vidéo STE.** La séquence `$FF8265>0` puis `$FF8264=0`, dans les 40 cycles de la
+même VBL, active maintenant les 16 pixels supplémentaires à gauche. Le latch
+persiste entre trames ; les écritures pendant l'affichage s'appliquent en fin de
+ligne. Le compteur MMU, la consommation de 168 octets par ligne et les priorités
+des retraits de bordure suivent les branches d'Hatari. Les métadonnées de scroll,
+prefetch et latch sont conservées pour chaque ligne, même avant la première
+écriture palette : une palette tardive ne transforme plus rétroactivement des
+lignes 320 px en 336 px.
+
+Cinq étalons libres `scroll_336*` viennent du générateur existant et de l'oracle
+épinglé `f0736b24` : séquence octet, séquence mot, délai dépassé, annulation et
+activation mi-écran suivie d'une palette tardive. **0 pixel divergent sur les cinq**.
+L'ancien code diffère de 1 544 pixels sur les deux activations simples ; la revue
+croisée a exposé le défaut de métadonnées tardives (1 310 pixels avant sa correction).
+L'auto-test Glue STE vérifie aussi la limite 40/44 cycles, le changement de VBL,
+les combinaisons de bordures et la restauration de la séquence en cours.
+
+**Sauvegardes : format v20.** Les trois nouveaux champs du Shifter sont sérialisés
+(6 octets) et le bit de validité des métadonnées par ligne est contrôlé. Les états
+v19 et antérieurs sont refusés explicitement ; aucun convertisseur n'est fourni.
+Le test de déterminisme avec le latch actif retrouve le même écran et les mêmes
+octets d'état après restauration ; le refus d'un véritable état v19 a été vérifié.
+
+**FPU.** FMOVECR arrondit désormais la mantisse selon la précision FPCR après
+l'ajustement de la table ROM, en gardant la plage d'exposant étendue. Les drapeaux
+INEX2 remontent aussi quand une constante exacte en étendu devient inexacte en
+24/53 bits. Banc CIR **14 → 23 tests**, ROM suivie régénérée : les nouveaux cas
+couvrent les quatre arrondis, la précision double/réservée, les grands exposants
+et INEX2. FSGLMUL/FSGLDIV et FMOD étaient déjà portés, contrairement au TODO ; ils
+reçoivent des régressions dédiées. Quatorze attentes ont été comparées au vrai
+`softfloat.c` d'Hatari, et les mutations des chemins d'arrondi font échouer les tests.
+Restent FMOVE/FABS/FNEG selon FPCR, le décimal empaqueté et les offsets FMOVECR indéfinis.
+
+**FDC.** Après WRITE SECTOR ou WRITE TRACK du secteur de boot, les accès suivants
+utilisent la nouvelle géométrie BPB, comme `Floppy_FindDiskDetails` chez Hatari.
+Une face retirée répond RNF en lecture et en écriture, sans altérer son ancien
+contenu. WRITE TRACK conserve les offsets validés pour le transfert courant.
+La revue croisée a trouvé une conséquence pour MSA : une géométrie BPB valide
+pour les accès peut être impossible à encoder (160 pistes, ou nombre de pistes
+non entier). Le ré-encodage utilise alors le découpage initial du conteneur et
+préserve tous les octets, nouveau BPB compris. Tests par DMA, WRITE TRACK et
+persistance/remontage du fichier MSA ; le témoin initial produisait trois échecs.
+**Aucune conclusion sur STE_Test v1.9**, dont la cartouche et les ROM Atari sont absentes.
+
+**Validation d'ensemble** : build Release complet puis `tools/run_all.py --tier full`
+réussis sur macOS arm64, y compris le boot GUI. **488 assertions de logique, 62
+assertions Glue STE, 23 tests FPU et 20 étalons pixel exécutés sans échec**.
+Quatre étalons pixel, le séquenceur Cubase Lite et le diagnostic MegaSTE restent
+sautés faute de leurs données propriétaires ; ils ne sont pas inclus dans ces résultats.
+
+## Serveur : disquette à chaud, lecteur B débranché — demandes des bancs TOS File Cmd (2026-10-01)
+
+**`insert A|B FICHIER` / `eject A|B`** changent la disquette en cours de session serveur,
+comme la main de l'utilisateur, et `hello` annonce désormais les médias montés à l'instant.
+Les premiers essais ont montré que le TOS ne voyait pas l'échange : TOSFC relistait l'ancien
+contenu. Cause : la fenêtre de changement de média (WPRT forcé pendant l'éjection) durait 4
+trames. Or le TOS ne lit WPRT qu'une VBL sur 8, en alternant les lecteurs (EmuTOS `flopvbl`,
+comme Atari TOS), donc toutes les 16 VBL pour A. Elle dure maintenant **18 VBL**, comme
+`FLOPPY_DRIVE_TRANSITION_DELAY_VBL` d'Hatari (« min of 16 VBLs »). Le changement à chaud du GUI
+en profite aussi.
+
+**`--drive-b off`** débranche le lecteur B (port de `FDC_Drive_Set_Enable` d'Hatari et de son
+option `--drive-b off`). Un lecteur débranché vaut « aucun lecteur sélectionné » : pas
+d'index, TR00/INDEX/WPRT éteints, et le Restore du TOS n'atteint jamais la piste 0. Le TOS
+compte donc un seul lecteur : `_nflops` ($4A6) = 1, comme sous Hatari avec la même option
+(vérifié à l'oracle). ⚠ EmuTOS ne crée **pas** de lecteur logique B: sur un ST à un lecteur
+(`_drvbits` = A seul, Hatari idem) : le dialogue « Insert disk B: » n'existe qu'avec un TOS
+Atari.
+
+Garde : `tools/check_server_media.py` (palier `fast`). Un témoin dans C:\AUTO relit A: en
+boucle et écrit ce qu'il voit sur le disque hôte. Le test vérifie insert, refus, eject,
+réinsertion et `_nflops`, puis fait **16 échanges décalés d'une trame**, soit toutes les phases
+de lecture du TOS. Avec l'ancienne fenêtre de 4 trames, il en rate 7 sur 16.
+
+## Disque hôte GEMDOS : un appel n'est plus jamais servi deux fois (2026-10-01)
+
+Signalé par TOS File Cmd : avec Verify, la relecture de `C:\DISK.ST` échouait. Le programme
+faisait 22 `trap #1` Fread, mais l'hôte en servait 23 et un bloc de 32 Ko était sauté en
+silence. Cause : l'opcode magique de la cartouche ($0008) était traité **avant**
+`execute()`. Quand une IRQ (VBL, Timer C) était prenable à cette frontière, l'appel hôte
+était fait, puis l'IRQ prise, et le `rte` revenait sur l'opcode, qui était donc rejoué.
+Hatari traite l'opcode dans son gestionnaire d'instruction ; NeoST fait de même via un délégué
+Moira `illegalOpcodeHook` (patch vendorisé, `extern/moira/NEOST_VENDOR.md`). Même cause pour
+le défaut `--fastfdc` de TOSFC (`fastfdc_format.py`, un Fread de 2 octets rejoué) : il
+réapparaît sur l'ancien code et disparaît avec le correctif.
+
+Garde : auto-test série **`gemdos_irq`** (`tools/make_gemdos_irq_test.py`, palier `fast`).
+`C:\AUTO\GDIRQ.PRG` fait 3 000 Fwrite et 3 000 Fread contrôlés (retour, octets,
+`Fseek(0,h,1)`) pendant que VBL et Timer C tournent. Puis `gdforced` fait 24 Fread où l'IRQ
+est rendue prenable pile à la frontière de $0008 (masque à 7, attente, entrée dans le
+gestionnaire par un `rte` à $2300). Les trois verdicts échouent sur l'ancien code.
+
+## Identité de build et trace GEMDOS parlante — retours de TOS File Cmd (2026-09-23)
+
+Un client externe du protocole `--server` a perdu une matinée sur un `build/neost-headless`
+**périmé** : un banc échouait cinq fois de suite, un rebuild l'a « corrigé », et rien ne disait
+quel NeoST il pilotait. Désormais `cmake/BuildInfo.cmake` grave à **chaque build** le commit
+git (hash court, `+xxxxxxxx` = empreinte des modifications non commitées, `nogit` hors dépôt)
+et l'horodatage ISO ; `--version` de `neost` et `neost-headless` les affichent, et `hello`
+répond `commit=… built=…` — un banc compare au `git rev-parse` des sources et refuse un binaire
+plus vieux. Le fichier généré n'est réécrit que si l'identité change : un rebuild sans
+modification ne recompile ni ne relie rien.
+
+`NEOST_GEMDOS_TRACE=1` disait `call 0x3E at PC …` et rien du résultat. Il nomme maintenant
+l'appel, montre le handle quand il y en a un, et termine par **qui a répondu** :
+`-> host d0=-37 (EIHNDL)` ou `-> TOS` — la ligne qu'il fallait pour trancher entre « le lecteur
+hôte a refusé » et « le handle n'était pas à lui et TOS a répondu ».
+
+Trouvé en validant : le palier `fast` accusait le rendu pour deux raisons étrangères à
+NeoST. `compare_screenshot.py` lit désormais les PNG 8 bits **sans ffmpeg** (décodeur zlib en
+Python pur, 0,6 s l'image ; ffmpeg ne sert plus qu'aux JPEG et PNG exotiques) — un ffmpeg
+Homebrew à la bibliothèque x265 disparue faisait échouer `trace_odd` et `scroll_8264` par
+SIGABRT. Et le boot GUI de `run_all.py` passe la disquette **explicitement** : sans elle, il
+montait le lecteur A du `neost.cfg` de l'utilisateur, où un banc tiers avait laissé une image
+qui rendait une capture uniforme.
+
+## Oracle Hatari : l'épingle est la référence, le patch la suit (2026-09-05)
+
+Reversé le 2027-01-01 depuis `docs/HATARI_AUTOMATION.md` (texte d'origine).
+
+**L'épingle est la référence, le patch la suit.** Tranché le 2026-09-05 : l'épingle
+`f0736b24` (2026-08-18) protège les 11 références `ref_kind: hatari` du dépôt ; le clone local
+était sur `981f291` (2026-07-01), un **ancêtre** en retard de 26 commits dont `fdc.c` (+176),
+`video.c`, `cpu/newcpu.c`. Remonter l'épingle aurait fait *reculer* la référence de sept
+semaines et invalidé onze images pour rien. Le patch s'applique tel quel sur l'épingle
+(`git apply --check` = 0), et **`tools/setup_hatari.sh` l'applique désormais lui-même** —
+une installation fraîche ne peut plus donner un oracle nu.
+
+⚠ Corollaire : les décalages NeoST↔Hatari mesurés le 2026-09-04 (Super Sprint,
+`docs/SERVER.md` § 9) l'ont été contre le clone **non épinglé et plus vieux** — précisément
+sur un `fdc.c` différent, là où la dérive saute.
+
+## Pilotage externe : menu, spécification du protocole, recherche d'adresses (2026-09-05)
+
+Pour qu'un planner externe s'y mette vite : **`tools/opendst.py`**, un verbe et le reste de la
+ligne (`server`, `memdiff`, `explore`, `oracle`, `compile`, `equiv`, `hatari`, `doc`) ;
+`docs/SERVER.md` § 0 « démarrer en cinq commandes » et § 5 **spécification complète du
+protocole serveur** (transport, forme des réponses, format des champs, bornes, sémantique du
+compteur de trames et du joystick tenu, garanties, coûts) — de quoi écrire un client dans
+n'importe quel langage sans lire le C++ ; « paralléliser » = N serveurs, cellules par fichiers.
+
+**`tools/opendst_memdiff.py`** : le premier travail sur tout nouveau jeu — trouver en RAM la
+position, les munitions, le numéro d'écran — par diff d'états pilotés par le serveur.
+Candidats = (change avec l'entrée) − (change avec le temps), exact grâce au déterminisme,
+512 Ko en 0,4 s, lecture `peek` sans effet de bord. Auto-test EmuTOS : compteurs TOS exclus,
+trace joystick trouvée en 6 octets.
+
+## Pilotage externe déterministe de NeoST (2026-09-04)
+
+**But** : rendre `neost-headless` conduisible par un programme tiers — planner, fuzzer,
+explorateur d'états façon Go-Explore — et comparable à Hatari sur un même script
+d'entrées. Tout est documenté dans [`docs/SERVER.md`](../SERVER.md).
+
+**Entrées.** `--joy-script` ne posait **qu'un bit à la fois** : ni tir en mouvement, ni
+dynamite de Rick Dangerous (feu+bas). La grammaire devient un sur-ensemble
+rétro-compatible — combinaisons `[UF]`, masque brut `[$88]` (préfixe obligatoire : sans
+lui « DF » est ambigu), répétition `TOKEN*N`, total borné à 10 M de trames, commentaires
+`#` — plus `--joy-script-file` pour les rollouts qui ne tiennent plus sur `argv`. Un
+script fautif est **refusé avant le boot** au lieu d'être traduit en « neutre ». La
+grammaire est de la logique pure (`src/util/JoyScript.hpp`), couverte à la valeur près par
+`neost-selftest`.
+
+**Observation.** `--probe NOM=ADR:LEN`, `--probe-every N`, `--hash-ram ADR:LEN` émettent
+une ligne par échantillon sur **stdout** (journaux sur stderr). Lecture par `Bus::peek8` :
+**sans effet de bord**. Une première version passait par `read8` pour la MMIO — un
+`--probe FF9200:2` sur STE **terminait le processus** (bus error d'un registre whitelisté
+en accès octet, levée hors du `try/catch` de Moira : le piège que `Bus::dmaRead8`
+documente déjà). D'où le choix assumé : l'espace I/O n'est pas sondable.
+
+**Mode serveur** (`--server`) : boucle de commandes stdin/stdout avec des emplacements
+d'état **en mémoire**. Un rollout entier = un aller-retour. L'équivalence avec la boucle
+`--frames` est un **verdict du palier `fast`** (`tools/run_server_equiv.py`) — et il est
+MUTATION-TESTÉ : une inversion posant l'entrée après la trame le fait rougir sur la bonne
+ligne.
+
+**Save-states plus rapides.** Le mode serveur devait supprimer un coût de lancement de
+processus estimé à ~20 ms ; la mesure a démenti : le lancement pèse ~3 ms, et le coût
+dominant était **`loadState` lui-même à 21,6 ms** — CRC-32 calculé **bit à bit**, payé
+deux fois, plus une sérialisation complète pour le filet de sécurité. Table de CRC (mêmes
+valeurs, format inchangé, états existants toujours lisibles) et filet sérialisé sans CRC :
+reprise **21,6 → 3,9 ms**, sauvegarde **10,2 → 2,6 ms**. Le GUI (F7/F8) en profite autant.
+
+**Oracle différentiel** `tools/opendst_oracle.py` : *pour tout script d'entrées, NeoST ≡
+Hatari*. Deux obstacles levés côté oracle, dans un patch enfin **versionné**
+(`tools/hatari_neost_oracle.patch`, `extern/hatari` étant gitignoré) : un script joystick
+**daté par VBL** (`--cmd-fifo` ne connaît que des touches et tourne en temps réel) et une
+**graine figeable** (`HATARI_SEED`). Alignement en deux passes, parce qu'ancrer sur une
+scène d'attente ne suffit pas. ⚠ Limite mesurée : le décalage NeoST↔Hatari **saute à
+chaque chargement disque** (−7 / −11 / −110 / −200 trames sur Super Sprint), donc une
+comparaison n'est fiable que si l'ancre et la cible n'en sont pas séparées. Contrôle
+négatif fait : sans le script côté Hatari, aucune trame identique sur 241 (la plus proche
+à 2 280 px) ; avec, **0 px**.
+
+**Client d'exemple** `tools/opendst_explore.py` : boucle Go-Explore minimale sur le mode
+serveur. 60 itérations en 13,5 s sur Rick Dangerous depuis un état en jeu, 56 cellules
+relisibles par `--load-state`.
+
+**Deux chasses aux bugs** sur l'ensemble (16 défauts, dont 4 de ma conception : un verdict
+aveugle, une explication fausse écrite dans le code, quatre correctifs perdus par une
+restauration de sauvegarde, une couverture retirée sans raison).
+
+## Le PSG grésillait dans Super Hang-On : un digidrum à 45 kHz décimé de 61 % (2026-09-02)
+
+Rapport utilisateur : « le PSG grésille dans Super Hang-On ». C'était un vrai défaut, et
+l'inventaire des divergences le portait depuis longtemps — mais sous-évalué.
+
+**Ce qui a été écarté d'abord.** Pas une sous-alimentation audio : mesuré à **×35 le temps
+réel** sur ce titre, la boucle d'émulation a 35 fois la marge nécessaire. Pas non plus une
+saturation : aucun échantillon près de la butée sur 40 s.
+
+**La cause.** `YM2149::synthesizeFrame` datait chaque écriture de registre en
+**échantillons HÔTE** (`e.cycle * frames / frameCycles`), soit une grille de 20,8 µs à
+48 kHz, au lieu de la grille interne du modèle YM (250 kHz, 4 µs).
+
+Super Hang-On joue un **digidrum 3 voies** : son mixeur pose `R8`, `R9`, `R10` — les trois
+registres de volume — pour chaque instant d'échantillon. Mesuré (`NEOST_YMEV_DIAG=1`) :
+897 écritures par trame, en **groupes de 3** espacés de 524 cycles, soit **15,3 kHz**
+d'instants sonores. L'histogramme des écarts le prouve sans ambiguïté — **66,7 % sous
+32 cycles, 33,3 % au-delà de 64, presque rien entre les deux** — et la trace nomme les
+registres : `R8@134518 R9@134526 R10@134546`, puis le groupe suivant 524 cycles plus loin.
+
+Le défaut n'est donc PAS une perte d'échantillons : sur la grille hôte, 350 offsets
+distincts suffisaient pour 299 groupes, aucun groupe n'était perdu. C'est un **JITTER DE
+DATATION**. Une période de 65,3 µs quantifiée sur une grille de 20,8 µs sort en 3 ou 4 pas
+— 62,5 ou 83,3 µs — soit **±30 % de gigue sur la période** d'un flux à 15,3 kHz. Cette
+modulation de période est exactement ce qui fabrique du bruit de bande large : le
+grésillement entendu. Sur la grille 250 kHz la même période sort en 16 ou 17 pas (64 ou
+68 µs), soit ±3 %.
+
+**Le correctif** pose les écritures sur la grille **250 kHz**, la cadence interne du modèle
+YM, au lieu de la grille de sortie. Le rééchantillonneur pondéré qui existait déjà
+(`nextResampleWeightedN`) fait alors sa moyenne sur ~5,6 pas internes par écriture : le flux
+est **filtré** au lieu d'être décimé. C'est ce que fait Hatari, qui appelle `Sound_Update`
+avant chaque `Sound_WriteReg` (psg.c:346). En pratique : `synthBlock` est scindé en
+`applyRegs` + `renderHost`, et `synthesizeFrame` génère le 250 kHz par segments délimités
+par les événements.
+
+**Vérifié à l'oracle**, spectre sur la même fenêtre de 4 s (audio extrait de l'AVI d'Hatari) :
+
+| | <1k | 1-3k | 3-6k | 6-10k | 10-16k |
+|---|---|---|---|---|---|
+| NeoST **avant** | 92,5 % | 3,1 % | 2,3 % | 1,4 % | **0,5 %** |
+| NeoST **après** | 93,5 % | 2,8 % | 2,0 % | 1,2 % | **0,3 %** |
+| Hatari | 93,8 % | 2,5 % | 2,0 % | 1,2 % | **0,3 %** |
+
+NeoST rejoint l'oracle exactement dans les bandes où tombait le repliement, et l'énergie
+revient au fondamental.
+
+⚠ **Ce qui reste « non résolu » ne doit PAS l'être.** 37,5 % des écritures tombent
+encore dans un pas 250 kHz déjà occupé — ce sont précisément `R9` et `R10`, qui
+appartiennent au MÊME instant sonore que le `R8` qui les précède de 8 et 28 cycles. Les
+séparer synthétiserait les états transitoires de 1 à 3,5 µs où une voie est à jour et pas
+les deux autres : ce n'est pas du signal, c'est l'ordre d'écriture du 68000, et le
+passe-bas C10 du STF (~7,6 kHz) l'efface de toute façon. Les résoudre AJOUTERAIT du bruit.
+Hatari ne les sépare pas davantage.
+
+📌 **Leçon, et une correction que je me fais à moi-même.** La ligne existait dans
+`docs/HATARI_DIVERGENCES.md`, classée « basse », avec la mention « jitter ≤ 21 µs
+(sync-buzzer) ». Le mécanisme était le bon — c'est bien un jitter — mais la borne « ≤ 21 µs »
+était présentée comme négligeable, or elle ne l'est que rapportée à une période longue. Sur
+un digidrum à 15,3 kHz (période 65 µs), 21 µs valent ±30 % : le même chiffre devient
+audible. **Ma première rédaction de cette entrée disait « 61 % du flux perdu » — c'était
+faux**, et c'est l'histogramme des écarts, mesuré ensuite, qui l'a montré : les 61 %
+étaient les trois registres d'un même instant, dont la fusion est correcte. Le correctif et
+sa validation à l'oracle ne changent pas ; l'explication, si.
+
+Instrument conservé : `NEOST_YMEV_DIAG=1` imprime, par trame, le nombre d'écritures, le
+nombre d'instants sonores distincts, et combien chacune des deux grilles en résout.
+
+## Un réglage de sensibilité pour la souris émulée (2026-09-02)
+
+Demandé à l'usage : une souris hôte à très haute résolution rend le pointeur du ST
+inutilisable.
+
+**Le problème.** La souris du ST est mécanique — environ 200 points par pouce — et le
+TOS n'offre aucune accélération réglable digne de ce nom. NeoST transmettait le delta
+de la souris hôte **tel quel** à l'IKBD. Une souris moderne à 1600, 3200 ou 8000 dpi
+envoie donc jusqu'à 40 fois plus de pas pour le même geste : le pointeur GEM traverse
+l'écran au moindre mouvement, et viser une icône devient un exercice de patience.
+
+**Le réglage** : un curseur *Emulated mouse speed* sur la page **Input** de la fenêtre
+Configuration, de 0,05× à 4,00×, avec un bouton *Reset*. Il divise (ou multiplie) le
+delta hôte avant l'IKBD. **1,00× est le défaut et reproduit exactement le comportement
+d'avant** — une configuration existante, qui n'a pas la clé, se comporte à l'identique.
+Persisté en `mousespeed=` dans `neost.cfg`, appliqué au bureau **comme en borne** (c'est
+le seul chemin de MOUVEMENT vers le ST : les autres appels à `Ikbd::mouseEvent` ne
+portent que les boutons).
+
+**Le point délicat n'est pas la multiplication, c'est le RESTE.** Sous 1,0, la plupart
+des deltas mis à l'échelle valent moins d'un pas entier. Les tronquer sans les reporter
+ferait perdre **tous** les petits mouvements : la souris ST ne bougerait plus du tout
+sur un déplacement lent — c'est-à-dire exactement au moment où le réglage sert. La règle
+vit donc dans `src/util/MouseScale.hpp`, isolée pour être exerçable : `selftest_logic`
+vérifie qu'à 0,25× le premier pas tombe bien au 4ᵉ appel, et surtout la CONSERVATION
+(3000 px hôte à 0,3× → 900 pas ST à ±1 près), le signe des deltas négatifs, et le
+bornage défensif.
+
+⚠ **NaN est traité, et ce n'est pas de la bureaucratie** : `int(NaN)` est un
+comportement indéfini, et un reste devenu NaN figerait la souris ST pour toute la
+session. Un `mousespeed=nan` venu d'un fichier corrompu retombe donc sur 1,0 — la même
+leçon que celle payée sur `volume=`/`mix_*` (cf. `mixGain`, AppConfig.cpp), appliquée
+cette fois du premier coup. Le plancher n'est pas 0 non plus : à 0 la souris serait
+figée sans que rien ne le dise.
+
+**Périmètre** : bureau et borne. Les frontends **web et Android ne sont pas touchés** —
+ils ont leur propre chemin souris et leurs propres réglages, et je n'ai pas de moyen de
+les vérifier ici.
+
+## A42 soldé : l'élection de l'IRQ MFP voit enfin tout le lot de dispatch (2026-09-03)
+
+Suite et fin du dossier ouvert la veille. Le port de `MFP_UpdateNeeded` était PARTIEL :
+l'élection ne voyait qu'une entrée à la fois parce que `Machine` fait suivre chaque
+callback d'ordonnanceur d'un `cpu.updateIpl()` — 18 sites — qui la déclenchait aussitôt.
+
+**L'exhibiteur d'abord**, comme le TODO l'exigeait. Mais en **table de vérité** plutôt
+qu'en étalon pixel : la règle se teste sur la puce nue en quatre lignes, là où un
+programme ST aurait demandé deux handlers, un journal et un rendu pour une observation
+moins directe. Ajouté à `mfp-selftest` (31 → 35 contrôles) :
+
+- Timer D (priorité BASSE) arrive avant Timer A (HAUTE) → **c'est D qui est servi** ;
+- l'ordre des `raiseAt` est indifférent, c'est la DATE qui tranche ;
+- à date ÉGALE, la priorité reprend ses droits ;
+- plus ancienne ET prioritaire → pas de conflit.
+
+Vérifié par mutation : `NEOST_MFP_BATCH=0` fait échouer le premier cas — `got=13`
+(Timer A, plus récent mais plus prioritaire) au lieu de `want=4`. C'est exactement le
+défaut que corrige Hatari (2013/04/21, « fix Fuzion CD Menus 77, 78, 84 »).
+
+**La refonte.** `Scheduler::setDispatchHooks` borne le LOT — garde RAII et compteur de
+profondeur, parce que `runTo` est ré-entrant (`addStolenCycles` du blitter). `Machine` y
+suspend l'élection MFP pendant le lot et la tranche UNE FOIS à la fin, avant de relire
+l'IPL : l'ordre d'Hatari (`CycInt_Process`, puis `MFP_UpdateIRQ_All(0)`, puis IPL).
+Les `cpu.updateIpl()` des callbacks sont **laissés en place** : le CPU est arrêté pendant
+le lot et Moira ne relit sa broche qu'à une frontière d'instruction, donc les recalculs
+intermédiaires n'ont aucun effet observable — les retirer aurait été une seconde refonte
+pour rien. Verrou d'A/B : `NEOST_IPL_BATCH=0`.
+
+**Ce que ça change, mesuré** : le groupement passe de **0** à **123** entrées groupées sur
+Super Hang-On (sur 1 000 123) et **1 240** sur le bureau EmuTOS (sur 17,6 M) — environ
+1 entrée sur 10 000. « Rarissime », comme l'inventaire l'annonçait, mais non nul, et
+désormais servi dans le bon ordre.
+
+⚠ **Effet de bord assumé, et il fallait le regarder avant de le classer.** `dmasnd_poll`
+se décale de 288 px : cet étalon arme la VBL (`sr=$2300`), donc l'instant où l'exception
+est prise bouge d'un cheveu et la phase du poll avec. L'écart est **structurellement nul**
+— mêmes 61 valeurs distinctes, même histogramme de deltas `{6:47, 0:39, 8:12, 4:1}`, une
+seule position à 2 octets près (`0038` → `003A`). La propriété que l'étalon contraint — le
+compteur n'avance qu'au HBL — est intacte. Référence re-posée. Sa note dit ce qui la
+justifie **et ce qui ne la justifie pas** : c'est un snapshot sans oracle (Hatari ne se
+reproduit pas dessus), il ne peut donc pas arbitrer laquelle des deux phases est juste ;
+ce qui la fait re-poser est que le nouvel ordre est celui d'Hatari, pas une mesure pixel.
+
+## CI : les deux téléchargements du job Android n'avaient aucun filet (2026-09-02)
+
+Le workflow *Artefacts* a échoué sur le push du 2026-09-02, sur le seul job `android` :
+
+```
+An error occurred while preparing SDK package NDK (Side by side) 27.2.12479018:
+Error on ZipFile unknown archive.
+```
+
+Archive tronquée au téléchargement du NDK. **Aléa confirmé** : le même job, sans aucune
+modification côté Android, est repassé au push suivant. Mais `publish` dépend des huit
+paquets — donc **un aléa réseau suffit à bloquer une release**, et c'est exactement ce qui
+avait empêché la 0.6.1 de sortir (l'`apt-get install` sans `update` de `linux-bionic`).
+
+Audit du job : **deux** étapes réseau sans reprise, et aucune des deux n'en avait.
+- `sdkmanager --install` (SDK/NDK/CMake) : 3 tentatives, en **purgeant le NDK
+  partiellement installé** entre deux — sans quoi une extraction à moitié faite peut être
+  reprise telle quelle et échouer à l'identique.
+- `packaging/android/fetch_sdl.sh` (clone SDL2) : même motif, avec purge de `extern/SDL2`
+  entre deux tentatives. C'est nécessaire pour une raison propre à ce script : son garde
+  d'entrée teste `-d extern/SDL2/.git`, donc un clone interrompu laisserait un arbre
+  PARTIEL que le tour suivant prendrait pour une installation valide.
+
+Les deux échouent explicitement après 3 tentatives (« ce n'est plus un aléa ») plutôt que
+de passer en silence. Logique vérifiée dans les deux sens sous `set -eu` : succès après
+échecs transitoires, et code 1 après trois échecs consécutifs.
+
+## L'élection de l'exception MFP : la règle chronologique existait mais ne pouvait jamais s'appliquer (2026-09-02)
+
+Suite du dossier MFP. En comparant `MFP_InputOnChannel` à `Mfp::raiseAt` — fonction
+entière, `else` compris — les deux sont identiques ligne pour ligne. L'écart était
+ailleurs, dans QUAND l'élection a lieu.
+
+**La règle d'Hatari.** Une ENTRÉE d'interruption ne déclenche pas l'élection : elle pose
+son bit pending et sa date, puis marque « à faire » (`MFP_UpdateNeeded = true`). L'élection
+vient plus tard, une fois toutes les entrées reçues. Son propre commentaire
+(mfp.c:1084-1087) l'explique : « *As we can have several inputs during one CPU instruction,
+not necessarily sorted by Interrupt_Delayed_Cycles, we must call MFP_UpdateIRQ() only later
+in the main CPU loop, when all inputs were received, to choose the oldest input's event
+time* ». C'est ce qui rend opérant le test `Pending_Time[Int] <= Pending_Time_Min` de
+`MFP_InterruptRequest` (2013/04/21, « fix Fuzion CD Menus 77, 78, 84 »).
+
+**Le défaut.** NeoST avait bien `pendingTime_[]`, `pendingTimeMin_` et le test
+chronologique dans `checkPendingInterrupts` — mais il élisait IMMÉDIATEMENT à chaque
+`raiseAt`, et `updateIrq` remet `pendingTimeMin_` à l'infini en sortant. Le minimum était
+donc consommé avant l'arrivée de l'entrée suivante : la règle avait **toujours un seul
+candidat** et ne pouvait rien départager. Une entrée plus récente mais plus prioritaire
+l'emportait, là où le 68901 sert la plus ancienne.
+
+**Ce qui est porté.** `raiseAt` n'arme plus qu'un drapeau ; l'élection est faite par
+`flushIrqUpdate()`, appelé au calcul d'IPL (`neostUpdateIpl`, l'équivalent NeoST de la
+boucle CPU) et en fin de `Mfp::updateTimers` (≙ mfp.c:689, avec l'horloge courante comme
+date de front, comme Hatari). Les paires d'entrées d'une même fonction — `TXERR`→`TXEMPTY`,
+`RXERR`→`RXFULL` — sont désormais départagées correctement. Verrou : `NEOST_MFP_BATCH=0`.
+
+⚠ **CE QUI RESTE, mesuré et dit plutôt qu'habillé.** Chez Hatari le flush est PAR
+INSTRUCTION ; chez NeoST il est par CALLBACK, parce que `Machine` fait suivre chaque
+callback d'ordonnanceur d'un `cpu.updateIpl()` — 18 sites. Deux timers MFP échus dans le
+même `runTo` sont donc encore élus séparément. Compté sur Super Hang-On : **0 groupement
+sur 1 000 000 d'entrées**, la fenêtre se refermant aussitôt. Conséquence honnête : ce port
+**ne change aucune image** — A/B à 0 px sur Super Hang-On, `mfp_poll`, `blitter_timer` et
+`trace_odd`. Il rend la règle opérante là où elle peut l'être, sans prétendre couvrir le
+cas inter-callbacks. Le fermer demande de sortir `updateIpl()` des callbacks pour un unique
+appel en fin de dispatch : une refonte du pilotage de l'IPL, à faire séparément et avec son
+propre filet — pas en fin de session.
+
+## Les trois autres pistes « Super Hang-On » d'Hatari, instruites (2026-09-02)
+
+Le nom du jeu apparaît **quatre fois** dans les sources d'Hatari. Après `MFP_UpdateTimers`,
+les trois restantes ont été lues et confrontées à NeoST — deux étaient déjà couvertes, la
+troisième manquait.
+
+**Déjà porté — délai de 4 cycles sur la montée d'IRQ** (mfp.c:107, 2013/03/01) :
+`kIrqDelayToCpu`, `irqTime_`, source `Scheduler::MFP_IRQ` armée à `irqTime_ + 4`, et le cas
+« délai déjà écoulé » qui prend l'exception à la frontière courante plutôt qu'une
+instruction plus tard.
+
+**Déjà correct par construction — bit pending posé deux fois avant l'IACK**
+(video.c:320, 2013/05/03) : NeoST modélise HBL et VBL par des BOOLÉENS effacés à
+l'acquittement et lus comme un NIVEAU pour l'IPL. Poser le bit deux fois s'y confond
+naturellement en une seule interruption, là où Hatari a dû ajouter du code pour l'obtenir.
+Le commentaire de `Cpu68k.cpp:51-52` disait déjà « ≙ pendingInterrupts = 0 ».
+
+**Manquait — cycles d'écriture dans `MFP_IRQ_Time`** (mfp.c:113, 2013/03/14, « properly fix
+Super Hang On ») : Hatari date une écriture MMIO à `currcycle + 4`,
+« *the number of cycles when the write will be completed* ». NeoST datait ses IRQ nées
+d'une écriture registre MFP à `liveNow()` — or sa propre convention veut que la fin d'accès
+soit à **+2** (Moira facture déjà le SYNC de tête ; c'est écrit dans
+`Cpu68k::cyclesIntoInstr`, et le Shifter l'applique à ses écritures palette). Les IRQ du MFP
+étaient donc antidatées de 2 cycles, et comme la visibilité CPU court depuis cet instant,
+l'exception partait 2 cycles trop tôt. Corrigé sur les 9 sites (`Mfp::writeEventTime`).
+
+⚠ **Ce qui n'est PAS démontré, et je le dis plutôt que de l'habiller** : à la valeur juste,
+ce port ne change aucune image mesurée — sur Super Hang-On en jeu, `+0` et `+2` rendent la
+même trame au pixel près. Ce qui est démontré, c'est que le chemin pilote réellement
+l'émulation : `NEOST_MFP_WRITE_END=40` déplace 24 773 px sur cette même trame. C'est donc un
+port de FIDÉLITÉ adopté sur la lettre d'Hatari, pas sur un pixel. Et `mfp_poll` ne peut pas
+l'arbitrer : son programme masque les IRQ (`SR=$2700`), il reste à 0 px même à 40 cycles de
+décalage — utile à savoir avant de croire cet étalon omniscient.
+
+## Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)
+
+Suite du rapport « des bandes pleine largeur, à n'importe quelle hauteur, de temps en
+temps, souvent noires ou blanches ». Deux correctifs d'affichage plus tard, l'utilisateur
+voyait toujours le défaut et a demandé de chercher du côté des autres émulateurs. C'était
+la bonne idée : **Hatari nomme ce jeu et ce symptôme dans son propre journal.**
+
+`mfp.c:135`, entrée du 2022/01/27 :
+
+> *Call MFP_UpdateTimers / CycInt_Process before accessing any MFP registers, to ensure
+> MFP timers are updated in chronological order (**fix the game Super Hang On**, where
+> `bclr #0,$fffffa0f` to clear Timer B ISR sometimes happens at the same time that Timer C
+> expires, which used the wrong ISR value and gave **flickering raster colors**)*
+
+« Flickering raster colors » : des lignes rendues avec la palette de leur voisine, donc des
+bandes pleine largeur, à hauteur arbitraire, par intermittence. Le symptôme, mot pour mot.
+
+⚠ **Et j'avais porté ce correctif le matin même, avant de le retirer.** L'entrée écrite
+alors — « correctif prescrit RÉFUTÉ À LA MESURE, ne pas re-tenter » — reposait sur un seul
+chiffre : le port faisait passer l'étalon `mfp_poll` de 80 à 88 px contre l'oracle. **Ce
+chiffre était un artefact**, mesuré AVANT la correction de l'échéance arrondie de
+`readTimerData` — le vrai défaut de cet étalon, corrigé quelques heures plus tard le même
+jour. Sur une base saine, le port est **neutre sur `mfp_poll` : 0 px contre l'oracle**. Il
+n'y avait jamais eu de raison de le rejeter, et le rejet avait été inscrit dans
+l'inventaire avec une consigne de non-répétition — exactement le genre de verdict faux qui
+coûte plus cher qu'une case vide. `docs/HATARI_DIVERGENCES.md` porte la correction.
+
+**Ce qui est en place** : `Scheduler::runMfpTimersTo` sert les timers délai
+(TIMER_A/B_DELAY/C/D) échus avant chaque `Mfp::read8`/`write8`, à l'horloge live. Le
+dispatch reste CIBLÉ sur ces quatre sources — un `syncTo` nu réactiverait le modèle
+sync-driven réfuté (deadlock Enchanted Land) — et `now_` n'est pas avancé.
+
+**Portée mesurée** sur une partie de Super Hang-On : **125 890 accès registre sur 1,4 M
+(≈ 9 %)** trouvent un timer échu à servir. Le chemin travaille donc en permanence ; seule
+sa conséquence visible — la course entre l'acquittement d'ISR et une expiration
+concurrente — est occasionnelle, ce que le « *sometimes* » de Hatari dit déjà.
+Sur une fenêtre de 60 trames en course, les images avec et sans le correctif sont
+d'ailleurs **identiques** : la course ne s'y produit pas. Verrou d'A/B :
+`NEOST_MFP_UPDTIMERS=0`.
+
+📌 **Leçon de méthode, et elle est à mes dépens.** `CLAUDE.md` prescrit de comparer à
+`extern/hatari/src` AVANT d'investiguer. Sur ce dossier j'ai fait l'inverse : trois passes
+d'instrumentation sur l'affichage — cadrage, rééchantillonnage, capture de fenêtre — avant
+de lire le journal d'Hatari, où le nom du jeu apparaît quatre fois. Un `grep -i 'hang.on'`
+dans `extern/hatari/src` aurait donné la réponse en dix secondes.
+
+## Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)
+
+Rapport utilisateur : « des bandes complètes sur toute la largeur de l'écran, à n'importe
+quelle hauteur, de temps en temps, souvent noires ou blanches », en jeu, dans l'interface.
+
+**Ce qui a été éliminé, dans l'ordre.** Pas la passe CRT (l'utilisateur a vérifié : les
+bandes apparaissent CRT éteint). Pas le framebuffer émulé : un détecteur de bande
+intrusive (`NEOST_BAND_DIAG=1`) en trouve **0 sur 18 000 trames** en jeu. Pas une
+déchirure : `runFrame()` puis `screen.update()` s'enchaînent dans la même itération.
+
+**Il manquait l'instrument, et c'est la vraie leçon.** `--shot` ne rend que le
+framebuffer ÉMULÉ : tout ce qui se passe entre lui et l'écran — cadrage, échelle,
+filtrage, CRT — était **invisible au harnais**. D'où deux ajouts : `--shot-window P N C`
+capture la FENÊTRE réellement composée (glReadPixels avant le swap), et
+`NEOST_WBAND_DIAG=1` traque les bandes dans l'image affichée en ne relisant qu'une bande
+verticale de 16 px — une bande pleine largeur la traverse forcément, et le coût reste
+négligeable là où relire 2880×1800 coûterait 15 Mo par trame.
+
+**La cause.** `stContentRegion` armait son verrou de 30 trames dès que la Glue signalait
+une bordure ouverte — **sur une seule trame**. L'hystérésis ne protégeait donc que le
+RETOUR : elle empêchait de rebasculer trop vite, mais rien n'empêchait de basculer sur un
+transitoire isolé. Mesuré (`NEOST_FRAMING_DIAG=1`) sur Super Hang-On : à la trame 2, la
+Glue rend `live=58+197` contre une zone active `29+200` — un transitoire de mise en route
+vidéo, d'UNE trame — et le cadre passait de `top=29 h=200 w=320` à `top=29 h=226 w=416`
+pour les **29 trames suivantes**. L'image saute, se redimensionne, et les BORDURES NOIRES
+entrent dans le cadre. Sur le run de 12 000 trames : 11 968 au cadre normal, **29 au cadre
+élargi**.
+
+Et les deux mécanismes se composent : le cadre qui change fait varier l'échelle, donc —
+en échantillonnage au plus proche voisin — la façon dont les lignes source retombent sur
+les lignes écran. D'où des bandes à des hauteurs ARBITRAIRES pendant 0,6 s, puis un retour
+à la normale. C'est exactement le symptôme décrit.
+
+**Le correctif** exige que la bordure reste ouverte **3 trames consécutives** avant
+d'élargir le cadre, en gardant l'hystérésis de relâchement. Une vraie démo overscan ouvre
+ses bordures à CHAQUE trame : elle ne perd que 60 ms, imperceptibles. Un transitoire isolé,
+lui, ne déclenche plus rien.
+
+**Mesuré des deux côtés** :
+
+| titre | avant | après |
+|---|---|---|
+| Super Hang-On (12 000 trames) | 11 968 normal + **29 élargi** | **12 000 / 12 000 normal** |
+| Enchanted Land en jeu | `top=0 h=229 w=320` | inchangé |
+| étalon `overscan_top` | `top=0 h=229 w=320` | inchangé |
+| `closure` (overscan complet) | `top=0 h=276 w=416` | inchangé |
+| bureau EmuTOS | `top=29 h=200 w=320` | inchangé |
+
+📌 **Leçon.** Le commentaire d'origine annonçait « hystérésis pour ne pas basculer sur un
+retrait d'une trame ». L'intention était juste ; le code ne la réalisait qu'à moitié —
+il protégeait la sortie et pas l'entrée. Un garde-fou à moitié posé se lit comme un
+garde-fou posé.
+
+## Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02)
+
+Signalé à l'usage : « l'autozoom devrait être meilleur avec Enchanted Land ». Il l'est, et
+le défaut était double.
+
+**Le cadre était trop LARGE.** `stContentRegion` ne connaissait que deux cas — zone active,
+ou buffer entier — et décidait des deux sur un signal unique, `Shifter::bordersOpen()`. Or ce
+signal est vrai dès qu'une bordure **haute, basse OU latérale** bouge. Enchanted Land n'ouvre
+que le haut : son cadre passait quand même à 416 px pour une image qui n'en occupe que 320
+(boîte de contenu mesurée : x 48..367, exactement la zone active), soit un zoom **1,3× trop
+petit** avec deux bandes noires. Le pire est que le signal latéral existait dans la Glue mais
+était **inatteignable** : son balayage par ligne était gardé par `if (!bordersTrick_)`, donc
+sauté dès qu'un trick vertical avait déjà mordu.
+
+**Le cadre ROGNAIT en hauteur.** La branche « bordure haute seule » remontait le cadre de
+2 lignes en gardant la hauteur active : sur Enchanted Land elle coupait les 2 dernières
+lignes de l'image, et sur l'étalon `overscan_top` les **29 lignes du haut**, que ce programme
+dessine réellement (sa boîte de contenu commence à y=0).
+
+**Ce qui tranche, et c'est mesuré.** La Glue compte désormais les lignes affichées dont le DE
+déborde des cycles nominaux, au lieu de poser un booléen. Relevé le 2026-09-02 :
+
+| titre | lignes élargies | contenu mesuré |
+|---|---|---|
+| Closure | **272-275 / 276** (99 %) | x 8..407 — déborde vraiment des deux côtés |
+| Enchanted Land | **4 / 229** (2 %) | x 48..367 — pile la zone active |
+| `overscan_top` | **5 / 229** (2 %) | x 44..367 |
+
+Deux ordres de grandeur séparent les régimes ; le seuil est posé à un quart. Contrôle de
+cohérence : sur `overscan_top`, les lignes qui portent des pixels à gauche de x=48 sont
+**exactement 5** — ce sont les 5 lignes élargies, c'est-à-dire l'artefact de synchro et non
+l'image. La règle les écarte à juste titre.
+
+**Nouvelle règle** : verticalement, l'étendue que la Glue AFFICHE (plus de rognage) ;
+horizontalement, les bordures latérales seulement si elles débordent sur une part
+significative des lignes. L'hystérésis d'origine est conservée et généralisée — on retient
+l'UNION des étendues vues pendant le latch, donc le cadre ne rétrécit jamais en cours de
+scène et rien ne « respire ».
+
+**Gain mesuré** sur Enchanted Land (contenu 320×197), hauteur d'image à l'écran :
+
+| fenêtre | avant | après |
+|---|---|---|
+| 1920×1080 (16:9) | 909 px | 929 px (+2 %) |
+| 1280×800 (16:10) | 606 px | 688 px (+13 %) |
+| 1024×768 (4:3) | 485 px | 630 px (**+30 %**) |
+
+Le gain est modeste en 16:9, où c'est la hauteur qui borne — c'est dit ainsi plutôt
+qu'annoncé plus large. Sur les fenêtres moins larges il est très net.
+
+⚠ **Effet de bord assumé** : `cW` est un PLANCHER (le frontend dessine tout le buffer quand
+il tient, et ne rogne jamais en deçà), donc le passage de 416 à 320 ne cache rien — il
+autorise seulement un zoom plus grand. Seul cas où il retire quelque chose : une fenêtre plus
+étroite que ~1,41:1, où `overscan_top` perd jusqu'à 2 px de chaque côté — sur les 5 lignes
+d'artefact ci-dessus, jamais sur l'image. En échange, le même étalon cesse de perdre 29 lignes.
+
+**Instrument conservé** : `NEOST_FRAMING_DIAG=1` sur `neost-headless` imprime, par trame, la
+zone active, l'étendue live, les deux moitiés du signal de bordure et le cadre décidé. Sans
+lui, juger le cadrage demandait de regarder une fenêtre à l'œil — donc de ne rien pouvoir
+mesurer. Le refactor du signal Glue est vérifié neutre : `bordersTrick_` garde exactement la
+même valeur (OU des deux mêmes conditions), et les 25 étalons pixel sont inchangés.
+
+## Un infini en décimal empaqueté sortait en chiffres arbitraires (2026-09-02)
+
+Le dernier item « faisable sans oracle » de l'inventaire. Deux de ses trois points sont
+faits ; le troisième ne l'est PAS, et c'est une décision, pas un abandon.
+
+**±inf / NaN.** Le 68881 n'émet pas de BCD pour un infini ou un NaN : il recopie le motif
+étendu, dont les 12 bits bas du premier mot valent alors `$FFF` — l'exposant « spécial » du
+format P (`fp_from_pack`, fpp_softfloat.c:702). NeoST, lui, tombait dans son
+`snprintf("%+.*e")` : la libc rend « +inf », et le parseur BCD tirait des chiffres
+**arbitraires** des lettres de « inf ». Corrigé ; le payload d'un NaN traverse désormais
+intact, vérifié sur une valeur témoin.
+
+**k-factor > 17 → OPERR.** Le format P ne porte que 17 chiffres significatifs ; au-delà, le
+68881 arme OPERR (softfloat_decimal.c:412-414). NeoST écrêtait à 17 **en silence**. Le test
+ne vise que le k positif : un k négatif sélectionne le style point fixe, qui n'est pas
+concerné.
+
+Les deux sont gardés par les tests 13 et 14 du banc (`make_fpu_testrom.py`, 12 → 14 tests,
+exécuté au palier `fast`), chacun vérifié par mutation.
+
+⏸ **INEX1 n'est PAS posé, délibérément.** Chez Hatari le drapeau est `float_flag_decimal` →
+`FPSR_INEX1` (fpp_softfloat.c:100), et il est armé sur la direction **décimal → étendu**
+(`floatdecimal_to_floatx80`, softfloat_decimal.c:369) — pas sur la sortie, contrairement à ce
+que la formulation de `TODO.md` laissait croire. Or NeoST approxime cette direction par
+`std::strtod`, soit 53 bits pour 17 chiffres décimaux : **on ne sait pas** quand la conversion
+a été exacte. Poser le drapeau à l'estime serait pire que ne pas l'avoir — un programme qui
+teste INEX1 se fierait à une information parfois fausse. Le débloquer demande le vrai
+`floatdecimal_to_floatx80`, c'est-à-dire le port de `softfloat_decimal.c` (492 lignes), qui
+livrerait aussi la génération de chiffres bit-exacte et le style point fixe k ≤ 0. C'est ce
+qui reste écrit dans `TODO.md`.
+
+📌 Ce chantier illustre une limite de l'inventaire lui-même : sa puce disait « INEX1 sur
+conversion inexacte » sans dire DE QUELLE DIRECTION, et il a fallu remonter au mapping
+d'Hatari pour voir que le drapeau n'appartient pas au chemin qu'on était en train de corriger.
+
+## Sur macOS, un fichier accentué du lecteur GEMDOS était introuvable (2026-09-02)
+
+Un des deux items « faisables sans oracle » de l'inventaire des divergences. Il y dormait
+depuis la 3ᵉ passe d'audit, classé MOYENNE et différé comme « spécifique plateforme ».
+
+**Le défaut.** macOS rend les noms de fichiers en forme DÉCOMPOSÉE (NFD) : « café » y est
+stocké « cafe » suivi de U+0301, l'accent aigu combinant — six caractères, pas cinq. NeoST
+comparait ces octets tels quels au nom demandé par le programme Atari. Résultat : **un
+fichier accentué du lecteur GEMDOS était introuvable depuis le TOS**, et le même dossier
+n'exposait pas les mêmes noms sur macOS et sur Linux.
+
+**Le correctif** suit la méthode imposée : `Str_DecomposedToPrecomposedUtf8`
+(`hatari/src/str.c:726`) est porté en `neost::hostpath::precomposeUtf8`, avec sa table des
+53 couples (lettre, marque combinante) → point de code précomposé reprise TELLE QUELLE — le
+sous-ensemble qui existe dans le jeu de caractères Atari, pas au-delà. Branché sur les deux
+mêmes sites que Hatari : `matchHostDirEntry` et le listing Fsfirst. `determineMaxPartitions`
+n'en a pas besoin, Hatari n'y convertit pas non plus (seule la première lettre y est lue).
+
+**Le bug était réel, et c'est mesuré plutôt que supposé** : en retirant la recomposition, un
+fichier créé avec les octets NFD est bel et bien introuvable sous sa forme précomposée —
+`gemdos-selftest` passe de 14 OK à 13 OK / 1 FAIL. APFS préserve les octets tels qu'écrits,
+donc le cas se reproduit sur cette machine.
+
+⚠ **Ce que le port apporte, exactement.** Ni NeoST ni Hatari ne convertissent le JEU DE
+CARACTÈRES sur ce chemin (comparaison octet à octet, « conversion charset off » des deux
+côtés). Le gain n'est donc pas un affichage correct des accents côté TOS — un « é » restera
+rendu selon le jeu Atari — mais la COHÉRENCE macOS ↔ Linux : le même dossier hôte rend
+désormais les mêmes noms, de la même longueur, donc la même troncature 8.3 et le même
+aller-retour listage → ouverture. C'est dit ainsi plutôt que promis plus large.
+
+**Gardé à deux niveaux**, et c'est délibéré :
+- `selftest_logic` exerce la FONCTION PURE (13 cas : le cas « café » qui motive le port, une
+  chaîne déjà précomposée qui doit rester STRICTEMENT inchangée, l'ASCII, les quatre familles
+  d'accents, deux accents dans un nom, un accent en FIN de chaîne, une combinaison absente de
+  la table, et une marque combinante TRONQUÉE). Elle est pure et sans `#ifdef`, donc exerçable
+  depuis n'importe quelle machine — la même discipline que `Style` pour les chemins Windows,
+  et pour la même raison : un défaut spécifique à une plateforme n'est gardé que s'il est
+  exerçable ailleurs.
+- `gemdos-selftest` exerce le CÂBLAGE de bout en bout, avec un vrai fichier écrit sur disque
+  en NFD. Ce test ne peut pas être vert par accident : si le volume normalise de lui-même et
+  rend déjà du NFC, la recomposition est un no-op et la recherche réussit pareil.
+
+## Le FPU arrondissait deux fois — et son banc de test ne voyait pas les tests qu'on lui ajoutait (2026-09-02)
+
+Chantier n°4 de la liste des divergences, après les n°3 et n°2 le même jour. Celui-ci se
+termine là où il visait, pour changer.
+
+**Le défaut.** `Fpu::encodeFmt` convertissait la valeur étendue en `double` hôte (`extToD`)
+AVANT toute conversion sortante. Or l'étendu porte 64 bits de mantisse et le `double` 53 :
+arrondir deux fois de suite ne vaut pas arrondir une fois. L'étendu immédiatement supérieur à
+0,5 — `$3FFE 80000000_00000001` — retombait sur 0,5 EXACTEMENT en double, puis la règle du pair
+le plus proche l'envoyait sur **0**, là où le 68881 rend **1** (la valeur est strictement
+au-dessus de 0,5, il n'y a aucune égalité à départager). Dans la même famille : **INEX2 n'était
+jamais levé** sur une conversion inexacte, le **mode d'arrondi du FPCR était ignoré** en sortie
+(le `float(double)` appliquait celui de l'hôte, toujours « au plus près »), **UNFL** était
+absent, l'**OVFL silencieux en D**, et un NaN rendait 0 au lieu de son payload.
+
+**Le correctif** suit la méthode imposée : porter Hatari plutôt que réinventer.
+`floatx80_to_int32/16/8` et `floatx80_to_float32/64`, avec leurs `roundAndPackInt32/16/8` et
+`roundAndPackFloat32/64`, sont portés depuis `extern/hatari/src/cpu/softfloat/softfloat.c` dans
+`src/io/SoftFloatX80.hpp` (`sf::toInt`, `sf::toFloat32/64`). `encodeFmt` ne traverse plus de
+`double` pour L/W/B/S/D — il reste sur `double` pour les transcendantes et le décimal empaqueté,
+et le bandeau du fichier le dit maintenant (il annonçait encore « calculs en double hôte », faux
+depuis le portage softfloat).
+
+**Trois cas ajoutés au banc** (`tools/make_fpu_testrom.py`, 9 → 12 tests, exécuté au palier
+`fast` par l'auto-test série `fpu_cir`), chacun vérifié par mutation :
+- **test 10** — FMOVE.L de l'étendu juste au-dessus de 0,5 doit rendre 1. Aucun des tests 1-9 ne
+  pouvait le voir : le test 8 sort en FMOVE.X, qui recopie la mantisse sans conversion, et tous
+  les autres tiennent en 53 bits.
+- **test 11** — INEX2 (et l'accumulé INEX) armés par FMOVE.L de 1,5.
+- **test 12** — FPCR en RZ : FMOVE.S de 1/3 doit TRONQUER ($3EAAAAAA), pas arrondir au plus
+  près ($3EAAAAAB).
+
+⚠ **Deux pièges d'outillage débusqués, et le premier est sérieux.**
+`disks/etalons/fpu_testrom.img` est **commise**, et `ensure_rom_asset` ne la régénère que si
+elle est **absente** : les tests 10 et 11 ajoutés au générateur sont restés **invisibles du
+palier `fast`** jusqu'à ce qu'on re-commette l'image. Un banc de test peut donc être vert en
+exerçant une version périmée de lui-même. La note de l'entrée `fpu_cir` le dit désormais.
+Second piège, corrigé dans `tools/run_selftests.py` : une ROM `rom_generate` manquante était
+classée « TOS Atari absent → SKIP » — un verdict vert qui n'exécute rien — au lieu d'être
+régénérée. La garde exclut maintenant les ROM générées de ce test ; vérifié en effaçant l'image
+(elle se régénère au lieu de sauter).
+
+**Reste ouvert sur cette puce** : FSGLMUL/FSGLDIV (plage d'exposant étendue avec mantisse
+24 bits, `roundSigAndPackFloatx80`), le décimal empaqueté, FMOVECR et FMOD — non touchés, et
+dits tels quels dans `TODO.md`.
+
+## Le fetch du son DMA se mesure enfin — et c'est l'oracle qui ne se reproduit pas (2026-09-02)
+
+Chantier n°2 de la liste des divergences ouvertes, dans la foulée du n°3. Il est **CLOS**, et
+comme le précédent il ne se termine pas où il visait.
+
+**Ce qui manquait.** L'item disait : « quantification HBL du refill FIFO à confronter à l'oracle
+sur un poll serré de `$FF8909/0B/0D` ». Le modèle FIFO (divergence S2) était porté depuis le
+2026-07-07 et validé au WAV — mais **le WAV mesure ce que le DAC CONSOMME, pas la date à laquelle
+le DMA FETCHE**. Or c'est le fetch que le compteur de trame expose, et c'est lui que les
+programmes lisent pour se synchroniser. Ce chemin n'avait aucun étalon : `make_dmasnd_test.py`
+module le tampon et s'écoute, il ne lit jamais le compteur.
+
+**L'exhibiteur** : `tools/make_dmasnd_poll_test.py` → étalon **`dmasnd_poll`** (généré, ROM libre,
+STE 1 Mo). 100 tours d'une boucle qui lit `$FF890B` puis `$FF890D` et écrit le mot en RAM vidéo,
+pendant que le DMA joue à 50066 Hz stéréo. Ce qu'il contraint : le compteur ne doit **avancer
+qu'au HBL** — deux polls tombant dans la même ligne doivent lire la même valeur. Mesuré : 39
+deltas nuls sur 99, puis des sauts de 6 (×47) et de 8 (×12).
+
+**Verdict : NeoST est le plus fidèle des deux.** L'arithmétique tranche sans arbitre : 100 132 o/s
+÷ 15 650 lignes/s = **6,398 octets par ligne**, ce qui impose 19,9 % de sauts de 8 parmi des sauts
+de 6. NeoST en rend **20,3 %**. Hatari, lui, jitte sur 4/6/8/12 autour du même débit moyen, parce
+que sa consommation DAC passe par le rééchantillonnage vers le **taux hôte** : le découpage y
+hérite d'une granularité d'échantillon hôte, étrangère au matériel. Et le débit moyen, lui, est
+identique des deux côtés — sur la fenêtre des 100 polls, les deux émulateurs avancent le compteur
+de **382 octets exactement**. C'est donc bien la granularité qui diffère, pas la cadence.
+
+⚠ **L'oracle ne se reproduit pas lui-même sur ce chemin.** Deux runs Hatari de la même ligne de
+commande donnent **664 px d'écart entre eux** ; 1160 après ancrage VBL, 1432 avec `--sound 50066`
+au lieu de `--sound off`. Cause : l'accumulateur fractionnaire du resampler court depuis le
+DÉMARRAGE de l'émulateur, donc dépend de la durée du boot — que le RNG d'Hatari tire au sort.
+L'ancrage VBL (recette éprouvée de `spec512_bands`) a été appliqué et **n'y change rien** : il fixe
+la phase du PROGRAMME, pas celle du resampler. `dmasnd_poll` est donc `ref_kind: snapshot`, et le
+**premier étalon du corpus refusé à l'oracle pour non-reproductibilité d'HATARI** — pas pour une
+raison de modèle. La distinction est écrite dans son `ref_note` pour qu'on ne retente pas la pose.
+
+**Garde vérifiée par mutation**, et sa signature est sans ambiguïté : réintroduire le
+`fifoRefill()` que `DmaSound::liveCounter` avait de trop (défaut corrigé le 2026-08-13) rend
+1592 px — et surtout transforme l'image en **rampe continue** (100 valeurs distinctes, deltas 2
+et 4, plus aucun delta nul) au lieu du palier-saut. L'étalon ne compte pas des pixels, il exhibe
+une forme.
+
+📌 **Leçon**, jumelle de celle du n°3 le même jour : un étalon qui encode des VALEURS mérite un
+décodeur. C'est en lisant les octets écrits à l'écran — et non le nombre de pixels différents —
+qu'on voit que le débit est exact et que seul le découpage diffère. Le compteur de pixels, seul,
+aurait rendu « 896 px, divergence son » et envoyé chercher un bug qui n'existe pas.
+
+## Le poll de timer MFP passe à 0 px de l'oracle — et la divergence qu'on croyait tenir n'existait plus (2026-09-02)
+
+Chantier n°3 de la liste des divergences ouvertes (`TODO.md` § *Divergences Hatari & précision
+cycle*). Il est **CLOS**, mais aucune des deux moitiés du résultat n'était celle attendue.
+
+**Ce qu'on croyait corriger.** L'inventaire portait depuis le 2026-08-25 : « pas de
+`MFP_UpdateTimers` avant lecture IPR/ISR/TBDR en mode bloc — un timer qui expire PENDANT
+l'instruction qui polle est vu en retard, jusqu'à 157 cycles ». Le correctif était même
+prescrit (un `runTo` CIBLÉ sur les sources `TIMER_*`, surtout pas un `syncTo` nu qui
+réactiverait le modèle sync-driven réfuté), et la condition de reprise était remplie : l'oracle
+Hatari headless tourne depuis A11.
+
+**Ce que la mesure a dit.** L'étalon `mfp_poll` existe depuis le 2026-08-26 justement pour
+exhiber cet écart ; sa note annonçait 120 px, « 18 lignes où IPRA diffère contre 3 pour TADR ».
+En décodant les octets de l'image plutôt qu'en comptant les pixels : **IPRA est identique à
+Hatari sur les 100 lignes**. L'écart visé n'existe plus — le modèle BLOC préempte déjà le
+timeslice CPU à chaque échéance de timer, et BL4/D3 ont fermé le reste. La note décrivait un
+état dépassé, et le décompte en pixels l'avait masqué : 80 px, ça ressemblait au même défaut.
+
+**Le port a quand même été écrit, puis retiré.** `MFP_UpdateTimers` (dispatch ciblé des quatre
+timers délai en tête de `Mfp::read8`/`write8`, à l'horloge live) : il ne ferme rien et **dégrade
+l'étalon de 80 à 88 px** — il fait recharger le timer avant la lecture de TADR et ajoute une
+ligne divergente. Balayage de l'instant de dispatch sur ±12 cycles : aucun offset n'atteint 0 px,
+et le meilleur (−12) ne fait que reproduire l'image non corrigée. C'est écrit dans
+`docs/HATARI_DIVERGENCES.md` pour que personne ne le re-tente.
+
+**La vraie cause, qui n'était écrite nulle part.** Les 80 px étaient **entièrement sur TADR** :
+6 lignes sur 100 (période 19), **toujours NeoST = Hatari + 1**. `readTimerData` reconstruisait le
+compteur vivant depuis l'échéance vue par le `Scheduler` — or celle-ci n'est que le **plafond
+entier** de l'échéance réelle (`scheduleTimerAt` : `next = (nextSub + 255) >> 8`). Le reste était
+donc surestimé de presque un cycle CPU, et comme le compte est un `ceil` (≙ `MFP_CYCLE_TO_REG`),
+TADR sortait d'un cran trop haut chaque fois que le reste tombait pile sur un multiple du
+prescaler. Hatari ne peut pas avoir ce défaut : son `InterruptHandlers[].Cycles` EST la valeur
+fractionnaire (unités internes CPU<<8, `CYCINT_SHIFT`).
+
+**Correctif** : partir de l'échéance SOUS-CYCLIQUE que NeoST tenait déjà (`Mfp::timerDueSub_`,
+8 bits de fraction, au save-state depuis la v11) et ne lâcher la fraction qu'à la conversion
+CPU→MFP. Trois lignes de calcul. Résultat : **0 px contre l'oracle**, les 100 octets IPRA **et**
+les 100 octets TADR identiques. Garde vérifiée par mutation : revenir au plafond entier rend
+80 px. `storeStoppedCounter` reçoit le même changement par cohérence (chez Hatari les deux
+chemins sont le seul `MFP_ReadTimer_AB/CD`) — mais **aucun test ne le couvre**, le muter seul
+laisse l'étalon vert : c'est un port raisonné, pas une correction mesurée, et c'est dit tel quel.
+
+**Effet de bord utile** : `mfp_poll` passe de `ref_kind: snapshot` à **`oracle`**, donc le corpus
+que la CI re-dérive chaque lundi (A11) passe de 7 à 8 étalons. Il en est le plus robuste : son
+programme finit sur `bra.s *`, l'image est figée dès la fin des 100 tours et ne dépend donc pas
+de la durée de boot — deux runs Hatari indépendants rendent 0 px, sans `oracle_scan`.
+
+📌 **Leçon de méthode.** La borne « 157 cycles » qui a justifié ce chantier pendant huit jours
+est une métrique (`Scheduler::timerMaxLate`, un maximum sur toute la trace, boot compris), pas un
+écart de rendu. Et le décompte en pixels d'un étalon ne dit pas CE QUI diffère : ici il fallait
+décoder les octets que le programme écrit à l'écran pour voir que la colonne IPRA était verte
+depuis longtemps et que tout le reliquat était dans la colonne TADR. Un étalon qui encode des
+VALEURS mérite un décodeur, pas seulement un compteur de pixels.
+
+## La 0.6.1 ne se publiait pas : un `apt-get install` sans `update` (2026-09-02)
+
+Le tag `0.6.1` a été posé, mais la release **n'est pas sortie** : le job `linux-bionic` a
+échoué, et `publish` dépendant des huit paquets, il a été `skipped`. Deux fois de suite —
+donc pas un aléa.
+
+**Cause.** L'index apt de l'image runner est figé à sa date de construction. Quand Ubuntu
+publie une révision d'un paquet, l'ancienne SORT du pool et l'index périmé la demande
+encore : `libssh-gcrypt-4 0.10.6-2ubuntu0.4`, dépendance transitive de ffmpeg, était
+ignorée par les trois miroirs puis rendait 404. L'étape échouait avant d'avoir rien
+construit.
+
+**Ce qui rend le diagnostic sûr** : c'était le **SEUL** `apt-get install` du dépôt sans
+`apt-get update` devant lui. Les six autres — `tests.yml` ×4, `oracle.yml`, et le job
+`linux-arm64` situé quinze lignes plus bas dans le même fichier — l'ont toujours eu. Une
+omission isolée, pas une pratique.
+
+📌 **Le tag a été REPOSITIONNÉ** sur le commit portant le correctif. C'est assumé et écrit
+ici plutôt que fait en silence : `gh run rerun` rejoue le workflow tel qu'il existe AU TAG,
+donc relancer sans déplacer le tag aurait rejoué le même échec indéfiniment. Aucune release
+n'avait été publiée depuis ce tag et aucun asset n'avait été diffusé — le numéro n'est donc
+pas brûlé et rien n'a changé sous les pieds d'un utilisateur.
+
+## 0.6.1 — vos réglages restent en place (2026-09-02)
+
+Une version de correction. Aucune fonctionnalité nouvelle : **23 défauts** trouvés et
+corrigés en cinq rounds de chasse multi-agents, plus la passe de validation matérielle
+A12. Ce que l'utilisateur y gagne :
+
+- **Les réglages sont enfin conservés.** Sur macOS et sur les quatre AppImage, NeoST est
+  lancé depuis un support en LECTURE SEULE : il range donc sa configuration dans le
+  dossier utilisateur — mais il ne créait jamais ce dossier, et **tout réglage était perdu
+  en silence à la fermeture**. Cinq paquets sur huit étaient concernés.
+- **Le `.dmg` macOS s'installe par glisser-déposer** : il ne contenait que l'application,
+  sans le raccourci vers `/Applications`.
+- **Le paquet web porte ses licences**, comme les sept autres — et le site les sert déjà.
+- **Un save-state ne peut plus être rechargé sous une autre ROM.** L'appariement ne tenait
+  qu'aux 2 octets de version TOS, que cinq localisations partagent : reprendre un état sous
+  la mauvaise ROM figeait le CPU sans un mot. Le format passe en v19 ; **les états v18 et
+  antérieurs sont refusés explicitement**.
+- **Un `.PRG` malformé ne peut plus faire lire NeoST hors de sa mémoire** (paquet Windows).
+- **Android** : le déballage des données se répare de lui-même au lieu de rester
+  définitivement incomplet ; le modèle tactile est refait — un tap produit un vrai clic, et
+  le clic droit à deux doigts fonctionne.
+- **Borne** : l'image n'est plus amputée sur un écran moins large que 16:10, et une touche
+  ne reste plus collée quand on bascule bureau ⇄ borne pendant un appui.
+- **Web** : le profil STE démarrait sur une ROM ST ; il démarre désormais sur EmuTOS 256 Ko.
+- **UltraSatan** : un paquet resté en vol ne détourne plus l'écriture du secteur suivant,
+  et une carte éjectée est réellement remontée.
+- **MIDI** : la case MT-32 de la page de configuration répondait dans le vide ; couper tous
+  les canaux d'un appareil le rouvrait en grand au redémarrage ; une course entre deux
+  threads pouvait corrompre le décodeur.
+
+Les paquets 0.5.2 et 0.5.4 ont été retirés le 2026-09-02 : leurs archives contenaient des
+ROM Atari. Leurs tags git restent en place.
+
+## 0.6 — le MegaSTE au banc, le studio MIDI, un paquet 100 % libre (2026-09-01)
+
+Depuis la 0.5.4 :
+
+- **MegaSTE validé au banc Field Service** — suite Q **12/12**, rejouée à chaque palier
+  `full` : l'objectif de tête du projet est atteint et GARDÉ.
+- **Station MIDI** — l'entrée tire à 31 250 bauds réels (**×20**, 92 % d'un vrai câble),
+  **fusion** de plusieurs claviers avec canalisation par source, **aiguillage par canal**
+  en sortie, profils d'appareil, appareils homonymes enfin distingués, avance de sortie
+  réglable, **synthé GM intégré** ; les appareils matériels marchent sur les **trois**
+  plateformes (CoreMIDI, ALSA, winmm).
+- **Réseau** — theoldnet.com s'affiche dans CAB depuis le GUI ; EtherNEC (fenêtres
+  ROM3/ROM4 corrigées) et Slirp 5/5.
+- **Fidélité** — cycles volés du blitter portés à l'horloge des timers, stall du flush
+  FIFO FDC, halt du 68000 annoncé, retrait gauche med corrigé ; Closure et un étalon
+  Spectrum 512 **généré** rejoignent le palier pixel, trois démos étalons quittent les
+  ROM Atari.
+- **Interface** — page Input par port, clavier ST cliquable, mixeur audio par source,
+  bascule bureau ⇄ borne au clavier.
+- **Paquets 100 % libres par défaut** — l'historique public ne distribue plus rien de
+  propriétaire (pack **165 → 12 Mio**), EmuTOS seul, trois démos embarquées, chaque
+  composant livré nommé avec sa licence.
+
+⚠ Le `.dmg` macOS n'est ni signé ni notarisé et le `.zip` Windows n'est pas signé :
+Gatekeeper affiche « NeoST est endommagé ». En attendant la notarisation,
+`xattr -dr com.apple.quarantine /Applications/NeoST.app` lève le blocage.
+
+## Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)
+
+**Le tri se resserre : 7 soumises, 3 retenues, 4 ÉCARTÉES.** Le taux de rejet passe à
+57 %, et surtout **la lentille de régression n'a rien trouvé** contre les correctifs du
+round 4 : la seule trouvaille visant la réécriture tactile et le bornage du zoom borne a
+été réfutée (prémisse fausse, comportement documenté). Le modèle tactile repris d'un bloc
+a donc tenu son premier passage adverse — c'est la première fois de la journée qu'un lot
+de correctifs survit intact.
+
+- 🐞 **`Machine.cpp` — un save-state repris sous une AUTRE ROM était accepté, et figeait
+  le CPU.** `loadState` affirme refuser tout état pris dans une autre config, et compare
+  effectivement le type de machine, la taille RAM, les périphériques et un CRC32 COMPLET de
+  la cartouche — mais, pour la ROM, les seuls **2 octets de version TOS**. Or `tos104us`,
+  `uk`, `fr`, `de` et `es` portent toutes `$0104` ; `tos106*` toutes `$0106` ; `etos192us`
+  et `etos192fr` également `$0104`. La ROM étant le composant HORS-snapshot par excellence,
+  rien ne garantissait donc qu'on la recharge. Un état repris sous une localisation
+  différente passait tous les contrôles, et la RAM restaurée — vecteurs d'exception, piles,
+  adresses de retour, pointeurs système — désignait des adresses d'une AUTRE image : CPU
+  figé, sans un mot. L'en-tête porte désormais un **CRC32 de l'image ROM** (v18 → v19).
+  Vérifié : même ROM acceptée, `etos192fr` sur un état pris avec `etos192us` — même version
+  `$0104` — rejeté avec un message qui nomme la cause.
+- 🐞 **`main_headless.cpp` + `Tracer.cpp` — cinq écrivains annonçaient « réussi » sur une
+  écriture tronquée.** Seul `writePpm` contrôlait `fwrite` ET `fclose`, et son commentaire
+  disait pourquoi : « un disque plein peut n'échouer qu'au flush final — une capture
+  tronquée qui "réussit" finit diffée comme si c'était l'image ». `--dump-at`, la trace, le
+  WAV de `--sound-dump`, `--midi-dump` et `--serial-dump` jetaient tous leurs retours,
+  contre l'invariant que le harnais s'est lui-même donné (« une SORTIE fichier a échoué →
+  exit ≠ 0, jamais silencieux »). Sur le même disque plein, `--screenshot` rendait 1 en
+  criant et `--dump-at` rendait 0 en annonçant la réussite.
+  **Reproduit sur un disque RAM de 2 Mo** : avant, dump de 4 Mo → `exit 0` et ligne de
+  succès pour 1 949 696 octets réellement écrits ; après, `exit 1` et
+  « FAILED RAM dump — 1953792/4000000 bytes written (disk full?) ». Idem pour la trace :
+  `Tracer::close()` rend maintenant un verdict, et le harnais annonce « it is TRUNCATED ».
+  ⚠ Le contradicteur a RÉTROGRADÉ la gravité annoncée, à juste titre : aucun runner du
+  dépôt n'appelle `--dump-at`, et les consommateurs réels de la trace et du série échouent
+  du bon côté (une troncature ampute la fin, donc le verdict disparaît et le test rougit).
+  L'impact retenu est un artefact partiel indistinguable d'un artefact complet en
+  diagnostic manuel — plus le temps perdu à chasser une « divergence » qui commence pile à
+  l'octet de troncature.
+- 🐞 **`InputCallbacks.cpp` — touche collée si le mode borne bascule pendant un appui.**
+  `onKey` est bâti sur un invariant écrit : le BREAK d'une touche dont le MAKE est parti au
+  ST doit TOUJOURS partir, sinon la touche reste collée et le clavier semble en panne. Les
+  trois filtres à condition volatile (ImGui, joystick clavier, overlay disquette) sont donc
+  placés APRÈS le bloc de relâchement. Le filtre borne F9/F10 était le seul placé AVANT — et
+  `A.kiosk` est volatile, la bascule bureau ⇄ borne se faisant au clavier. F9 et F10 ont un
+  scancode ST (`$43`/`$44`) : leur BREAK pouvait donc être avalé. Filtre déplacé ; F12, qui
+  n'a pas de scancode ST, reste en amont sans risque.
+
+**Ce qui a été écarté, et pourquoi c'est utile** : un « rétrécissement de 15 % » du zoom
+borne (prémisse fausse) ; un `--loopback` hors fenêtre (mécanisme réel, impact nul sur les
+trois chemins invoqués) ; un aliasing de registres RTC (une garde amont ferme le cas — le
+harnais de la trouvaille testait `Rtc.cpp` compilé SEUL, un chemin qui n'existe pas) ; un
+`std::terminate` du navigateur borne (site immunisé, prouvé). Quatre mécanismes exacts sur
+le papier, quatre impacts qui ne tiennent pas.
+
+## Chasse round 4 : le tactile Android est REPRIS D'UN BLOC, et le web public démarrait le STE sur une ROM ST (2026-09-01)
+
+**Scheduler et Bus rendent zéro.** Deux sous-systèmes lourds, jamais balayés jusque-là —
+l'ordonnanceur qui porte toutes les puces, et le décodage MMIO avec sa whitelist de bus
+errors — n'ont produit aucune trouvaille. Deux autres ont été ÉCARTÉES par le
+contradicteur, toutes deux de l'axe « outillage de test » : leur mécanisme était exact
+mais leur IMPACT ne tenait pas (une garde amont fermait le cas). C'est le bon tri.
+
+**Deux défauts hors Android, dans des zones jamais regardées**
+
+- 🐞 **`main_web.cpp` — le bundle web PUBLIC démarrait le profil STE sur une ROM ST.**
+  Le défaut du STE était resté `tos162uk.img`, posé le 2026-08-02 et jamais revu — or la
+  purge du 2026-08-30 a sorti cette ROM du bundle. L'enchaînement était silencieux :
+  `adjustMachineForTos` ne pouvant pas OUVRIR le fichier rendait la machine demandée
+  telle quelle, la Machine était donc construite en STE, `loadTos` échouait, et le repli
+  chargeait EmuTOS 192 Ko — une ROM ST-only — **sans rejouer la garde**. Le défaut pointe
+  désormais `etos256us.img`, réellement préchargée (CMakeLists:497), ce qui referme le cas
+  à la source avant même que le repli n'entre en jeu.
+- 🐞 **`StScreenView.cpp` — le zoom de la borne AMPUTAIT l'image sous 16:10.** L'échelle
+  ne se calculait que sur la HAUTEUR et rien ne vérifiait que le contenu tenait en
+  largeur : sur une dalle 4:3 ou 5:4, ou une fenêtre borne redimensionnée, l'image était
+  coupée des deux côtés. Le chemin bureau posait pourtant la règle en toutes lettres — « on
+  préfère une bande haut/bas à une image amputée » — et supposait le cas absent en borne,
+  « son écran étant plus large que haut » : vrai en 16:9, faux dès qu'on descend. La
+  fonction n'avait même pas de paramètre de largeur ; elle reçoit `cW` et applique la même
+  borne.
+
+🔁 **Le tactile Android est REPRIS D'UN BLOC, après trois rustines successives.** Les
+rounds 2, 3 et 4 ont trouvé chacun un défaut DIFFÉRENT au même endroit — compteur de
+doigts lu après décrément ; mouvement d'un second doigt diffé contre la position du
+premier, donc l'écart ENTRE LES DOIGTS ; puis un id « primaire » jamais réarmé, qui figeait
+la souris dès que ce doigt se levait le premier et ressuscitait le bug précédent via le
+recyclage d'id d'Android. Trois symptômes, une seule cause : **un état global pour
+plusieurs doigts**.
+Le modèle porte désormais **un état PAR DOIGT**. Un mouvement se diffe contre la position
+du MÊME doigt — l'écart entre deux doigts n'est plus représentable. Quand le doigt qui
+pilote se lève, un autre prend le relais AVEC SA PROPRE position, donc sans saut. Un id
+recyclé arrive par `FINGERDOWN` et sème sa position : rien ne survit d'un geste à l'autre.
+**Vérifié sur neuf scénarios**, harnais dont le corps est EXTRAIT du fichier par script :
+tap simple → clic gauche ; glissé → 179 px ; deux doigts (sans mouvement, avec mouvement
+du second, avec `ACTION_MOVE` sur les deux) → clic droit ; **pilote levé en premier → la
+souris reste vivante** (le bug du round 4) ; **id recyclé → aucun saut** (594 px avant) ;
+mouvement d'un doigt inconnu → ignoré ; douze doigts → pas de débordement.
+
+- 🐞 **Le déballage Android purge aussi les RELIQUES.** Le sous-dossier `data/` posé au
+  round 3 déplaçait la destination, mais c'est le nom SOURCE qui est relatif : tant qu'un
+  fichier du même nom traînait à la racine du stockage interne — déballé là par une version
+  antérieure — SDL le trouvait AVANT l'AssetManager, et « l'asset » restait ce fichier
+  périmé. Une relique de 0 octet suffisait à rendre l'application définitivement sans TOS,
+  en silence : `want` valant 0, la branche entière était sautée, message d'erreur compris.
+  Les reliques sont maintenant supprimées au démarrage — ce sont des fichiers que NeoST a
+  écrits lui-même, jamais des fichiers utilisateur.
+
+📌 **Leçon.** Quatre rounds : les deux premiers ont trouvé des défauts dans le code
+existant, les deux derniers presque uniquement dans le travail du jour. Et sur le tactile,
+patcher symptôme par symptôme du code qu'on ne peut ni compiler ni exécuter a produit trois
+correctifs dont deux étaient faux. Le harnais ne rate que ce à quoi on n'a pas pensé — et
+c'est justement ce qu'on cherche. Reprendre le modèle valait mieux qu'une quatrième rustine.
+
+## Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)
+
+**Le résultat le plus utile est un silence.** Trois des cinq axes — **Blitter + FDC/DMA
+disquette**, **GEMDOS (handles, Pexec, codes d'erreur, Fsfirst/DTA)** et **couverture du
+save-state** (chaque puce sérialise-t-elle tout son état mutable ?) — ont rendu **zéro
+trouvaille**. La consigne « zéro est une excellente réponse » a donc été prise au mot, et
+c'est un signal en soi : ces sous-systèmes ne cèdent pas à cette méthode. L'axe MFP a
+produit une trouvaille, correctement ÉCARTÉE (divergence de fidélité Hatari, catégorie
+exclue — et son impact annoncé était démenti par la mesure du contradicteur).
+
+**Les deux seules trouvailles sont des RÉGRESSIONS SUR MES PROPRES CORRECTIFS du round 2,
+posés moins d'une heure plus tôt.** Toutes deux prouvées par exécution, toutes deux
+majeures, toutes deux dans le frontend Android — le fichier que le build par défaut ne
+compile pas et que je n'avais vérifié qu'au `-fsyntax-only`.
+
+- 🐞 **Le clic droit à deux doigts était TOUJOURS inatteignable.** Mon correctif avait levé
+  un verrou (le compteur de doigts lu après décrément) ; il y en avait un SECOND, ailleurs
+  et indépendant : `SDL_FINGERMOTION` ne filtre pas `fingerId` et diffe la position du
+  doigt qui bouge contre un `lastX/lastY` UNIQUE. Le premier mouvement d'un second doigt
+  calculait donc **l'écart ENTRE LES DOIGTS** : mesuré, 0,40 de « travel » pour un seuil de
+  tap à 0,02, soit 20×, et 360 px de déplacement souris parasites. Le tap GAUCHE tombait
+  pareillement dès qu'une paume touchait la dalle. Seul le doigt PRIMAIRE pilote désormais
+  le mouvement ; les autres ne servent qu'à compter.
+- 🐞 **La réparation du déballage était un NO-OP.** Sous Android, `SDL_RWFromFile` avec un
+  nom RELATIF cherche D'ABORD dans le stockage interne et ne retombe sur l'AssetManager
+  qu'en cas d'échec (SDL 2.30.9, le tag qu'épingle `fetch_sdl.sh` — le contradicteur est
+  allé le lire). Comme je déballais à la RACINE du stockage interne, « lire l'asset »
+  revenait à relire le fichier DÉJÀ DÉBALLÉ : la garde comparait le fichier à lui-même et
+  valait toujours vrai. Pire pour le cas que mon propre commit nommait — un fichier de
+  0 octet — : `want` valant 0, la condition `want > 0` était fausse et la branche entière
+  était sautée **en silence**, rendant inatteignable jusqu'au message d'erreur que j'avais
+  ajouté. Le déballage vit désormais dans un **sous-dossier** `data/`, ce qui rend au nom
+  relatif son sens : celui de l'asset.
+
+**Vérification, cette fois par l'exécution et non par la lecture.** Après deux correctifs
+Android faux d'affilée, le troisième a été éprouvé sur un harnais dont le corps de
+`handleTouch` est **EXTRAIT du fichier par script**, pas retapé : six scénarios (deux
+doigts sans mouvement, avec un mouvement, avec `ACTION_MOVE` sur les deux, paume posée,
+glissé à un doigt, tap simple). Le clic droit sort maintenant dans les quatre cas à deux
+doigts — « travel » 0,0004 au lieu de 0,400 — le glissé déplace toujours la souris
+(179 px) et le tap simple rend toujours un clic gauche.
+⚠ Ce qui n'est PAS vérifié : le correctif du déballage repose sur la sémantique de
+résolution de chemin de SDL sous Android, qu'aucune machine ici ne peut exécuter. Il est
+établi par lecture du SDL épinglé et par construction — le nom relatif ne peut plus
+désigner la destination — mais pas par une exécution. Et une installation existante verra
+ses fichiers re-déballés dans le sous-dossier : sans conséquence, l'APK n'ayant jamais
+tourné sur un appareil.
+
+**Leçon de méthode** : les deux rounds précédents avaient trouvé des défauts dans le code
+d'autrui ; celui-ci n'a trouvé que les miens. Une lentille de régression braquée sur le
+travail de la même journée vaut, à ce stade, plus qu'un axe neuf.
+
+## Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)
+
+**Ce qui a changé dans la méthode.** Cinq axes NEUFS (le frontend GUI, les frontends
+non-desktop, la vidéo, l'IKBD, et une **lentille de régression braquée sur les correctifs
+du jour même**), et une réfutation à barre haute : les contradicteurs devaient ESSAYER DE
+REPRODUIRE, renseigner ce qu'ils avaient réellement exécuté, et réfuter dans le doute.
+Résultat : **8 soumises → 7 prouvées PAR EXÉCUTION, 0 par raisonnement seul, 1 écartée**.
+Le round 1 avait laissé passer 9 sur 9 ; le tri fonctionne maintenant. L'écartée l'a été
+pour la bonne raison — elle tombait dans la catégorie « fidélité Hatari » exclue d'office.
+Deux axes ayant trouvé le même bug Android, cela fait **6 défauts distincts**.
+
+🐞 **Le plus important : la lentille de régression a trouvé un trou dans le correctif
+posé le matin même.** `fixBools()` avait été appliqué aux **trois sites nommés** par le
+round 1 (`Scc::Chn`, `Fpu`, `StePads`) au lieu d'auditer — et il en manquait un, le plus
+lourd : `ar(reg)` (`Cpu68k.cpp`) copie en bloc `moira::Registers`, qui porte
+`StatusRegister sr` avec **neuf booléens**, dont le bit **superviseur**. L'audit est
+désormais fait **par le COMPILATEUR** et non au grep : un
+`static_assert(!std::is_class_v<T>)` temporaire fait énumérer toutes les instanciations,
+ce qui donne les **7 agrégats non-tableaux** du dépôt — 4 portent des booléens (tous
+traités), 3 n'en portent pas (`Bus::MegaSteCache`, `Scu`, `moira::PrefetchQueue`). La
+liste complète est écrite dans `StateArchive.hpp`, avec l'avertissement qu'un agrégat
+AJOUTÉ plus tard ne sera signalé par rien.
+
+**Les cinq autres**
+
+- 🐞 **`ConfigWindow.cpp` / `AppLoop.cpp` — la case MT-32 de la page MIDI était un
+  CONTRÔLE MORT.** Elle posait `reqMidiOutMt32`, que rien ne consommait : la ligne
+  manquait entre ses deux voisines dans le bloc de déversement de la boucle. La case se
+  recochait seule à la trame suivante (elle relit `cfg` à chaque passage), et le réglage
+  n'était atteignable que par le menu Machine — hors de la page dont c'est le sujet. Le
+  contradicteur l'a prouvé **par compilation** : en supprimant le membre d'un en-tête
+  recopié hors dépôt, `AppLoop.cpp` compile encore, donc aucun lecteur ne peut exister.
+  Il a aussi RÉTROGRADÉ lui-même la gravité annoncée — ni plantage, ni UB, contournement
+  existant. Honnêteté à porter à son crédit.
+- 🐞 **`AppConfig.cpp` — couper tous les canaux d'un appareil MIDI le rouvrait EN GRAND
+  au redémarrage.** `formatChannelMask(0)` écrivait « 1-16 » et `parseChannelMask("")`
+  rendait 0xFFFF, au nom d'un invariant écrit — « un masque vide serait une destination
+  muette, ce qu'on n'écrit jamais » — que le bouton `none` de la page MIDI a rendu faux.
+  Le réglage se retournait donc exactement à l'envers. Un jeton explicite « none » sépare
+  désormais le masque vide VOULU de la ligne ILLISIBLE, qui vaut toujours « tous les
+  canaux » comme prévu à l'origine. 8 assertions neuves.
+- 🐞 **`main_android.cpp` — le déballage des assets ne vérifiait aucune écriture.** Ouvrir
+  en `"wb"` crée le fichier à 0 octet, `SDL_RWwrite` n'était pas contrôlé, et la fonction
+  rendait `true` inconditionnellement ; `fileExists()` ne testant que l'ouverture, un TOS
+  tronqué (stockage plein, processus tué) était réputé « déjà déballé » **POUR TOUJOURS**.
+  Lectures et écritures sont vérifiées, un fichier partiel est SUPPRIMÉ plutôt que laissé
+  en place, et la garde compare désormais la TAILLE à celle de l'asset.
+  ⚠ **La phrase « le déballage se répare tout seul au lancement suivant », écrite ici
+  d'abord, était FAUSSE** : le round 3 a montré que la garde se comparait à elle-même.
+  Corrigé le jour même — cf. l'entrée du round 3 ci-dessus. La phrase est rectifiée là où
+  elle a été écrite plutôt qu'effacée.
+- 🐞 **`main_android.cpp` — un tap n'envoyait AUCUN clic au ST.** `Ikbd::mouseEvent`
+  n'émet rien, il écrase l'état ; le paquet souris n'est construit qu'à la VBL, et l'appui
+  suivi du relâchement dans la MÊME trame ne laissait aucun changement à voir. Le remède
+  existait déjà deux fonctions plus haut — `g_injectHold`, le clic MAINTENU 4 trames de la
+  page clavier, dont le commentaire décrit précisément ce piège — il n'était simplement
+  pas câblé au tactile. Il l'est.
+- 🐞 **`main_android.cpp` — le clic droit à deux doigts était structurellement
+  inatteignable.** Le compteur de doigts était capturé avant décrément, mais la garde qui
+  suit ne laisse passer que le dernier doigt levé : la valeur lue valait donc toujours 1,
+  et `right = fingers >= 2` était toujours faux. Un maximum atteint pendant le geste
+  (`peakFingers`) remplace le compteur instantané.
+
+📌 **Le contrôle syntaxique a payé, et il a attrapé une erreur DE MOI.** Le frontend
+Android n'est pas construit par le build par défaut : j'ai bouchonné SDL2 (Homebrew) et
+GLES2 (33 fonctions et 20 constantes générées depuis le fichier lui-même) pour obtenir un
+`-fsyntax-only`. Il a immédiatement signalé que mon `std::vector<uint8_t> buf(size_t(sz));`
+est le **« most vexing parse »** — déclaré comme une FONCTION, pas une variable. L'écriture
+d'origine y échappait par accident, son argument étant un ternaire. Sans ce contrôle, du
+code qui ne compile pas serait parti sur la branche : rien dans le palier `full` ne touche
+ce fichier.
+
+Palier `full` vert, poste au repos. Le dépôt n'a pas été modifié par les agents.
+
+## Chasse aux bugs multi-agents : 9 défauts trouvés et corrigés, dont un hors bornes qui ne visait que Windows (2026-09-01)
+
+**La méthode.** Cinq axes de recherche en parallèle (chemins hôte et bac à sable ;
+parseurs d'entrées non fiables ; pile réseau et extensions du port cartouche ; audio
+temps réel et concurrence ; bornes et débordements du cœur), deux trouvailles maximum
+par axe, puis **un contradicteur par trouvaille** dont la mission était de la RÉFUTER,
+pas de la confirmer, avec consigne de reproduire plutôt que d'argumenter. 14 agents,
+34 min. Périmètre EXCLU d'emblée et écrit dans chaque prompt : une divergence de
+fidélité avec Hatari n'est pas un bug (c'est `docs/HATARI_DIVERGENCES.md`), sauf si elle
+produit un plantage ou de l'UB.
+⚠ **Zéro trouvaille sur neuf n'a été écartée.** Un étage adversarial qui ne rejette
+jamais rien n'a pas fait son travail d'étage adversarial — deux trouvailles ont donc été
+re-vérifiées À LA MAIN avant d'être crues (`HostPath` et `Fdc`, toutes deux confirmées).
+
+**Les cinq majeurs**
+
+- 🐞 **`GemdosHd.cpp` — lecture hors bornes à ~2 Gio sous le tampon, sur le paquet
+  WINDOWS uniquement.** Le champ `slen` de l'en-tête d'un `.PRG` (taille de la table de
+  symboles) n'était validé NULLE PART : ni `gemPexec`, qui ne teste que tlen/dlen/blen,
+  ni la borne de `loadAndReloc`, qui ne couvre que texte+données. Avec `long` sur
+  32 bits — MinGW-w64, donc le paquet livré depuis la 0.5.1 — un `slen ≥ 0x80000000`
+  rendait `(long)nSym` négatif : la garde passait (débordement signé, déjà de l'UB),
+  puis `relIdx += nSym` rendait l'index NÉGATIF, et la table de relocation ainsi « lue »
+  était appliquée à la RAM invitée. Sur LP64 la branche n'était simplement jamais prise :
+  **le défaut ne se voyait que sur la plateforme qu'on ne lance jamais à la main** — le
+  lien avec A12 est direct. Le contradicteur a prouvé l'atteignabilité sur le binaire
+  réel (PRG forgé lancé depuis le bureau TOS via `DESKTOP.INF`) et rejoué l'arithmétique
+  LLP64 dans un programme séparé. Correctif : arithmétique en `int64_t`, où
+  `(int64_t)nSym` est positif pour tout `uint32_t`.
+- 🐞 **`Acsi.cpp` — un paquet UltraSatan en vol détournait l'écriture suivante.** Le
+  drapeau `usatanPending_` n'était effacé que par `writeToDisk()`, `executeUltraSatan()`
+  et `reset()`. Si le transfert DMA du paquet n'avait pas lieu, il survivait, et le
+  prochain `WRITE(6)` partait dans `usatan_->writeData()` au lieu de l'image : le secteur
+  destiné à la carte SD écrasait les réglages de l'appareil — et `writeData` rendant
+  ST_OK, **l'écriture perdue était annoncée RÉUSSIE au pilote**. Désarmé désormais par
+  `emulateCommand()` et par `clearData()`. Vérifié que le chemin NORMAL n'est pas touché :
+  `clearData()` est appelé APRÈS `writeToDisk`, et `emulateCommand()` n'est jamais pris
+  pour le paquet UltraSatan.
+- 🐞 **`Acsi.cpp` — chemin périmé après démontage.** `unmountAll()` fermait le
+  descripteur mais gardait `path`, et `mountedPath()` le rend dès que `enabled` est vrai
+  (ce qui reste le cas des slots UltraSatan). `App::usatanApply()` s'en sert comme unique
+  test « faut-il remonter ? » : le chemin périmé étant égal à celui voulu, le remontage
+  était sauté et le slot restait « carte absente » (NOT READY / ASC $3A) jusqu'à la fin
+  de la session. Le chemin part maintenant avec le descripteur, montage raté compris.
+- 🐞 **`Machine.cpp` — save-state forgé, gel définitif.** Les gardes d'horloge ne
+  contraignaient que l'ÉCART entre `frameStart_` et `frameEnd_` : un couple décalé DE
+  FAÇON COHÉRENTE les passait toutes, et `runFrame` bouclait ensuite sur 2^58 cycles.
+  `frameStart_ >= 0` n'avait aucune borne HAUTE, et le commentaire d'en tête annonçait
+  pourtant fermer exactement ce trou. La fenêtre est désormais **ancrée sur l'horloge
+  maître restaurée** — contrôle impossible plus haut, `sched` n'étant restauré qu'après.
+  **Prouvé par forge** : offsets retrouvés en diffant deux états (frameStart_ à 23,
+  frameEnd_ à 32), CRC32 du payload recalculé, décalage de 2^58 appliqué aux deux →
+  l'état est REJETÉ par nom, alors qu'un état légitime charge toujours.
+- 🐞 **`MidiOutHost.cpp` — course de données sur le décodeur MIDI.** `panic()` faisait
+  `parser_.reset()` depuis le thread principal pendant que le thread de livraison était
+  dans `parser_.byte()` — `std::vector` de SysEx écrit des deux côtés, sans verrou
+  (`outMtx_` ne couvre que `emit`). Et le chemin est AUTOMATIQUE : `setDestinations` →
+  `closeDestinations` → `panic`, déclenché à 1 Hz par la boucle GUI. `parser_`
+  n'appartient plus qu'au thread de livraison ; `panic()` pose une demande atomique que
+  le worker honore entre deux octets — l'endroit exact où une remise à zéro a un sens.
+  Pas de verrou ajouté : en prendre un ferait attendre le thread d'émulation sur un
+  pilote MIDI.
+
+**Les quatre mineurs**
+
+- **`HostPath.cpp`** — le clamp de « .. » était le corps purement Unix d'Hatari : sous
+  Windows, remonter au-dessus de la racine JETAIT la lettre de lecteur et rendait un
+  chemin relatif au lecteur COURANT du processus (et « //X » pour une racine UNC). La
+  remontée est bornée à la racine réelle du lecteur ; 5 cas ajoutés à l'auto-test, dont
+  deux Posix qui prouvent que rien n'a bougé de ce côté.
+- **`StateArchive.hpp`** — la normalisation des booléens ne couvrait que les `bool`
+  passés SEULS, alors que son commentaire affirmait couvrir « TOUS les booléens du projet
+  d'un coup ». Un bool membre d'un agrégat copié en bloc (`Scc::Chn`, `Fpu`, `StePads`)
+  recevait son octet brut — UB, et `Chn` est relu dans les DEUX polarités. `fixBools()`
+  est le rattrapage, appelé sur les trois sites ; la portée réelle est écrite là où le
+  commentaire mentait. C++17 n'a pas de réflexion : il n'y a pas de correctif générique.
+- **`DriveSound.cpp`** — `init()` est appelé deux fois (48 kHz, puis la fréquence
+  négociée) et écrasait ses trois poignées sans rien libérer : un `ma_engine`, son
+  resource manager, son THREAD de travail et deux `ma_sound` aux tampons PCM décodés
+  restaient vivants jusqu'à la fin du processus. `init()` commence par `shutdown()`,
+  qui est idempotent.
+- **`Fdc.cpp`** — `readTrackStx` convertissait en `uint16_t` un délai valant
+  1 600 000 / `trackImageSize` ; `trackImageSize` vient du FICHIER et n'est borné que par
+  le haut, donc toute piste STX de moins de 25 octets d'image produisait une conversion
+  flottant→entier **hors domaine**, comportement indéfini ([conv.fpint]) et non un
+  enroulement. Borné avant conversion.
+
+**Gardes posées** : 10 assertions neuves au palier `fast` (5 pour le clamp de racine,
+5 pour `fixBools`), plus la garde d'ancrage d'horloge prouvée par forge. Palier `full`
+vert. Le dépôt n'a PAS été modifié par les agents (lecture seule imposée, `git status`
+vérifié vide à la fin de la chasse).
+
+## A12 — la première cible de livraison est validée sur du vrai matériel, et le paquet macOS n'enregistrait rien (2026-09-01)
+
+**Le point de départ.** Huit paquets livrés, **aucun** jamais lancé sur la machine
+visée : la CI construit, elle n'exécute pas. Et l'outil qui aurait pu répondre ne le
+pouvait pas — `run_perfbench.py` garde des RATIOS, machine-indépendants *par
+construction*, ce qui en fait une bonne barrière de CI et une réponse impossible à
+« cette machine tient-elle le temps réel ? ».
+
+**L'outil.** `run_perfbench.py --budget` (mode ajouté à l'outil existant, pas un 18ᵉ
+outil — garde-fou A38) rend le **facteur temps réel absolu** : trames/s ÷ balayage
+annoncé par la machine émulée. Le balayage est **lu sur la sortie** (`video: … @ NN Hz`)
+et jamais supposé — il dépend de la ROM. `NEOST_HEADLESS=…` pointe le banc sur le
+binaire LIVRÉ plutôt que sur le build de l'arbre. La **charge** de la machine entre dans
+la config relevée : la leçon du 2026-08-25 s'appliquait aussi à l'outil qui mesure.
+⚠ Ce mode ne doit jamais entrer dans un palier — un seuil absolu sur un runner de CI est
+exactement le piège décrit dans l'en-tête du fichier.
+
+**Le registre.** [`docs/HW_VALIDATION.md`](../HW_VALIDATION.md) : une ligne par cible,
+avec la config de la machine, et un protocole en cinq pas (intégrité, contenu, chaîne de
+confiance, exécution, débit). Il n'accepte que du mesuré — une case vide vaut mieux
+qu'une case remplie de bonne foi.
+
+**La passe macOS arm64** (MacBook Air M1, 8 Gio, macOS 15.6), sur le `.dmg` 0.6 **publié** :
+
+- somme conforme à `SHA256SUMS.txt` — l'asset ayant été remplacé APRÈS la publication du
+  fichier de sommes, ce n'était pas acquis ;
+- contenu **100 % libre vérifié sur le paquet servi** (EmuTOS seul, trois démos, les
+  trois licences) — jusque-là la promesse ne l'était que sur le script qui fabrique ;
+- **le palier 0 de signature tient sur l'artefact publié** : bundle scellé
+  (`Sealed Resources version=2`, `Info.plist entries=9`), *valid on disk*, et
+  `syspolicy_check distribution` ne relève plus qu'**un** défaut fatal, *Notary Ticket
+  Missing*. La cause du cul-de-sac « NeoST est endommagé » a donc bien disparu. Le
+  `.dmg` lui-même, lui, n'est toujours pas signé ;
+- **débit du binaire livré : ×26,9 temps réel au pire**, contre ×26,4 pour le build
+  natif de l'arbre — le paquet universal2 ne coûte **rien de mesurable**.
+
+🐞 **Ce que la passe a trouvé, et qu'aucun test ne pouvait voir : le paquet macOS ne
+pouvait JAMAIS enregistrer sa configuration.** Sur le `.dmg` monté, `Contents/` est en
+lecture seule ; la règle A36 retombe donc — correctement — sur `~/.config/neost/`. Mais
+**rien ne créait ce dossier** : l'ouverture du temporaire échouait, le repli sur le
+répertoire courant échouait aussi (cwd = `/` au lancement Finder), et le paquet annonçait
+`[cfg] cannot write … configuration NOT saved` à chaque lancement. Tout réglage perdu à
+chaque fermeture, chez **tout premier utilisateur**.
+
+**Prouvé par expérience, pas par lecture** : (A) sans le dossier → le message ;
+(B) le dossier créé à la main, *rien d'autre changé* → configuration écrite. Correctif
+dans `writeConfigAtomic` (`src/gui/AppConfig.cpp`) : créer le dossier parent du chemin
+retenu — et **pas** dans `resolve()`, qui est une fonction pure et le reste (c'est ce qui
+la rend testable). Le message d'erreur nomme désormais le chemin VOULU : son écrasement
+par le repli est ce qui rendait le défaut illisible dans le journal. Revérifié dans les
+conditions exactes du défaut (bundle `chmod a-w`, `~/.config/neost` supprimé) : plus de
+message, `neost.cfg` écrit. Palier `fast` vert.
+
+**Ce qui n'est PAS acquis, et pourquoi c'est écrit** : le pas visuel de macOS. Lancé
+depuis une session d'automatisation, le `.app` prend la barre de menus mais n'affiche
+aucune fenêtre — **le build de dev se comporte à l'identique sur la même machine**, donc
+le contrôle est négatif et rien n'incrimine le paquet : c'est le contexte d'exécution
+qui ne donne pas de fenêtre. À reprendre à la main dans une vraie session graphique.
+Windows, l'APK sur appareil, le Raspberry Pi et Linux restent entiers — un émulateur ne
+soldera pas la case Android, c'est encore QEMU.
+
+📌 Autre relevé de la passe, **corrigé le même jour** : le `.dmg` ne contenait **pas de
+lien vers `/Applications`** — pas d'installation par glisser-déposer, il fallait copier
+le `.app` à la main. `package_macos.sh` monte désormais un dossier de présentation (le
+`.app` + le lien) au lieu de passer le seul bundle à `hdiutil` ; `ditto` et non `cp -R`,
+parce que lui seul préserve la signature, et le sceau est vérifié APRÈS la copie — un
+`.dmg` dont le `.app` est descellé rejouerait le « NeoST est endommagé » que le palier 0
+vient d'éteindre. Disposition et sceau vérifiés sur un `.dmg` fabriqué et monté ici.
+
+**Suite du même jour — les pas 1 et 2 sont soldés sur les HUIT paquets.** Ils ne
+demandent aucun matériel : ils se font sur les assets publiés, depuis n'importe quelle
+machine. `shasum -c SHA256SUMS.txt` → **8/8**. Contenu : `unzip -l` pour les archives,
+le manifeste `files:[…]` d'`index.js` pour le bundle web (la liste faisant foi de ce
+qu'`index.data` embarque — 17 entrées), et `tools/appimage_ls.py` pour les quatre
+AppImage, `unsquashfs` n'existant pas sur macOS : il lit le superbloc squashfs et
+décompresse la table des répertoires. **Aucune ROM Atari nulle part**, bundle web
+compris — le troisième canal de la purge, ici re-vérifié sur le paquet publié. La
+promesse « 100 % libre » n'était vérifiée que sur le script qui fabrique ; elle l'est
+maintenant sur les artefacts servis.
+
+🐞 **Non-conformité GPL trouvée et corrigée : le paquet web ne portait aucune licence.**
+Quatre fichiers, `index.*`, rien d'autre — et la page ne mentionne ni GPL ni licence.
+Il est pourtant distribué DEUX fois : le `.zip` de la release et le site GitHub Pages.
+C'est la non-conformité même que le 2026-08-19 avait corrigée pour les paquets de
+bureau ; le job `wasm` était l'un des **deux** jobs de paquet sans garde de licence.
+Le job pose désormais les trois textes dans `wasm/licenses/`, les vérifie sur le patron
+des six autres et les zippe — Pages les reçoit aussi, son artefact étant le dossier
+`wasm/`. **Huit jobs distincts gardent maintenant les licences**, ce que
+`docs/RELEASE.md` affirmait déjà alors qu'ils n'étaient que **sept** : l'affirmation
+comptait des occurrences, pas des jobs (`borne` en porte deux). Elle devient vraie.
+L'autre job non gardé, `android`, s'est révélé SAIN et n'a rien reçu :
+`stage_assets.sh` pose les licences sous `set -euo pipefail`, un `cp` qui échoue casse
+le build — garantie par construction, une garde de plus n'aurait été que de la cérémonie.
+⚠ Correctif de CI : il ne sera exercé qu'à la prochaine construction de release. Vérifié
+ici autant que ce poste le permet (YAML valide, logique de l'étape rejouée à la main →
+zip portant bien `licenses/`).
+
+**Troisième temps — ce qui se tranche SANS la cible, et un trou structurel.**
+Deux classes de défaut de premier lancement se vérifient sur l'artefact depuis
+n'importe quel poste. **Windows** : la table d'importation PE des deux exécutables ne
+cite que des DLL système (`KERNEL32`, `USER32`, `GDI32`, `OPENGL32`, `WINMM`, `WS2_32`,
+`SHELL32`, `msvcrt`) — le build MinGW est statique, donc le classique « il manque
+`libstdc++-6.dll` » est **exclu** sans machine Windows. **Raspberry Pi** : le plancher
+glibc était **déjà gardé** (le job `raspberry` échoue au-delà de `GLIBC_2.36`) — rien
+ajouté, le contrôle est au bon endroit.
+
+Au passage, la CI en fait plus qu'A12 ne le laissait entendre : **six jobs** lancent
+`tools/smoke_package.sh` sur le paquet (version, boot EmuTOS, disquette embarquée, HD
+GEMDOS). Ce qui manque n'est donc pas « le paquet ne démarre jamais », mais trois choses
+précises : l'INTERFACE (pas d'affichage en CI), le MATÉRIEL réel, et le CHEMIN
+D'INSTALLATION d'un utilisateur.
+
+⚠ **Le trou structurel, et il explique le bug du matin** : les six smoke-tests tournent
+sur un dossier **EXTRAIT**, donc inscriptible (`squashfs-root/usr`,
+`dist/NeoST.app/Contents`, `_check/*/`). Le support de livraison réel — image montée en
+lecture seule — n'est jamais exercé. Dans un dossier extrait, le chemin portable est
+inscriptible et la règle A36 n'atteint jamais sa branche « config utilisateur » : le
+défaut ne pouvait pas apparaître.
+
+**Le défaut de configuration touche donc 5 paquets sur 8, pas seulement macOS.** Aucun
+paquet ne livre de `neost.cfg` portable (vérifié sur les huit) : tout support monté en
+lecture seule bascule sur `~/.config/neost/`, ce qui vise le `.dmg` **et les quatre
+AppImage**. Le `.zip` Windows y échappe (extrait dans un dossier inscriptible), l'APK a
+sa propre logique, le web n'est pas concerné. ⚠ Pour le `.dmg` c'est MESURÉ ; pour les
+AppImage c'est DÉDUIT de trois faits vérifiés (aucun `neost.cfg` livré, montage en
+lecture seule, règle A36) — pas exécuté, faute de machine Linux, et la distinction est
+maintenue exprès.
+
+**Garde posée, vérifiée par mutation.** `tests/selftest_logic.cpp` teste maintenant
+l'ÉCRITURE et non plus seulement la règle : écrire une config dans un dossier qui
+n'existe pas doit réussir ET créer le dossier. `src/gui/AppConfig.cpp` entre dans
+`neost-selftest` pour cela (aucune dépendance ImGui). Correctif retiré → **2 FAIL**,
+correctif remis → 337 OK. Le test d'A36 était PUR : il prouvait quel chemin la règle
+retient, jamais qu'on sache y écrire — le défaut s'est logé dans l'intervalle exact
+entre les deux, et c'est la leçon à retenir de tout ce chantier.
+📌 Piège d'outillage rencontré en chemin : restaurer le fichier muté avec `cp` dans la
+MÊME SECONDE que la compilation de son `.o` laisse `make` croire l'objet à jour — la
+suite rougissait avec le correctif pourtant en place. `touch` puis reconstruction.
+
+**Quatrième temps — la conformité est éteinte EN LIGNE, et le jour J est préparé.**
+Le job `pages` se déclenche au push sur `main`, et son artefact est le dossier `wasm/` :
+pousser le correctif a donc suffi à redéployer le site. **Vérifié en production** —
+`GPL-3.0.txt`, `GPL-2.0.txt` et `THIRD-PARTY.txt` répondent HTTP 200 sur
+`habib256.github.io/neost`. La non-conformité GPL est close sans qu'aucun tag soit posé.
+La garde ajoutée au job `wasm` est passée verte à sa première exécution.
+
+`docs/RELEASE.md` reçoit un § **JOUR J** : le numéro dû (`0.6.1` — PATCH, parce que la
+0.6 publiée ne conserve aucun réglage sur 5 paquets sur 8), ce que la release emporte,
+les trois pas qu'on saute (bump des trois endroits, le cache `NEOST_VERSION_STR`, le
+palier `full`), les **notes de release EN ANGLAIS déjà rédigées** — le job `publish` les
+génère sinon à partir de titres de commits français — et l'action d'après-publication qui
+solde le dernier blocage (supprimer 0.5.2/0.5.4). Rien n'est bumpé d'avance **à dessein** :
+`check_release.py` exige que les trois numéros soient égaux, et une version bumpée sans
+tag ferait mentir le dépôt aussi sûrement que l'inverse.
+
+**Cinquième temps — le trou structurel est fermé, pas seulement constaté.** Les quatre
+phases de `smoke_package.sh` ÉCRIVENT dans le paquet (captures, journaux, dossier
+GEMDOS) : elles exigent donc un dossier EXTRAIT, et c'est ce qui les rendait
+structurellement incapables d'exercer le support que l'utilisateur lance vraiment — un
+`.dmg` monté ou un AppImage, tous deux en LECTURE SEULE. Le défaut de configuration est
+passé exactement par là.
+
+**5ᵉ phase** : retirer le droit d'écriture sur le paquet, relancer le binaire livré
+depuis un répertoire EXTÉRIEUR, vérifier qu'il démarre en rendant une image et qu'il n'a
+**rien déposé** dans son paquet. Elle ne prouve pas le réglage (l'écriture de `neost.cfg`
+est le fait du binaire GUI, qu'aucune CI ne peut lancer faute d'affichage — c'est la
+garde unitaire de `neost-selftest`) mais la PROPRIÉTÉ dont ce défaut n'était qu'un cas.
+Mutation : une écriture délibérée est détectée ; les permissions sont rendues même sur
+échec (le `trap` les rétablit avant de nettoyer, sinon un arbre non supprimable resterait).
+⚠ `chmod` et non un vrai montage — celui-ci dépend de la plateforme (hdiutil, FUSE, root)
+quand le retrait du droit d'écriture capture la même propriété partout ; sous MSYS2 il est
+largement inopérant, la phase y est faible et le script le DIT.
+
+Éprouvée sur le paquet **fabriqué par la CI** (artefact `NeoST-macOS-universal2-dmg` du
+run de `a500bd6`, monté puis recopié) : les cinq phases passent.
+📌 Trouvé en la posant : `neost-headless` résout `disks/diskA.st` par rapport au
+RÉPERTOIRE COURANT, là où le frontend GUI résout par rapport au binaire — lancé
+d'ailleurs, le headless perd la disquette embarquée et la capture sort uniforme. Sans
+conséquence (c'est l'outil de débogage, lancé depuis le dépôt), mais la phase passe ses
+chemins en absolu, et le piège est écrit là où quelqu'un le relira.
+
+## Signature macOS : palier 0, le bundle est scellé ad hoc (2026-09-01)
+
+Reversé le 2027-01-01 depuis `docs/RELEASE.md` (texte d'origine).
+
+Signature / notarisation — palier 0 fait le 2026-09-01, palier 1 ouvert.
+Mesuré sur le `.dmg` 0.6 publié : `codesign --verify` répondait « code object is not
+signed at all » et `spctl` « no usable signature ». Le seul cachet était celui du
+LINKER sur les Mach-O (`adhoc, linker-signed`), `Info.plist=not bound`,
+`Sealed Resources=none` — le bundle n'était pas scellé, d'où « NeoST est endommagé,
+placez-le dans la corbeille », qui est un **cul-de-sac** pour l'utilisateur.
+`packaging/macos/package_macos.sh` scelle désormais le bundle par une **signature ad-hoc** (binaire
+secondaire d'abord, bundle ensuite, garde `--verify --deep --strict`). Gatekeeper
+refuse toujours — il n'y a pas de Developer ID, aucune signature gratuite n'y change
+rien — mais le refus devient « développeur non identifié », qui a une sortie : clic
+droit → Ouvrir.
+(Le même diagnostic figure en commentaire dans `packaging/macos/package_macos.sh`, avant les appels à `codesign`.)
+
+## Plus aucune référence oracle non re-dérivable : `spec512_bands` s'ancre sur la VBL par `stop` (2026-09-01)
+
+Dernière astérisque d'A11. Hatari ne se reproduisait pas lui-même sur ce disque (deux runs →
+deux jeux de phases disjoints, 2 460 px de la référence au mieux) : son RNG de boot décale le
+démarrage du programme de quelques cycles, et une resynchro par scrutation de `$FF8207` ne se
+recale qu'à ~20 cycles près — sur l'étalon dont TOUT l'objet est de rendre un cycle CPU
+visible. `oracle_scan` n'y pouvait rien : le décalage est sous-trame.
+
+Le remède est dans le **programme**, pas dans l'outillage. La séquence vit dans le handler de
+VBL et le programme attend en **`stop #$2300`** : une interruption prise depuis STOP a une
+latence FIXE, là où un `bra.s` d'attente (l'ancrage de `freq_switch`, suffisant là-bas) la
+prend à une frontière d'instruction, jusqu'à 10 cycles de jitter. Mesuré : 2 runs Hatari →
+**mêmes 3 phases** ; NeoST rend **ces mêmes 3 images** (matrice 3×3 des phases, zéro sur la
+diagonale). L'image cycle sur 5 trames — le handler démarre 4 cycles plus tard à chaque trame
+(première écriture à cyc 138, 142, 146…) — **identiquement chez Hatari** : c'est le programme,
+et `oracle_scan` retient la trame identique, qui existe dans toute fenêtre de 5.
+
+Référence régénérée (trame nominale, décalage 0, une image comparée) ; run frais identique.
+L'exclusion `oracle_check: false` est levée, le mécanisme reste. Le job hebdomadaire confronte
+désormais **7 étalons** — les 7 oracles sur ROM libre, sans exception. Règle retenue pour tout
+étalon généré dont la mesure est sous-ligne : ancrer sur la VBL par `stop`, jamais sur le
+compteur vidéo.
+
+## V3 est CLOS : l'attribution de ligne à la grille réelle devient le défaut — et le verrou ne faisait rien (2026-09-01)
+
+Dernier reste du front « précision cycle » à valeur élevée. Le verrou `NEOST_LINELEN_ATTR`
+(attribution des écritures freq/res à la grille RÉELLE des débuts de ligne, contre la grille
+fixe `frameCycle/512`) était OFF depuis toujours, faute d'étalon qui bascule la fréquence en
+cours de trame — Closure avait été essayée et réfutée le 2026-08-30. « Le palier `full` est
+vert avec le verrou armé » se lisait comme une non-régression ; c'était pire que ça.
+
+**L'exhibiteur.** `tools/make_freqswitch_test.py` → étalon **`freq_switch`** (généré, ROM
+libre). Le levier est l'accumulation : une ligne 60 Hz fait 508 cycles, pas 512, donc la
+grille réelle dérive de 4 cycles par ligne — et il faut **plus d'une ligne entière** de
+dérive (≥ 128 lignes 60 Hz) pour que les deux modèles désignent des lignes différentes. C'est
+exactement pourquoi aucune démo du dépôt ne l'exhibait : leurs bascules sont ponctuelles.
+Structure : plage de 140 lignes 60 Hz (560 cycles de dérive) puis 8 bascules 50/60
+alternées, écran rempli d'index 1 pour que la largeur affichée de chaque ligne se lise.
+⚠ **Ancré sur la VBL**, et c'est la leçon de la première version : se resynchroniser sur le
+compteur vidéo — le bon choix de `make_spec512_test.py` — est faux ici, le compteur dépendant
+de la fréquence, donc de ce qu'on mesure ; dès 2 lignes de 60 Hz l'image changeait d'une
+trame à l'autre. Dans le handler de VBL (MFP coupé, IPL 3), 12 trames NeoST et 17 trames
+Hatari sortent md5-identiques.
+
+**Ce que l'exhibiteur a montré d'abord : le verrou n'avait aucun effet.** Image bit-identique
+dans les deux positions. L'instrumentation `[varline]` annonçait pourtant 17 écritures sur 18
+mal attribuées, jusqu'à 2 lignes d'écart. Un second diagnostic (`[attr]`, gardé) a dit lequel
+des deux modèles tournait vraiment : sous le verrou, seul le **cycle** bougeait (+4), jamais
+la **ligne**. Cause : dans le replay la longueur de ligne retombait à `cpl` à CHAQUE ligne et
+n'était corrigée que par un `Freq_match` tombant SUR la ligne ; 140 lignes de 60 Hz sans
+écriture restaient à 512, la grille réelle ne dérivait jamais. Le verrou ne pouvait pas
+produire l'effet pour lequel il existe.
+
+**Le correctif**, une ligne de principe : la longueur de base de chaque ligne est celle
+qu'implique l'état freq/res au début de ligne (`glueLineLenFor`, ≙ `Video_StartHBL` →
+`nCyclesPerLine` chez Hatari), les `Freq_match` la raffinent ensuite comme avant — dans le
+replay comme sur le chemin live.
+
+**La preuve, au niveau de la Glue.** Trace `--trace video_sync` d'Hatari contre `[attr]` :
+même cycle-trame des deux côtés (`video_cyc_w` = `fc` exactement), et avec le correctif
+**les 18 écritures de la trame sont attribuées à la même ligne ET au même cycle** —
+`169/336 174/268 179/224 184/156 189/112 194/44 199/4 203/444 208/400 213/332 218/288
+223/220 228/176 233/108 238/64 242/508 247/468`. La grille fixe en manque 17 sur 18, d'une
+à deux lignes. Les frontières de blocs visibles suivent (`135,136,140,141,145,146,150,151,
+155,156`, identiques).
+
+⚠ **Le pixel n'était pas juge.** 56 % d'écart image contre l'oracle — parce qu'Hatari rend
+les lignes 60 Hz d'une trame 50 Hz avec l'artefact de recopie « left+2 » tranché en A40 :
+toute la ligne décode à l'index 8 ($333), décalée. Mesuré ligne à ligne : y=50 (plage 60 Hz)
+NeoST `44..363` index 1, Hatari `32..351` index 8 ; y=137 (ligne 50 Hz) **identiques**. D'où
+`ref_kind: snapshot`, la preuve oracle consignée au `ref_note`.
+
+**Promotion.** Défaut ON ; le palier pixel entier reste à **0 px** avec le canal armé — rien
+d'existant ne bouge, seul l'exhibiteur le voit, c'est ce qu'il fallait. `NEOST_LINELEN_ATTR=0`
+fait rougir `freq_switch` à **16 408 px** (garde vérifiée par mutation) ; `glue_selftest_attr`
+garde désormais la position DÉSARMÉE pour que l'A/B reste exécutable. `env_locks.json`,
+bandeaux de `Shifter.cpp`/`.hpp`, `docs/HATARI_DIVERGENCES.md`, `docs/CYCLE_ACCURACY.md` à jour.
+
+## L'oracle se pilote au clavier à la VBL près, perd sa LED, et ffmpeg cesse de renuméroter ses trames (2026-09-01)
+
+Trois verrous d'outillage réglés à la source, après la première exécution d'A11 qui avait
+laissé `nocooper` « non re-dérivable » faute de pouvoir tenir la touche espace.
+
+- **Appui touche, précis à la VBL.** `HATARI_ORACLE_KEYS="down:up:scancode …"` (manifeste :
+  `oracle_keys: [[900, 960, 57]]`) : `--parse` pose un point d'arrêt `b VBL = N :once` par
+  événement, Hatari s'y GÈLE sur son prompt (stdin = une fifo tenue par le script), on pousse
+  `hatari-event keydown|keyup` dans la fifo de contrôle puis `c` — appliqué à la VBL N+1,
+  déterministe, sans aucune attente horloge. Tout prompt reçoit un `c`, même inattendu.
+  **Deux affirmations de la doc étaient fausses** et coûtaient cher : `--cmd-fifo` ne
+  désactive PAS le fast-forward (562,9 VBL/s avec, 565,0 sans) — la chorégraphie « temps réel
+  + sleep 30 s » n'avait pas lieu d'être — et la fifo ne bloque pas à l'ouverture
+  (`O_RDONLY|O_NONBLOCK`, `control.c:553`) ; en revanche un writer laissé connecté fait
+  rendre `EAGAIN` à chaque trame, que Hatari journalise : le writer n'est ouvert que le temps
+  d'un message. Vérifié sur No Cooper : trame 6929 retenue (+139), **identique à la capture
+  NeoST et à la référence commise** — l'oracle posé à la main est re-dérivable.
+- **La LED disquette n'est pas une fatalité** : `--drive-led off`. Zone vérifiée entièrement
+  noire. Le masque `buffer_noled` reste tant que des références commises la portent.
+- **ffmpeg renumérotait les trames.** Hatari encode chaque image PNG en `pal8` dès qu'elle
+  tient en 256 couleurs, en `rgb24` sinon — le format change sans arrêt (nocooper : 0-2 pal8,
+  3 rgb24, 4-408 pal8, 409 rgb24…). À chaque changement ffmpeg reconstruit son graphe et le
+  `n` de `select` **repart de zéro** : « frame 1000 hors de l'AVI » alors que `ffprobe` en
+  compte 1 100 — et une fenêtre de scan silencieusement décalée. `-reinit_filter 0`
+  (+ `-pix_fmt rgb24`) sur les deux extractions de `hatari_oracle.sh`.
+- Bonus : `HATARI_ORACLE_KEEP=1` conserve AVI et journal d'un run (c'est ce qui a permis de
+  voir les deux points précédents), et le script est écrit pour le bash 3.2 de macOS (pas de
+  `mapfile`), celui que `run_etalons.py` invoque.
+
+Périmètre du job hebdomadaire : **6 étalons** confrontés en CI (nocooper compris) ; seul
+`spec512_bands` reste déclaré non re-dérivable, pour sa raison propre.
+
+## A11 — l'oracle Hatari entre en CI, et sa première exécution trouve deux références non re-dérivables (2026-09-01)
+
+Dernière boucle de validation entièrement manuelle du projet. `tests.yml` compare depuis
+août la capture NeoST aux références commises à chaque push — une non-régression : « NeoST
+rend encore ce qu'il rendait ». Il ne disait rien de la question qui FONDE ces références :
+Hatari, la source de vérité matérielle, rend-il toujours la même chose ? Cette moitié-là ne
+tournait que sous les doigts du mainteneur.
+
+**Le mode manquait, pas seulement le job.** `run_etalons.py --oracle` **écrase** les
+références : il sert à en POSER une, jamais à en contrôler une — il efface la preuve qu'il
+devrait comparer. D'où `--oracle-check`, non destructif : il rejoue Hatari au pin, retient
+(via `oracle_scan`) l'image identique à la capture NeoST du jour, puis la CONFRONTE à la
+référence commise sans jamais écrire dans `tests/reference/`. Quand il passe, trois choses
+sont vraies d'un coup :
+
+```
+NeoST  ==  référence commise  ==  Hatari (aujourd'hui, au pin)
+```
+
+Il attrape ce qu'aucun autre palier ne voit : une référence régénérée contre un oracle non
+épinglé, un pin déplacé sans repose des références, un ffmpeg dont le décodage bouge.
+**Garde vérifiée par mutation** — 1 pixel modifié dans une référence commise suffit à la
+faire échouer (le contraire d'un garde-fou qui ne mord jamais, cf. A38).
+
+`.github/workflows/oracle.yml` : **hebdomadaire** (lundi 04:00 UTC) plus
+`workflow_dispatch`, jamais au push — bâtir Hatari et balayer les fenêtres coûte des
+minutes, et ce qui dérive ici dérive en semaines. Le pin est **lu** dans
+`tools/setup_hatari.sh` pour former la clé de cache, plutôt que recopié : une clé qui
+répète une constante finit par mentir sur ce qu'elle met en cache, et un cache survivant à
+un changement de pin ferait tourner l'ANCIEN Hatari en prétendant valider le nouveau.
+Mesuré : **5 min 31** pour les 8 étalons re-dérivables sur un poste de dev au repos, et
+**13 min 43** pour la première exécution réelle du job (runner ubuntu-24.04, cache froid —
+build complet d'Hatari inclus), verte : 5 étalons confrontés, les 3 `spectrum512_diapo*`
+sautés faute de ROM Atari et recensés comme tels. Le job n'est donc pas seulement écrit,
+il a tourné.
+
+### Ce que la première exécution a trouvé
+
+Deux des dix références `ref_kind: oracle` ne sont **pas re-dérivables**, chacune pour une
+raison propre — et ce n'était écrit nulle part.
+
+- **`nocooper`** : son oracle exige une touche **TENUE** (espace, vbl ~900) que
+  `hatari_oracle.sh` ne sait pas injecter — il faut `--cmd-fifo` + `keydown`/`keyup`. La
+  référence avait donc été posée à la main. Second obstacle du même ordre, resté invisible
+  jusqu'ici : le run NeoST utilise `--fastfdc` alors qu'`oracle_fastfdc` est absent de
+  l'entrée, donc les deux timelines ne sont même pas alignées.
+- **`spec512_bands`** : **Hatari ne se reproduit pas lui-même** dessus. Deux runs de la
+  MÊME ligne de commande donnent deux jeux de phases **entièrement disjoints** (md5 des
+  trames de la fenêtre : aucun commun). C'est la rançon exacte de ce que cet étalon
+  mesure — la position horizontale des bascules de palette dépend du cycle de l'écriture,
+  c'est le seul endroit du rendu où un cycle de CPU se voit à l'œil — et le tirage RNG de
+  la position angulaire de la disquette décale le démarrage du programme.
+  **`oracle_scan` n'y peut rien** : il corrige une renumérotation de TRAMES, or le décalage
+  est **sous-trame**. Les 4 phases présentes dans une fenêtre de 181 trames diffèrent
+  toutes de la référence — la moins pire à **2 460 px**, avec des couleurs permutées
+  circulairement sur 4 px au bord de chaque bande, signature d'un décalage de 4 cycles.
+
+⚠ **Aucune des deux n'est un bug de NeoST, et aucune n'est une mauvaise référence.** Celle
+de `spec512_bands` est un authentique oracle Hatari — elle porte sa LED disquette — et
+prouve ce qu'elle prouve : un jour, sur un run donné, NeoST a rendu cette image AU PIXEL
+comme Hatari. Elle n'est simplement pas RE-DÉRIVABLE. Une référence peut donc être **vraie
+et non reproductible**, cas qui n'était pas prévu par l'outillage.
+
+Le manifeste le déclare désormais : `oracle_check: false` + `oracle_check_note`, où **la
+raison est OBLIGATOIRE** — sans elle `--oracle-check` refuse de tourner plutôt que
+d'exclure en silence. Le journal les nomme à chaque exécution, comme les SKIP de ROM
+propriétaire. Périmètre réel en CI : **5 étalons** (blitter_hog, cuddly_demos, scroll_8264,
+scroll_8265, trace_odd) — les 3 `spectrum512_diapo*` dépendent d'une ROM Atari que le dépôt
+ne porte plus depuis la purge. Le décompte est imprimé : un « TOUS OK » sur deux étalons au
+lieu de cinq doit se voir.
+
+## A41 — les 27 px de Closure sont à Hatari : il colore avec des écritures pas encore faites (2026-09-01)
+
+Dernier écart oracle inexpliqué du dépôt, résidu d'A40 : l'étalon `closure` tombait à
+**27 px / 114816** contre l'oracle Hatari, **tous sur la ligne 0** du buffer — la première
+ligne affichée (`sl=34`), celle qu'ouvre le retrait de bordure haute — chaque pixel fautif
+portant une couleur *voisine d'un cran* ($210 côté NeoST là où Hatari donne $310).
+
+**Le verdict : NeoST est fidèle, Hatari anticipe.** Et il est MESURÉ, pas déduit. En
+instrumentant `Spec512_StartFrame` dans l'arbre `extern/hatari` (gitignoré ; sonde révoquée
+et binaire rebâti au pin `f0736b2` juste après), la palette d'**amorce** qu'Hatari emploie
+pour cette ligne sort telle quelle :
+
+```
+[probe] vover=3 nStartHBL=34 STScreenStartHorizLine=0 OVERSCAN_TOP=29 nScanLine=29 skip=5
+        seed=000 100 200 210 310 310 320 420 430 531 442 541 552 652 652 763
+```
+
+Or ces seize valeurs sont **exactement**, registre par registre, le bloc que la démo écrit
+aux **cycles 438-508 de cette même ligne 34** — relevé indépendamment côté NeoST par
+`NEOST_SPEC512_TRACE`. Hatari colore donc les pixels des cycles 56-144 avec des écritures
+qui n'auront lieu que 380 cycles plus tard, sur la même ligne. Aucun faisceau ne fait ça.
+
+**La cause, dans le code d'Hatari** : `Spec512_StartFrame` (`spec512.c:233`) fait
+`nScanLine += OVERSCAN_TOP` dès que `V_OVERSCAN_NO_TOP` est armé — les `CyclePalettes` des
+scanlines **0 à 28 ne sont jamais rejouées**. Le bloc d'initialisation de la démo vit
+lignes 1-2, en plein dedans : il est perdu, et l'amorce retombe sur `pHBLPalettes[]`, que le
+`pHBLPalettes -= OVERSCAN_TOP` de `video.c:3429` — commenté « FIXME useless ? » par Hatari
+lui-même — a garni d'écritures postérieures.
+
+**Conséquence actée** : `closure` reste `ref_kind: snapshot` **définitivement**, comme
+`overscan_top` (A40). Le passer en `oracle` installerait l'anticipation d'Hatari comme
+référence ; la self-capture, elle, garde la non-régression AU PIXEL. L'entrée est écrite au
+`ref_note` de l'étalon, aux verdicts (`docs/CASE_STUDIES.md`) et à l'inventaire maître
+(`docs/HATARI_DIVERGENCES.md` § *Cas où NeoST améliore Hatari*).
+
+**Le minimum a été CHERCHÉ avant de conclure**, parce qu'un écart de 27 px sur une démo qui
+anime sa palette ressemble d'abord à une capture mal alignée : 70 trames NeoST voisines
+(10471-10540) comparées à l'oracle commis donnent **27 ou 43 px, jamais 0**. Ce n'est donc
+pas un défaut d'alignement, et l'`oracle_scan` de l'étalon n'y peut rien.
+
+📌 **Deux pièges d'outillage payés en route**, à ne pas repayer :
+- la palette d'init de cette démo **change à chaque trame** ; une trace `--trace video_color`
+  d'Hatari prise sur une AUTRE trame que la capture comparée mène droit à une fausse piste
+  (vécu : la première lecture accusait un décalage de ligne inexistant). Armer la trace sur
+  la bonne trame : `--parse f` avec `b VBL = N :once :file arm.txt`, `arm.txt` contenant
+  `trace video_color` puis `cont` ;
+- l'égalité de breakcond s'écrit **`=`**, pas `==` : le parseur scinde `==` en `= =` et
+  refuse la condition (« Unrecognized number prefix in '=' »).
+
+Itération ramenée de 20 s à 1 s par `--save-state` à la trame 10499 puis `--load-state
+… --frames 1` : capture **identique au pixel** à la référence, donc utilisable comme banc.
+
+## Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)
+
+Suite directe du chantier ci-dessous, sur la dernière plateforme en retard. L'inventaire
+d'entrée était net : sous Windows, `MidiOutHost::destinations()` et
+`MidiInHost::sources()` rendaient des listes **vides**, `available()` disait faux, et la
+page MIDI cachait sa moitié « appareils matériels » — gardée, à tort, par
+`portAvailable()` (le port *virtuel*) plutôt que par la disponibilité des
+**destinations**. Un Windows avec un clavier maître branché voyait donc une page vide.
+
+**Livré** : backend **winmm** dans les deux ponts existants (une troisième branche `#if`,
+pas un fichier parallèle — la logique partagée reste partagée) et
+`audio/MidiWinmm.hpp` pour ce qui est propre à Windows.
+
+- **Destinations** : `midiOutOpen` par appareil, `midiOutShortMsg` pour les messages
+  courts, `midiOutLongMsg` pour le SysEx avec récolte différée des tampons (un dump de
+  4 Ko met plus d'une seconde à sortir à 31 250 bauds : ni attendre, ni libérer).
+- **Sources** : `midiInOpen` en **`CALLBACK_THREAD`**, pas `CALLBACK_FUNCTION`. La
+  documentation winmm interdit d'appeler autre chose qu'une courte liste blanche depuis
+  un callback, et `midiInAddBuffer` — indispensable pour ré-armer les tampons SysEx —
+  n'en fait pas partie. Une file de messages sur notre thread rend l'opération légale et
+  réutilise le thread déjà présent pour ALSA.
+- **Identifiant unique, que Windows était censé ne pas avoir** : `MIDIOUTCAPS` ne donne
+  qu'un nom tronqué à 31 caractères et, pour le Circuit Tracks testé, `mid=65535
+  pid=65535` — rien. `midiOutMessage(DRV_QUERYDEVICEINTERFACE)` rend en revanche le
+  chemin d'interface (`\\?\usb#vid_1235&pid_0139&mi_00#6&33d600c&0&0000#{...}`), dont la
+  partie médiane est le chemin **physique** : deux appareils du même modèle sont donc
+  discernables. Windows rejoint CoreMIDI ; ALSA reste la seule plateforme sans
+  identifiant stable. Corollaire assumé : changer de prise USB change l'identifiant, et
+  le repli par nom le signale au journal.
+- **`timeBeginPeriod(1)` tant qu'une sortie est ouverte.** Sans lui, Windows réveille le
+  thread de livraison par tranches de ~15,6 ms et tout l'horodatage (ancre + `lead`)
+  serait arrondi à cette tranche. Mesuré A/B, 40 échéances de 50 ms vers le Circuit
+  Tracks : **σ 0,30 ms / écart max 0,90 ms** avec, contre **σ 5,34 ms / 13,10 ms** sans.
+- **`shortMessageLength()`** (`MidiMessageParser.hpp`) : `MM_MIM_DATA` empaquette un
+  message dans un mot sans dire combien d'octets comptent. Pousser les trois aveuglément
+  ajouterait une donnée fantôme après un Program Change, que le running status avale en
+  silence. Fonction PURE, donc 14 cas dans `neost-selftest` — exécutés aussi sur macOS et
+  Linux, où aucun clavier n'est branché en CI.
+- **La banque GM entre dans les paquets.** `packaging/stage_free_data.sh` n'embarquait
+  pas `roms/gm/` : la case « Built-in General MIDI synth » du chantier précédent était
+  donc morte dans **tous** les binaires livrés (TinySoundFont ne joue rien sans banque,
+  et aucun Windows ne fournit de `.sf2`). `packaging/licenses/THIRD-PARTY.txt` annonçait
+  pourtant le fichier — l'annonce est redevenue vraie.
+
+**Ce qui reste hors de portée** : le port virtuel « NeoST MIDI OUT ». Windows n'a aucune
+API pour créer un port que les autres applications voient (ni winmm, ni WinRT MIDI 1.0) ;
+il y faut un pilote tiers (loopMIDI), dont le port apparaît ensuite comme un appareil
+ordinaire, en destination **et** en source. La page MIDI le dit au lieu de laisser une
+case grisée sans explication. Windows MIDI Services (MIDI 2.0, Win11) le ferait
+nativement, mais s'installe à part et exigerait une pile WinRT/COM que le zip autonome
+ne peut pas emporter.
+
+**Vérifié sur matériel réel** (Windows 11, Novation Circuit Tracks en USB, llvm-mingw) :
+`--midi-list` énumère l'appareil avec son identifiant ; `--midi-in-device` fait entrer
+35 octets d'horloge dans l'ACIA en 1,3 s (0 perdu) ; le GUI ouvre destination + source
+canalisée d'un coup, apprend l'identifiant et livre 0 octet en retard ; gamme, SysEx,
+running status et panique éprouvés sur l'appareil. Paliers `fast` **et `full` verts sous
+Windows** — une première, qui a demandé quatre correctifs d'outillage sans rapport avec
+le MIDI (voir ci-dessous).
+
+### Quatre bugs d'outillage que Windows a mis au jour
+
+Aucun n'est lié au MIDI ; tous empêchaient de valider quoi que ce soit sur cette
+plateforme, ce qui explique qu'ils aient survécu — la suite de tests n'y avait jamais
+tourné, et personne ne pouvait le voir depuis un Mac ou une CI Linux.
+
+- **`tools/compare_screenshot.py`** : `mkstemp` rend un descripteur **ouvert**, laissé
+  tel quel avant de faire écrire ffmpeg dans le fichier. Sous POSIX, simple fuite de
+  descripteur (une par comparaison) ; sous Windows le fichier est verrouillé, ffmpeg
+  échoue — et le `unlink` du `finally` échouait à son tour, **masquant** le vrai
+  message (« ffmpeg est requis »). Toute référence PNG (les captures d'oracle Hatari)
+  était incomparable.
+- **`tools/check_doc_anchors.py`** : le motif `[A-Za-z_][A-Za-z0-9_]*` était passé à
+  `grep` en argument. Sous git-bash/MSYS, `grep.exe` re-découpe la ligne de commande et
+  prend ce motif pour un **glob** qu'il expanse. Résultat : « 197 ancres mortes » sur des
+  symboles bien vivants (`Machine::runFrame`…). Le scan des lexèmes se fait désormais en
+  Python — plus de dépendance à grep, et 0 ancre morte.
+- **Le suffixe `.exe`** : les huit outils qui lancent un binaire le cherchaient sous son
+  nom POSIX, donc la suite se déclarait « non bâtie » alors que tout était compilé. Le
+  contournement évident (copier `neost.exe` en `neost`) est un PIÈGE — la copie ne suit
+  pas les rebuilds et on teste alors un binaire périmé, sans rien qui le dise.
+- **`gui_available()`** sautait le boot GUI dès que `DISPLAY`/`WAYLAND_DISPLAY`
+  manquaient — ce qui ne veut rien dire hors X11/Wayland. macOS était déjà excepté,
+  Windows non : la cible `neost` n'était donc lancée par la suite sur **aucune** des
+  deux plateformes non-Linux.
+
+Reste connu, non corrigé (hors sujet de ce chantier) : les outils lisent leurs fichiers
+sans `encoding="utf-8"`, or le cp1252 de Windows échoue sur `etalons.json` — d'où le
+`PYTHONUTF8=1` nécessaire devant `run_all.py` sur cette plateforme.
+
+**Complément reversé le 2027-01-01 — vérification du 2026-08-31 sur Windows 11, Novation Circuit Tracks en USB (retiré de `docs/EXTENSIONS.md`).** `--midi-in-device "Circuit Tracks"` : l'appareil émet son horloge en continu, ce qui donne une source de test déterministe, sans les mains. Gamme, SysEx, running status et panique éprouvés sur l'appareil réel par un harnais pilotant `MidiOutHost` directement. Sources des entrées MIDI du 2026-08-29 et du 2026-08-31 : `src/audio/MidiInHost.cpp`, `src/audio/MidiOutHost.cpp`.
+
+## Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)
+
+Objectif : **le support MIDI doit être aussi complet sous Linux que sous macOS.**
+L'inventaire donnait un seul manque : la case « Built-in General MIDI synth » était
+morte hors macOS — le commentaire de `MidiOutHost.hpp` affirmait « aucun équivalent
+gratuit et embarquable sous Linux/Windows » et renvoyait l'utilisateur vers un
+FluidSynth à installer et câbler lui-même. Tout le reste (port virtuel ALSA,
+destinations et sources matérielles par nom, MT-32/Munt, profils, panique, avance
+réglable) était déjà à parité.
+
+**Livré** : `audio/GmSynth` — TinySoundFont (**vendorisé** dans `extern/tsf`, MIT, un
+seul header, même politique que Moira/Munt) + banque **TimGM6mb livrée** dans
+`roms/gm/` (5,7 Mo, GPL-2, archive Debian `timgm6mb-soundfont` — l'équivalent de la
+banque GS qu'Apple embarque dans l'OS). `gm_soundfont=` accepte un `.sf2` ou un
+dossier, avec repli sur `/usr/share/soundfonts` et `/usr/share/sounds/sf2`.
+
+Le rendu suit le schéma Mt32Synth, PAS le chemin temps réel du DLSMusicDevice :
+octets datés du cycle 68000 → messages (parseur partagé `MidiMessageParser`) →
+découpe du bloc de la trame aux dates des messages → mix dans `Audio::produceFrame`.
+Précision à l'échantillon, zéro gigue d'hôte — sur ce point Linux sort MIEUX loti que
+macOS. Fader « Built-in GM synth » sur la page Sound (`mix_gm=`), statut de banque sur
+la page MIDI, panique câblée, fermeture/réouverture sur changement de fréquence du
+périphérique et chargement de profil.
+
+Au passage : le libellé du menu Machine disait « CoreMIDI port » même sous Linux —
+il suit désormais `portKindName()` (ALSA). Et Windows, sans rien lui écrire de
+spécifique, gagne le même synthé (TSF est portable ; winmm reste le manque pour le
+port virtuel et les appareils, cf. `TODO.md`).
+
+**Garde** (`neost-selftest`, palier `fast`) : ouverture de la banque LIVRÉE, « la note
+posée à mi-trame ne sonne que la seconde moitié » (datation à l'échantillon), canal 10
+percussif, silence après note-off + release, close idempotent. Vérifié sur machine
+réelle : le Circuit Tracks branché est énuméré (`--midi-list`) et visible en
+destination comme en source.
+
+## La note de la page MIDI manquait : la police de TEXTE lui volait son codepoint (2026-08-30)
+
+Rapport : « l'icône dans la fenêtre config du MIDI devrait être une note, elle n'apparaît
+pas ». Elle était pourtant bien déclarée (`ICON_FA_MUSIC`, U+F001) et bien présente dans
+`fonts/fa-solid-900.ttf` — vérifié en lisant la table `cmap` du fichier.
+
+**La cause est une collision de codepoints.** `fonts/DejaVuSans.ttf`, notre police de
+TEXTE, occupe une partie de la zone à usage privé : **U+F000-F003** (ses ligatures
+ff/fi/fl/ffi héritées) et U+F400+ — exactement là où vit Font Awesome. Or ImGui parcourt
+ses sources **dans l'ordre** et retient la **première** qui sait fournir le codepoint
+(`ImFontBaked_BuildLoadGlyph`, imgui_draw.cpp:4590-4610) : DejaVu, chargée en premier,
+gagnait. La page MIDI affichait donc une ligature « fi » de 15 px là où on attendait une
+note — indiscernable d'une icône absente.
+
+Une SEULE des 35 macros est concernée (comptées : `ICON_FA_MUSIC` est la seule dont le
+codepoint tombe dans le domaine PUA de DejaVu), ce qui explique pourquoi rien d'autre ne
+manquait et pourquoi le bug a tenu si longtemps.
+
+**Correctif** : `GlyphExcludeRanges = { 0xF000, 0xF8FF, 0 }` sur la police de TEXTE —
+le champ existe pour exactement ce cas (« designed to exclude ranges from a font source,
+when merging fonts with overlapping glyphs », imgui.h:3728), et
+`ImFontAtlasBuildAcceptCodepointForSource` refuse alors ces codepoints à DejaVu, si bien
+que la source Font Awesome est consultée. Sans risque collatéral : aucune étiquette de
+l'interface n'utilise la PUA hors des macros d'icônes, et ImGui ne fait pas de
+substitution de ligatures.
+
+**Garde posé** (`tools/check_icon_glyphs.py`, palier `fast`) : une icône se perd en
+silence de deux façons, et le script ferme les deux — (1) codepoint ABSENT de la police
+d'icônes (macro tapée à la main, glyphe qui n'existe qu'en variante Regular/Brands), (2)
+codepoint revendiqué AUSSI par la police de texte sans `GlyphExcludeRanges`. Il lit les
+tables `cmap` des deux `.ttf` et les macros de `UiCommon.hpp`. Vérifié qu'il ROUGIT : en
+retirant l'exclusion, il sort 1 en nommant `ICON_FA_MUSIC (U+F001)`.
+
+⚠ **Non vérifié en image**, comme le bandeau de halt : la capture `--shot` du GUI ne
+contient que le framebuffer ST, pas l'interface ImGui. Ce qui est prouvé tient au niveau
+des polices et du chemin de sélection de glyphe d'ImGui, lu dans son code.
+
+## A42 : un CPU halté le DIT enfin — et la réserve de No Cooper tombe (2026-08-30)
+
+Deux manques, et c'était le même : NeoST ne journalisait pas l'ADRESSE d'une faute de
+bus. Faute de quoi (1) le GUI ne pouvait rien montrer d'un CPU halté, et (2) la
+comparaison à l'oracle sur No Cooper s'arrêtait au « même mécanisme », sans pouvoir dire
+« même instruction ».
+
+**Le cœur retient et nomme la faute.** `CpuState` garde désormais adresse, PC (`getPC0`),
+sens et validité de la dernière faute de groupe 0 — l'équivalent des
+`last_*_for_exception_3` d'Hatari (`newcpu.c:3086`) —, `Cpu68k::lastFault()` les expose,
+et le message de halt les affiche. Journal complet de la CHAÎNE de fautes en opt-in
+(`NEOST_FAULT_TRACE`, classé « trace » dans `tools/env_locks.json` — le palier `fast`
+rougit sinon) : silencieux par
+défaut, parce que la détection de machine du TOS fait fauter des dizaines d'accès par
+boot — Hatari doit d'ailleurs les filtrer par une liste blanche d'adresses
+(`M68000_IsVerboseBusError`, m68000.c:572-621), qu'on préfère ne pas avoir à maintenir.
+
+**La réserve d'hier tombe, et elle tombe à l'instruction près.** Sur No Cooper en
+Mega ST :
+
+```
+NeoST  : reading at address $00FF820F, PC=$000056
+Hatari : Bus Error reading at address $ffff820f, PC=$58 addr_e3=58 op_e3=4228
+```
+
+Même adresse (NeoST la masque en 24 bits, Hatari montre le miroir 32 bits), même sens.
+Le PC ne diffère que par la convention de prefetch : la mémoire en `$56` porte
+`$4228 $FA0F` = `clr.b $FA0F(a0)` (dump `--dump-at`), donc NeoST nomme le DÉBUT de
+l'instruction et Hatari son mot d'extension — son `op_e3=4228` le dit lui-même.
+
+**Et la cause remonte au chipset.** `$FF820F` est l'une des deux adresses que le **Ricoh**
+du ST simple laisse « void » et que l'**IMP** du Mega ST fait FAUTER (Hatari
+`IoMem_FixVoidAccessForST`/`ForMegaST`, ioMem.c:150-195 ; NeoST `Bus.cpp:533-541`, déjà
+porté). La démo lit un registre qui répond sur un ST et faute sur un Mega ST : le verdict
+« FIDÈLE » n'est donc plus une observation, c'est une chaîne complète.
+
+**Côté interface** (A42, soldé) : la fenêtre CPU affiche « CPU HALTED — double bus/address
+error » avec l'adresse fautive et le vecteur, et un **bandeau permanent** au-dessus de
+l'écran dit l'état, la faute et la seule sortie (reset) — en borne aussi, où un visiteur
+devant un écran figé mérite de savoir que la machine est morte et non lente. Les
+registres affichés sous le bandeau sont ceux du GEL, figés.
+
+⚠ **Ce qui n'a PAS été vérifié en image** : le bandeau lui-même. Le pousser jusqu'au halt
+demande d'écrire dans le `neost.cfg` de l'utilisateur (le GUI lit sa config à côté de
+l'exécutable, pas dans le cwd) — on ne touche pas à un fichier d'état vivant pour faire
+une capture. Ce qui est prouvé : l'état halté est atteint et correctement renseigné
+(mesuré en headless), et les deux affichages sont gardés par ce même `cpu.halted()`.
+Contrôlé au passage, puisque le doute existait : le harnais `--run-frames` du GUI ne
+réécrit PAS `neost.cfg` (md5 identique avant/après), conformément à ce que promet A9a.
+
+## No Cooper « plante » en Mega ST : halt CPU, et Hatari halte pareil (2026-08-30)
+
+Rapport GUI : « No Cooper plante après la page 1, puis la page 2 avec la musique, puis
+Return Return ». La méthode a payé dans l'ordre exact où elle est écrite — lire
+`neost.cfg` AVANT de soupçonner une régression : `machine=megast`.
+
+Ce n'est pas une image fausse, c'est un **halt** : dès que la démo prend la touche qui
+fait avancer la partie, le 68000 part en **double faute de bus** (exception vecteur 2) et
+la machine gèle — musique comprise. Le profil machine seul est en cause, pas la ROM :
+matrice `{megast, st}` × `{tos104fr, etos192fr, tos102uk}`, halt sur les trois `megast`,
+aucun sur les trois `st`. Sans appui touche, `megast` tient 9 000 trames.
+
+**Oracle** : Hatari en `--machine megast`, même ROM, même disquette, espace injecté par
+`--cmd-fifo` — `Bus Error reading at address $ffff820f, PC=$58` puis
+`Detected double bus/address error => CPU halted!`. **FIDÈLE**, donc : No Cooper ne tourne
+pas sur un Mega ST, chez l'oracle comme chez nous. ⚠ Ce qui est apparié : le MÉCANISME et
+la dépendance à la configuration, PAS l'instruction fautive.
+
+⚠ **Le piège qui a failli produire un faux verdict** : la démo n'accepte l'espace qu'à
+partir de son écran « PRESS SPACE TO GO ON » (~VBL 2800 sous `tos104fr`). La première
+injection, calée sur la trame 900 de l'étalon, tombait pendant le chargement — Hatari
+restait sagement sur son titre et « ne plantait pas ». Conclure là aurait donné
+« divergence NeoST » à l'envers. Recaler l'injection APRÈS l'écran d'attente, puis
+conclure.
+
+Vérifié au passage que le correctif A40 du même jour n'y est pour rien : le binaire
+reconstruit depuis `4c38cc0` halte à l'identique (et le correctif n'écrit que dans le
+tampon de pixels). La note du 2026-08-01 de `docs/TEST_SOFTWARE.md` — « No Cooper,
+Cuddly Demos, Enchanted Land et Lethal Xcess "en panne" tournaient en `machine=megast` »
+— passe donc de constat à **mécanisme prouvé et confronté à l'oracle**.
+
+⚠ **Manque d'ergonomie repéré, NON corrigé** : le GUI ne dit RIEN quand le CPU halte. Le
+drapeau vit dans `Cpu68k.cpp` et aucun code d'interface ne le lit — l'utilisateur voit un
+gel, là où le headless écrit « 68000 halted: double bus/address error ». C'est ce qui
+transforme un diagnostic d'une minute en « ça plante ».
+
+## A40 est FERMÉ : les 4 px de Closure étaient à nous, les 144 px d'`overscan_top` sont à Hatari (2026-08-30)
+
+Le couple de diagnostic annoncé la veille (« Closure décalée / Cuddly bit-exacte, même
+machine, même ROM ») a été ouvert — et **il a d'abord démoli sa propre prémisse**. Le
+masque de bordure PAR LIGNE des deux étalons, relevé à la trame de référence
+(`NEOST_RENDER_TRACE`/`NEOST_RENDER_ALL` sur un `--load-state` d'une trame) :
+
+| étalon | lignes de la trame comparée |
+|---|---|
+| `cuddly_demos` | **200 lignes `bm=000`** — aucune bordure retirée, écran 320×200 standard |
+| `overscan_top` | 224 normales + **4 `bm=00a`** (LEFT_PLUS_2\|RIGHT_MINUS_2) + 1 `bm=002` |
+| `closure` | **274 lignes `bm=200110`** = LEFT_OFF_MED \| RIGHT_OFF, `sh=0`, 458 px |
+
+`cuddly_demos` **n'ouvre aucune bordure sur l'image mesurée** : elle ne calibrait donc
+rien du chemin de retrait gauche, et « calibré à 0 px contre No Cooper et Cuddly »
+était infondé une seconde fois, pour un autre étalon que la veille. Le vrai levier
+n'était pas le couple, c'était le masque : Closure passe par
+`BORDERMASK_LEFT_OFF_MED`, le « remove left + med stab » qu'Hatari nomme
+explicitement d'après cette démo (`video.c:3974-3995`).
+
+**La cause, par le calcul PUIS par la mesure.** Hatari ne rend pas ces lignes au
+faisceau : il RECOPIE des octets dans un tampon de `SCREENBYTES_LINE` = 208 o
+(24 + 160 + 24 = 416 px) en partant de `raster + 2 + VideoOffset` (`video.c:4014`),
+PUIS décale tout le tampon de `STF_PixelScroll` (`video.c:4273`). Dans le repère du
+buffer NeoST cela donne `s_H(x) = x + 4 + 2·VideoOffset − scrollFinal`, contre
+`s_N(x) = x + 4 − shEff + 2·medSrcBytes` chez nous : avec la convention déjà posée
+(`medSrcBytes = VideoOffset + 2`), les deux coïncident **si et seulement si
+`shEff = 4 + scrollFinal`**. Le stab med vaut donc **−4**, pas −8 : le −8 recopiait le
+`STF_PixelScroll` d'Hatari en oubliant que son ancrage de recopie est déjà 4 px à
+droite du faisceau. Balayage de contrôle ±6 px × ±3 o autour de l'optimum : **aucun
+autre couple ne descend sous 53 %**, l'optimum est isolé.
+
+**Et une seconde maille**, qui restait après le décalage : 8 px par ligne (2 083 px).
+Le décalage à gauche fait « entrer » par la droite des pixels sans source, qu'Hatari
+laisse à l'index couleur 0 (`video.c:4295`, « entering pixels to the extreme right
+should be set to color 0 »). En repère faisceau, cela revient à laisser **les
+|scrollFinal| DERNIÈRES COLONNES du buffer** à l'index 0 (`blankTailFrom = W − 8`) —
+règle exprimée en colonnes, donc valable que les bordures soient rendues ou non.
+
+**Résultat mesuré, étalon `closure` contre l'oracle Hatari** : **64,08 % → 1,81 %
+(shEff) → 0,02 %**, soit **27 px sur 114 816**, et **tous sur la ligne 0** — vérifié
+sur trois trames voisines (27 / 43 / 27 px, toutes ligne 0 seule). **Tous les autres
+étalons du palier `full` restent à 0 px** — aucune régression —, et la référence de
+`closure` est reposée.
+
+**Les 144 px d'`overscan_top` ne sont PAS le même bug — ni un bug de NeoST.** Trace
+`--trace video_border_h` d'Hatari sur ce disque : il détecte `left+2 / right-2 60Hz
+53<->373` sur ces lignes, **exactement le masque de NeoST**. L'écart est entièrement
+dans la RECOPIE d'Hatari : ses 2 octets « left+2 » vont dans les 2 derniers octets de
+la bordure gauche du tampon, le reste étant mis à 0 — or 2 octets en basse résolution
+ne sont pas 4 pixels, c'est **un mot de plan sur 16 pixels**. Le groupe de 16 px
+à cheval sur la limite sort donc avec des plans mixtes. Prédiction faite avant de
+regarder : tête = plans 0-2 à zéro + plan 3 à $FFFF → **index 8**, queue (memset
+`right-2`) = plans 0-2 à $FFFF + plan 3 à zéro → **index 7**. Palette relevée sur le
+run (`--dump-at 380 FF8240 32`) : `palette[8] = $333`, `palette[7] = $555` — et
+l'oracle montre bien 16 px de $333 en x=32..47 et 16 px de $555 en x=352..367. Le
+compte tombe juste au pixel près : 4 lignes `bm=00a` × 32 px (tête + queue) + 1 ligne
+`bm=002` × 16 px (tête seule, pas de `right-2`) = **144**. NeoST, lui, rend les
+160 octets décalés de 4 px — ce que fait une ligne dont le DE part 4 cycles plus tôt.
+`overscan_top` garde donc `ref_kind: snapshot` **pour de bon** : l'écart est expliqué
+à l'index de palette près, il ne se refermera pas, et le figer sur l'oracle
+installerait l'artefact d'Hatari comme référence.
+
+⚠ **Ce qui n'a PAS été touché, faute d'exhibiteur mesuré.** La même algèbre dit les
+cas de scroll « hardware » 13/9/5/1 décalés de 4 px, et le −4 du retrait gauche
+standard décalé de 8. Balayage des masques sur les **10 500 trames** de Closure :
+`sh` ne vaut jamais que 0 ou −4, et les masques `LEFT_OFF` n'y apparaissent que
+combinés à `BLANK` (lignes rendues à l'index 0, donc aveugles au décalage). Aucun
+étalon ne les exerce : on les laisse en l'état, avec l'algèbre écrite dans le code.
+
+**Complément reversé le 2027-01-01 — texte d'origine de l'entrée A40 de l'inventaire, § 2 (retiré de `docs/HATARI_DIVERGENCES.md`).**
+
+- **Lignes 60 Hz isolées `left+2 / right-2` (A40)** · voulu (défaut d'Hatari) · basse ·
+  2026-08-30, revu le 2026-10-22 — même état GLUE des deux côtés (trace Hatari
+  `video_border_h` : `detect left+2 / right-2 60Hz 53<->373` ; `H_DE 53<->377 border=2`, DE
+  52→376), mais `Video_CopyScreenLineColor` (`video.c:4041-4056`) recopie 160 octets à un
+  offset fixe et range les 2 octets left+2 dans le plan 3 du groupe x = 32-47 : 2 octets en
+  basse résolution ne sont pas 4 pixels mais un mot de plan sur 16 pixels, et le groupe à
+  cheval sort avec des plans mixtes. NeoST émet depuis DE = 52, plans alignés, décalés de
+  4 px — compteur de pixels du Shifter réarmé au premier LOAD après DE (decap Cwik,
+  `shifter_video.v`), principe qu'Hatari applique lui-même à LEFT_OFF
+  (`DisplayPixelShift = -4`, `video.c:256`). Mesuré sur `overscan_top` : tête = plans 0-2 à
+  zéro + plan 3 à $FFFF → index 8 ($333), queue (memset `right-2`) = plans 0-2 à $FFFF +
+  plan 3 à zéro → index 7 ($555) (palette relevée par `--dump-at 380 FF8240 32`) ; l'oracle
+  montre 16 px de $333 en x = 32..47 et 16 px de $555 en x = 352..367 ; 4 lignes `bm=00a` ×
+  32 px + 1 ligne `bm=002` × 16 px = **144 px**, tout l'écart. Relevé de la ligne y = 0 :
+
+  | x | 0..31 | 32..43 | 44..47 | 48..351 | 352..363 | 364..367 | 368..415 |
+  |---|---|---|---|---|---|---|---|
+  | NeoST | noir | noir | blanc | blanc | blanc | noir | noir |
+  | Hatari | noir | `$333` | `$333` | blanc | `$555` | `$555` | noir |
+
+  L'écart est stable sur les 61 trames du balayage, limité aux 5 premières lignes (celles
+  qu'ouvre le retrait de bordure haute, lui conforme ; au-delà, `y ≥ 5`, images identiques),
+  indépendant de la ROM (`etos192fr` et `tos102uk`, oracle identique à l'octet entre les deux :
+  ces disques sont des secteurs de boot autonomes) et du numéro de trame. `#666666` ($333) et
+  `#AAAAAA` ($555) sont des coloris ST légaux : c'est bien du rendu, pas une incrustation. Contre-épreuve : `scroll_8264` et `scroll_8265`, mêmes
+  conditions, à 0 px. Conséquences : `overscan_top` reste `snapshot` **définitivement** ;
+  `blankline_blank_st` en snapshot à la phase 32 (bit-identique à la phase 28), remonté en
+  `hatari` le 2026-11-10 (le programme se verrouille sur le compteur vidéo et écrit au
+  cycle 28) ; `blankline_blank_ste` (STE, phases 32/36 : 204 px sur la ligne buffer 65)
+  capture la phase 40.
+
+## Closure devient un étalon, et A40 change de taille (2026-08-30)
+
+`closure` entre dans `tools/etalons.json` (Sync, écran 153 couleurs, ST 1 Mo,
+`etos192fr`, `--frames 10500`). Motif : `docs/HATARI_DIVERGENCES.md` § V3 la donne
+comme **seul exhibiteur connu** de l'attribution de ligne, le verrou
+`NEOST_LINELEN_ATTR` que le TODO disait impromouvable faute d'étalon l'exerçant.
+Déterminisme vérifié AVANT la pose (deux runs à 10500, captures md5-identiques).
+
+**Elle a rapporté quelque chose dès le premier run — mais pas ce qu'on cherchait.**
+L'oracle Hatari diverge de **64,15 %**. Trois mesures ont écarté les fausses pistes :
+(1) les **palettes sont identiques** — les 153 couleurs de NeoST sont TOUTES chez
+Hatari, les 4 exclusives de l'oracle étant sa LED disquette ; (2) un décalage
+horizontal de **+4 px ST** ramène l'écart à **3,20 %**, et ±1 px autour le fait
+remonter à ~29 % — le décalage vaut donc EXACTEMENT 4 ; (3) refait en **pleine
+résolution** (832×552, dx=+8, mêmes 3,20 %) pour écarter tout artefact de
+rééchantillonnage. C'est `glue::LEFT_OFF`, le `default: −4` de la table `shEff` —
+la signature d'**A40**.
+
+**Ce que ça change pour A40** : ce n'est pas une singularité d'`overscan_top`.
+Closure n'a ni retrait de bordure haute ni ligne de transition, et l'écart y est
+UNIFORME — aucune des 276 lignes n'est épargnée, là où `overscan_top` ne montrait que
+5 lignes. ⚠ Il n'est pour autant PAS universel : **10 étalons restent à 0 px contre
+l'oracle**, dont `cuddly_demos` et `nocooper`, deux démos qui ouvrent aussi les bordures
+sur la même machine. Le décalage dépend donc de ce que Closure fait et que Cuddly ne
+fait pas — et ce couple (même machine, même ROM, l'un décalé de 4 px, l'autre bit-exact
+contre Hatari) est le meilleur levier de diagnostic qu'A40 ait jamais eu. Au passage,
+le TODO affirmait ce chemin « calibré à 0 px contre No Cooper, **Closure** et Cuddly » :
+c'était infondé pour Closure, qui n'étant pas un étalon n'avait jamais été comparée à
+l'oracle. Une affirmation de calibration ne vaut que pour ce qui est MESURÉ.
+
+La référence commise est donc une **self-capture** (`ref_kind: snapshot`), pas
+l'oracle : y installer l'image d'Hatari aurait figé l'écart au lieu de le signaler.
+L'étalon garde la non-régression, la mesure vit dans son `ref_note`, et il repassera
+en `oracle` le jour où A40 sera compris.
+
+⚠ **Et un résultat NÉGATIF qu'il serait coûteux de perdre : Closure n'exerce pas V3.**
+C'était pourtant sa raison d'être — `HATARI_DIVERGENCES.md` § V3 la donnait comme
+« seul exhibiteur connu » de l'attribution de ligne. Mesuré le jour même : le même run
+avec `NEOST_LINELEN_ATTR=1` rend une image **bit-identique** (même md5, 0 px). L'écran
+153 couleurs ne bascule donc pas la fréquence en cours de trame ; la phrase du § V3
+datait du chantier CLOSURE (l'écran noir au boot), pas d'une mesure du verrou. Elle est
+corrigée là-bas, et **V3 reste sans exhibiteur mesuré** — il faudra un autre écran de la
+démo, ou l'étalon généré. L'étalon garde sa valeur : il a rapporté A40 à la place.
+
+⚠ Deux pièges de méthode évités, tous deux déjà consignés dans ce projet. Le scan
+oracle ne contenait que **4 images distinctes sur 801** — signature de l'« AVI figé »
+qui avait produit deux faux verdicts en août. Vérification faite : l'AVI est bel et
+bien VALIDE, l'écran « photo » est simplement statique pendant des centaines de trames.
+Conclure « AVI figé » aurait été un faux verdict symétrique du premier. Et le coût :
+cet étalon prend **~20 s**, ce qui en fait le 2ᵉ mur du palier pixel derrière
+`nocooper_greetings` (~45 s) — mesuré et dit, comme A38 le demande.
+
+**Complément reversé le 2027-01-01 — Closure posée en étalon, A40 soldé : ligne d'origine, entière, du tableau des étalons (elle porte aussi les étalons `closure_ste` et `closure_ws2` du 2026-12-05) (retiré de `docs/TEST_SOFTWARE.md`).**
+
+| Étalon | Éditeur | Mécanisme | Cas limite testé | Étalons du manifeste |
+|--------|---------|-----------|------------------|----------------------|
+| **Closure** | Sync | Démo moderne à **rasters fins** : la palette est réécrite en cours de ligne sur des écrans denses (64→129 couleurs, puis **153 couleurs** sur la « photo fée » vers la trame 10500). Se joue en **ST + 1 Mo** ; sur **STE** et en **WS2**, la démo trace son logo par une autre ligne plein écran (haute tenue 16 cycles, sans moyenne), portée le 2026-12-05 : étalons `closure_ste` (STE, EmuTOS 256 FR, trame 1790) et `closure_ws2` (`NEOST_WS=2`, trame 1793, 0 px contre Hatari ws2) — cf. `docs/CLOSURE_CHANTIER.md` § Cycle 8. | **A40 : SOLDÉ le 2026-08-30 — le retrait gauche MED (`LEFT_OFF_MED`, « remove left + med stab » qu'Hatari nomme d'après cette démo, `video.c:3974-3997`).** Posée en étalon le 2026-08-30, elle a immédiatement montré un écart oracle de 64 % dont la cause était GÉOMÉTRIQUE, pas chromatique : palettes identiques, et un décalage de +4 px ST ramenait l'écart à 3,2 %. Cause établie par le calcul puis mesurée : Hatari RECOPIE la ligne dans un tampon de 208 o à partir de `raster + 2 + VideoOffset` PUIS applique `STF_PixelScroll` — son ancrage est donc déjà 4 px à droite du faisceau, d'où `shEff = 4 + scrollFinal` = **−4** et non −8. Avec la règle qui va avec (les 8 dernières colonnes du buffer, « entrées » sans source par le décalage, restent à l'index 0), l'écart tombe à **0,02 % (27 px, tous sur la ligne 0)** — le reste est suivi en A41 | Étalon `closure` (écran 153 couleurs, `--frames 10501`, ST 1 Mo, `etos192fr`) — **`ref_kind: snapshot`** tant qu'A41 n'est pas fermé, mais l'oracle est désormais COMMIS à côté (`tests/reference/closure_oracle.png`) : la self-capture garde la non-régression au pixel, l'oracle permet de re-mesurer l'écart sans relancer Hatari. Le disque est dans le dépôt (`disks/etalons/closure.msa`), pas de fetch. ~20 s, 2ᵉ mur du palier pixel. Journal d'enquête : `docs/CLOSURE_CHANTIER.md` |
+
+## Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)
+
+**Les paquets embarquent enfin de quoi se montrer.** `cuddly_demos.msa`,
+`nocooper.msa` et `closure.msa` — les trois productions demoscene que la purge a
+délibérément gardées — partent désormais dans les paquets bureau
+(`stage_free_data.sh`) ET dans le bundle web, +1,9 Mo (bundle à 10,6 Mo, plafond CI
+40 Mo). Trois pièges traités au passage : elles sont montées **à plat dans `/disks`**
+et non sous `/disks/etalons/`, parce que le sélecteur du shell fait un
+`FS.readdir('/disks')` NON RÉCURSIF — dans un sous-dossier elles auraient été
+embarquées mais invisibles ; les **6 gardes** « rien d'autre que `diskA.st` » de
+`release.yml` les autorisent NOMMÉMENT (jamais un glob : le dépôt contient encore des
+images de test générées) ; et `THIRD-PARTY.txt` les DÉCLARE — auteurs, année, statut
+d'œuvre librement diffusée, plus une procédure de retrait à la demande des ayants
+droit. Rien de tout cela n'était en place : le paquet aurait distribué trois œuvres
+sans les nommer.
+
+⚠ **Closure re-vérifiée sous EmuTOS avant de l'embarquer** : son chantier la donne en
+« ST + tos102uk + 1 Mo », et ce TOS est purgé. Contrôlée trame par trame sous
+`etos192fr` : logo SYNC à 700, grand logo X-DISTING à 1400, 4 couleurs en 640×200 à
+3000, 87 couleurs à 7200, **153 couleurs à 10500** — la « photo fée » de la carte du
+chantier, au bon endroit. Elle se déroule intégralement.
+
+**Le frontend web reprend la main.** Cinq points, dont deux étaient des bugs :
+
+- 🐞 **Une manette USB TUAIT l'émulateur.** `readStickRaw` appelait
+  `glfwGetJoystickHats` sans garde, or le port GLFW d'Emscripten la définit en
+  `abort('glfwGetJoystickHats is not implemented')` — un abort du RUNTIME, pas un code
+  d'erreur. Le navigateur n'expose une manette qu'après la première pression de
+  bouton : le web tournait donc parfaitement jusqu'à ce qu'on TOUCHE une manette.
+  Gardé `#ifndef __EMSCRIPTEN__`, et aucun hat n'est perdu — la Gamepad API n'en
+  rapporte pas, elle donne le D-pad en boutons 12-15 du « standard mapping », déjà lus
+  juste en dessous.
+- 🐞 **Le bouton « Reset » ne faisait pas ce que son infobulle annonçait** : elle disait
+  « Cold reset of the machine », il appelait `neost_reset` (à chaud, RAM conservée) —
+  le TOS gardait son `memvalid` et sautait le boot complet. `Machine::hardReset()`
+  existait et était utilisé par le GUI bureau et par Android ; **le web était le seul
+  frontend à ne pas l'exposer**. Nouveau `neost_hard_reset()`. Le montage en A: passe
+  aussi au boot à froid, comme le montage à chaud du bureau (`reqHardReset`) : une démo
+  chargée par-dessus les restes d'une autre pouvait démarrer de travers.
+- **Réglages joystick** : le port du joystick clavier était **codé en dur à 1** dans le
+  JS alors que le cœur accepte 0, et `neost_set_joy_deadzone` était **exportée mais
+  jamais appelée** — 0.30 était en pratique la seule zone morte possible sur le web.
+  La page a maintenant son sélecteur de port et son curseur de zone morte, calqués sur
+  la page Input du GUI bureau (même plage 0–0.95).
+- **Zoom adaptatif ACTIF PAR DÉFAUT.** `g_fullscreen` portait DEUX rôles — le cadrage
+  sur la zone active, et « qui possède la taille du canvas » (en plein écran, c'est
+  Emscripten). Séparés : `g_autoZoom` (défaut ON, avec son bouton) fait le cadrage,
+  `g_fullscreen` garde la question du canvas.
+- **« Open a file… » retiré** : le glisser-déposer sur l'écran fait la même chose, et
+  `mountLocalFile` reste le chemin commun.
+
+## Deux rouges de CI : le bundle WASM rattrape la purge, un pin qui ne pouvait que casser (2026-08-30)
+
+**Le bundle web embarquait encore les TOS Atari.** Premier run « Artefacts (release) »
+mené à son terme après la purge : le job `wasm` meurt sur `file_packager: error:
+roms/tos102uk.img does not exist`. Le pas 4 avait inversé le défaut dans
+`stage_free_data.sh` et dans les 8 gardes de `release.yml`/`pi-borne.yml` — mais la
+liste des `--preload-file` du bundle web vit dans le **CMakeLists**, pas dans le YAML,
+et personne ne l'a suivie jusque-là. Elle applique désormais la même règle, sous le
+même nom et la même polarité que les paquets bureau : `NEOST_PACKAGE_NO_ATARI_TOS`,
+défaut ON, `=0` ré-embarque des copies LOCALES. Testé dans les deux sens ; le bundle
+produit ne contient plus que les 4 EmuTOS + `drivesound` + `diskA.st` (8,6 Mo, plafond
+CI 40 Mo), vérifié sur le manifeste d'`index.js` et pas seulement sur la taille.
+Au passage, une donnée manquante se dit maintenant **au configure** en nommant le
+fichier : laissée au `file_packager`, elle sortait au LIEN, noyée dans la ligne `em++`
+complète — c'est ce qui rendait l'échec illisible.
+
+**Un SHA256 épinglé contre un tag mouvant casse tout seul.** « Build bionic builder
+image » échouait sur `computed checksum did NOT match` pour `linuxdeploy` **sans
+qu'une ligne du dépôt ait changé** : le `Dockerfile.bionic` épinglait par SHA256 un
+binaire téléchargé depuis le tag `continuous`, que l'amont a republié le 2026-08-01.
+Le pin ne protégeait donc de rien — il ne faisait que transformer une mise à jour
+amont silencieuse en panne. `linuxdeploy` passe sur le tag **immuable**
+`1-alpha-20251107-1` (SHA recalculé). `appimagetool` reste sur `continuous` faute de
+mieux, et c'est écrit dans le Dockerfile : AppImageKit est en fin de vie et a RENOMMÉ
+les assets de ses releases numérotées en `obsolete-appimagetool-*` ; son `continuous`
+ne bouge plus depuis le 2025-07-26 et son SHA a été re-vérifié inchangé.
+⚠ `packaging/linux/make_appimage.sh` a le même défaut **en pire** (tag mouvant, aucune
+somme de contrôle côté arm64) — cf. § Conformité annexe du `TODO.md`.
+
+Ce qui n'a JAMAIS été touché : le job `linux-bionic` de `release.yml`, qui consomme
+l'image déjà poussée, épinglée par digest — d'où un « Build bionic builder image »
+rouge pendant que les AppImage sortaient normalement.
+
+**Et un TROISIÈME canal distribuait du propriétaire : GitHub Pages.** Découvert en
+vérifiant le site après coup, pas par une garde. `habib256.github.io/neost` servait le
+bundle web, et ce bundle embarquait `tos102uk.img` + `tos162uk.img` depuis le
+2026-08-03 (`fab274e`) — avant cela, en `build_type=legacy`, Pages publiait carrément
+le dépôt ENTIER, ROM comprises. La purge de 08:54 ne l'a pas fermé toute seule : elle
+a fait ÉCHOUER le job `wasm`, si bien que le site a continué de servir le dernier
+bundle réussi, celui de 07:54, TOS dedans. C'est le déploiement de **10:03**, celui du
+correctif ci-dessus, qui est le premier bundle Pages réellement libre — vérifié sur le
+site lui-même (l'`index.js` en ligne ne précharge que les 4 EmuTOS + `drivesound` +
+`diskA.st`, `index.data` à l'octet près celui du build local). Le § BLOQUANT du
+`TODO.md`, qui ne recensait que les assets des releases 0.5.2 / 0.5.4, était donc
+incomplet ce matin.
+
+## La purge : l'historique public ne distribue plus rien de propriétaire (2026-08-30)
+
+Le pas 3 du § BLOQUANT est exécuté — la **réécriture d'historique** (`git filter-repo`,
+69 motifs) qui fait passer le pack de **165 à 12 Mio** (−93 %) et sort du dépôt ET de
+tous ses commits : 38 TOS Atari, 68 jeux commerciaux majoritairement crackés,
+5 cartouches Field Service, Cubase Lite, Spectrum 512, `dev/agt` et
+`dev/reservoir-gods` (vendorisés sans licence), `gemdos/etalon` (binaires dérivés de
+GODLIB). L'essai à blanc préalable sur clone jetable a rapporté plus que le plan : le
+tableau du § BLOQUANT ne voyait que HEAD, et l'historique cachait **~60 Mio de plus**
+du même genre — `wasm/index.data` (73 Mo dépaquetés : l'image Emscripten d'avant le
+23/08 embarquait TOS + disquettes), les 35 jeux à leur emplacement d'avant le
+déménagement vers `disks/st/`, l'ancien dossier `rom/`, `build/` commité par erreur en
+juin, `disks/utils`, `disks/midi/MIDI_ST1`. Avec la seule liste du TODO, le pack ne
+descendait qu'à 87 Mio.
+
+Ce que la purge ne coûte PAS : les chemins purgés sont gitignorés et chaque machine
+les garde localement — **prouvé sur le clone purgé** : sans les fichiers, palier
+`fast` vert avec SKIP recensés ; fichiers restaurés (`tools/private_assets.sh
+unpack`), palier `fast` entièrement vert **sans amputation**, séquenceur MIDI
+compris, et git n'y voit rien (`check_doc_claims` compte via `git ls-files`).
+`tools/setup_devkits.sh` re-clone GODLIB×4 + AGT aux pins de leurs notes de
+vendorisation (reprises avant leur départ). Le fil-piège `check_doc_claims` a mordu
+pendant l'essai exactement comme conçu (les compteurs du tableau § BLOQUANT) — les
+six entrées partent avec leur tableau, remplacées par un garde **négatif** : le
+« 12 Mio » du TODO est recompté comme 12 + le nombre de fichiers purgés encore
+suivis, donc toute fuite d'un chemin purgé dans l'index refait mentir le chiffre.
+CI : le job « démos réelles sous sanitizers » passe de `tos102uk` à `etos192fr`
+(les trois démos bootent sous EmuTOS, vérifié). Décision assumée : les œuvres
+demoscene (Cuddly, No Cooper, Closure, CURLY, le corpus MIDI CC BY-NC-SA) restent.
+
+Hors dépôt : archives privées du mainteneur (miroir git complet d'avant purge +
+tarball des fichiers de travail + la liste des 69 motifs), régénérables par
+`tools/private_assets.sh pack`. Reste après la purge (→ TODO) : pas 4
+(`NEOST_PACKAGE_NO_ATARI_TOS=1` par défaut), les **assets des releases 0.5.2/0.5.4**
+(leurs paquets bureau contiennent `tos102uk.img` + `tos162uk.img` — vérifié en
+ouvrant le zip Windows ; le web-wasm 0.5.4 est propre, EmuTOS seul), et A37
+(signature), enfin sensée maintenant qu'un paquet peut être 100 % libre.
+
+## Les trois « laissé tel quel » du bug hunt ne le sont plus (2026-08-30, même jour)
+
+Le bug hunt ci-dessous s'était arrêté à quatre correctifs et avait consigné trois
+trouvailles « telles quelles ». Décision revue le jour même : les trois sont traitées —
+deux correctifs, et un silence levé.
+
+**1. Le refCon CoreMIDI ne peut plus pointer sur un Device libéré.** Rien ne documente
+que `MIDIPortDisconnectSource` attende la fin d'un callback EN VOL sur le thread du
+MIDIServer, or le `srcConnRefCon` de chaque connexion pointe sur NOTRE `Device`. Le
+callback ne déréférence plus qu'après avoir vérifié, sous un verrou dédié (`devMtx_`),
+que ce Device appartient encore à `devices_` — et il GARDE le verrou pendant la
+livraison du paquet ; `close()` prend le même verrou avant de libérer. Un callback
+commencé se termine donc AVANT la libération, un callback tardif échoue au test
+d'appartenance et repart sans toucher à rien. Corollaire d'ordre : le Device entre dans
+la liste AVANT `MIDIPortConnectSource` (un premier paquet peut arriver dès la
+connexion ; il aurait échoué au test et été perdu). Ordre des verrous documenté :
+`devMtx_` puis `mtx_`, jamais l'inverse. Pas de test possible sans un MIDIServer réel —
+correction par construction, invariant écrit à la déclaration du verrou.
+
+**2. Le SysEx tronqué respecte enfin sa propre borne — et le mécanisme consigné la
+veille était FAUX.** L'entrée du bug hunt disait « dépasse d'un octet le paquet CoreMIDI
+de sortie » : recompté, c'est inexact — 4 097 octets TIENNENT dans le tampon CoreMIDI
+(4 160 − ~14 d'en-tête). La vraie victime est l'**encodeur ALSA de sortie**,
+dimensionné à 4 096 exactement (`snd_midi_event_new(4096)`) : le message d'un octet de
+trop échouait à l'encodage et tombait en silence — sous Linux, pas sous macOS. Le
+correctif pose l'invariant à la SOURCE : la troncature du Parser vaut pour le message
+ENTIER, `$F0` et `$F7` compris (le contenu était borné AVANT l'ajout du `$F7` final).
+Trois assertions au palier `fast` (309 → **312**) : jamais plus de `kMaxSysex`, le
+tronqué reste un SysEx bien formé, un dump court passe intact — vérifiées par MUTATION
+(la borne fautive réintroduite fait rougir la première).
+
+**3. Le repli par nom cesse d'être silencieux quand l'identité diffère.** Le
+comportement reste (choix assumé : un clavier remplacé par le même modèle doit marcher
+sans toucher la config), mais quand l'identifiant unique de l'appareil ouvert diffère
+de celui que la config désigne, l'ouverture le DIT désormais — entrée comme sortie :
+`opened by NAME — its unique id differs (configured X, found Y): same-model
+replacement?`. La config n'est PAS réécrite : réapprendre l'identifiant d'office
+recréerait le bug des homonymes que le hunt venait de fermer.
+
+`--tier full` vert, exit 0 ; extinction GUI propre vérifiée.
+
+## Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)
+
+Chasse ciblée sur ce que les trois derniers jours ont produit. Le tri du périmètre :
+les chantiers du 28 (Shifter, CpuState, Pacing, dispatch MMIO) sont gardés par les
+étalons et leurs propres selftests ; A9 (le matin même) a été vérifié par construction.
+Le moins couvert était la **pile MIDI hôte** du 29 — du code qui parle à du matériel
+que la CI n'a pas — et les **points de suture** d'A9. C'est là que tout a été trouvé.
+Quatre bugs, aucun ne pouvait être vu par un étalon : trois ne se manifestent qu'avec
+des appareils MIDI branchés, le quatrième qu'à l'extinction du processus.
+
+**1. La reconnexion à 1 Hz paniquait le studio tant qu'un appareil manquait.**
+La garde de la boucle comparait le nombre d'appareils OUVERTS au nombre CONFIGURÉS —
+or un appareil configuré durablement absent est un état NORMAL et revendiqué (« on
+garde le nom, on re-tente, la page affiche (not connected) »). La garde était donc
+vraie à chaque seconde, et une re-tentative commence par tout fermer :
+`closeDestinations()` **panique** (All Sound Off + Reset Controllers + All Notes Off
+sur 16 canaux) les appareils encore branchés, puis détruit et recrée les ports. Les
+notes tenues du synthé restant tombaient **une fois par seconde** ; côté entrée, la
+purge du tampon jetait les octets en attente au même rythme. La garde compare
+désormais à ce qu'une re-tentative **ouvrirait** (`neost::midi::countMatchable`,
+fonction pure) : un absent durable coûte zéro, un retour ou un débranchement
+re-déclenche exactement une fois.
+
+**2. Deux homonymes apprenaient le même identifiant — le bug dans le correctif de
+l'avant-veille.** `midiLearnUids()` (2026-08-29) devait rendre sûre une config sans
+identifiants ; pour DEUX claviers du même modèle — le cas d'usage même de la
+fonctionnalité — les deux lignes apprenaient l'identifiant du PREMIER point ouvert
+(les deux boucles s'arrêtaient au premier nom correspondant). Le repli par nom
+masquait l'erreur tant que les deux claviers restaient branchés ; on débranchait le
+premier, et le masque de canaux de la seconde ligne pilotait le mauvais appareil.
+La logique est extraite en fonction pure (`neost::midi::learnUids`) avec la règle
+« jamais deux fois le même identifiant » ; une ligne dont l'homonyme ouvert est déjà
+réclamé reste VIDE — ne rien apprendre vaut mieux qu'apprendre faux.
+
+**3. Un save-state d'avant le MIDI tuait l'entrée MIDI au chargement.** L'horloge de
+réception (`Scheduler::MIDI_RX`, l'ACIA tire un octet toutes les 2 560 cycles) est
+une échéance du Scheduler, et le Scheduler restaure SES échéances — celles de l'état
+sauvé. Un état sauvé sans appareil MIDI IN, rechargé (F7) pendant qu'un clavier est
+branché : MIDI_RX restauré éteint, la source hôte toujours là, plus rien ne tire —
+**entrée morte en silence**, et la reconnexion à 1 Hz ne la ranime pas (l'appareil
+est toujours « ouvert » côté hôte). `MidiAcia::serialize` réarme au chargement si une
+source existe et que l'échéance ne s'est pas restaurée ; restaurée, elle garde sa phase.
+
+**4. A9 avait inversé l'ordre de destruction du thread audio.** Dans l'ancien
+`main()`, `Audio` était déclaré APRÈS `DriveSound` et `Mt32Synth`, donc détruit
+AVANT eux — son thread, qui les mixe par pointeur brut et lit `machine.psg/dmasnd`,
+mourait avant ses sources. La `struct App` du matin les avait rangés par thème :
+`audio` en deuxième position, donc détruit APRÈS `drive`, `mt32` et presque tout —
+fenêtre d'usage-après-destruction à chaque extinction. L'ordre des membres est
+rétabli et documenté comme un CONTRAT, pas une présentation.
+
+**Vérification** : chaque correctif de logique porte son test dans
+`tests/selftest_logic.cpp` (301 → **309 assertions**, palier `fast`) — apprentissage
+des homonymes (3 scénarios : les deux branchés, uid déjà réservé, un seul présent),
+garde de reconnexion (absent durable / retour), et le save-state croisé sur le
+harnais `Rig` complet (MidiInHost + MidiAcia + Scheduler, sérialisé dans l'ordre de
+`Machine`). Les trois sont vérifiés par MUTATION — réintroduire chaque bug fait
+rougir son test, et le sien seulement. L'ordre de destruction n'a pas de test (il
+faudrait instrumenter des destructeurs) : il a un commentaire-contrat et un run
+d'extinction propre. `--tier full` vert, exit 0.
+
+**Trouvé et laissé tel quel, consigné ici pour ne pas le re-trouver :**
+- `MIDIPortDisconnectSource` ne garantit pas qu'un callback CoreMIDI en vol soit
+  terminé quand `close()` libère les `Device*` passés en refCon — fenêtre théorique
+  de quelques microsecondes à la fermeture, pattern standard des clients CoreMIDI,
+  aucun crash observé. À revoir si un crash à la fermeture apparaît un jour.
+- L'appariement retombe sur le NOM quand l'identifiant voulu est absent, même si
+  l'homonyme présent porte un identifiant DIFFÉRENT. C'est un choix, pas un oubli :
+  un clavier remplacé par le même modèle doit continuer de marcher sans toucher la
+  config. Le cas limite (deux homonymes, un seul branché, le mauvais) est déjà au
+  TODO.
+- Un SysEx tronqué à la borne (4 096 octets + $F7 = 4 097) dépasse d'un octet le
+  paquet CoreMIDI de sortie et tombe en silence — atteignable uniquement par un dump
+  déjà tronqué, donc déjà corrompu.
+
+## A9 — `main.cpp` passe de 5 100 lignes à 28 (2026-08-30)
+
+Le fichier le plus gros du dépôt était aussi le seul où rien ne pouvait sortir. Il
+portait **84 variables `g_*`** à liaison interne et un `main()` de **2 505 lignes**, dont
+une boucle de 1 600. Chacun des 84 globaux se justifiait pris isolément — un callback
+GLFW n'a pas de paramètre où passer un contexte, une requête posée par un menu se
+consomme en fin de trame — mais leur SOMME verrouillait le fichier : aucune fonction ne
+pouvait déménager sans emporter la moitié du tas avec elle, donc toute nouvelle page
+d'interface atterrissait là. Mesure du coût de l'attente : **+286 lignes en deux jours**
+(4 814 le 27, 5 013 le 29, 5 100 le 30), l'essentiel étant la page MIDI.
+
+**L'état a un propriétaire.** `src/gui/App.hpp` — une `struct App` qui contient les 84
+ex-globaux (mêmes valeurs initiales, mêmes commentaires, regroupés par thème), puis la
+SESSION que `main()` tenait en variables locales : `Machine`, `Audio`, `DriveSound`,
+`MidiOutHost`/`MidiInHost`/`Mt32Synth`, les deux backends réseau, le modem, l'écran GL,
+les chemins de données et la config de travail. Possédés par `unique_ptr` sur types
+incomplets : un fichier d'interface inclut `App.hpp` sans traîner tout le cœur derrière.
+`app()` rend l'instance unique — et c'est réservé aux **callbacks GLFW et aux
+gestionnaires de réglages ImGui**, dont la signature est imposée ; tout le reste reçoit
+`App&` en paramètre.
+
+**Les treize lambdas de `main()` sont devenues des méthodes** : `applyConfig`,
+`midiOutApply`, `midiInApply`, `midiLearnUids`, `usatanApply`, `slirpApply`,
+`etherApply`, `netUsbeeApply`, `modemApply`, `neBackend`, `resolvePath`,
+`loadDongleTable`, `switchKioskMode`. Elles capturaient `[&]` la moitié de `main()` ;
+elles agissent maintenant sur une session nommée.
+
+**Onze modules dans `src/gui/`**, chacun prenant `App&` : `ConfigWindow` (la fenêtre de
+14 pages, 810 l.), `KioskMenu` (le menu borne, 421 l.), `DebugWindows` (hexa, CPU,
+joystick, débogueur, 344 l.), `StScreenView` (`GlScreen` + passe CRT + les deux
+cadrages, 197 l.), `InputCallbacks`, `DockLayout`, `CrtUi`, `JoyMap`, `GlHeaders`,
+`AppInit` (l'avant-première-trame, 435 l. + un `parseCommandLine` séparé de 105 l.),
+`AppLoop` (la boucle + l'arrêt). La discipline de requêtes de `MediaPages` est
+généralisée : **une page ne fait rien**, elle lit un état et pose une requête que la
+boucle consomme à une frontière de trame — c'est précisément ce qui permet à 810 lignes
+de fenêtre de vivre ailleurs que dans la boucle qui les exécute.
+
+`main()` tient en **10 lignes** : `appInit` → `appLoop` → `appShutdown`.
+
+**Ce qui N'A PAS été fait, et pourquoi.** `appLoop` fait toujours **1 758 lignes d'un
+seul tenant**. Elle a été DÉPLACÉE, pas découpée. Deux raisons, l'une de méthode et
+l'autre technique : le garde-fou du plan interdit de combiner deux refontes (« ne pas
+refondre la boucle en même temps qu'autre chose ») ; et la boucle a ses propres verrous
+— une vingtaine de variables de trame partagées entre les phases (`fbw/fbh`,
+`cTop/cH/cW`, `menuH`, `reqMount*`, `cfgUi`…) et un corps qui traverse des blocs
+`#if defined(NEOST_WITH_IMGUI)` de plusieurs centaines de lignes, `#else` compris. Le
+prochain pas est écrit au TODO : nommer ces variables dans une `struct Frame` — le même
+geste qu'`App`, à l'échelle du tour — PUIS couper aux frontières déjà commentées.
+
+**Ce qui a rendu le chantier sûr sans filet de test neuf : aucun corps n'a été
+réécrit.** Deux conventions rendent chaque déplacement textuellement nul :
+1. la fonction extraite **s'appelle son paramètre `A`**, comme s'appelait la référence
+   au niveau fichier ;
+2. elle **ouvre sur des alias** — `Machine& machine = *A.machine;`, `Config& cfg =
+   A.cfg;` — si bien que le corps déplacé est identique au caractère près.
+Le compilateur a donc attrapé ce qu'un test n'aurait pas vu (une lambda sans capture qui
+lisait un global, un `const` de signature, une inclusion manquante), et les paliers ont
+gardé le reste : **`--tier full` est vert, doc-claims compris** — tous les étalons pixel,
+le diagnostic MegaSTE 12/12, le boot GUI, à l'octet près.
+
+Deux effets de bord réparés au passage :
+- **les modules extraits gardent la sévérité de `main.cpp`.** Sans une ligne ajoutée à
+  `set_source_files_properties`, sortir du code de `main.cpp` aurait silencieusement
+  désarmé `-Wall -Wextra -Wpedantic` sur les 2 400 lignes déplacées. Vérifié : zéro
+  avertissement, strict armé.
+- **l'inclusion GL a un seul endroit** (`gui/GlHeaders.hpp`) : la danse
+  macOS/`glext.h`-hors-macOS était recopiée, elle l'aurait été une fois de plus.
+
+Garde-fou déplacé : `tools/check_doc_claims.py` ne surveille plus la taille de
+`main.cpp` (28 lignes, plus rien à surveiller) mais celle d'`AppLoop.cpp` — le RESTE.
+Fil-piège vérifié en le déclenchant.
+
+Références de fichier corrigées dans la foulée : `DEV.md` (arborescence `src/`,
+invariants du mode borne), `docs/HATARI_MAPPING.md` (`main.cpp:531-547` → `keymap` vit
+dans `gui/InputCallbacks.cpp` + `gui/StKeys` ; `main.cpp:1063` → `core/Pacing.hpp:27`).
+
+### Et une affirmation fausse trouvée en corrigeant ces renvois
+
+`core/Pacing.hpp` écrivait : « C'est le SEUL littéral 8021248 de l'arbre — tout le reste
+pointe ici. » **C'était faux**, et depuis assez longtemps pour que personne ne le
+recompte : `io/Mfp.cpp:119` calculait la durée d'un octet série sur un
+`int64_t(8021248)` recopié, et `headless/main_headless.cpp` écrivait `cpu_hz=8021248`
+**en dur dans l'en-tête du dump MIDI** — le fichier même dont `tools/midi_compare.py`
+se sert pour convertir des cycles en secondes. Les deux pointent maintenant sur
+`neost::pacing::kCpuHzInt` (substitution à valeur ET type identiques : `int64_t`,
+8021248 — l'en-tête du dump ressort octet pour octet).
+
+Et `midi_compare.py` **lit désormais `cpu_hz=` dans l'en-tête** au lieu de porter sa
+propre copie de la constante : le producteur date ses octets en cycles, c'est donc son
+horloge qui doit convertir. Vérifié sur trois dumps forgés — en-tête présent (1,0 s au
+cycle 8021248), en-tête absent (repli sur la constante, même résultat), en-tête
+annonçant la moitié de l'horloge (le temps double, l'outil SUIT le producteur). Sans
+ça, changer `kCpuHzInt` d'un côté décalait silencieusement toutes les mesures de tempo
+de l'autre — l'outil aurait mesuré une dérive qui n'existait pas.
+
+Le commentaire de `Pacing.hpp` ne se contente plus d'affirmer : il énonce la règle,
+**dit qu'elle a déjà cédé une fois**, et nomme la seule exception assumée (le script
+Python, qui ne peut pas inclure un `.hpp`).
+
+### Et les trois avertissements que personne ne voyait plus
+
+En recompilant TOUT (`touch` sur chaque `.cpp`, pas seulement les cibles reconstruites
+au fil du chantier), il restait **trois avertissements permanents**, tous de la même
+famille et tous nés du travail sur les identifiants MIDI du 2026-08-29 :
+`missing field 'uid' initializer` — `gui/AppConfig.cpp` ×2 et `headless/main_headless.cpp`.
+Anodins pris un par un ; ensemble, c'est ce qui apprend à ne plus lire les
+avertissements, et `-Wall -Wextra -Wpedantic` cesse alors d'être un garde-fou. **Zéro
+avertissement sur une reconstruction complète, toutes cibles.**
+
+Le correctif ne se contente pas de faire taire : les trois sites construisent
+maintenant l'entrée champ par champ, avec la raison écrite — `uid` vide n'est pas un
+oubli, c'est l'état exact d'un format qui est ANTÉRIEUR aux identifiants (et que
+`App::midiLearnUids()` renseignera à la première ouverture réussie). Bénéfice de
+forme : un champ ajouté demain gardera son défaut au lieu d'être recopié à la main.
+
+**Et ce chemin-là n'était couvert nulle part.** Le format hérité (`midi_out_device=`,
+`midi_in_device=`, clés répétables) n'existe que pour qu'un `neost.cfg` d'avant ne perde
+pas son studio en silence — son seul symptôme de panne serait une liste d'appareils vide
+au démarrage suivant, sans message. Toucher à un tel chemin sans le border n'était pas
+tenable : `tests/selftest_logic.cpp` gagne **4 assertions** (nom relu des deux côtés,
+masque de canaux `1,2,10` → `$0203`, canal d'entrée, et l'invariant « uid vide »),
+palier `fast`. 297 → **301 assertions**. Vérifiées par MUTATION : un `substr(16)` changé
+en `substr(17)` fait rougir la première — le test mord.
+
+La ligne d'inventaire correspondante de `docs/HATARI_MAPPING.md` a été **recomptée** :
+son verdict « 8021248 en dur à 5-6 endroits, non centralisé » était périmé depuis A28,
+et ses cinq `fichier:ligne` désignaient tous du code sans rapport (`Audio.cpp:74`,
+`DmaSound.cpp:27`, `Rtc.hpp:52`, `Mfp.cpp:226` — non revérifiés depuis). Ce qui reste
+vrai de cette divergence, et seul : **une seule fréquence pour toutes les machines**,
+pas de variantes NTSC/MegaSTE. Leçon, la même qu'A38 : un chiffre posé dans un document
+et jamais recompté finit par mentir, et un `fichier:ligne` non revérifié ment plus vite
+encore que le chiffre.
+
+## MIDI — deux claviers du même modèle cessent d'être le même clavier (2026-08-29)
+
+Limite inscrite au TODO la veille au soir, levée. La config désignait les appareils par
+leur nom d'affichage ; deux machines du MÊME MODÈLE branchées ensemble — deux claviers
+identiques, le cas d'un studio — portent exactement le même nom. On ouvrait donc deux
+fois le premier et le second restait muet, sans que rien ne le dise.
+
+L'index n'était pas la solution : il se renumérote dès qu'on débranche un voisin, et une
+config mémorisée en index se met à piloter la mauvaise machine — c'est le piège inverse,
+et c'est pour l'éviter qu'on était parti du nom.
+
+**La réponse : (nom, identifiant unique).** `kMIDIPropertyUniqueID` sous CoreMIDI, stable
+d'un branchement à l'autre ; ALSA n'a pas d'équivalent (client:port change à chaque fois)
+et laisse l'identifiant vide. L'appariement (`src/audio/MidiEndpoint.hpp`) fait deux
+passes — identifiant d'abord, nom ensuite — et n'attribue **jamais deux fois le même
+point de terminaison**. C'est cette dernière règle qui fait tenir le cas ALSA : deux
+homonymes branchés ensemble reçoivent chacun le sien. L'ordre des passes compte : sans
+lui, une entrée désignée par son nom raflerait le point qu'une autre réclamait par son
+identifiant.
+
+**Apprentissage.** Une config qui ne connaît qu'un nom ne deviendrait jamais sûre toute
+seule : l'identifiant du point réellement ouvert y est noté à la première ouverture
+(trace `learned unique id …`), et persisté. Les configs existantes se réparent donc
+d'elles-mêmes au premier lancement.
+
+**Interface.** Étiquettes suffixées « #1 / #2 » sur les seuls homonymes — sans quoi deux
+lignes seraient rigoureusement identiques à l'écran. Le suffixe n'apparaît jamais sur un
+nom unique.
+
+L'appariement est une fonction PURE, et c'est délibéré : le développeur n'a qu'un seul
+appareil branché, le cas ne pouvait donc être éprouvé QUE hors matériel. `neost-selftest`
+couvre les deux entrées homonymes qui doivent tomber sur deux points distincts, la
+priorité de l'identifiant sur le nom, la survie à une renumérotation, l'absent qui ne
+vole rien, et les étiquettes. Deux mutations vérifiées : supprimer la non-réattribution,
+et ignorer l'identifiant. 297 assertions.
+
+⚠ Reste hors de portée : deux homonymes dont un SEUL est branché, sous ALSA — rien ne
+permet alors de savoir lequel. Inscrit au TODO.
+
+## Interface — « Memory (hex) » et « CPU 68000 » se ferment enfin (2026-08-29)
+
+Rapporté par l'utilisateur. Ces deux fenêtres d'inspection appelaient `ImGui::Begin`
+SANS son paramètre `p_open` : ImGui ne dessine alors aucune croix, et le seul moyen de
+les faire disparaître était le menu Windows — qu'il faut savoir chercher. Elles étaient
+les DEUX SEULES du projet dans ce cas (Joystick, CRT Effects, Debugger, Floppies,
+Configuration et Keyboard passent toutes leur drapeau), donc une incohérence pure, pas
+un choix.
+
+L'état était déjà persisté (`showHex=` / `showCpu=` dans `neost.cfg`, vérifié : la valeur
+fait l'aller-retour config → global → config) : la croix se comporte exactement comme
+l'entrée de menu, fenêtre fermée = fenêtre encore fermée au lancement suivant.
+
+Restent volontairement non fermables : l'écran ST (fenêtre de base) et les incrustations
+du mode borne.
+
+## MIDI — le studio en double : une clé répétable n'est pas une clé (2026-08-29)
+
+Bug rapporté : « Circuit Tracks est en double dans la fenêtre MIDI, ce qui crée un bug ».
+Les deux moitiés étaient vraies et distinctes.
+
+**La cause.** Les listes d'appareils utilisaient des clés RÉPÉTABLES (`midi_out_device=`
+une fois par appareil, `midi_out_channels=` s'appliquant à la précédente). Or
+`parseConfigLine` est partagé avec les **profils nommés**, et un profil s'applique
+PAR-DESSUS la config courante (`Config p = cfg;` puis application des lignes). Là où
+toutes les autres clés remplacent, un `push_back` AJOUTE : charger un profil dupliquait
+chaque appareil. Le format était en désaccord avec la sémantique du reste du fichier, et
+c'est le partage avec les profils — que je n'avais pas vu — qui a transformé ce désaccord
+en bug.
+
+**Le symptôme.** Deux lignes de même nom partageaient le même `ImGui::PushID(name)` :
+leurs cases se pilotaient l'une l'autre. D'où « ça crée un bug » et pas seulement « c'est
+affiché deux fois ».
+
+**Correction.** Une clé, une ligne, une affectation — comme tout le reste du format :
+`midi_out_devices=nom|1-4,10;autre|3`, enregistrements séparés par `;`, champs par `|`,
+ces caractères échappés par `\` dans les noms. L'objection qui avait fait écarter un
+séparateur au départ (« un nom d'appareil contient n'importe quoi ») est levée par
+l'échappement, pas contournée par la répétition. Les listes sont écrites **même vides**,
+sans quoi un profil ne pourrait pas effacer le studio. L'ancien format reste LU pour
+qu'un `neost.cfg` existant ne perde pas son studio en silence ; la première sauvegarde le
+convertit.
+
+Défense en profondeur : l'identifiant ImGui d'une ligne est désormais son INDEX. Deux
+appareils du même MODÈLE branchés ensemble portent le même nom d'affichage et
+produiraient la même collision — cas réel, inscrit au TODO (il demande un identifiant
+unique mémorisé à côté du nom).
+
+`neost-selftest` : aller-retour d'écriture/relecture avec un nom contenant les trois
+caractères de l'encodage, et surtout le SCÉNARIO DU BUG — rejouer les mêmes lignes
+par-dessus une config déjà remplie, ce que fait `loadProfileInto`, doit REMPLACER.
+Mutation vérifiée : rétablir la sémantique d'ajout fait tomber trois assertions. 287 au
+total.
+
+## MIDI — profil Circuit Tracks et avance de sortie réglable (2026-08-29)
+
+Deux points de la section « Station MIDI » du TODO.
+
+**Profils d'appareil** (`src/audio/MidiDeviceProfiles.hpp`). Cocher seize cases pour une
+machine dont le plan de canaux est public est du travail perdu. Première entrée, le
+**Novation Circuit Tracks**, d'après son *Programmer's Reference Guide* v3 : Synth 1
+canal 1, Synth 2 canal 2, pistes MIDI 1-2 canaux 3-4, **Drums 1-4 tous sur le canal 10**
+— ils se distinguent par la NOTE (60, 62, 64, 65), pas par le canal — et canal 16 réservé
+au Project Control. Le bouton pose le masque `$020F`, l'infobulle donne le plan complet,
+qui est justement ce qui manque au moment de séquencer les percussions et non au moment
+de câbler. ⚠ Ce sont des défauts d'usine, réassignables en Setup View : la table n'accepte
+qu'une source constructeur **citée**. Un plan deviné enverrait chercher une panne qui
+n'existe pas.
+
+**Avance de livraison réglable** (`midi_lead_ms=`, curseur 0-100 ms). Elle était figée à
+30 ms — la moitié de la latence de jeu, et un arbitrage qui appartient à l'utilisateur :
+plus courte, le clavier répond plus direct ; plus longue, elle absorbe un à-coup de la
+boucle GUI. Vérifié : **190 ms d'écart de livraison mesurés pour 200 ms commandés**.
+
+Résultat NÉGATIF, consigné parce qu'il contredit l'intuition qui a motivé le chantier :
+à 0 ms d'avance, **aucun octet n'est en retard** sur un run sain. L'émulation d'une trame
+prend moins de temps réel qu'une trame, donc l'octet daté au milieu de la trame est
+encore dans le futur au moment d'être programmé. L'avance ne protège pas du cas courant
+mais du RATTRAPAGE, quand la boucle décroche et enchaîne jusqu'à 6 trames. D'où le témoin
+`lateBytes` (compté quand l'échéance est déjà passée) exposé dans la page MIDI et dans le
+bilan `--run-frames` : on baisse le réglage jusqu'à ce qu'il bouge, au lieu de deviner.
+
+Deux instruments se sont révélés inaptes en route, ce qui vaut d'être noté : le sink
+horodaté est noyé dans la gigue de démarrage des processus (663 ms d'écart relevé pour
+200 ms attendus, sur un tirage), et `NEOST_MIDIOUT_TRACE` pose son `t0` au PREMIER octet
+livré — un décalage uniforme s'y annule par construction. Seul un protocole à démarrage
+contrôlé, comparant deux runs, a donné les 190 ms.
+
+Corrigé au passage dans `docs/EXTENSIONS.md` : la phrase « sous Linux la destination est
+un abonnement » était devenue fausse au chantier précédent (les destinations sont
+adressées explicitement depuis l'aiguillage par canal, un abonné recevant tout).
+
+## MIDI — un studio entier : fusion en entrée, aiguillage par canal en sortie (2026-08-29)
+
+NeoST ne tenait qu'UN appareil de chaque côté. Un studio en a plusieurs — une groovebox
+et deux claviers d'un côté, un piano logiciel et un expandeur de l'autre.
+
+**Sortie : un AIGUILLAGE, pas un Thru box.** Chaque destination porte le masque des
+canaux qu'elle reçoit (`midi_out_device=` + `midi_out_channels=`, clés répétables) :
+« instrument 1 de Cubase vers le piano logiciel, instrument 2 vers la groovebox » se
+règle chez NeoST, sans toucher au réglage des appareils. Un même canal peut partir vers
+plusieurs destinations (superposition). Les messages **système** (horloge, start/stop,
+SysEx) n'ont pas de canal et vont à **toutes** : les filtrer désynchroniserait le studio.
+Sous ALSA, les destinations sont adressées explicitement (`snd_seq_ev_set_dest`) et non
+abonnées — un abonné recevrait tout, ce qui interdirait le filtrage.
+
+**Entrée : un boîtier de FUSION.** Le ST n'a qu'une prise MIDI IN. Un tel boîtier ne
+mélange pas des octets, il entrelace des MESSAGES : deux claviers joués ensemble émettent
+`90 3C 40` et `90 40 40` au même instant, et entrelacés octet par octet ils donneraient
+`90 90 3C 40 40 40` — du charabia. D'où un décodeur PAR SOURCE. Le statut n'est ré-émis
+dans le flux fusionné que s'il a CHANGÉ : une source seule garde son running status, deux
+sources qui alternent le voient réinséré.
+
+**Canalisation — sans elle, pas d'enregistrement multipiste.** Deux claviers émettent tous
+deux sur le canal 1 par défaut : le séquenceur ne peut pas les séparer et tout finit sur
+la même piste. `midi_in_channel=N` réécrit le quartet de canal des messages de voie (pas
+des messages système, qui n'en ont pas). Ce que le séquenceur ST en fait le regarde — les
+Cubase complets et Notator enregistrent plusieurs canaux sur plusieurs pistes, Lite non.
+
+`MidiMessageParser.hpp` : le décodeur octets→messages, jusque-là privé de MidiOutHost,
+devient partagé — la fusion en avait besoin, et deux copies auraient divergé. Extraction
+vérifiée SANS régression par l'étalon Cubase (200 notes, pente 1,00097, gigue σ 0,45 ms,
+identique).
+
+GUI : matrice appareils × 16 canaux en sortie (un clic par affectation, `all`/`none` par
+ligne), liste avec canal forcé en entrée. Headless : `--midi-in-device` devient RÉPÉTABLE
+(fusion) et `--midi-in-channel N` s'applique à l'appareil précédent — un séparateur dans
+la valeur aurait buté sur les noms ALSA, qui contiennent déjà « : ».
+
+Vérifié bout en bout (macOS, deux destinations virtuelles) : la panique de fermeture
+diffuse des CC sur les 16 canaux, et chaque destination n'a reçu QUE les siens — `B0 78
+00…` pour celle du canal 1, `B1 78 00…` pour celle du canal 2, 9 octets chacune sur 48
+messages — tandis que le SysEx de démarrage de MROS est arrivé aux DEUX. `neost-selftest`
+couvre la fusion (messages intacts et ordonnés quand deux sources s'entrelacent), la
+canalisation (deux sources → deux canaux distincts) et le temps réel (l'horloge $F8
+traverse sans casser le running status) ; mutation vérifiée : un décodeur unique partagé
+par les sources fait tomber le test de fusion.
+
+## MIDI IN — l'ACIA tire à 31 250 bauds au lieu d'une rafale par trame (2026-08-29)
+
+Défaut de la livraison du jour même, trouvé en mesurant plutôt qu'en supposant. L'entrée
+hôte poussait ses octets dans l'ACIA **une fois par trame**, et le 6850 n'en accepte que
+2 : plafond de **2 octets/trame**, mesuré 1,76 sous flux saturé (10 564 octets en 6 000
+trames) — soit ~143 o/s en mono, ~100 o/s en PAL, contre **3 125 o/s** sur un vrai câble
+MIDI, 4,5 %. Un accord de dix notes mettait 0,2 s à entrer ; un balayage de molette de
+hauteur (~300 o/s) creusait un retard qui grandissait.
+
+C'est désormais l'**ACIA qui tire** : `MidiAcia::setRxSource` + échéance
+`Scheduler::MIDI_RX`, un octet toutes les 2 560 cycles (10 bits à 31 250 bauds). Le
+pendant exact de `MIDI_TX` en émission, et le même patron qu'`IKBD_RX` pour l'ACIA
+clavier. Conséquence de fidélité : le débordement redevient celui du **matériel** — si
+le ST ne lit pas assez vite, c'est le 6850 qui perd l'octet **neuf** — au lieu d'être
+masqué par une rétention côté hôte.
+
+**Mesuré en temps réel (GUI, mono 71 Hz, source hôte à 3 000 o/s) : 76 800 octets en
+1 900 trames = 40,4 o/trame, ~2 885 o/s, 92 % d'un câble.** Facteur 20, et hors
+d'atteinte de l'ancien plafond. ⚠ La mesure n'est possible **que** dans le GUI : le
+headless émule ~19 fois plus vite que le temps réel, donc une source MIDI réelle y reste
+toujours le facteur limitant — le bilan `MIDI IN: N bytes` y est ajouté aussi, mais il
+mesure l'hôte, pas la puce.
+
+`neost-selftest` éprouve le chemin complet (MidiInHost + MidiAcia + Scheduler) sans le
+moindre appareil : cadence bornée des deux côtés (ni plus vite ni plus lentement que le
+câble), 200 octets en ~200 périodes série, overrun matériel, tampon hôte saturé. Un
+piège rencontré et consigné dans le test : une source ne tire qu'**une fois par appel à
+`runTo`** (masque `fired` du Scheduler, modèle Hatari) — un test qui avance d'un gros
+bloc ne mesure que lui-même.
+
+**Save-state v18** : `SRC_COUNT` passe de 20 à 21, le tableau `due_` sérialisé change de
+taille. Les états v17 sont refusés.
+
+## MIDI — NeoST choisit son appareil, dans les deux sens (2026-08-29)
+
+Le MIDI OUT de NeoST ne savait sortir que vers un **port virtuel** (source CoreMIDI /
+port ALSA « NeoST MIDI OUT »), et le MIDI IN n'avait aucune entrée hôte du tout. Or une
+source virtuelle est **passive** : un FluidSynth s'y abonne, un expandeur ou une
+groovebox ne s'abonne à rien. Piloter du vrai matériel demandait donc un patchbay tiers
+entre les deux — constaté sur un Novation Circuit Tracks, qui n'entendait NeoST qu'à
+travers un pont écrit pour l'occasion.
+
+- **Destination matérielle** (`midi_out_device=`, GUI Configuration → MIDI) : le MIDI OUT
+  du ST entre directement dans l'appareil. `MidiOutHost::destinations()` énumère,
+  `openDestination()` ouvre par NOM.
+- **Source matérielle** (`midi_in_device=`, même page) : un clavier maître ou un
+  séquenceur entre dans le MIDI IN du ST. Classe neuve `MidiInHost`, câblée sur
+  `MidiAcia::receiveExternal` — le chemin que l'anneau MIDI réseau utilisait déjà.
+- Headless : `--midi-list` (énumère) et `--midi-in-device NAME`. Pas de
+  `--midi-out-device` : `--midi-dump` capture déjà la sortie sans dépendre du matériel.
+
+Quatre décisions, chacune contre un piège concret : désignation **par nom** (un index se
+serait mis à pointer le mauvais appareil au débranchement suivant) ; un appareil absent
+**n'efface pas** le réglage et la boucle re-tente à 1 Hz (branchement à chaud) ; panique
+CC 120/121/123 **avant** de fermer une destination (un synthé ne relâche jamais une note
+tout seul) ; **tampon de gigue** en entrée qui ne livre que ce que `rxCanAccept()`
+autorise, en perdant les octets NEUFS en saturation comme un vrai 6850 en overrun.
+
+Vérifié (macOS, Circuit Tracks + appareils virtuels de test) : 255 octets entrés dans
+l'ACIA depuis une source hôte, 0 perdu — contre 2 octets pour un appareil qu'on ne
+touche pas ; SysEx de démarrage de MROS reçu par une destination matérielle **port
+virtuel coupé**, donc portée par la destination seule ; panique observée à la fermeture.
+`neost-selftest` couvre le tampon de gigue sans aucun appareil branché (3 propriétés,
+2 mutations vérifiées : jeter l'ancien, ignorer le refus du 6850). ⚠ Le backend **ALSA**
+est écrit mais **n'a pas été exécuté** — aucune machine Linux dans la boucle.
+
+## A11 — les deux écarts oracle « inexpliqués » sont tranchés : un n'existait pas (2026-08-29)
+
+Deux étalons dormaient en `ref_kind: snapshot` depuis le 2026-08-19 avec un résidu oracle
+mesuré et jamais instruit — `overscan_top` 194 px, `trace_odd` 22 px. La note du corpus les
+rangeait dans la « même famille » (premières lignes de trame). Elle avait tort sur les deux.
+
+**`trace_odd` : 22 px qui n'étaient pas du rendu.** Hatari incruste une LED disquette dans
+ses captures ; `compare_screenshot.py` la masque depuis toujours, sur `(403, 3, 10, 5)` — sa
+taille À L'ŒIL. Mais l'oracle capture en 2× puis sous-échantillonne : il reste un liseré d'un
+pixel tout autour. Sur fond noir, du noir mêlé de noir ne se voit pas ; sur le fond VERT de
+cet étalon, si. Masque corrigé en `(402, 2, 12, 6)` → **0 px**, et l'étalon est promu
+`ref_kind: oracle` (10 des 16 étalons machine sont maintenant adossés à Hatari, 9 avant).
+
+Ce qui a permis de trancher SANS dépendre du masque, et qui est la partie réutilisable : les
+72 pixels en cause portent des teintes que le Shifter **ne peut pas produire**.
+`stColorToArgb` construit chaque octet par `v |= v << 4` — nibbles égaux — et sur ST le bit 3
+du nibble n'existe pas : les seuls octets atteignables sont `00 22 44 66 88 AA CC EE`. Or on
+lisait `#00B200`, `#007700`, `#E00000`. Aucun réglage de palette ne les produit. Le même test
+appliqué à `overscan_top` donne l'inverse : ses teintes (`$333`, `$555`) sont légales.
+**Une couleur impossible est une preuve ; une couleur plausible n'en est pas une.**
+
+**`overscan_top` : l'écart est réel, mais il valait 144 et non 194.** Les 50 px de différence
+sont la LED — le chiffre de 2026-08-19 avait été relevé au crop `buffer`, sans masque. Un
+écart annoncé sans dire ce que la mesure inclut n'est pas une mesure ; c'est la deuxième fois
+de la semaine que ça mord.
+
+Les 144 px restants sont **stables sur les 61 trames** de la fenêtre (structurel, aucune
+dépendance de phase) et tiennent sur les **5 premières lignes** — celles qu'ouvre le retrait
+de bordure haute. Au-delà, les deux images sont identiques au pixel : **le retrait de bordure
+haute lui-même est conforme**, ce n'est pas lui qui est en cause. Ce qui diverge est la
+bordure GAUCHE sur ces lignes de transition — NeoST garde une fenêtre de 320 px décalée de
+−4, Hatari en rend une de 336. Localisé, nommé, non corrigé : ce chemin est calibré à 0 px
+contre No Cooper, Closure et Cuddly, et rien ne sera réglé sur la foi d'un seul étalon.
+L'item reste ouvert au TODO (**A40**) avec sa mesure et sa piste.
+
+**Ce que le masque élargi coûte** : 22 pixels de plus exclus de chaque comparaison. Vérifié
+plutôt que supposé — sur les 15 captures du corpus, ces 22 pixels sont **uniformément la
+couleur de bordure**. Le masque ne cache aucun signal.
+
+Palier `full` vert. `tests/reference/trace_odd.ppm` retirée : une entrée `oracle` ne la lit
+jamais, la garder aurait été un fichier mort qui a l'air d'une référence.
+
+## A39 — l'IKBD passe son audit : le protocole est pincé, une étiquette était fausse (2026-08-29)
+
+Deuxième module de la liste des jamais-audités. `io/Ikbd.cpp` fait 1 189 lignes et
+n'avait qu'un test : le TDRE de son ACIA. Le protocole du 6301 lui-même — accumulation
+des commandes multi-octets, longueur attendue de chacune, forme des paquets de réponse
+— n'était couvert QUE par des jeux réels : « ça marche ou ça ne marche pas », rien
+entre les deux. Or c'est une machine à états pure : des octets entrent, des octets
+sortent.
+
+**L'audit, contre `extern/hatari/src/ikbd.c`** :
+
+- **la table des longueurs, opcode par opcode** face à `KeyboardCommands[]`
+  (ikbd.c:222-266). Les 39 longueurs sont JUSTES. Une seule anomalie, d'étiquette :
+  `$19` était commenté « SetJoystickFireDuration » — le nom que Hatari donne à `$18` —
+  alors que c'est le mode **keycode manette** (`SetCursorForJoystick`, 6 paramètres
+  RX/RY/TX/TY/VX/VY). Aucune conséquence à l'exécution ; le lecteur, lui, était trompé ;
+- **le traitement d'un opcode inconnu.** Hatari vide le tampon (« IKBD assumes a
+  NOP ») ; NeoST le dispatche comme mono-octet et remet la longueur à zéro —
+  équivalent, vérifié ;
+- **PAUSE OUTPUT (`$13`).** Le détail fidèle est que **toute** commande valide lève la
+  pause, pas seulement `$11`. NeoST le fait déjà (`Ikbd.cpp`, « toute commande VALIDE
+  complète lève la pause de sortie »). C'est le genre de règle qu'une réécriture perd
+  sans bruit : elle est désormais gardée.
+
+**La table de vérité** (10 assertions, palier `fast`) : interrogation manette `$16` →
+`$FD` + 2 octets ; une commande incomplète n'agit pas ET son octet suivant reste un
+paramètre ; `$0D` → `$F7` + 5 octets ; opcode inconnu = NOP qui ne désynchronise pas ;
+pause puis reprise par une commande quelconque ; et les 39 longueurs comparées une à
+une.
+
+**Vérifiée par mutation**, et c'est là que l'étage intermédiaire paie :
+
+| mutation | ce qui rougit |
+|---|---|
+| longueur de `$09` : 5 → 3 | **trois** assertions — la table NOMME l'opcode, et les deux tests de flux montrent la désynchronisation (3 octets au lieu de 0, puis 14 au lieu de 6) |
+| « toute commande valide lève la pause » retiré | l'assertion dédiée, seule |
+
+Une longueur fausse ne se voit PAS à l'exécution normale : elle décale le flux de
+commandes du jeu qui l'utilise, et de lui seul — donc elle se manifeste des milliers de
+cycles plus loin, dans un titre, sous la forme « la manette ne répond plus ». C'est
+exactement la classe de bug qu'un étalon pixel ne localise jamais.
+
+`neost-selftest` : 257 → **267 assertions**. Palier `full` vert.
+
+## A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28)
+
+L'évaluation d'architecture du jour nommait `io/GemdosHd.cpp` « la surface la plus
+exposée aux fichiers de l'utilisateur », jamais auditée. C'est la seule faille de ce
+projet qui puisse abîmer autre chose que l'émulation : un programme invité qui sort du
+dossier monté lit et **écrit** sur l'hôte avec les droits de l'utilisateur.
+
+**Ce que l'audit a regardé** (1 704 lignes, méthode de celui du 2026-08-27) :
+
+- **la provenance de CHAQUE chemin hôte.** Les huit points où le module touche vraiment
+  le système de fichiers — `mkdir`, deux `fopen`, `opendir` ×2, `rename`, `access`,
+  le `fopen` de Pexec — ont été remontés jusqu'à leur source. **Tous** passent par
+  `createHostFileName`, donc par `clampToSandbox`. Le seul chemin dérivé
+  (`dirPath` de `Fsfirst`) est retaillé sans jamais pouvoir remonter au-dessus de
+  `rootLen` ;
+- **les contrôles mémoire à taille variable.** `checkArea(addr, size)` délègue à
+  `Bus::hostRamPtr`, qui borne à 4 Mo. Un `addr + size` peut théoriquement déborder en
+  `uint32`, mais les deux appelants à taille invitée sont couverts : Fread écrête
+  `size` à la taille du fichier AVANT le contrôle, et Fwrite refuse un `size` négatif
+  (donc ≤ 2 Gio, sans repli). **Le débordement est rattrapé par le test de contiguïté
+  de `hostRamPtr`, pas par une garde explicite** — c'est solide aujourd'hui, ça tient à
+  un raisonnement plutôt qu'à une ligne de code ;
+- **le bac à sable lui-même.** Il a été durci plusieurs fois, et chaque durcissement
+  porte le récit de l'évasion qu'il ferme : la normalisation « / » → « \ » à l'entrée
+  (« / » est un caractère INVALIDE côté GEMDOS mais LE séparateur côté hôte), et les
+  deux étapes `makeAbsoluteName` puis `physicalCanon` de `clampToSandbox` (un préfixe
+  existant suivi d'un suffixe inexistant ressortait avec ses « .. » intacts).
+
+**Verdict : le module est plus solide que sa réputation.** Ce qui manquait n'était pas
+la robustesse, c'était la GARDE — rien ne rejouait ces cas.
+
+**`--gemdos-selftest`** (13 assertions, palier `fast`) monte un dossier temporaire et y
+jette des noms hostiles : remontées simples et profondes, séparateurs UNIX, lettre de
+lecteur, préfixe existant + suffixe inexistant, jokers, composant vide — plus deux cas
+LÉGITIMES qui ne doivent pas être mutilés. Il vit dans `GemdosHd.cpp` (comme
+`glueSelfTest` vit dans le Shifter) pour atteindre `createHostFileName` sans ouvrir
+l'API. Rendu possible par **A33** du matin : il construit sa propre machine minimale,
+et il aurait fallu jeter le `throw` mono-instance pour ça.
+
+**Ce que la mutation a appris, et qui vaut plus que le test lui-même.** Trois essais :
+
+| mutation | verdict |
+|---|---|
+| normalisation « / » → « \ » retirée | **13 OK** — `clampToSandbox` rattrape |
+| `clampToSandbox` neutralisé | **13 OK** — la normalisation rattrape |
+| **les deux** retirées | **3 FAIL** — `/etc/passwd` hors du bac à sable |
+
+Donc : la défense en profondeur est **réelle et vérifiée** — deux mécanismes
+indépendants suffisent chacun pour la famille « séparateurs UNIX ». Et le test garantit
+la **propriété** (rien ne sort), pas les **couches** : il ne rougira pas si UNE seule
+défense disparaît. C'est la bonne sémantique pour une garde de sécurité, mais il faut
+l'écrire — sans quoi un lecteur croira que chaque couche est épinglée. Un test par
+couche demanderait d'observer des états intermédiaires, donc de coupler le test à
+l'implémentation : porté au TODO comme décision, pas comme oubli.
+
+Restent non audités : `io/Ikbd.cpp` (1 189 l.) et la pile réseau (~1 030 l.).
+
+## Évaluation d'architecture — regard extérieur après une journée dans le code (2026-08-28)
+
+Consignée ici comme l'audit du 2026-08-27, et pour la même raison : un jugement qui ne
+vit que dans une conversation ne sert à personne dans six mois. Appuyée sur une session
+de travail réelle — neuf chantiers menés dans le `Bus`, le `Shifter`, `Cpu68k`, le
+harnais, la CI et le packaging — donc sur ce qui casse et ce qui tient, pas sur une
+lecture.
+
+**Verdict.** Un cœur d'émulation d'excellente facture, entouré d'un projet qui ne s'est
+pas encore décidé à être un produit. La fidélité matérielle est objectivement au-dessus
+de ce qu'on voit dans un émulateur amateur ; le frontend, la gouvernance et le cycle de
+release sont très en dessous du cœur. L'auto-note de 6,5/10 de la veille est **juste,
+peut-être un peu sévère sur les tests, trop indulgente sur les frontends**.
+
+### Ce qui est vraiment fort
+
+- **La méthode.** « Hatari est la source de vérité : porter d'abord, enquêter ensuite »
+  est appliqué, et produit du vérifiable. Mesuré dans la journée : NeoST et Hatari
+  s'accordent **au pixel** sur trois démos migrées ET sur `spec512_bands`, un motif créé
+  le jour même et entièrement déterminé par le modèle de cycle. Ça ne s'obtient pas par
+  tâtonnement.
+- **La documentation est PORTEUSE.** Chaque décision non triviale porte son *pourquoi*
+  avec le `fichier:ligne` d'amont. C'est ce qui rend une session productive dans 40 000
+  lignes inconnues. Et `check_doc_anchors` / `check_doc_claims` rendent la prose
+  **exécutable** — garder ses propres chiffres de documentation contre une machine est
+  rare au point d'être singulier.
+- **La culture de la réfutation.** Le journal enregistre ce qui a été *démenti* (le
+  paradoxe de signe BL5, le sync-driven, la migration spec512). Consigner une hypothèse
+  morte vaut plus que consigner un succès : ça l'empêche de ressusciter.
+
+### Ce qui ne va pas, par ordre de danger réel
+
+1. **Le risque juridique est le vrai bloquant, et il n'est pas technique.** Dépôt public
+   GPL-3 suivant 37 ROM Atari, 68 jeux commerciaux majoritairement crackés, 5 cartouches
+   Field Service, Cubase Lite ; Pages sert la racine. Le correctif exige une réécriture
+   d'historique — décision de mainteneur. Tout le travail technique tourne autour de ce
+   nœud sans pouvoir le trancher.
+2. **La pyramide de test est inversée.** Avant cette journée : **159 assertions de
+   logique pure pour ~40 000 lignes**, tout le reste validé par comparaison d'images de
+   bout en bout. Un diff pixel dit « 3 400 px faux en (112,57) » — il ne localise rien.
+   Les tables de vérité d'A29 l'ont prouvé le jour même : couper le budget de tranche du
+   blitter de 64 à 63 fait rougir UNE ligne nommée. 257 assertions aujourd'hui ; c'est
+   mieux, ça reste mince.
+3. **Le frontend est la moitié faible, et c'est là que vivent les utilisateurs.**
+   `main.cpp` : **4 814 lignes, dont 2 430 pour `main()`, une boucle de ~1 500 lignes,
+   82 globaux**. Couverture : une capture au boot et trois assertions d'arguments. C'est
+   le plus gros passif structurel (item A9), et le seul module qu'on ne refactorise pas
+   sans poser un filet d'abord.
+4. **L'état global comme habitude de conception.** `Cpu68k` en avait 48, `main.cpp` en a
+   82, le `Shifter` ~90 champs. Ce motif a produit le plafond mono-instance, le verrou
+   hybride A16 (deux moitiés d'un même réglage avec deux défauts contradictoires, des
+   semaines durant) et l'intestabilité. Un tiers corrigé le 2026-08-28 (A33) ; le reste
+   est devant.
+5. **La configuration par variables d'environnement a débordé du laboratoire.** 83
+   verrous `NEOST_*` dans le cœur, dont **33 changent l'émulation**, dans aucun fichier
+   de configuration. Inventoriés et gardés par A34 ; **pas réduits**.
+6. **Trois cibles livrées, une seule validée.** Windows jamais lancé hors CI, APK jamais
+   posé sur un appareil, et le Raspberry Pi — cible déclarée du mode borne — n'a **aucun
+   budget temps réel mesuré**. Le banc de débit ne garde que des ratios sur le poste de
+   dev.
+
+### Deux remarques de fond
+
+- **Le backlog croît plus vite qu'il ne se vide.** L'audit du 27 a produit 22 items ; la
+  journée du 28 en a soldé 4 entièrement et avancé 5. La méthode VOIT mieux qu'elle ne
+  RÉPARE — ce n'est pas un défaut, mais il faut le savoir avant de croire qu'on approche
+  de la fin.
+- **Risque de cérémonie.** Le palier `fast` lance désormais **17 outils**, dont quatre
+  ajoutés le 2026-08-28. Chacun se justifie et chacun a attrapé quelque chose de réel ;
+  la trajectoire mérite néanmoins surveillance. Un garde-fou qui ne mord jamais devient
+  du bruit, puis on désarme le lot.
+
+### Ordre recommandé
+
+1. **Trancher le § BLOQUANT** — rien d'autre ne compte tant qu'un dépôt public distribue
+   des ROM Atari (pas 3 et 4 du séquencement).
+2. **Taguer** — 129 commits non tagués, dont le MegaSTE 12/12 : du travail invisible.
+3. **A9, le frontend**, filet posé AVANT.
+4. **Mesurer sur Pi, une fois.** Un émulateur temps réel qui n'a jamais mesuré son temps
+   réel sur sa cible est un pari.
+
+### Ce qui de tout ceci est OUVERT vit au TODO, pas ici
+
+Cette entrée est datée : elle fige un jugement. Les points qui appellent une action ont
+été versés au `TODO.md`, où ils seront relus — **A38** (garde-fous qui ne mordent plus,
+17 outils au palier `fast`), **A39** (trois modules jamais audités : `GemdosHd` 1 704 l.,
+`Ikbd` 1 189 l., le réseau ~1 030 l., plus le GUI jamais exercé interactivement) et un
+garde-fou de plan sur le backlog qui croît plus vite qu'il ne se vide. Le journal
+raconte, le TODO réclame ; confondre les deux, c'est écrire une observation qui ne sera
+jamais relue.
+
+### Limites de cette évaluation, pour qu'elle soit lisible pour ce qu'elle est
+
+Une session, une plateforme (macOS ARM), et **le GUI n'a jamais été lancé de façon
+interactive** — il est jugé sur sa forme, pas sur son usage. `GemdosHd` (1 704 lignes),
+`Ikbd` et le réseau n'ont pas été audités. Et l'évaluateur a contribué à ce qu'il
+évalue : quatre des chantiers du 2026-08-28 sont PARTIELS, et leurs résidus sont sa
+dette autant que celle du projet.
+
+## A10 — la couverture Spectrum 512 est RENDUE, sans une ligne de ROM Atari (2026-08-28)
+
+Le matin, la migration EmuTOS des trois étalons `spectrum512_diapo*` était réfutée à
+l'oracle : leur diapo vient d'un dossier `AUTO` qu'EmuTOS n'exécute pas jusqu'au bout.
+Le jour de la purge, ils deviennent des SKIP recensés — et **toute** la couverture
+« palette changée en cours de ligne » partait avec eux. Le TODO ne laissait qu'une voie :
+l'étalon **généré**. La voici.
+
+`tools/make_spec512_test.py` produit une disquette dont le **secteur de boot est
+autonome** : il pose la résolution, la fréquence, la base écran, remplit la RAM écran de
+l'index 1 **partout** (plan 0 à `$FFFF`, les trois autres à 0), puis martèle
+`palette[1]` (`$FF8242`) avec rouge / vert / bleu séparés d'un délai fixe, en se
+resynchronisant sur le compteur vidéo à chaque trame.
+
+**Ce que ça mesure, et que rien d'autre ne mesurait sans ROM Atari** : l'écran entier
+suit `palette[1]`, donc la position **horizontale** de chaque bascule de couleur dépend
+du cycle exact auquel l'écriture prend effet. C'est le seul endroit du rendu où un cycle
+de CPU se voit à l'œil. L'étalon exerce `recordColorWrite` (datation), `spec512Active_`
+(bascule en re-rendu par ligne) et l'alignement bus des écritures palette.
+
+**Le résultat qui compte : 0 px / 114816 contre l'oracle Hatari**, sur ROM libre
+(`etos192fr`). NeoST et Hatari s'accordent au pixel sur un motif pourtant entièrement
+déterminé par le modèle de cycle.
+
+Deux choses apprises en le posant, écrites dans le générateur et dans l'entrée du
+manifeste plutôt que redécouvertes :
+
+- **La taille de la boucle compte.** Premier essai à 2 600 itérations : ~4 trames par
+  passe, donc la resynchronisation ne voyait qu'une trame sur quatre et l'écran sortait
+  UNIFORME (la dernière couleur écrite). La trace `NEOST_PAL_TRACE` l'a dit tout de
+  suite — 98 écritures, toutes lignes 0 à 19. À ~300 cycles l'itération, 500 couvrent
+  une trame PAL en laissant de quoi se resynchroniser.
+- **L'image n'est PAS statique, et ce n'est pas grave.** La boucle et la trame ne sont
+  pas commensurables : le motif a une période de **4 trames** (mesuré). NeoST étant
+  déterministe, la trame 399 est toujours la même ; et l'oracle a sa fenêtre de scan,
+  qui trouve la trame identique — une sur quatre l'est. `oracle_scan` est à 90 et non
+  40 parce que le premier essai de pose a MANQUÉ la fenêtre (Hatari tire au hasard la
+  position angulaire initiale de la disquette).
+
+**Bilan** : **12 étalons pixel sur 16** survivent désormais au retrait des TOS Atari —
+8 ce matin. Les trois `spectrum512_diapo*` resteront des SKIP recensés, mais plus rien
+d'essentiel ne part avec eux.
+
+## A33 — deux CPU peuvent enfin vivre dans le même processus (2026-08-28)
+
+`Cpu68k` jetait sur une seconde instance :
+
+    throw std::logic_error("Cpu68k supports only one live instance")
+
+C'était le plafond que le TODO nommait : pas de test unitaire d'une `Machine`, pas
+d'A/B en un processus, pas d'anneau MIDI à deux nœuds. Il n'y est plus.
+
+**Ce qui bloquait n'était pas une difficulté technique, c'était une CONFUSION.** Le
+fichier portait 48 globaux `g_*` et rien ne les distinguait. Les classer a été le
+vrai travail :
+
+- **25 sont de l'ÉTAT** — le bus, l'ordonnanceur, le cœur Moira, les broches IRQ en
+  attente, les compteurs d'IPL, les breakpoints, le multiplicateur 8/16 MHz… Une
+  machine émulée en a un jeu. Ils forment désormais une `struct CpuState` **possédée
+  par `Cpu68k`** ;
+- **23 sont de la CONFIGURATION DE PROCESSUS** lue une fois dans l'environnement (les
+  verrous d'IACK, d'E-Clock, d'IPL, de créneau RAM, toutes les traces). Les rendre
+  par-instance aurait été **faux**. Ils restent globaux, et `tools/env_locks.json`
+  (posé par A34 le matin même) dit lesquels.
+
+**Le détail qui fait la différence, et que seul le test a révélé.** Après le
+regroupement, les méthodes de `Cpu68k` lisaient encore l'état via le pointeur
+d'instance ACTIVE. Avec un seul CPU c'est le même objet — invisible. Avec deux,
+`cpuA.pc()` rendait le PC de B. Les **135 accès internes** passent maintenant par
+`state_`, l'état de l'objet ; ne restent en `g_cur` que les 94 accès des callbacks
+Moira et des fonctions libres, qui n'ont pas de `this`.
+
+**Prouvé, pas supposé.** `selftest_logic.cpp` construit deux `Cpu68k` sur deux `Bus`,
+leur donne deux vecteurs de reset différents, et vérifie que chacun prend le sien,
+qu'en faire tourner un avance SON horloge et laisse celle de l'autre intacte, et que
+le PC du premier ne bouge pas pendant que le second travaille. Ce test est la raison
+d'être du chantier : sans lui, A33 n'aurait rien changé d'observable.
+
+**Ce qui reste, et c'est écrit au TODO** : le vrai parallélisme. Le modèle est « à
+tour de rôle » — `g_cur` désigne l'instance active, posée à l'entrée de `run()` et de
+`reset()`. Deux CPU dans DEUX THREADS demanderaient de supprimer les 94 accès
+restants (contexte passé aux callbacks, ou `thread_local`). Ce n'est pas ce qu'A33
+promettait, et rien ne le réclame aujourd'hui.
+
+Méthode, parce qu'elle a compté : **pas de `sed` sur ce fichier**. Une première
+tentative de renommage de masse par motif avait pris `return g_cpuMul == 1 ? …` pour
+une déclaration et supprimé la ligne (détecté avant application). Le chantier a été
+fait en trois passes compilées et testées séparément — regrouper, posséder, séparer
+`state_` de `g_cur` — chacune avec le palier `full` vert derrière.
+
+Débit inchangé : blitter/boot +0,4 %, mfp/boot +0,4 % — dans le bruit.
+`neost-selftest` : 250 → **257 assertions**. Palier `full` vert.
+
+## A37 — la discipline de release s'écrit, et une machine la garde (2026-08-28)
+
+L'audit relevait trois symptômes : trois tags le même jour (0.5 → 0.5.2, le
+2026-08-10), une **0.5.3 sautée sans une ligne pour le dire**, et le travail majeur
+depuis le 2026-08-23 non tagué. Une seule cause : la procédure n'était écrite nulle
+part, donc rien ne pouvait la vérifier.
+
+- **[`docs/RELEASE.md`](../RELEASE.md)** l'écrit en sept pas — dont le troisième, celui
+  qu'on saute : `NEOST_VERSION_STR` est une variable de **cache** CMake, et sans un
+  `-DNEOST_VERSION_STR=x.y.z` après le bump, `--version` **ment**. Le fichier dit aussi
+  ce qui BLOQUE encore une release publique (le § BLOQUANT, la signature/notarisation) et
+  récapitule ce que les machines vérifient déjà.
+- **`tools/check_release.py`** (palier `fast`) exige que les TROIS numéros disent la même
+  chose — `CMakeLists`, « Version courante » du CHANGELOG, dernière en-tête de release —
+  et refuse un numéro sauté en silence. Fil-piège vérifié en le déclenchant : bumper le
+  `CMakeLists` seul donne « CMakeLists dit 0.5.5, le CHANGELOG dit Version courante 0.5.4 ».
+- **Le saut de 0.5.3 est consigné**, avec ce qu'on sait et rien de plus : elle n'a jamais
+  existé (le bump `dec5929` du 2026-08-23 passe de 0.5.2 à 0.5.4 — aucun tag, aucune
+  entrée, aucun artefact), et **la raison n'est pas reconstituable depuis l'historique**.
+  On l'écrit tel quel plutôt que d'inventer une explication plausible.
+
+**Ce que je n'ai PAS fait, et pourquoi.** Poser le tag. Il y a 128 commits depuis la
+0.5.4 et de quoi faire une belle version — mais choisir un numéro et publier est une
+décision de mainteneur sur un dépôt public, pas une conséquence mécanique de ce
+chantier. La procédure est prête ; la décision reste. Idem pour la signature du `.dmg`
+et du `.zip`, qui attend la purge.
+
+**Complément reversé le 2027-01-01 — l'audit et ses trois symptômes (retiré de `docs/RELEASE.md`).**
+
+`docs/RELEASE.md` a été écrit dans le cadre du chantier **A37** (2026-08-28). L'audit qui relevait les trois
+symptômes est celui du 2026-08-27 :
+
+- **trois tags le même jour** (0.5 → 0.5.1 → 0.5.2, le 2026-08-10) ;
+- **0.5.3 sautée sans une ligne pour le dire** (elle est désormais consignée au
+  `CHANGELOG.md`, § *Numéros de version sautés*) ;
+- **le travail majeur depuis le 2026-08-23 n'est pas tagué** — MegaSTE 12/12,
+  CAB/theoldnet, l'audit et le plan A16-A37, puis A10/A14/A16b/A28-A36 et les pas 2 et 5
+  de la purge.
+
+**Complément reversé le 2027-01-01 — version : la graine du cache CMake se ré-ensemence seule (2026-08-22, date antérieure à la période de cette archive, rangée ici avec l'étape 3 qu'elle concerne) (retiré de `docs/RELEASE.md`).**
+
+Depuis le 2026-08-22, `CMakeLists.txt` ré-ensemence tout seul la variable de cache `NEOST_VERSION_STR` quand
+`project(VERSION)` change (`NEOST_VERSION_SEED`, message « version ré-ensemencée »). L'étape 3 de
+`docs/RELEASE.md` redisait la règle de `CLAUDE.md` (une valeur forcée par `-DNEOST_VERSION_STR=…` reste
+prioritaire) « parce que c'est l'étape qu'on saute ».
+
+## A36 — `neost.cfg` sait où il habite, y compris installé dans `/usr` (2026-08-28)
+
+`cfgPath()` valait `exeDir + "/../neost.cfg"`. Correct pour `build/neost`, pour
+l'AppImage et pour le `.zip` Windows — tous **portables**, binaire et config voyagent
+ensemble. Faux dès qu'on installe pour de bon : `/usr/bin/neost` cherchait sa config
+dans `/usr/`, où l'utilisateur n'écrit pas. L'écriture échouait en silence — ou, pire,
+réussissait pour root seulement.
+
+La règle, dans l'ordre, et **elle ne surprend jamais l'installation portable** :
+
+1. si `<exeDir>/../neost.cfg` **existe**, c'est lui. Arbre de dev, AppImage, zip,
+   borne : rien ne change, pas de migration, pas de réglages qui « disparaissent »
+   après une mise à jour ;
+2. sinon, la config utilisateur si elle existe (`$XDG_CONFIG_HOME/neost/neost.cfg`,
+   défaut `~/.config/neost/` ; `%APPDATA%\neost\neost.cfg` sous Windows) ;
+3. sinon, on choisit où **écrire** : à côté du binaire si ce dossier est inscriptible
+   (portable neuf), sinon dans la config utilisateur (installation système) ;
+4. ni l'un ni l'autre (démon sans environnement) : chemin historique, et l'écriture
+   échouera **en le disant** plutôt qu'en silence.
+
+Les **profils nommés suivent la config retenue** — sinon on écrirait des profils que
+la config ne retrouverait pas. Un dossier `profiles` déjà utilisé à côté du binaire
+garde la priorité : on ne déplace pas les profils de quelqu'un.
+
+**« Inscriptible » est testé en écrivant.** Regarder les bits de permission mentirait :
+montage en lecture seule, ACL, conteneur, sandbox macOS. Le seul test qui ne ment pas
+est l'essai, et il coûte un fichier temporaire une fois au démarrage.
+
+**La règle est PURE et testée** (`util/ConfigPath.hpp`) : elle prend ses sondes —
+existe ? inscriptible ? environnement ? — en paramètre. Le test les fournit en mémoire,
+la production les branche sur le disque. C'est ce que fait déjà `hostpath::Style`, et
+c'est ce qui avait permis d'attraper l'issue #37 depuis un Mac. Onze assertions, dont
+les deux cas Windows et la règle XDG « une valeur RELATIVE s'ignore » (sans quoi la
+config partirait dans le répertoire courant du lancement).
+
+Au passage, une attente fausse corrigée : mon premier test exigeait des `\` sous
+Windows. Il a rougi — et le code avait raison : `hostpath` normalise en `/`, « accepté
+par Win32 aussi », c'est la convention interne du projet. Le test dit maintenant
+pourquoi.
+
+Palier `full` vert, et le `neost.cfg` du dépôt est intact (cas 1).
+
+## A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)
+
+**La branche morte-vivante est morte.** `Machine::runFrame` et `stepInstruction`
+portaient DEUX modèles d'exécution : le BLOC (défaut — bloc CPU borné au prochain
+événement, dispatch à la frontière) et le « piloté par l'horloge » (`do_cycles` de
+WinUAE, où `sync()` dispatchait au fil de l'instruction), sous `NEOST_SYNC_DISPATCH`.
+Le second n'a jamais été validé par un seul étalon.
+
+**Mesure re-prise sur l'arbre du jour**, comme le garde-fou du plan l'exigeait :
+`NEOST_SYNC_DISPATCH=1` rend le palier `fast` **ROUGE** — `blitter_timer` diverge de
+**245 px** là où le modèle BLOC est à 0. À quoi s'ajoute le deadlock d'Enchanted Land
+déjà consigné (boucle beam-sync jamais servie), et le fait qu'il ne corrigeait pas le
+jitter qu'il promettait. Verdict sans ambiguïté : supprimé — le `else` de `runFrame`,
+celui de `stepInstruction`, le `syncTo` de `NeostMoira::sync`, les deux
+`g_blockDispatch` et les trois commentaires qui expliquaient « quand cette branche est
+dormante ». Une branche morte-vivante dans la boucle d'exécution coûte plus qu'elle ne
+garde : elle double le raisonnement de chaque lecteur et rien ne l'exerce.
+
+**La seconde moitié de l'item : les verrous `NEOST_*`.** Le cœur en lit **83**. Les uns
+changent ce que la machine ÉMULE — donc ce que valent les étalons —, les autres
+n'ajoutent que de la trace. Rien ne les distinguait : ni le nom, ni un fichier, ni un
+test. Avant une release, personne ne pouvait répondre à « qu'est-ce qui peut encore
+changer l'émulation sans qu'aucun fichier de configuration ne le dise ? » autrement
+qu'en relisant le cœur.
+
+`tools/env_locks.json` les classe : **33 de COMPORTEMENT** (wakestate, `LINELEN`,
+`RAM_SLOT`, la famille `IACK`, les décalages de calibration `VC_OFF`/`SYNC_OFF`…) et
+**50 de trace**, plus une famille « retirée » qui garde la trace de
+`NEOST_SYNC_DISPATCH` — un vieux script qui la pose doit savoir qu'elle ne fait plus
+rien. `tools/check_env_locks.py` compare ce manifeste à ce que le code lit VRAIMENT, au
+palier `fast` : une variable lue mais non classée fait rougir, une variable classée que
+plus rien ne lit aussi. Fil-piège vérifié en ajoutant un `getenv` bidon dans
+`Machine.cpp` — attrapé, nommé.
+
+Et le rappel que le contrôle imprime à chaque passage, parce qu'il vaut mieux l'écrire
+que le supposer : **les étalons sont mesurés avec les DÉFAUTS. Armer un verrou de
+comportement invalide toute comparaison au corpus.**
+
+Retombée directe : la priorité MFP n°3 des divergences (« `UpdateTimers` avant lecture
+IPR/ISR/TBDR, 157 cycles de retard ») disait « attendre A34 ». Il n'y a plus rien à
+attendre — le modèle qu'elle espérait est supprimé, et toute correction devra se faire
+DANS le modèle BLOC. Le TODO le dit désormais.
+
+Palier `full` vert.
+
+**Bévue de la session, notée pour ne pas la refaire** : pour annuler une sonde
+temporaire dans `Machine.cpp`, j'ai fait `git checkout src/core/Machine.cpp` — sur un
+fichier qui portait des modifications NON COMMISES. Elles ont été effacées, et il a
+fallu refaire la moitié du chantier. La bonne manière, appliquée partout ailleurs
+aujourd'hui : copier le fichier dans le scratchpad AVANT la sonde, et restaurer au `cp`.
+
+## A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)
+
+`Shifter.cpp` faisait **2 917 lignes** et portait six rôles. Le plus gênant n'était
+même pas la taille : c'était le NOM. Un lecteur qui cherchait la machine à états des
+bordures ouvrait `Glue.hpp` — et n'y trouvait qu'un **stub de 31 lignes** portant la
+config mémoire du MMU, pendant que le vrai GLUE vivait anonymement au milieu du
+Shifter, dans un `namespace glue` local à l'unité de compilation.
+
+| | avant | après |
+|---|---|---|
+| `Shifter.cpp` (registres, palette, rasterisation) | 2 917 | **1 331** |
+| `VideoGlue.cpp` (DE/HBL, bordures, Timer B) | — | 1 032 |
+| `VideoCounter.cpp` (`$FF8205/07/09`, faisceau) | — | 441 |
+| `VideoGlue.hpp` (masques, table de timings, wakestate) | — | 168 |
+| `ShifterInternal.hpp` (outillage des trois unités) | — | 63 |
+
+- **Le vrai GLUE a son en-tête** : `VideoGlue.hpp`. Sa table de timings ne prend plus
+  un `Bus&` mais un `MachineType` — c'est cette dépendance-là qui l'empêchait de
+  sortir du `.cpp`, et le GLUE vidéo n'a que faire du bus.
+- **Le stub MMU a son vrai nom** : `MmuGlue.hpp` / `class MmuGlue`, avec un ⚠ en tête
+  qui renvoie vers `VideoGlue.hpp`. Le nom « Glue » ne trompe plus personne.
+- **Les quatre `const_cast` ont disparu.** `videoCounter()` se déclarait `const` et
+  appelait `liveGlueCatchUp` — qui AVANCE la machine Glue — à travers quatre
+  `const_cast<Shifter*>`. Elle n'est plus `const` : son seul appelant, `Shifter::read8`,
+  ne l'est pas non plus. Un `const` qui ment coûte plus cher qu'il ne rapporte.
+- Les verrous d'environnement partagés (`envFlag`, `lineLenAttrEnv`, les décalages de
+  calibration, la table d'éclatement des bitplanes) passent de `static` à `inline`
+  dans `ShifterInternal.hpp` : **une** définition pour trois unités, pas trois copies
+  — un verrou lu deux fois avec deux résultats serait exactement le genre d'hybride
+  qu'A16 a mis des semaines à débusquer.
+
+**Ce qui N'EST PAS fait, et pourquoi ce n'est pas une paresse.** Les trois rôles
+restent des MÉTHODES de `Shifter` : ils partagent son état par-ligne (`glueLines_`,
+`glueLineStart_`, `liveGlue*`, `vc*`). En faire trois CLASSES demande de trancher qui
+possède cet état ; une réponse bâclée y ajouterait des accesseurs croisés — le même
+couplage, avec plus de cérémonie. L'item reste ouvert au TODO avec son prochain pas
+écrit : extraire `VideoCounter` en objet membre (ses champs `vc*` sont les moins
+partagés), mesurer, et regarder la Glue ensuite.
+
+Aucun changement de comportement : pur déplacement de code. Palier `full` vert —
+étalons pixel compris, c'est-à-dire tout ce que ce fichier décide.
+
+## A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)
+
+Ajouter une puce demandait de toucher six endroits, dont **deux chaînes de `if` de
+~110 lignes** (`Bus::mmioRead8` / `Bus::mmioWrite8`) à ordre sémantique implicite :
+rien ne disait où était « le bon endroit », ni ce qui dépendait de la position.
+
+Les deux fonctions font désormais **5 et 4 lignes**. Chaque branche est devenue un
+handler nommé (`rdMfp`/`wrMfp`, `rdStePads`/`wrStePads`…) dont le corps est déplacé
+TEL QUEL — mêmes wait states, mêmes `updateIpl()`, mêmes octets « void », même ordre
+d'effets — et une **table de 14 plages** les relie : `{lo, hi, porte, read, write,
+nom}`. La porte (`claims`) porte la puce câblée, le modèle de machine, et la parité
+quand elle compte : le RTC RP5C15 ne décode que les adresses IMPAIRES, une adresse
+paire de sa plage doit retomber sur la glue — c'est dans la table, plus dans un `if`.
+
+**Et surtout, l'ordre n'est plus signifiant : il est PROUVÉ qu'il ne l'est pas.**
+`Bus::mmioTableDisjoint()` vérifie que deux plages ne se recouvrent jamais, et
+`selftest_logic.cpp` l'appelle à chaque palier `fast` — sans machine ni ROM. Une
+ligne ajoutée qui chevaucherait une autre fait rougir le palier **en nommant les deux
+coupables** (vérifié en le déclenchant : élargir le SCU sur `$FF8E21` donne
+« chevauchement : scu / mste-cache »). C'est le cœur du sujet : une table dont les
+plages se recouvrent ne vaut pas mieux qu'une chaîne de `if`, elle cache juste
+l'ordre ailleurs.
+
+**Ce que la table N'A PAS absorbé, et pourquoi.** Le port cartouche
+(`$FA0000-$FBFFFF`, dans `read8Slow`) est justement l'exemple que le TODO citait —
+« l'ISP1160 doit précéder la NE2000 ». Or ce n'est PAS un premier-match : les deux
+puces voient le MÊME accès (la fenêtre LSB est aussi le registre CR de la NE2000), et
+faute de schéma on ne suppose aucun décodage exclusif. Le forcer dans une table de
+premier-match l'aurait décrit **faux**. Il reste donc une chaîne, avec sa raison
+écrite au-dessus.
+
+**Coût mesuré** (la table est parcourue linéairement, comme la chaîne l'était) :
+boot 1690 → 1676 tr/s, blitter 1480 → 1499, poll IPRA du MFP 1256 → 1296. ±3 % dans
+les deux sens, donc dans le bruit — et la charge qui martèle le plus le MMIO (le poll
+IPRA) est la plus rapide des deux mesures.
+
+Palier `full` vert : étalons pixel, MegaSTE 12/12, verdicts série, cycle-bench.
+
+## A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)
+
+Le filtre proportionnel d'asservissement audio — même constante `/256`, même clamp
+±8, même rampe anti-clic — existait en **trois copies** : GUI natif
+(`audio/Audio.cpp`), web (`main_web.cpp`), Android (`main_android.cpp`). La boucle de
+rattrapage de cadence en **deux** (web et Android, identiques au caractère près). Et
+`kCpuHz` était déclarée **quatre** fois — cinq en comptant `Mt32Synth` et
+`MidiOutHost`, plus trois `CPU_HZ` entiers dans les puces.
+
+Le précédent est au journal : la chaîne de mixage vivait elle aussi en clair dans le
+GUI, recopiée ailleurs, et **la copie web avait dérivé** sur l'ancienne API mono non
+horodatée — des échantillons inaudibles dans le navigateur, sans que personne ne le
+voie. `AudioMix` a réglé ce cas-là ; `core/Pacing.hpp` règle les deux qui restaient.
+
+- **`neost::pacing::AudioPacer`** : report fractionnaire, servo proportionnel borné,
+  rampe anti-clic du volume maître, clamp de sortie. Les trois frontends l'appellent.
+- **`neost::pacing::FramePacer`** : la boucle de rattrapage bornée à 4 trames, avec
+  `resync()` pour les pauses (menu borne, onglet en arrière-plan). Web et Android.
+- **UNE seule définition de l'horloge** : `kCpuHz` (double) et `kCpuHzInt` (entier,
+  pour les puces qui comptent des cycles émulés). Le littéral `8021248` n'apparaît
+  plus qu'**une fois** dans tout l'arbre.
+
+**Et pour la première fois, ce code est TESTÉ.** Ni le headless ni les étalons pixel
+ne le traversent : c'est lui qui décide combien d'échantillons sortent par trame, et
+une erreur y donne un son qui dérive ou qui hache — jamais un pixel de différence.
+La table de vérité (`selftest_logic.cpp`, dans la lignée d'A29) pose : la cadence suit
+la GÉOMÉTRIE (19,98 / 16,66 / 13,99 ms pour PAL / NTSC / mono, pas un 20 ms figé) ;
+le report fractionnaire tient 1 000 trames **à ±1 échantillon** là où une troncature
+en perdrait ~989 ; le servo est du bon SIGNE (file vide ⇒ produire plus), borné à ±8,
+et vaut +1 pour 256 trames d'écart ; la rampe de volume ARRIVE à la cible ; le
+rattrapage plafonne à 4 trames et **abandonne** le retard au lieu de le traîner.
+
+Les trois mutations essayées font rougir la bonne ligne : clamp 8 → 16 (3 assertions),
+signe du servo inversé (4), report fractionnaire retiré (1 — exactement celle qui le
+mesure).
+
+Vérification des frontends que le poste de dev ne bâtit pas d'habitude : le **web est
+compilé** (emcc 6.0.8) pour valider les modifications. L'**Android** ne l'est pas — le
+NDK n'est pas installé ici ; ses éditions sont symétriques de celles du web (mêmes
+appels, mêmes noms) et c'est la CI qui les compile.
+
+Palier `full` vert.
+
+## A30 — les parseurs d'images disquette passent au fuzzer, et la CI ne bâtissait pas ce qu'elle lance (2026-08-28)
+
+`decodeMsa`, `decodeDim` et `StxImage::parse` sont les seules fonctions du projet qui
+digèrent un fichier venu de l'EXTÉRIEUR — téléchargé, tronqué, corrompu, ou forgé. Leur
+bornage manuel est excellent (il corrige même une lecture hors bornes présente dans
+Hatari) — mais rien ne le PROUVAIT ni ne le GARDAIT.
+
+**Pas libFuzzer, et c'est mesuré, pas supposé** : le clang d'Apple ne livre pas
+`libclang_rt.fuzzer_osx.a`, `-fsanitize=fuzzer` **ne lie pas** sur la plateforme de
+développement du projet. Un harnais libFuzzer y serait du code que personne n'exécute.
+`tests/fuzz_diskimage.cpp` est donc un driver **déterministe** : PRNG xorshift semé,
+corpus de départ construit en mémoire (.msa/.dim/.st valides, en-tête STX, et les cas
+dégénérés), sept mutations orientées TAILLES et CHAMPS DE LONGUEUR — c'est là que les
+parseurs sortent des bornes, pas dans les données. `--seed` rejoue un cas à l'identique.
+La cible `fuzzOne` est écrite sans état ni sortie : brancher libFuzzer dessus, le jour où
+la machine l'a, tient en trois lignes (recette dans l'en-tête du fichier).
+
+**Résultat : 500 000 itérations sur 4 graines, plus 50 000 sous ASan+UBSan — zéro
+violation.** Le bornage tient. C'était le but : le prouver.
+
+**Ce que le harnais vaut vraiment, mesuré par mutation.** En build NORMAL il ne voit
+presque rien : retirer le plafond RLE, puis retirer `if (p + len > raw.size()) return
+false;`, 20 000 itérations chacune — **aucune des deux n'est attrapée**. Sous ASan, la
+seconde donne un `heap-buffer-overflow` en 2 s. C'est écrit tel quel dans `DEV.md` : au
+palier `fast` ce harnais est un test de FUMÉE ; c'est le job `sanitizers` de la CI (qui
+lance `--tier fast`) qui le rend mordant. Un garde-fou dont on surestime la portée est un
+garde-fou qu'on croit avoir.
+
+**Deux trouvailles au passage, dont une qui n'a rien à voir avec le fuzzing.**
+
+1. *Une façade qui « nettoie » cache ce qu'on cherche.* Ma première version de
+   `diskimg::decodeContainer` faisait `out.clear()` entre l'essai MSA et l'essai DIM. Or
+   `Fdc::loadImage` n'en fait pas. Avec le clear, la mutation « plafond RLE retiré »
+   passait inaperçue ; sans lui, le harnais a immédiatement montré que **le contrat
+   « refus ⇒ tampon vide » est FAUX** — `decodeMsa` peut refuser en laissant des pistes
+   décodées derrière lui (270 violations sur 5 000 itérations quand on l'exige). Sans
+   conséquence aujourd'hui (l'appelant repart de `raw` sur ce chemin), mais c'est une
+   dépendance IMPLICITE : elle est désormais écrite, dans le harnais et dans la façade.
+2. *La CI ne bâtissait pas les binaires qu'elle lance.* Les quatre jobs qui appellent
+   `run_all.py` compilaient `--target neost-headless neost-selftest`. Or A20 (la veille) a
+   ajouté `neost-stx-test` au palier `fast` ET à la liste des binaires requis : sans lui,
+   `run_all.py` sort en **2 « Build requis » avant le moindre test**. Vérifié en local en
+   retirant le binaire. Les quatre `--target` sont corrigés — et surtout la liste des
+   binaires requis n'est plus écrite à la main : `run_all.py` la **déduit des commandes
+   qu'il est sur le point de lancer**, donc elle ne peut plus diverger.
+
+Au passage, l'avertissement « .msa: RLE run too long » n'est plus émis qu'**une fois par
+décodage** (il sortait par piste : 86 lignes pour un fichier), et `NEOST_QUIET_PARSERS=1`
+le coupe — c'est ce que pose le harnais, plutôt que de rediriger `stderr` : on ne met
+jamais en sourdine le flux où un sanitizer écrit son rapport.
+
+Palier `full` vert.
+
+## A29 — le blitter, le son DMA et le FDC ont enfin une table de vérité (2026-08-28)
+
+Le plan le disait depuis l'audit : avant tout chantier structurel, **poser le filet**. Il
+manquait un étage. `selftest_logic.cpp` savait déjà instancier une puce NUE avec un
+`Scheduler` (YM2149, MFP+ACIA, RTC) ; au-dessus, il n'y avait plus que le pixel. Résultat :
+une régression du blitter se présentait comme « 3 400 px divergents à (112,57) » et
+l'enquête commençait.
+
+Trois tables ajoutées, **~50 assertions**, sans machine ni ROM — juste un `Bus` de 512 Ko,
+un `Scheduler`, et la puce :
+
+- **Blitter** : copie et incréments, masques de fin (em1 au premier mot, em3 au dernier),
+  les quatre coins de la table HOP/LOP (uns, zéro, S, S XOR D, S AND D), le multi-lignes,
+  et surtout **la tranche non-hog** — 64 accès bus, donc 32 mots avec masques pleins :
+  après la première tranche le mot 31 est copié, le 32 ne l'est pas, BUSY tient encore.
+- **Son DMA STE** : masques d'adresse (22 bits utiles, adresse paire), `$FF8900` qui est un
+  registre MOT (l'octet pair relit 0, pas $FF), masque du contrôle et du mode, et le
+  compteur VIVANT `$FF8909/0B/0D` — celui-là même que la divergence Hatari encore ouverte
+  sur la quantification HBL du refill FIFO fait poller, et qui n'était couvert par RIEN
+  (un étalon pixel ne voit pas le son, un dump WAV ne dit pas où le pointeur en est).
+- **FDC / DMA disquette** : adresse DMA relisible, paire, bornée par la taille RAM ; le
+  compteur de secteurs écrit via `$FF8604` sous SCREG **sans** devenir rémanent ; les bits
+  3-7 du statut DMA qui rejouent le dernier `$FF8604` ; et la polarité des trois entrées du
+  WD1772 quand **aucun lecteur n'est sélectionné** (TR00/INDEX/WPRT sont EFFACÉS, pas
+  forcés).
+
+**Chaque table a été vérifiée par MUTATION**, parce qu'un test qui n'a jamais échoué ne
+prouve rien : `kNonHogBusBlitter` 64 → 63 fait rougir « mot 31 copié (32ᵉ mot) » ; retirer
+le masque `$3F` du pointeur son fait rougir « octet haut masqué à $3F » ; inverser
+`updateStr(TR00|INDEX|WPRT, 0)` fait rougir les trois lignes de polarité. C'est ce que
+donne l'étage manquant : un `fichier:ligne` au lieu d'une enquête.
+
+**Deux pièges rencontrés, consignés dans `DEV.md`.** (1) Écrire une de ces tables demande
+de câbler ce que `Machine` câble — le callback `Scheduler::BLITTER`/`FDC`. Sans lui
+l'échéance est POSÉE mais jamais servie : le blit non-hog ne démarre pas et le test mesure
+du vide. C'est l'erreur que j'ai commise en premier, et elle passait pour un « 0 FAIL ».
+(2) Première version du test FDC : trois assertions VERTES qui n'atteignaient pas la
+branche qu'elles prétendaient couvrir (le statut valait 0 parce que `statusTypeI_` était
+faux). La mutation de polarité ne les faisait PAS rougir — c'est elle qui l'a révélé. Un
+test vert qui n'exerce rien est pire qu'un test absent : il rassure.
+
+`neost-selftest` passe de 159 à **209 assertions**, palier `fast`, coût inchangé à la
+milliseconde près.
+
+Palier `full` vert.
+
+## A14 — `--disk-ro` : une campagne de test ne modifie plus les images du dépôt (2026-08-28)
+
+Le symptôme était consigné depuis des semaines : deux images **suivies par git** modifiées
+dans l'arbre de travail par des runs — Eliminator le 2026-08-25, `disks/diskA.st` par le
+test F du diagnostic le 2026-08-27, restaurées à la main les deux fois. NeoST persiste
+chaque secteur écrit **au fil de l'eau** (write-through), ce qui est le bon comportement
+pour un utilisateur — une coupure ne perd pas la sauvegarde du jeu — et un piège pour une
+campagne de test. Et `disks/etalons/` compte **13 images suivies** : une écriture invitée
+sur l'une d'elles ferait dériver la donnée d'entrée d'un étalon sans qu'une seule ligne de
+code ait bougé.
+
+**`--disk-ro` protège le FICHIER, pas la disquette.** Les écritures continuent d'aller dans
+l'image en RAM — le programme invité relit ce qu'il a écrit, rien ne change pour lui — et
+seul le write-through est coupé (`Fdc::writeBack` pour `.st`/`.msa`/`.dim`, `Fdc::stxPersist`
+pour l'overlay `.wd1772` d'une STX). Une protection en écriture (`dk.writeProtect`), elle,
+changerait ce que le programme OBSERVE, donc la mesure : c'est exactement ce qu'il ne
+fallait pas faire.
+
+**La preuve, sur le seul programme de la pyramide qui formate vraiment une disquette.** Le
+test F du diagnostic MegaSTE écrit sur A *et* B. Sans l'option, les deux fichiers changent
+de md5. Avec, ils sont **intacts** — et le dump série est **byte-identique** à celui du run
+qui écrivait : 11 Pass, 0 Fail, « Q Tests Completed », « No VME board ». La machine invitée
+n'a rien vu. Contre-épreuve à l'échelle du corpus : les 23 étalons passent avec l'option,
+tous à 0 px.
+
+**Deux garde-fous, et le vrai est dans `full`.** `run_megaste_diag.py` passe désormais
+`--disk-ro` et **échoue** si une image sacrificielle a bougé d'un octet (vérifié en le
+déclenchant : option retirée → « ÉCHEC A14 : sacA.st a été MODIFIÉ », code 1). Les copies
+sacrificielles restent : ceinture ET bretelles, elles couvrent les chemins d'écriture hôte
+que `--disk-ro` ne couvre pas. `run_etalons.py` passe l'option sur toutes ses captures. Au
+palier `fast`, `check_headless_options.py` ne vérifie que l'existence et l'annonce de
+l'option — et le dit : aucun programme invité de ce palier n'écrit sur disquette, la preuve
+de bout en bout ne peut pas y vivre.
+
+⚠ Hors périmètre, assumé et écrit : les images **ACSI** (`--acsi`, `--sd1/2`) et le disque
+**GEMDOS** (`--gemdos`) écrivent toujours sur l'hôte. Les protéger demanderait un overlay
+copie-sur-écriture, pas un interrupteur.
+
+Palier `full` vert.
+
+## A16b — le segfault du chantier V3 : un invariant rompu par `replayGlue`, pas un défaut du selftest (2026-08-28)
+
+`NEOST_LINELEN_ATTR=1` faisait SEGFAULTER `--glue-selftest` — sans une ligne de sortie,
+code 139. Le TODO portait l'hypothèse : « probable : `glueLineStart_` vide/désynchronisé
+dans le selftest ». Elle était juste, et le sanitizer la confirme **à la ligne près** :
+
+    runtime error: reference binding to null pointer of type 'long long'
+    AddressSanitizer: SEGV on unknown address 0x000000000000 (READ)
+      #0 Shifter::liveGlueCatchUp(int)   Shifter.cpp:537
+      #1 Shifter::liveLineDisplayed(int) Shifter.cpp:1259
+      #2 Shifter::glueSelfTest()         Shifter.cpp:2219
+
+**Mais le défaut n'était pas dans le selftest.** `glueLineStart_` — l'échelle des débuts
+de ligne réels, le cœur du canal V3 — doit TOUJOURS avoir la taille de `glueLines_` :
+`liveGlueCatchUp` l'indexe sans garde, en s'appuyant dessus, et `Shifter::serialize`
+revalide déjà l'invariant au chargement d'un save-state. Or **seul `beginFrame`** le
+tenait. `replayGlue`, qui redimensionne `glueLines_` aussi, le rompait :
+
+- le glue-selftest appelle `replayGlue()` SANS `beginFrame()` — `glueLineStart_` restait
+  **vide**, `data()` valait `nullptr`, et le premier `liveLineDisplayed()` du test 4bis
+  déréférençait zéro. Crash garanti ;
+- et **en production**, silencieusement : le commentaire de `serialize` admet lui-même que
+  `replayGlue()` peut redimensionner `glueLines_` en cours de trame (lpf changé) — dans ce
+  cas `glueLineStart_` restait plus COURT et les lectures live sortaient du tas. Un bug de
+  mémoire, pas une bizarrerie d'auto-test.
+
+Correctif d'une ligne utile dans `replayGlue` : `resize` (pas `assign` — les débuts de
+ligne calculés par le passage LIVE de la trame en cours sont conservés, seules les lignes
+nouvelles sont mises à zéro). Vérifié sous ASan+UBSan : plus une seule erreur, ni sur
+l'auto-test ni sur 300 trames de No Cooper et Cuddly Demos avec le verrou armé.
+
+**Le garde-fou : `glue_selftest_attr`.** Un chemin opt-in que personne n'exécute pourrit —
+celui-ci segfautait depuis des semaines sans qu'aucun palier ne PUISSE le voir, puisque
+tous tournent avec le verrou à OFF. Le manifeste accepte désormais un champ `env` pour
+rejouer un auto-test sous un verrou d'émulation ; la nouvelle entrée rejoue les 39
+assertions de la machine Glue avec `NEOST_LINELEN_ATTR=1`, pour ~0,1 s. Fil-piège vérifié
+en le déclenchant : correctif retiré, rebuild, le runner rend
+« ÉCHEC glue_selftest_attr (exit -11) » et sort 1.
+
+**Ce que ça ne prouve PAS.** Le palier `full` est vert *avec le verrou armé* — 23 étalons,
+tous à 0 px. C'est une **non-régression du canal**, pas un feu vert : **aucun étalon
+n'exerce la géométrie mi-trame 50↔60 Hz** que V3 vise (priorité n°1 des divergences).
+Promouvoir le verrou sur cette base serait exactement le pari que le § « Garde-fous du
+plan » interdit. Le prochain pas réel est un étalon qui bascule la fréquence EN COURS DE
+TRAME — généré ou calé à l'oracle.
+
+Palier `full` vert, avec et sans le verrou.
+
+**Trouvé en validant ce correctif — le banc de débit criait au loup.** Un `--tier full`
+de contrôle a rendu `blitter/boot = 0,604 (réf 0,888, −32,0 %)` → ÉCHEC ; deux passages
+isolés du MÊME binaire, aussitôt après, donnaient **−2,4 %** et **−6,8 %**, et le palier
+relancé au repos **−2,6 %**. La machine bâtissait un oracle Hatari en parallèle. Le banc
+mesure ses charges SÉQUENTIELLEMENT : une bouffée de charge qui couvre une charge mais pas
+l'étalon de vitesse fausse le ratio, et le « meilleur de REPS » n'y peut rien si la
+bouffée dure plus longtemps que les REPS. Le message d'échec disait déjà « relancer avant
+de conclure » — il le disait à l'humain, et la CI, elle, rougissait. `run_perfbench.py`
+fait désormais une **seconde passe complète avant de rougir** et n'échoue que sur les
+ratios hors tolérance **aux deux passages** ; le surcoût n'est payé que dans le cas qui
+allait échouer, et un vrai surcoût de chemin franchit les deux. C'est la leçon du
+2026-08-25 sur les grandeurs dépendantes de la charge, appliquée à l'outil qui la mesure —
+un garde-fou qui crie au loup finit désarmé.
+
+## Tout ce qu'on livre est nommé, avec sa licence — et GLFW ne l'était nulle part (purge pas 5, 2026-08-28)
+
+Cinquième pas du séquencement de la purge (§ BLOQUANT du `TODO.md`). L'item demandait de
+compléter le tableau des composants tiers du README avec libmt32emu, stb_image, libslirp,
+SDL2 et les TOS Atari. En le faisant, il en manquait un **sixième que personne n'avait
+listé** : **GLFW**. Il est compilé en statique dans le binaire macOS (tag 3.4, bâti par
+`packaging/macos/package_macos.sh`) et Windows (MinGW-w64), et embarqué en `.so` dans
+l'AppImage — donc présent dans TOUS les paquets de bureau — et il n'apparaissait ni au
+README, ni dans le `THIRD-PARTY.txt` qui accompagne chaque paquet.
+
+**Les deux documents sont désormais complets et cohérents** : Moira, Dear ImGui,
+miniaudio, **GLFW**, **libmt32emu 2.8.3** (LGPL 2.1+, *lié statiquement*), **stb_image
+v2.30**, **SDL2 2.30.9** (paquet Android), EmuTOS, DejaVu / Font Awesome, plus la mention
+⚠ des TOS Atari que les paquets de bureau redistribuent encore par défaut. La note LGPL
+est explicite sur ce qu'elle impose ici : le lien statique est permis tant que le
+destinataire peut recompiler contre une version modifiée — la GPL 3 du dépôt, qui publie
+cette copie de Munt inchangée, y suffit. Au passage, le `THIRD-PARTY.txt` livré perd ses
+deux appendices FRANÇAIS ajoutés après coup à un document anglais : ils rentrent dans le
+corps du texte.
+
+**Une licence corrigée** : le `CMakeLists.txt` annonçait « libslirp (LGPL 2.1+) ». Le
+fichier `LICENSE` de la bibliothèque installée dit **BSD-3-Clause** (Danny Gasparovski,
+1995-96). Corrigé — et le README précise ce que la CI disait déjà en commentaire :
+libslirp est une dépendance de compilation **optionnelle et NON LIVRÉE**, les builds de
+release sont faits sans elle.
+
+**Le verrou : `tools/check_licenses.py`, au palier `fast`.** Huit jobs de CI vérifiaient
+déjà que les *fichiers* de licence accompagnent chaque paquet ; aucun ne lisait leur
+*contenu*, et c'est exactement là que l'omission se loge. Le contrôle dresse la liste des
+composants livrés depuis les fichiers de build (`extern/<nom>` cité par le CMakeLists ou
+par le paquet Android — `extern/hatari`, ni compilé ni redistribué, est explicitement
+hors liste) et exige que chacun soit nommé, **avec une licence**, dans le README ET dans
+le `THIRD-PARTY.txt`. Il cherche la licence sur TOUTES les lignes qui nomment le
+composant, pas sur la première : la première version n'en regardait qu'une et criait à
+tort sur Moira et GLFW, cités plus haut en prose — un contrôle qui crie à tort finit
+désarmé. Fil-piège vérifié en le déclenchant (ligne GLFW retirée du README → sortie 1 avec
+le motif exact). Ce qu'il ne sait pas voir, et qui reste à relire à la main : les
+bibliothèques que `linuxdeploy` embarque toute seule dans l'AppImage.
+
+Palier `full` vert. Il reste au séquencement les pas **3** (la purge et la réécriture
+d'historique) et **4** (basculer le défaut des paquets sur `NEOST_PACKAGE_NO_ATARI_TOS=1`)
+— les deux sont des décisions de mainteneur, pas du travail technique en attente.
+
+## Le palier `fast` ne dépend plus d'aucun fichier propriétaire, et un SKIP ne peut plus se cacher dans le vert (purge pas 2, 2026-08-28)
+
+Deuxième pas du séquencement de la purge (§ BLOQUANT du `TODO.md`), dans la foulée
+d'A10. Trois sous-suites du palier `fast` seraient tombées en **rouge dur** le jour où
+les TOS Atari quittent le dépôt — la politique « ROM absente = SKIP recensé » de
+`run_etalons.py` ne les couvrait pas. C'est réglé de deux façons, selon ce que chacune
+peut faire.
+
+**Deux migrent, et ça ne change rien à ce qu'elles mesurent.** `run_selftests.py`
+(`diag_cart`) et `run_cyclebench.py` passent de `tos102uk` à `etos192fr`. Leurs deux
+programmes prennent la main **avant le TOS** — cartouche diagnostic $FA52235F pour l'un,
+cartouche bench pour l'autre — donc la ROM ne sert qu'à construire la machine. Vérifié
+plutôt que supposé : le dump série de `diag_cart` est **identique octet pour octet** sous
+`tos102uk` (50 Hz), `etos192fr` (50 Hz) et `etos192us` (60 Hz) — 4 verdicts PASS, mêmes
+lignes ; et le golden `tests/reference/cyclebench.json`, posé sous `tos102uk`, **passe tel
+quel** sous EmuTOS avec sa tolérance de 0 cycle (il n'a PAS été régénéré — c'est ce qui
+fait la preuve). `etos192fr` a été retenu pour avoir la même fréquence de balayage que la
+ROM qu'il remplace : la bascule ne change rien, même hors des chemins exercés.
+
+**Une ne peut pas, et on dit pourquoi.** `run_midi_sequencer.py` dépend de DEUX fichiers
+non redistribuables : le TOS 1.04 FR et **Cubase Lite** (Steinberg, 33 fichiers suivis par
+git — désormais listés dans le tableau du § BLOQUANT, chiffre gardé par
+`check_doc_claims.py`). Migrer la ROM ne suffirait pas, et ne marcherait pas : le scénario
+repose sur l'auto-lancement `#Z` de `DESKTOP.INF` (« Install Application » du TOS 1.04),
+qu'EmuTOS n'honore pas — il lit `EMUDESK.INF`. Mesuré : sous `etos192fr`, C: est bien
+monté, mais Cubase ne démarre pas et **0 octet MIDI** sort. Elle applique donc la
+politique de SKIP recensé.
+
+**Convention posée : le code de sortie 77 = « sauté, recensé ».** Ni 0 ni 1.
+`run_selftests.py`, `run_midi_sequencer.py` et `run_megaste_diag.py` le rendent quand il
+leur manque une donnée non redistribuable, et `run_all.py` le distingue : le bilan liste
+les étapes qui n'ont RIEN vérifié et se termine par « TOUS LES PALIERS OK — **COUVERTURE
+AMPUTÉE** ». Avant, ces suites sortaient 0 : le SKIP du diagnostic MegaSTE, par exemple,
+s'imprimait au milieu de centaines de lignes puis disparaissait sous un « TOUS LES PALIERS
+OK » plein. C'est le « vert creux » de l'audit, appliqué à l'orchestrateur lui-même. Les
+deux chemins de SKIP ont été exercés pour de vrai (ROM pointée sur un fichier inexistant),
+seuls puis ensemble : sortie 77, bilan amputé, code de retour global 0.
+
+**Et un verrou pour que ça ne revienne pas.** `run_all.py` relit, au démarrage, le CODE
+des outils que le palier `fast` lance (commentaires ignorés — ils racontent l'histoire,
+ils n'ouvrent pas de fichier) et les ROM passées en argument : un `roms/tos*.img` codé en
+dur fait sortir 2 avec le `fichier:ligne`. Un outil garde le droit de nommer un fichier
+propriétaire s'il porte la constante `EXIT_SKIPPED` — c'est-à-dire s'il sait s'en passer.
+Fil-piège vérifié en le déclenchant : remettre `tos102uk` dans `run_cyclebench.py` est
+attrapé à la ligne près. Ce couplage codé en dur est exactement ce qui rendait le nettoyage
+juridique « impossible sans casser la CI » ; il ne peut plus se reformer en silence.
+
+Palier `full` vert (1 min 40).
+
+## Trois démos étalons quittent les ROM Atari — A10 à moitié soldé, l'autre moitié réfutée (2026-08-28)
+
+Le § BLOQUANT du `TODO.md` fait d'**A10** le premier pas de la purge : tant que le filet
+pixel dépend de ROM propriétaires, purger ampute le filet. Sept étalons étaient concernés.
+
+**Trois migrés sur `etos192fr` (EmuTOS 192 Ko, PAL), référence commise INCHANGÉE :**
+`cuddly_demos` (`--frames` 3500 → 3655), `nocooper` (6802 → 6932), `nocooper_greetings`
+(29500 → 29700). Contrairement aux 4 étalons à disque généré migrés le 2026-08-19, ces
+démos ne bootent PAS d'un secteur autonome (celui de `nocooper.msa`/`cuddly_demos.msa` est
+chargé par le TOS) — mais l'image n'en dépend pas davantage : **seule la durée du boot
+change**, donc la numérotation des trames. Ce n'est pas supposé, c'est mesuré : la capture
+NeoST sous EmuTOS est **byte-identique** (0 px / 114816, crop `buffer_noled`) à la
+référence oracle Hatari posée sous TOS 1.02. Contre-épreuve à l'oracle sur `cuddly_demos` :
+Hatari + EmuTOS rend la même image (trame Hatari 3720 ↔ trame NeoST 3654 de ce run) —
+NeoST et Hatari restent byte-exacts sur cette démo, ROM libre comprise. Et
+`nocooper_greetings` retombe aussi à 0 px de l'oracle ARCHIVÉ (`nocooper_greetings_oracle.png`),
+pas seulement de sa self-capture.
+
+**Méthode du recalage** (à réutiliser, elle a coûté la moitié du chantier) : balayer les
+trames à **pas 1** et retenir CELLE qui est à 0 px, **jamais la moins pire**. Sur ces
+écrans animés le voisinage n'est pas une pente douce : la trame suivante est déjà à
+7 548 px (`cuddly_demos`) ou 19 069 px (`nocooper`). Un balayage à pas 20 — le premier
+essai — ne voyait qu'un plateau à ~15 % et concluait à tort « la démo ne rend pas pareil ».
+Corollaire : `--frames N --screenshot` capture la trame **N-1** de `--shot-every`
+(convention déjà présente dans le manifeste : `frames: 1200, frame: 1199`) ; le vérifier
+d'abord évite de chercher un décalage qui n'existe pas.
+
+**Les 3 étalons Spectrum 512 ne migreront PAS — réfuté à l'oracle, ne pas retenter.** La
+cause est enfin nommée : `spectrum_512_auto_diapo.st` **n'a pas de secteur de boot
+exécutable** (somme des 256 mots = $FB35, pas $1234) ; la diapo est lancée par le dossier
+`AUTO` (`SYNC.PRG` + `SPSLIDE8.PRG`). Sous EmuTOS le programme AUTO démarre (écran noir,
+glyphes rouges illisibles vers la trame 350) puis abandonne, et le bureau GEM apparaît —
+écran figé de la trame 600 à la fin. Réflexe « vérifier la ROM avant de déclarer un bug »
+appliqué : **Hatari + `etos192fr` rend le même bureau** (22 px d'écart, tous dans la bande
+de la LED disquette d'Hatari — donc le bureau EmuTOS de NeoST est lui-même byte-exact vs
+l'oracle, mesure incidente). `etos256fr` échoue identiquement. `docs/TEST_SOFTWARE.md`
+l'affirmait déjà depuis le 2026-08-19 sans la preuve ni la cause ; le `TODO.md`, lui,
+comptait encore ces trois-là parmi les migrables.
+
+**Bilan chiffré** (recompté, gardé par `check_doc_claims.py`) : **11 étalons pixel sur 15**
+survivent au retrait des TOS Atari, contre 8 la veille. Reste `union_demo` (disquette
+absente du dépôt, donc non testable) et les 3 spec512, qui deviendront des SKIP recensés
+le jour de la purge — à assumer, ou à racheter par un étalon spec512 **généré** (secteur de
+boot autonome écrivant la palette en cours de ligne, esprit `make_overscan_test.py`).
+
+**LE PRIX, mesuré et assumé** — « justesse validée, coût ignoré » est déjà au journal
+comme erreur de méthode : le palier pixel passe de **46 s à 50 s** de mur d'horloge
+(`run_etalons.py` complet, 2 runs de chaque côté, poste au repos, A/B sur le même arbre :
+46,2 / 46,5 s → 50,0 / 50,3 s). Le mur reste `nocooper_greetings`, qui passe de **41,3 à
+45,1 s** — dont 0,7 % viennent des 200 trames ajoutées, le reste (~8 %) du fait que NeoST
+émule cette démo un peu plus lentement sous EmuTOS que sous TOS 1.02, sans qu'un pixel
+change. 4 secondes pour un filet qui survit à la purge : c'est acheté.
+
+⚠ **Et la mesure a d'abord menti** — la leçon du 2026-08-25 (« un seuil absolu sur une
+grandeur dépendante de la CHARGE ») s'est re-jouée ici en direct : les premiers relevés,
+pris pendant que la machine bâtissait un oracle Hatari et convertissait 500 PNG, donnaient
+« 46 s → 90 s » et « 43 s → 63 s », soit un surcoût **onze fois** trop gros. Le chiffre
+n'est devenu vrai qu'une fois les deux côtés mesurés au repos, en alternance, deux fois
+chacun. Une mesure de durée sans description de la charge n'est pas une mesure.
+
+**Bonus NON acquis, et c'est écrit** : raccourcir `nocooper_greetings` (il borne à lui seul
+le mur du palier pixel). Trois tentatives mesurées : espaces resserrés à 2 000 puis à 600
+trames d'intervalle → l'écran greetings n'est **jamais** atteint (au mieux 24 508 px) ;
+aucun espace du tout → pas davantage (la démo plafonne sur un autre écran). Et décaler les
+5 espaces de +141 trames ne change RIEN à l'arrivée (greetings toujours à 29 610) : la
+durée de la dernière partie ne dépend pas d'eux. La démo joue ses parties à son rythme
+(l'écran change sans touche aux trames 2 000, 2 800, 3 700…) et un espace anticipé n'est
+pas pris. Trancher demande de savoir QUAND la démo relit le clavier ; re-tirer un
+calendrier au hasard ne tranchera rien.
+
+**Complément reversé le 2027-01-01 — ROM libres : compte des étalons sans ROM Atari, et migration du 2026-08-19 des quatre étalons à disque généré (date antérieure à la période de cette archive) (retiré de `docs/TEST_SOFTWARE.md`).**
+
+Note d'intégration : histoire datée retirée ; TEST_SOFTWARE.md garde les deux tableaux, la règle du code 77 et le paragraphe Spectrum 512. Les comptes « 11 auto-tests + 39 étalons machine » et « 4 étalons sur tos102uk/tos162us » sont périmés (le _comment de tools/etalons.json fait foi).
+
+Sans les deux ROM Atari, il reste **11 auto-tests + 39 étalons machine** (ST ×20, STE ×19 au manifeste, recompté 2026-10-20) — c'était **5** avant les deux passes d'A10 du 2026-08-28 : migration de trois démos sur EmuTOS, puis l'étalon spec512 GÉNÉRÉ.
+
+Les **4 étalons à disque généré** (`overscan_top`, `trace_odd`, `scroll_8264`,
+`scroll_8265`) ont été migrés sur EmuTOS le 2026-08-19 : leur programme est un secteur de
+boot autonome (il pose lui-même résolution, palette et base écran), donc le TOS ne fait que
+le charger. Vérifié plutôt que supposé — capture EmuTOS vs capture TOS propriétaire = 0 px,
+oracle Hatari EmuTOS vs oracle Hatari TOS = 0 px, références inchangées.
+
+## Second ménage du TODO : le journal de la journée part d'ici, le TODO redevient une liste d'OUVERT (2026-08-27)
+
+La journée d'audit + P1 + P2 avait redéposé dans le TODO ce qu'elle venait d'y
+enlever : blocs « ✅ SOLDÉ » (P1/A16-A24, A25-A27), récit du filet GUI dans A9,
+narratifs de clôture beam-sync dans deux sections. Tout le clos est ICI (entrées
+datées ci-dessous) ; le TODO repasse de 411 à 363 lignes et ne porte plus que :
+
+- le § BLOQUANT RELEASE (décision de mainteneur, séquencement en 5 pas) ;
+- les items ouverts **A3, A9-A15, A16b, A28-A37** — la numérotation A*n* reste
+  continue, LES TROUS SONT DU TRAVAIL FAIT (le TODO le dit désormais en une ligne
+  au lieu de re-raconter chaque clôture) ;
+- le catalogue (1 bug + 2 suivis), les divergences restantes (§ Divergences et
+  § Précision cycle FUSIONNÉS — les deux ne faisaient plus que pointer l'un vers
+  l'autre autour du même restant), et la roadmap par sous-système élaguée
+  (dates de contexte devenues inutiles retirées, « la pyramide est en place »
+  remplacé par un renvoi CLAUDE.md/DEV.md pour ne pas dupliquer des chiffres
+  qui bougent).
+
+## La boucle rapide voit des pixels, le palier pixel tourne en parallèle (A27, 2026-08-27)
+
+- **`run_etalons.py --jobs`** (défaut auto = min(4, cpus)) : les étalons machine sont
+  indépendants — chacun tourne dans son processus, sortie bufferisée et rejouée dans
+  l'ordre du manifeste, listes de SKIP re-fusionnées (le parallélisme ne doit pas
+  avaler un recensement). Séquentiel forcé avec `--oracle`/`--update-ref` ; les
+  générateurs de disques sont appelés AVANT le pool. Mesuré : palier pixel **66 s →
+  46 s**, borné par le seul `nocooper_greetings` (~46 s) — le prochain gain est le
+  raccourcissement de CET étalon, pas davantage de parallélisme.
+- **Le palier `fast` n'est plus aveugle au rendu** : 4 étalons pixel courts
+  (`overscan_top`, `trace_odd`, `scroll_8264`, `blitter_timer` — bordures Glue,
+  exceptions CPU, scroll STE, blitter/ordonnanceur), tous sur ROM EmuTOS libre
+  (prêt-à-purge). `fast` complet : **~12 s** (boot GUI, STX et pixels inclus) —
+  chiffre mis à jour partout (`CLAUDE.md`, `TODO.md`, `TEST_SOFTWARE.md`), et
+  `CLAUDE.md` précise que ces 4 pixels sont un garde-fou, PAS une couverture :
+  « avant de conclure sur le rendu, `--tier full` » reste la règle.
+
+## L'OBJECTIF est gardé par une machine + les chiffres de la doc se recomptent (A25 + A26, 2026-08-27)
+
+**A25 — la suite Q du diagnostic MegaSTE est rejouée à chaque palier `full`.** Le 12/12
+qui a déclaré l'objectif atteint était une validation MANUELLE, non gardée — une
+régression MegaSTE (SCU, SCC, DMA, RTC…) serait restée invisible de toute la pyramide.
+`tools/run_megaste_diag.py` (~14 s) rejoue la recette — redécouverte au banc, la session
+d'origine ne l'avait pas consignée : menu du diag à l'écran avant la trame 300, « Q » +
+Return à 320 (scancodes `10,90,1c,9c`), `--loopback-at 330` (APRÈS l'injection datée,
+leçon OUTIL-1), `--dma-fixture`, `--fastfdc`, fin de suite mesurée entre les trames
+5000 et 6500 → 8000 de marge, disquettes A ET B sacrificielles (le test F formate,
+piège A14). Verdict série STRICT : exactement 11 « Pass » (R,O,M,T,D,I,L,P,F×2,Y) +
+« No VME board » (fidèle) + « Q Tests Completed » + zéro « Fail » — le leurre « No
+loopback connector » documenté dans l'en-tête. Dépendances Atari (TOS 2.06 + cartouche)
+absentes → **SKIP recensé**, jamais un faux vert ; c'est pourquoi l'étape vit dans
+`full`, jamais dans `fast` (prêt-à-purge). Au passage, mesuré : sur **EmuTOS** la suite
+rend 11/12 — le test O échoue LÉGITIMEMENT (CRC EmuTOS hors table Atari), d'où le choix
+du TOS d'époque.
+
+**A26 — `check_doc_claims.py` : les ancres gardaient les symboles, ceci garde les
+CHIFFRES.** Neuf affirmations vérifiées contre leur source de vérité recalculée
+(git ls-files, etalons.json, wc -l) ; motif introuvable = échec aussi (une reformulation
+ne désarme pas le contrôle en silence). Au palier `fast`. **Il a attrapé une dérive à
+son premier run** : `main.cpp` annoncé 5 017 lignes, recompté 4 814 (l'extraction A21
+du matin même). Passe de péremption faite dans la foulée : le `_comment` d'`etalons.json`
+recompté (15 étalons, plus 12 ; le MegaSTE n'est plus « couvert par rien ») ;
+`CYCLE_ACCURACY.md` §4 réécrit (le beam-sync y était encore « le chantier ouvert » avec
+le texte du 2026-06-18 — section remplacée par le récit de clôture) ; la borne MFP
+« ≤ 1 instruction » corrigée en « 157 cycles mesurés » dans le résumé de
+`HATARI_DIVERGENCES.md` (le détail, plus bas dans le même fichier, était déjà juste) ;
+et `MOIRA_WINUAE_CONVERGENCE.md` reçoit un bloc **« ÉTAT COURANT »** daté en tête —
+chantier CLOS, valeurs en vigueur (read −6 / write +2, PAR PAIRE), plan §8 exécuté —
+pour que l'état ne s'obtienne plus qu'en lisant 700 lignes de journal dans l'ordre.
+
+## Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)
+
+Chaque item validé au palier `full` (15 étalons pixel + cycle-bench à tolérance zéro),
+TOUS LES PALIERS OK en fin de passe.
+
+- **A16 — `NEOST_LINELEN` tranché, et le tranchage a instruit un bug.** L'hybride
+  Machine-ON/Shifter-OFF n'était pas un choix : le basculement du défaut à ON
+  (tranchage WS3 du 2026-07-08) avait oublié les quatre sites Shifter. Tenté :
+  unifier à ON → le glue-selftest **SEGFAULTE** — et il segfaultait déjà sur le code
+  d'avant via la recette d'A/B documentée `NEOST_LINELEN=1`. Verdict : ce sont DEUX
+  fonctionnalités — le canal Machine validé garde `NEOST_LINELEN` (ON, =0 pour
+  l'A/B, lecteur unique `Shifter::lineLenEnv`), l'attribution expérimentale V3 passe
+  sur `NEOST_LINELEN_ATTR` (OFF) avec son segfault consigné (**A16b** au TODO).
+  Poser `NEOST_LINELEN=1` pour un A/B n'arme plus un chemin non validé.
+- **A17** — version de save-state en constante unique (`kStateVersion`) ; le message
+  de rejet annonçait « writes v16 » pour un build qui écrit v17.
+- **A18** — `run_timed()` (verdict 124, façon timeout(1)) sur les ~15 appels à
+  l'émulateur des 5 runners : un 68000 qui boucle ne consommera plus les 45 min du
+  job CI sans diagnostic. Budgets par nature d'étape (selftest 300 s, pixel 900 s,
+  oracle 1800 s).
+- **A19** — les selftests de `run_all.py` sont sélectionnés **par type** depuis
+  `etalons.json` (fin de la liste d'IDs en dur) : l'orphelin `serloop_selftest` est
+  branché (il passe), et un selftest ajouté au manifeste est exécuté d'office.
+- **A20** — `stx_writetrack_test` sort d'`EXCLUDE_FROM_ALL` et entre au palier
+  `fast`, sur une image STX **FORGÉE** en mémoire (l'ancien défaut — Rick Dangerous
+  cracké — n'existait même plus dans le dépôt : le test était doublement mort).
+  ⚠ piège évité : ses `assert()` seraient vidés par le -DNDEBUG du profil Release —
+  `-UNDEBUG` forcé sur la cible.
+- **A21** — le clavier vit dans `gui/StKeys`, module PARTAGÉ bureau/web (même
+  recette qu'`AudioMix`) : le navigateur récupère le pavé numérique, Undo, Help et
+  le keymap international (AZERTY sous TOS FR tapait en QWERTY), et le pays TOS est
+  armé au boot ET au changement de ROM côté web.
+- **A22** — `--from-cfg` appelle `parseConfigLine` (le lecteur du GUI) : plus de
+  liste de clés à tenir à jour, la classe de bug qui a récidivé deux fois est fermée.
+  Sentinelles sur machine/mem/cpu (défaut headless Ste ≠ défaut Config st).
+- **A23** — `Bus::stealBusCycles` : la primitive unique du vol de cycles bus
+  (l'invariant « MÊME QUE BL3 » vivait recopié dans `Blitter::billCycles` et
+  `Fdc::billDmaCycles`). Cycle-bench inchangé au cycle près.
+- **A24** — les 14 clés `crt_*` de `neost.cfg` sont bornées NaN+clamp aux plages de
+  `CrtParams.h` (la leçon `volume=nan` appliquée au bloc voisin), `crt_mask=` borné
+  0..3.
+- **Boot GUI dans run_all (A9a)** : 400 trames EmuTOS + capture non uniforme à
+  chaque palier quand un affichage existe (sauté ET DIT sinon) — `build/neost`
+  n'était couvert localement par rien. `--run-frames` est devenu un vrai mode
+  harnais : gel CENTRAL de `saveConfig` (6 appelants, dont la résolution MIDI qui
+  réécrivait `midi_out_port=0` depuis un contexte sandboxé) + `imgui.ini` ni lu ni
+  écrit — constaté avant la garde : le boot GUI de test écrasait `rom=`/`rtc=` du
+  poste de dev.
+
+Note de véracité : l'audit annonçait le palier fast « périmé d'un facteur ~5 »
+(15-20 s) — la mesure donne **4,8 s**. C'est le chiffre mesuré qui fait foi partout.
+
+## Audit d'architecture quatre dimensions + grand ménage du TODO (2026-08-27)
+
+Quatre audits indépendants (cœur, frontends, tests/CI, fidélité/docs/gouvernance) menés sur
+l'arbre au commit `ee617e4`, croisés avec des vérifications directes (build propre, palier
+`fast` vert en 4,8 s, `git ls-files` recompté). Bilan d'ensemble : **~6,5/10** — fidélité
+d'émulation 8,5 (zéro divergence Hatari de sévérité haute ouverte, vérifiée entrée par
+entrée), sécurité des parseurs 8,5, headless 8, modèle temporel 7,5, save-state 7,
+documentation 6,5, tests/CI 6, cœur 6, frontends GUI 4, **gouvernance juridique 3** (le
+§ BLOQUANT du TODO). Le fil conducteur, écrit dans `gui/AppConfig.hpp` par le projet
+lui-même : *ce qui est testable est bon, ce qui ne l'est pas dérive.*
+
+**Trouvailles neuves versées au TODO en items A16-A37** (plan de correction P1/P2/P3),
+dont les plus notables :
+- `NEOST_LINELEN` a **deux défauts contradictoires** (`Machine.cpp` : `true` ;
+  4 sites `Shifter.cpp` : `false`) — l'hybride que le commentaire d'en-tête de
+  `Shifter.cpp` dénonce existe en production, dans l'autre sens (A16) ;
+- `serloop_selftest` est **orphelin** : la liste d'IDs codée en dur de `run_all.py` ne
+  l'exécute dans aucun palier, et rien ne peut le signaler (A19) ;
+- `tests/stx_writetrack_test.cpp` est du code de test **mort** (`EXCLUDE_FROM_ALL`,
+  jamais compilé) alors que le parseur STX n'a aucun autre test (A20) ;
+- le clavier du frontend **web** est amputé (pavé numérique, Undo, Help, clavier
+  international absents — copie partielle du keymap de `main.cpp`) (A21) ;
+- le message de rejet des save-states annonce « writes v16 » alors que le build écrit
+  v17 — la constante vit en double (A17) ;
+- la validation MegaSTE 12/12 est **manuelle et non gardée** — aucun étalon ne couvre
+  MegaST/MegaSTE/TOS 2.06, `etalons.json` l'avoue lui-même (A25) ;
+- le servo audio et la boucle de cadence existent en **trois copies** (GUI/web/android),
+  `kCpuHz` en quatre (A28) ; `--from-cfg` relit `neost.cfg` par une copie qui a déjà
+  divergé deux fois (A22) ;
+- le pin upstream de Moira n'est écrit **nulle part** dans `extern/moira/NEOST_VENDOR.md`
+  et le `Cputester/` a été élagué : le fork n'est ni rebasable ni re-validable (A35).
+
+**Grand ménage du TODO** (482 → 444 lignes : ~160 lignes de clos/périmé retirées, le plan
+A16-A37 ajouté ; ne reste que l'OUVERT) :
+- **Retiré car clos et déjà consigné ici** : les chroniques Slirp/Little Snitch, fenêtres
+  EtherNEC ROM3/ROM4 et CAB/theoldnet (entrées du 2026-08-27 ci-dessous, recettes
+  incluses) ; les items barrés SCSI-NCR5380/NVRAM/ROM TOS MegaSTE (entrée « MegaSTE au
+  banc ») ; la matrice MegaSTE validée (seul le reste DD/HD × cache demeure).
+- **Affirmations périmées corrigées** (constat de l'audit : la doc dérive là où
+  `check_doc_anchors.py` ne regarde pas — les chiffres) : « beam-sync casse EL/Cuddly/SHO »
+  retiré de la priorité n°1 (chantier **clos** depuis les passes du 2026-07-09 et du
+  2026-08-06 — EL 12402/12402, Cuddly 250/250, SHO résolu ; le TODO l'affichait encore
+  comme front actif sept semaines plus tard) ; « 44 ROM » → **37** ; « 6 étalons sur 13 »
+  → **8 sur 15** ; `wasm/index.data` retiré du § BLOQUANT (plus suivi depuis le
+  2026-08-23) ; `main.cpp` « 4 980 » → **5 017** lignes ; borne MFP « ≤ 1 instruction »
+  → **157 cycles mesurés** ; palier fast « ~3 s (2026-08-19) » → **4,8 s (mesuré
+  2026-08-27)** — également corrigé dans `docs/TEST_SOFTWARE.md`. Restent
+  `docs/CYCLE_ACCURACY.md` §4 et `docs/MOIRA_WINUAE_CONVERGENCE.md` (journal par
+  accrétion) : c'est l'item **A26**, avec un `check_doc_claims.py` à créer sur le modèle
+  des ancres.
+- **Archivé ici — les deux erreurs de méthode du 2026-08-25** (retirées du TODO, à ne pas
+  recommettre) : (1) *un seuil absolu sur une grandeur dépendante de la charge* — `timer
+  IRQ max lateness` avait été inscrit comme sonde « doit rester à 132 » ; faux (147, 156,
+  157, 163 relevés ailleurs) — cette métrique se compare à charge identique, jamais à un
+  seuil : un faux garde-fou coûte plus cher qu'aucun garde-fou ; (2) *justesse validée,
+  coût ignoré* — BL4 validé au pixel sans aucune mesure de débit alors qu'il multiplie
+  les appels au dispatch (coût mesuré nul a posteriori par le perfbench).
+
+## LE MEGASTE AU BANC FIELD SERVICE — suite Q 12/12, l'objectif de tête du TODO est ATTEINT (2026-08-27)
+
+L'objectif déclaré en tête du `TODO.md` (« émuler proprement un MegaSTE ») listait trois
+manquants : SCSI/NCR5380, TOS 2.05/2.06, NVRAM. Bilan du chantier : **les trois étaient
+soit déjà faits, soit des idées fausses** — et la validation a débusqué deux vrais bugs
+(un d'outillage, un d'émulation SCC) qui font passer la suite Q du diagnostic Atari.
+
+**Les trois « manquants » du TODO, tranchés :**
+- **SCSI/NCR5380 : le MegaSTE n'en a PAS.** Le 5380 est du TT/Falcon ; le disque interne
+  du MegaSTE passe par un **pont ACSI-SCSI** (carte type Megafile) sur le bus ACSI — que
+  NeoST émule déjà. Concordance triple : Hatari ne câble le 5380 que sur TT
+  (`ioMemTabTT.c`) et Falcon (`hdc.c`), EmuTOS (`bios/scsi.c`) ne connaît que TT/Falcon,
+  et l'Atari Wiki l'écrit noir sur blanc (« the Mega STE has no full-featured SCSI bus —
+  only ACSI/DMA »). L'item du TODO reclassé TT-only, hors périmètre.
+- **TOS 2.05 et 2.06 bootent au bureau** sur `--machine megaste` (US 60 Hz et FR 50 Hz,
+  1/2/4 Mo), EmuTOS 256 aussi, et une image ACSI se monte en C:. ⚠ Recette : TOS 2.x
+  attend une TOUCHE après son test mémoire (`--scancode-at N "39,b9"`), déjà consigné.
+- **NVRAM : n'existe pas sur MegaSTE** (c'est le TT/Falcon, MC146818). TOS 2.06 boote
+  sans — l'item se clôt par vérification.
+
+**Suite Q du `MegaSTE_Diagnostic_v1.5` (TOS 2.06, toutes fixtures) : 12/12.**
+R RAM, O ROM, M MIDI, S RS232, T MFP/Glue/Video, **D DMA Port**, I SCC, L RTC, F
+disquettes A+B (DS, format/écriture/lecture), P Printer/Joy, Y blitter long : **Pass** ;
+V : « No VME board » (fidèle — Hatari n'émule pas le VME). L'exerciseur **J (Hard Disk
+W/R) tourne propre** sur une image ≥ ~21 Mo (il lit la LBA 40732 en supposant le disque
+interne 48 Mo d'époque : sur une image de 16 Mo, son « Command error » est un CHECK
+CONDITION légitime, pas un bug).
+
+**Le boîtier de test DMA du kit Field Service est émulé** (`Fdc::setDmaFixture`,
+`--dma-fixture`, OFF par défaut — Hatari ne l'a pas : sans lui, D échoue pareil ici et
+chez l'oracle). Protocole décodé du test D lui-même : c'est une cible ACSI de banc à
+**UN octet de commande** — `((count-1)<<6) | opcode`, opcode **$10** = le boîtier AVALE
+count×512 octets (RAM→port), **$08** = il les REND — transfert immédiat, compteur de
+secteurs décompté à ZÉRO, adresse DMA avancée, IRQ GPIP5 (le test vérifie ces trois
+points : D0 time-out / D1 count / D3 status, puis compare les données, D2). Piège
+d'implémentation payé : les bits 7-6 de l'octet ne sont PAS une cible ACSI — filtrer
+sur `(v>>5)==0` rejetait `$D0` (count=4) et rendait un D0 time-out en phase 3.
+
+**Vrai bug d'outillage (classe OUTIL-1) : `--loopback` était IGNORÉ avec les injections
+datées.** Le branchement des connecteurs ne vivait que dans le chemin `--keys` ; avec
+`--keys-at`/`--scancode-at`, les tests S/M/P concluaient « No loopback connector » à tort.
+Corrigé (branchement après la DERNIÈRE injection datée) + nouvelle option **`--loopback-at
+N`** pour les recettes où le test démarre sitôt le Return avalé.
+
+**Le « No loopback connector » du dump série est un LEURRE** — et il avait déjà coûté une
+enquête (commit du 2026-08-25 : « la détection exige encore autre chose que je n'ai pas
+identifié »). Réponse : la routine série du diag ÉMET LE MESSAGE D'ERREUR COMME DONNÉES DE
+SONDE (chaque caractère transmis doit revenir par le bouclage) ; la chaîne apparaît donc
+dans `--serial-dump` même quand le test PASSE. Le verdict fiable est à l'ÉCRAN (« Pass »)
+ou l'absence de « Fail at cycle » — jamais cette ligne-là.
+
+**Vrai bug d'émulation : le SCC n'avait pas de prises de bouclage.** Le test I détecte
+chaque prise (Port A, Port B, LAN) en émettant un **BREAK (WR5 bit4)** et en guettant
+**RR0 bit7 (Break/Abort)** au retour, puis vérifie TxD→RxD, RTS→CTS, DTR→DCD et DTR→DSR
+(/SYNC), et les IRQ ext-status. Implémenté dans `io/Scc` (`setLoopback`, fronts via la
+machinerie `updateRR0` existante), branché par `--loopback`/`--loopback-at`, OFF par
+défaut — étalons intacts. `Testing SCC : Pass`, les trois prises détectées.
+
+**Piège A14 re-payé une fois de plus** : le test F du diag FORMATE la disquette A — un run
+Q a modifié `disks/diskA.st` dans l'arbre git (restauré ; les recettes passent désormais
+par des copies sacrificielles `--disk`/`--diskb`).
+
+## « Impossible d'ouvrir un dossier sur C: » : c'était l'EMUDESK.INF, pas la souris ni l'ACSI (2026-08-27)
+
+Symptôme (GUI, image ACSI `cab_hd.img` du chantier CAB) : les icônes de lecteur
+s'ouvrent (double-clic, Return, File→Open), mais **aucun sous-dossier** ne s'ouvre —
+l'icône se sélectionne et rien ne suit. Le TODO l'attribuait au double-clic trackpad
+(souris relative) ; l'utilisateur a écarté cette piste : le même geste marche sur le
+lecteur GEMDOS de Cubase. Reproduit en **headless** (`--mouse-at`, double-clic scripté)
+→ ni souris GUI, ni ACSI : sur une image fraîche au contenu identique, tout s'ouvre.
+
+**Bisection sur l'image elle-même** (résidents AUTO supprimés → pareil ; INF supprimé →
+guéri) : le coupable est l'`EMUDESK.INF` **minimal** écrit à la main pendant la session
+CAB — `#Z`/`#M`/`#T` sans les lignes **`#W`** (fenêtres du bureau). Sans `#W`, EmuDesk
+ouvre les lecteurs dans une fenêtre dégénérée plein écran et **refuse toute navigation**
+dans un sous-dossier. Correctif : INF **écrit par EmuTOS lui-même** (Options → Save
+desktop, scripté à la souris en headless), ligne `#Z 01 C:\CAB\CAB.APP@` réinsérée avant
+le bloc `#W`. Vérifié : dossiers ouvrables (C:\CAB, 45 items) ET autostart CAB intact.
+
+Recettes payées : un `EMUDESK.INF` se termine en **CRLF** (un patch en `\n` fait
+disparaître des icônes) ; « Save desktop » se confirme par **Return** (le clic scripté
+sur OK n'a pas pris) ; le `DIRTEST.PRG` de la session précédente plantait de lui-même
+(routine `puts` placée en tête du binaire → TOS démarre dedans) et n'avait donc jamais
+testé l'ACSI. Au passage l'image quitte le scratchpad volatil pour `disks/cab_hd.img`
+(gitignorée à l'unité comme la carte UltraSatan), `neost.cfg` mis à jour, sauvegarde
+`cab_hd.img.bak` conservée à l'ancien emplacement.
+
+## THEOLDNET.COM S'AFFICHE DANS CAB — un Atari ST émulé surfe en GUI (2026-08-27)
+
+« Welcome To The Old Internet Again! » rendu dans **CAB 1.5** (freeware d'Alexander
+Clauss) sur NeoST : TOS → STinG 1.26 → `ENEC.STX` → NE2000 émulée → NAT SLIRP →
+Internet réel. Toute la session est scriptée (`--mouse-at`/`--scancode-at` GUI) :
+boot ACSI (image `make_hd_image.py` avec AUTO STinG config-only + CAB + `CAB.OVL`
+1.4401), autostart EmuDesk (`#Z`), dialogue Paths au sélecteur, clic du lien, rendu.
+
+Le pare-feu applicatif du poste bloquant les sockets du binaire GUI non signé, la démo
+passe par un chemin **100 % loopback côté hôte** : `tools/net_localdns.py` (DNS lié à
+`0.0.0.0:53` — l'exemption macOS INADDR_ANY permet les ports bas sans root — répond
+`10.0.2.2` pour tout nom existant) + `tools/net_gateway80.py` (passerelle transparente
+`0.0.0.0:80`, routée par l'en-tête Host, pompe bidirectionnelle keep-alive). Côté ST le
+DNS et le HTTP sont authentiques ; la sortie hôte part d'un python autorisé. Le chemin
+DIRECT (sans aides) marche dès qu'une règle « any version » couvre le binaire.
+
+Recettes payées pendant la traque (à ne pas repayer) :
+- **Un clic en dernier token de `--mouse-at` n'est jamais relâché** (la relâche vient du
+  token suivant) — les boutons GEM veulent un appui TENU : `1111` puis `.` ; un Return
+  vaut le bouton par défaut ; les « champs » du dialogue Paths de CAB sont des
+  boutons-sélecteurs, pas des champs texte ; le homing souris doit contourner la barre
+  de menus (survol = menu ouvert).
+- **Le cache de CAB persiste dans l'image ACSI entre les runs** : une entrée vide d'un
+  échec précédent se re-sert en silence (« page blanche chargée ») — régénérer l'image.
+- Le motif « 61 dup-ACKs » du headless n'était PAS une perte de trames (loopback :
+  80 livraisons = 80 reçues, trace `rx-macdrop` muette) : le RTO TCP de STinG (1,5 s
+  ÉMULÉES) expire avant le vrai réseau quand le headless court plus vite que le mur.
+  En GUI temps réel, le problème n'existe pas.
+- Chemins de l'OVL à éviter : `HTTP_PROXY` (ignoré ici), URL numérique + proxy
+  (panic Line-F dans CAB).
+
+## EtherNEC : les fenêtres ROM3/ROM4 étaient INVERSÉES — trouvé par la 1re session STinG réelle (2026-08-27)
+
+Premier banc bout-en-bout « un ST émulé surfe » : disquette STinG 1.26 + `ENEC.STX`
+générée par **`tools/make_sting_test.py`** — un PRG 68000 assemblé à la main (assembleur
+maison de `make_usatan_test.py`) y joue le rôle du CPX : cookie `STiK` → `get_dftab` →
+TPL/STX, IP/masque pokés dans le `PORT` « EtherNet », `on_port`, `load_routing_table`,
+puis `resolve()` et GET HTTP en TCP, verdict recopié sur RS-232 (`--serial-dump`).
+
+Ce banc a démasqué un **vrai bug NeoST** que tous les selftests rataient : les fenêtres
+du protocole fil EtherNEC étaient **inversées** — NeoST lisait en `$FB0000` et écrivait
+en `$FA0000`, le vrai pilote fait l'inverse (`BUSENEC.I` de l'auteur du montage :
+`getBUS` lit via **/ROM4 = `$FA0000` + reg×512**, `putBUS` écrit par fausse lecture via
+**/ROM3 = `$FB0000` + reg×512 + data×2**). Les selftests passaient car ils parlaient la
+même convention inversée que l'émulation — un test qui partage ses constantes avec le
+code testé ne teste pas le CONTRAT ; seul le logiciel d'époque le teste. Diagnostic en
+escalier, consigné dans le banc : port up mais 0 trame → `ACTIVATE`/routes OK (TRUE, 1) →
+file d'émission pleine avec « 180 octets émis » côté pilote (3 ARP de 60) et rien côté
+carte → protocole fil. Au passage, le client STinG doit tourner en mode **user**
+(les entrées d'API jouent avec le vecteur Privilege Violation).
+
+Corrigé (swap des constantes `READ_BASE`/`WRITE_BASE` de `Ne2000.hpp`, noms /ROM3-/ROM4
+redressés partout, `nubnic` de `make_usatan_test.py` mis au protocole réel + image SD
+de test régénérée). Verdict final du banc, série à l'appui : **`DNS=138.197.157.224`,
+`TCP connected`, `HTTP/1.1 200 OK` + `<title>The Old Net</title>` reçus DANS le ST** —
+un Atari ST émulé, sous STinG et le pilote d'époque, a chargé une vraie page web à
+travers le NAT SLIRP. L'objectif « un ST émulé surfe » est atteint en headless ;
+restent CAB en GUI et la borne (cf. `TODO.md` § Réseau).
+
+## Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)
+
+Le FAIL « SORTIE REELLE : DNS » qui bloquait `NetBackendSlirp` depuis le 2026-08-22 n'était
+**pas un bug NeoST**. Diagnostic par interposition DYLD (`sendto`/`recvfrom`/`poll` espionnés) :
+le datagramme DNS **sort** (`sendto` = 31 octets vers 8.8.8.8:53, rc OK) mais `poll()` ne voit
+jamais la réponse — et un **témoin de 30 lignes hors NeoST** (socket/sendto/poll nus) échoue à
+l'identique pendant que `dig` (signé Apple) résout. Cause : **Little Snitch** jette
+silencieusement l'UDP externe des binaires non signés ; une alerte en attente **gèle même le
+`sendto` dans le noyau** (~2 min) jusqu'au verdict. Autoriser `build/neost-headless` → **5/5**.
+
+Durci au passage :
+
+- **4ᵉ vérification déterministe et HORS LIGNE** dans `--slirp-selftest` : boucle retour UDP
+  loopback à travers le NAT (répondeur local éphémère, `10.0.2.2:port` → `127.0.0.1:port`).
+  Contrairement aux points 1-3 (servis par SLIRP en interne), la trame traverse une **vraie
+  socket hôte aller-retour** : chemin complet socket → SLIRP → ARP → anneau RX prouvé sans
+  Internet, insensible aux filtres applicatifs (le loopback n'est pas filtré) — c'est elle qui
+  tranche « NeoST correct » vs « environnement ». CI-compatible.
+- La sortie réelle devient le **5ᵉ point** (opt-in `NEOST_SLIRP_ONLINE=1` inchangé) ;
+  `NEOST_SLIRP_DNS` accepte `a.b.c.d[:port]` ; les réponses des points 4 et 5 portent des
+  xid distincts (la réponse loopback RESTE dans l'anneau — BNRY n'avance pas — sans
+  discriminant le point 5 rendrait un faux vert). Doc → `docs/EXTENSIONS.md` § NetUSBee.
+- **Le GUI est câblé** (même jour) : case « Real Internet for the NE2000 » page Network,
+  clé `slirp=` de `neost.cfg` (aller-retour couvert par `neost-selftest`), applicateur
+  unique `neBackend()` — SLIRP ouvert → SLIRP, sinon boucle locale — et bascule À CHAUD
+  (la carte vue par le pilote ne change pas, pas de reset). Vérifié : boot GUI scripté
+  (`--run-frames`) avec `slirp=1` → `[slirp] NAT user-mode démarré`. Au passage,
+  `--from-cfg` rejoue désormais `netusbee=` et `slirp=` (le premier manquait à l'appel
+  alors que son commentaire promettait la parité avec le lecteur GUI).
+
+## La revue d'architecture A1-A8 est soldée : l'outillage se teste lui-même (2026-08-26)
+
+Clôture de la revue du 2026-08-25 — huit propriétés manquantes du **système de développement**,
+pas du système émulé. Les chantiers qui n'avaient pas encore leur entrée ici (A2/BL5, D3 et les
+briques GUI d'A8 ont les leurs plus bas) :
+
+- **A1 — le palier PIXEL garde le commit** : job `pixel` dans `.github/workflows/tests.yml` —
+  `run_all.py --tier full` à chaque push et pull_request (+ `--verify-refs`, captures d'écart
+  déposées en artefact à l'échec). Mesuré le jour du constat : `NEOST_SYNC_DISPATCH=1` cassait
+  `nocooper_greetings` à 98,97 % sans que le `fast` ne bronche — c'est ce trou qui est fermé.
+- **A4 — l'instrument est testé** : `tools/check_headless_options.py` (palier fast, en boîte
+  noire) couvre le parsing du headless ET du GUI (`--help`, `--version`, rejet d'une option
+  inconnue — une faute de frappe comme `--kisok` partait sans un mot). Chaque test porte le bug
+  qu'il empêche de revenir : répétabilité DISCRIMINANTE de `--joy-at`, première occurrence
+  appliquée, garde « un run nominal ÉMULE » contre le piège zsh. Deux manques comblés au
+  passage : `--key-hold N` (durée d'appui — indispensable pour égaliser une A/B avec le
+  `--cmd-fifo` d'Hatari qui tient ~600 ms : un verdict « confirmé à l'oracle » avait déjà été
+  rendu FAUX par cet écart) et `--scancode-at` (scancodes ST bruts, rouvre le pavé numérique).
+- **A5 — l'oracle est épinglé et sa mise en place scriptée** : Hatari pin **`f0736b2`**
+  (v2.6.1-devel), `tools/setup_hatari.sh` (clone au SHA + options macOS obligatoires),
+  avertissement de `tools/hatari_oracle.sh` quand l'arbre présent diverge du pin, options CPU
+  **explicites** (`--cpu-exact on --compatible on` — les forcer à off déplace la comparaison de
+  69 px), et recette de pilotage au joystick versée dans `docs/HATARI_AUTOMATION.md`. Résidu :
+  le RNG d'Hatari semé sur l'heure (numérotation de trames variable), contourné par
+  `oracle_scan`.
+- **A6 — barrière de débit** : `tools/run_perfbench.py` (palier full) garde des **RATIOS**
+  entre charges du même run (indépendants de la vitesse du runner), tolérance ±25 % — fait pour
+  attraper un chemin devenu deux fois plus cher, pas 5 %. Première réponse rendue : le coût de
+  BL3/BL4 est **nul** (±1,5 % mesuré) — le dispatch est O(1) quand aucune échéance n'est due.
+- **A7 — les ancres de la doc sont vérifiées en CI** : `tools/check_doc_anchors.py` (palier
+  fast), 242 ancres de code contrôlées dans les docs vivants (erreur) et le CHANGELOG
+  (avertissement seulement — un registre daté a le droit de citer un symbole renommé depuis),
+  ALLOWLIST motivée, contrôle négatif fait.
+- **A8 — le GUI tourne en CI** : job `xvfb` (Linux, GL logiciel) — boot réel de la cible
+  `neost`, capture `--shot`, comparaison **bit-exacte** contre le headless. Avec
+  `--run-frames`, l'injection d'entrées et la souris scriptée (entrées dédiées ci-dessous), A8
+  est clos ; seul reliquat, une limite de DSL : pas de token « mouvement bouton tenu » (drag).
+- Au même mouvement, le **MFP en mode bloc** a reçu son étalon (`mfp_poll`).
+
+Reste ouvert de la revue : **A3** (corpus de régression non livrable) et la revue
+complémentaire du 2026-08-26 (A9-A12) — voir `TODO.md`.
+
+## BL5 : chaque blit démarrait 4 cycles trop tôt (2026-08-26)
+
+**Trouvé par l'étalon `blitter_timer` posé le jour même**, puis instruit jusqu'à la cause.
+Hatari pose `Blitter_CyclesBeforeStart = 4 + 4` au **démarrage** d'un blit — son propre
+commentaire : « 4 cycles to complete current bus write to ctrl reg + 4 cycles before blitter
+request the bus » — mais `= 4` seulement à la **reprise** d'une tranche non-hog. NeoST utilisait
+`kPreStartCycles = 4` dans les **deux** cas. La fenêtre PRE_START est désormais paramétrée
+(8 au démarrage, 4 à la reprise, `kStartDelayCycles`).
+
+**Mesuré** : dérive de datation **86 → 20 cycles par blit**, écart à l'oracle **397 → 299 px**.
+Le mode HOG reste à **0 px** (`blitter_hog`, référence oracle) et **aucun autre étalon pixel ne
+bouge** — le changement est confiné au chemin de démarrage du blitter.
+
+⚠ **Trois hypothèses formulées puis réfutées** avant d'arriver là, consignées dans BL5 pour ne
+pas les rouvrir : l'arbitration par blit vs par tranche (faux — `Blitter_Start` est ré-appelé à
+chaque tranche) ; l'oracle tournant le chemin non-CE et son forfait de 256 cyc (faux — le défaut
+d'Hatari ici EST le cycle-exact) ; et l'overlap CPU parallèle, qui serait un effet **par
+tranche** (faux — doubler la taille du blit ne double pas la dérive : elle est **par blit**, et
+c'est cette mesure qui a mené à la vraie cause).
+
+**Résidu instruit le lendemain, cause NON établie — et rien n'a été modifié sur une
+supposition.** Décomposition mesurée en variant le nombre de tranches par blit (1 / 2 / 4) :
+**10 cyc/blit à une tranche, 12 à deux, 20 à quatre** — ~10 cyc fixes plus ~2-3 par tranche
+supplémentaire. Le résidu suit les **restitutions de bus**, pas le volume transféré.
+
+Deux réfutations de plus, consignées dans BL5. **L'overlap CPU parallèle
+(`Blitter_Check_Simultaneous_CPU`) est réfuté par le SIGNE** : l'expérience du port 4+4 est
+causale — *ajouter* 4 cyc/blit à NeoST a *réduit* l'écart, donc NeoST facture **moins** de temps
+par blit qu'Hatari, alors que l'overlap est un remboursement côté Hatari, qui le rendrait plus
+rapide encore. Et **l'absence de délai de démarrage sur le chemin HOG est CORRECTE** : l'ajouter
+casse la conformité de `blitter_hog` (0 → 122 px). En HOG, `start()` tourne dans l'instruction
+d'écriture de `$FF8A3C`, dont les cycles restants sont déjà facturés par Moira ; en non-hog on
+planifie un événement depuis ce même point, et le délai doit être explicite.
+
+Aucun candidat Hatari n'explique les ~10 cycles restants (arbitration, PRE_START de reprise et
+comptage des accès CPU sont identiques des deux côtés). Ajouter une constante sans ligne de
+source pour la justifier serait une rustine — le projet en a déjà retiré. **Le résidu reste
+ouvert et documenté, pas masqué.**
+
+## GUI : souris scriptée (`--mouse-at`) — le chemin « double-clic GEM » est franchi, Beyond the Ice Palace CLOS (2026-08-26)
+
+**La dernière marche d'injection d'A8.** Le GUI accepte `--mouse-at N "SCRIPT"`, même DSL que le
+headless (L/R/U/D = ±8 px, 1/2/3 = clics, `.` = idle, un token par trame émulée). Avec elle, le
+chemin que le TODO déclarait hors de portée — « double-clic bureau GEM (Pexec sous AES) » — a été
+piloté de bout en bout : bureau → double-clic icône A → fenêtre → double-clic `ICEPALAC.PRG` →
+cracktro D-Bug → trainer (`--scancode-at`) → menu du jeu → **EN JEU, PROPRE, 16 couleurs**.
+
+**Verdict Beyond the Ice Palace** (rapport « écran scramblé en jeu ») : **non reproduit après
+instruction complète**. En couleur, le chemin GEM exact du rapport joue proprement. En moniteur
+**mono**, le PRG **quitte en ~10 s** (retour bureau, pointeur re-centré — la signature d'un Pexec
+terminé) : on ne peut même pas être « en jeu » en mono, le scramble ne peut donc pas venir de
+cette config. Dossier clos comme Wings of Death : à rouvrir sur nouvelle repro avec `neost.cfg`
+et version. Le catalogue des bugs ouverts ne contient plus que **Shadow Warriors** (disque absent
+du dépôt).
+
+**Pilotage GEM au script souris — les pièges, payés puis consignés :**
+- le **double-clic** doit suivre le pattern d'Hatari (`ikbd.c:DoubleClickPattern`) : 4 trames
+  down, 4 up, 4 down, 4 up — et FINIR PAR UNE RELÂCHE, GEM compte au release ;
+- les clics d'UNE trame (14 ms) sont trop brefs pour certains widgets ;
+- les menus TOS se déroulent au **SURVOL** : un trajet de saturation par le coin HAUT les
+  accroche, et le clic suivant tombe dans un item (vécu : dialogue « Informations bureau »
+  ouvert à la place de l'icône). Approcher par le coin BAS ;
+- la **saturation** d'un positionnement absolu doit couvrir la PLUS GRANDE résolution :
+  ≥ 80 tokens en X (640 px), ≥ 50 en Y (400 px). 40 tokens ne saturent qu'en basse résolution —
+  bug de calage vécu, invisible tant que tous les runs étaient en couleur ;
+- limite de DSL connue : pas de token « mouvement avec bouton tenu », donc pas de DRAG
+  (rubber band GEM impossible).
+
+⚠ Le GUI RÉÉCRIT `neost.cfg` à chaque sortie (rom/disk/mono suivent la session) : un harnais qui
+enchaîne les runs fait DÉRIVER la config utilisateur — vécu, restauré à la main. À traiter un
+jour (`--no-save-config` ?).
+
+## GUI : injection d'entrées — et le dossier Wings of Death est CLOS (2026-08-26)
+
+**La marche suivante d'A8, posée et immédiatement rentabilisée.** Le GUI accepte désormais
+`--scancode-at N HEX[,…]`, `--key-hold N` et `--joy-at N VAL` (mêmes noms que le headless).
+⚠ Nuance de sémantique, documentée dans le code : `--joy-at` est **TENU** — l'état est re-posé à
+chaque trame ≥ N, parce que le GUI écrase le port avec l'état des manettes réelles à chaque
+tour ; une pose unique serait perdue au tour suivant, et « tenu » est de toute façon ce qu'un
+harnais veut.
+
+**Application immédiate : Wings of Death « après le bouton », la réserve restante du dossier.**
+Feu injecté et tenu dès la trame 3000, config utilisateur réelle (`neost.cfg`, `drivesound`
+actif), capture à 5500 — après la rafale FDC de t=72-74 s identifiée comme la fenêtre du
+symptôme : **titre au dragon 154 couleurs PROPRE, zéro `ring underrun`** sur tout le run (mesure
+faite machine au repos, sans aucune charge concurrente). Après trois passes — cœur émulé
+byte-identique à l'oracle, GUI en chargement, GUI après le bouton — **le rapport n'est reproduit
+nulle part** : dossier clos dans `docs/CASE_STUDIES.md`, à rouvrir uniquement sur une nouvelle
+repro accompagnée du `neost.cfg` et de la version (le rapport d'origine prédate BL3/BL4/D-PSG/D3).
+
+## GUI : sortie automatique après N trames + capture (`--run-frames`, `--shot`) (2026-08-26)
+
+La brique qui manquait au chantier A8 : le GUI ne pouvait ni s'arrêter seul ni être observé par
+un harnais. `--run-frames N` quitte proprement après N trames **émulées** (décompte au site
+d'émulation nominal — le pas-à-pas du débogueur ne compte pas, c'est voulu : l'option sert un
+harnais, pas une session de débogage) ; `--shot PATH` écrit le framebuffer ST en PPM juste
+avant, avec le `fclose` vérifié (un disque plein n'échoue qu'au flush). Vérifié en réel : boot
+EmuTOS, capture, sortie seule en ~5 s, code 0. Ouvre la voie au job CI `xvfb` (recensé dans A8).
+
+## D3 est corrigé : le flush FIFO du FDC stalle le CPU, à la cadence exacte d'Hatari (2026-08-26)
+
+**Troisième tentative, la bonne — et les deux verdicts d'échec précédents étaient des artefacts
+d'outillage, corrigés dans le même mouvement.** La formulation est `due + stall + delay` : chez
+Hatari, `PendingCyclesOver` est capturé EN TÊTE de handler, PUIS le stall avance le compteur
+global, PUIS le réarmement retranche l'overshoot — l'ancrage retire donc le retard de dispatch
+(mesuré : 6,7 cyc/échéance, ~107 par cycle de 16 octets) mais laisse le stall décaler la suite.
+Les quatre formulations mesurées : 4203 (ancien code, +76 vs Hatari), 4096 (ancrage pur, stall
+absorbé), 4235 (ancrage neutralisé), **4127,8 (couple complet — cible Hatari 4127)**.
+
+**Validé** : 14/14 étalons pixel verts, `nocooper` re-posé à **0 px contre l'oracle**, canaris
+Lethal Xcess et Stardust OK. `dmaStallPending_` est transitoire (RAII par événement, nul à toute
+frontière de trame) — rien à sérialiser.
+
+**La chasse aux artefacts, consignée pour ne pas la refaire.** (1) La sonde de mesure était logée
+DANS le correctif → inactive côté témoin → « l'ancrage double le débit DMA », faux. (2) L'AVI
+oracle d'un run `--cmd-fifo` contenait 7297 fois LA MÊME frame → diffs strictement constantes
+lues comme « le titre occupe toute la fenêtre » puis « l'oracle est figé », faux aussi. Contrôle
+désormais obligatoire : **md5 de frames éloignées avant tout scan**. (3) La démo No Cooper attend
+un ESPACE que `hatari_oracle.sh` n'injecte pas — la référence d'origine disait « touche espace
+tenue vbl ~900 » dans sa note, jamais relue. Protocole complet dans la note de l'étalon
+(`--cmd-fifo` + `hatari-event keydown 57` ; le nom SPACE est refusé ; fast-forward inopérant).
+
+✅ Le suivi `lateness` 132 → 252 a été instrumenté et CLOS le jour même : **deux pics isolés de
+Timer D** (161 et 252 cyc) sur ~300 000 échéances, pas un régime — un timer échu pendant une
+instruction que le stall DMA intra-quantum allonge attend la fin de l'instruction, comme pour
+tout wait-state. Fidèle au matériel.
+
+## Le blitter a enfin un étalon — et il trouve une divergence (A1+A2+A3) (2026-08-26)
+
+**A1 — le palier PIXEL garde désormais la barrière.** `tests.yml`, le job qui tourne à chaque
+push, ne lançait que `--tier fast`, **qui ne compare aucun pixel**.
+`--tier full` n'existait que dans `release.yml`, donc une régression de rendu partait sur `main`
+et n'était vue qu'à la publication suivante. Nouveau job **`pixel`** : `--tier full` à chaque
+push et pull_request, plus `--verify-refs`, plus le dépôt des captures d'écart en artefact quand
+il échoue. Coût ~1-2 min. Deux cas mesurés que le `fast` ne voyait pas :
+`NEOST_SYNC_DISPATCH=1` casse `nocooper_greetings` à 98,97 %, et le chantier BL3/BL4 (base de
+temps du blitter) serait passé au vert.
+
+**A2 — `tools/make_blitter_test.py` + étalon `blitter_timer`.** Le trou mesuré la veille :
+`NEOST_BLIT_TRACE=1` rendait **0 blit** sur l'intégralité du corpus pixel, entièrement en
+`machine=st`. Le nouvel étalon (EmuTOS 256 Ko, STE, 512 Ko) contraint **deux** propriétés dans une
+seule image : la **datation** — lignes 0-99, l'octet TADR relu après chaque blit non-hog, Timer A
+en mode délai prescaler /200, donc 1 tic = 200 cyc : insensible au jitter sous-tic, sensible à la
+classe BL3 (1088 cyc ≈ 5 tics) — et les **données** — lignes 120-127, destination de 100 blits
+16×8 mots depuis un motif à pas `$3B27` qui balaie les 4 plans. ~400 tranches non-hog par run.
+
+**Dents vérifiées, pas supposées.** L'image diffère de **406 px** entre le commit `6bc2ce3`
+(AVANT BL3/BL4) et l'état corrigé — **toutes** dans la zone TADR, **zéro** dans la zone de
+données, soit la signature exacte d'un écart de datation sans écart de données. Cet étalon aurait
+donc attrapé BL3/BL4. Il détecte aussi `NEOST_RAM_SLOT=0` (269 px) et `NEOST_SYNC_DISPATCH=1`
+(198 px), et ignore `NEOST_IACK_SYNC=0` (0 px) — ce qui est **correct** depuis BL4, la dette
+étant soldée par accès et non plus au point d'IACK.
+
+**Et il a trouvé une divergence dès sa première exécution — BL5.** NeoST vs oracle Hatari :
+**397 px / 114816**. Le chemin de **données est byte-identique** (0 px sur la destination) ;
+l'écart est **entièrement de datation**, 99 lignes TADR sur 100, avec une dérive qui
+**s'accumule** de +1 à +43 tics sur 100 blits, soit ≈ **86 cycles par blit non-hog**. L'oracle est
+stable (3 runs Hatari = 0 px entre eux), ce n'est donc pas un artefact de boot. **BL3/BL4 avaient
+rapproché** NeoST de l'oracle sans fermer l'écart : 463 px avant → 397 px après. Piste inscrite
+en BL5 : NeoST facture l'arbitration une fois par **blit**, Hatari une fois par **tranche**.
+
+**A3 — le corpus livrable progresse.** `blitter_timer` est créé d'emblée sur ROM **libre** : le
+corpus qui survivrait au retrait des TOS Atari propriétaires passe de **5 à 6 étalons**, et la
+**seule** couverture du blitter est du côté libre.
+
+**Le chemin HOG aussi — et il localise BL5.** Étalon jumeau **`blitter_hog`** (même programme,
+`ctrl=$C0`, donc `Blitter::start` au lieu de `Blitter::onSlice`) : ce chemin n'était exercé par
+aucun test ni aucun titre. Contrôle de non-trivialité : 380 px d'écart avec `blitter_timer`, dont
+**0 px en zone de données**. Et il passe **`ref_kind: oracle` à 0 px** — conformité, pas seulement
+non-régression. Conséquence directe : **BL5 est spécifique au NON-HOG**, donc à la fenêtre CPU
+entre deux tranches, et non à la facturation du blit (identique dans les deux modes).
+
+⚠ **Deux hypothèses posées puis réfutées le jour même** sur BL5, consignées pour ne pas les
+rouvrir : (1) « NeoST facture l'arbitration par blit, Hatari par tranche » — faux,
+`Blitter_Start` est ré-appelé à chaque tranche ; (2) « l'oracle tourne le chemin non-CE et son
+forfait de 256 cyc » — faux aussi, le défaut d'Hatari ici EST le cycle-exact (mesuré : forcer
+`--cpu-exact off --compatible off` change l'image, 397 → 328 px). ⚠ Ces deux options déplacent la
+comparaison de 69 px et `hatari_oracle.sh` n'en passe aucune : toute reprise doit les épingler.
+
+⚠ Restent non couverts : le MFP en mode bloc et le stall FIFO du FDC (D3).
+
+## La sélection de lecteur du PSG atteint enfin le FDC (`D-PSG`) (2026-08-25)
+
+**Ce qui n'allait pas.** Le FDC ne **relisait** le port A du PSG (R14 : lecteur A/B, face) que
+depuis ses propres accès registre — `Fdc::refreshDriveSide()` n'avait que trois appelants, tous
+des accès CPU aux registres FDC — et le sink port A du YM2149 n'avait qu'un abonné, qui ne
+faisait que le bouclage RS-232. **Le chemin PSG→FDC n'existait pas.** Hatari, lui, **pousse** :
+`psg.c:419-420` appelle `FDC_SetDriveSide` à *chaque* écriture du port A. Conséquence : tout
+programme qui écrit sa commande FDC **avant** de sélectionner le lecteur restait bloqué avec
+`driveSel_ = -1` — commande partie sans lecteur, `indexTime_` à 0, INTRQ/GPIP5 jamais levé.
+
+**La mesure.** *Stardust* sur STE : écran noir définitif après le menu trainer, le CPU tournant
+dans `tst.b D5 / bne $261e` en attente d'une IRQ FDC qui ne venait plus. Trace :
+`[fdc-st] cmd=1 state=2 drv=-1 idxTime=0 str=c5` puis **silence FDC total** sur 90 s de temps ST
+(4714 lignes en tout).
+
+**Ce qui a changé.** `Machine::setPortASink` appelle désormais `Fdc::refreshDriveSide()`
+(passée publique) à chaque écriture du port A, avant le bouclage RS-232 — port direct du
+comportement d'Hatari. La fonction est idempotente : elle ne ré-ancre l'index que si le lecteur
+a effectivement changé.
+
+**Résultat mesuré.** `drv=0` au lieu de `drv=-1`, INTRQ levé, **374 294** lignes FDC au lieu de
+4714, et Stardust STE joue son **intro défilante** (14 couleurs) puis fond au noir et va chercher
+la disquette 2 dans le **lecteur B** (`drv=1`, `idxTime=0`, lecteur vide) — le comportement de
+l'oracle. `--tier full` : tous les paliers OK ; Lethal Xcess `megast` inchangé (132 cyc).
+⚠ Les disquettes 2 et 3 sont **absentes du dépôt** : le titre n'est pas jouable pour autant.
+C'est une correction de **fidélité**. ◑ Résidu : l'oracle affichait « INSERT DISK 2 IN ANY
+DRIVE » là où NeoST fond au noir puis poll le lecteur B.
+
+## Headless : `--joy-at`, `--joy-script` et `--mouse-at` deviennent répétables (`OUTIL-1`) (2026-08-25)
+
+Ces trois options étaient des **scalaires** là où `--keys-at` / `--key-down` / `--key-up` sont
+des vecteurs : la dernière occurrence de la ligne de commande écrasait les précédentes **sans le
+moindre avertissement**. Ce n'est pas un détail — le balayage du catalogue du même jour a montré
+que ce seul piège fabriquait des « bugs » qui n'existaient pas : *Xenon 2*, *Flood* et *Dynamite
+Dux* étaient tous rapportés bloqués, tous jouables une fois la repro corrigée. Les trois passent
+en `std::vector`, l'aide porte « (repeatable) », et les sites d'application bouclent sur les
+listes (chevauchement : le dernier de la ligne gagne sur les trames communes ; des scripts
+disjoints jouent tous). Vérifié : `--joy-at 10 0x80 --joy-at 30 0x08` produit désormais **deux**
+lignes « joystick applied », une seule avant.
+
+⚠ Piège de mise en œuvre, consigné : `--joy-at` consomme **deux** arguments, donc un
+`emplace_back(next(a), next(a))` aurait un ordre d'évaluation **non spécifié** et inverserait la
+trame et la valeur au gré du compilateur — les temporaires nommés sont obligatoires.
+
+Reste ouvert (cf. `TODO.md`) : `--keys-at` ne tient la touche que **2 trames ≈ 40 ms**, ce qui
+fausse toute A/B contre un `--cmd-fifo` d'Hatari (~600 ms) — un verdict « confirmé à l'oracle » a
+déjà été rendu FAUX par cet écart ; et `stScancode()` ne mappe pas le pavé numérique.
+
+## Bug hunt : les 67 disques du dépôt passés au headless (2026-08-25)
+
+**Couverture intégrale, catalogue sain.** Les 67 images de `disks/st` et `disks/stx` ont été
+bootées en headless. **66 sans divergence démontrée.** Le brut donnait 8 anomalies ; **7 tombent**
+en réfutation adversariale, dont 5 à l'oracle Hatari ou au réflexe RAM. Les sept sont versées
+dans `docs/CASE_STUDIES.md` — New Zealand Story (manque de RAM : `$FC0BD8` est la routine
+d'affichage des **bombes** du TOS, pas une boucle mystérieuse), Xenon 2, Flood, Dynamite Dux,
+disquettes STX de données seules en A:, Great Giana Sisters, Pipe Dream. *Arkanoid*, tranché
+FIDÈLE lors de la passe précédente mais jamais versé, y est également fermé et retiré du
+catalogue des bugs ouverts.
+
+**Un seul bug d'émulation survit — `D-PSG`** (fiche complète dans `TODO.md`) : la sélection de
+lecteur/face écrite dans le **port A du PSG** n'est jamais poussée vers le FDC. Hatari pousse à
+chaque écriture (`psg.c:419-420` → `FDC_SetDriveSide`) ; côté NeoST `Fdc::refreshDriveSide()`
+n'est appelé que depuis des accès CPU aux registres FDC — **le chemin PSG→FDC n'existe pas**.
+Tout programme qui écrit sa commande FDC *avant* de sélectionner le lecteur reste bloqué avec
+`drv=-1`. Symptôme : Stardust sur STE, écran noir définitif après le menu trainer. Oracle :
+Hatari atteint « INSERT DISK 2 IN ANY DRIVE ».
+
+**Aucune régression** du chantier blitter du même jour : le seul échec STE-only du catalogue est
+`D-PSG`, dont la trace montre un FDC arrêté et non un décalage de base de temps ; Lethal Xcess,
+Wings of Death et `faster_atari_ste` passent sur machine à blitter.
+
+**Le principal fabricant de faux positifs est un défaut d'OUTILLAGE**, pas d'émulation :
+`--joy-at`, `--joy-script` et `--mouse-at` ne sont **pas répétables** (scalaires, dernière
+occurrence gagnante, sans avertissement) — à eux seuls ils ont produit **trois** des huit
+« bloquants ». Et `--keys-at` ne tient la touche que **2 trames ≈ 40 ms**, ce qui rend toute A/B
+contre un `--cmd-fifo` d'Hatari (~600 ms) **faussée** : un verdict « confirmé à l'oracle » a été
+rendu FAUX par cet écart. Recensé `OUTIL-1` dans `TODO.md`.
+
+**Corrections d'inventaire.** *V3* : « CyclesPerVBL ±4 » **retiré, faux positif prouvé** — chez
+Hatari ce compteur n'est vivant qu'en mode VDI, la VBL normale vient de la chaîne
+`ShifterLines[].StartCycle`, que NeoST porte déjà. *D3* : **confirmé et chiffré** (Hatari 4127
+cyc/flush, NeoST 4173, modèle sans stall 4096) avec un avertissement neuf — **à ne pas appliquer
+seul**, D3 isolé porterait l'erreur de +45 à +77 cyc, et sous `--fastfdc` l'écart actuel est de
+**+14 %**, pas 1,1 %. *MFP* : écart confirmé et exhibé, mais le patch proposé est **rejeté** (il
+réactiverait le dispatch sync-driven déjà réfuté, ~1590 fois par trame) ; la borne annoncée
+« ≤ 1 instruction » est corrigée en **157 cycles** mesurés.
+
+⚠ **Leçon d'outillage** : un balayage de masse laisse des images de disque **modifiées dans
+l'arbre git** (le jeu écrit sur sa disquette). Une image a dû être restaurée. Il manque un
+`--disk-ro`.
+
+## Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25)
+
+**Ce qui n'allait pas.** NeoST avait DEUX bases de temps dès que le blitter volait le bus
+en dehors d'un quantum CPU. `Blitter::billCycles` → `Cpu68k::addBusWaitCycles` n'avance que
+l'horloge du cœur Moira ; or `Blitter::onSlice` (tranche non-hog) est le **callback de
+l'échéance `Scheduler::BLITTER`** : il tourne dans `Scheduler::runTo`, donc **entre** deux
+`cpu.run()`. Ces cycles n'étaient donc ni dans `ran` (retour de `Cpu68k::run`, mesuré
+depuis un `quantumStartBus_` réancré sur l'horloge CPU à chaque entrée) ni dans
+`sched.now()` : **perdus** pour l'ordonnanceur. Chez Hatari le problème n'existe pas —
+`Blitter_AddCycles` (`blitter.c:351-352`) écrit dans `nCyclesMainCounter` /
+`CyclesGlobalClockCounter`, les compteurs mêmes que le CPU incrémente et que `CycInt` lit
+pour dater ses échéances (`cycInt.h`, `CycInt_Process`).
+
+**La mesure.** Sonde `NEOST_QDELTA_DIAG` (delta = horloge CPU − `sched.now()` à l'entrée du
+quantum) sur *Lethal Xcess* en `megast`, 6000 trames : delta plat à **40** (décalage de
+reset, sans rapport) pendant ~7 millions d'entrées de `run()`, puis **escalier de 136 en
+136 sur les 21 dernières** — 8 tranches non-hog × 136 cyc = **1088 cycles bus** de dette,
+résorbée d'un seul coup par le `syncTo` du hook d'IACK juste avant le handler Timer A. Ce
+saut mangeait les 2 tics de prescaler de marge : `Mfp::readTimerData` rendait TADR = `$3C`
+au lieu de `$3D`/`$3E`, et la garde `$14C2E` du jeu tombait dans son `ILLEGAL`. Le
+symptôme FDC noté au TODO le 2026-08-19 (`cmd=d0` puis silence) était un **leurre** :
+identique en `machine=st`, où le jeu démarre.
+
+**Ce qui a changé.** `Blitter::billCycles` crédite désormais l'ordonnanceur
+(`Scheduler::addStolenCycles`) **en plus** de l'horloge Moira, mais **uniquement** hors
+quantum (discriminant `Cpu68k::inRun` — dans le quantum, le mode HOG est déjà capté par
+`ran` puis reversé par le `runTo(now + ran)` de `Machine::runFrame` ; créditer les deux
+double-compterait). La facturation est **par accès**, pas en lot : `Blitter::billCycles`
+(port de `Blitter_AddCycles` + `Blitter_FlushCycles`) est appelé par `readWord`/`writeWord`
+pour leurs 4 cycles et à chaque **arbitration**, à sa position réelle — prise du bus AVANT
+le transfert, restitution APRÈS. `addStolenCycles` **dispatche** (`syncTo`) au lieu
+d'avancer `now_` en silence, si bien qu'une échéance tombant au milieu d'une tranche est
+servie **au cycle où elle tombe**. C'est le modèle d'Hatari, dont `CycInt_Process`
+(`cycInt.h:85-88`) est ré-entré depuis le handler `INTERRUPT_BLITTER` lui-même. La
+ré-entrance de `Scheduler::runTo` est acquise : `fired`/`minAll` étaient déjà des locales,
+seul `firingDue_` — l'ancre anti-dérive de l'événement en cours — manquait, il est
+désormais sauvegardé/restauré par un garde RAII. **Aucun état persistant ajouté, format
+de save-state inchangé.**
+
+**Résultat.** *Lethal Xcess* : plus aucun `BREAK $14C2E`, et le jeu va **en jeu** sur les
+**trois** machines à blitter — `megast` (trame 5552 avant), `ste` et `megaste` (trame 5523
+avant, écran noir à 1 couleur ; désormais 26-29 couleurs, écran de jeu). `machine=st` :
+capture 26000 trames **bit-identique** et métriques au cycle près (le patch y est inerte,
+pas de blitter). Boot EmuTOS `megast` nu : capture bit-identique et `timer IRQ max
+lateness` **3334 → 161 cyc**. `--tier full` : tous les paliers OK.
+
+**Sur la métrique `timer IRQ max lateness`.** Une étape intermédiaire de ce chantier
+créditait l'ordonnanceur en **fin de tranche** : elle réparait le jeu mais faisait monter ce
+compteur de 132 à ~265 cyc, un retard intra-tranche borné (136 cyc, 264 sur tranche pleine)
+qui était le prix du crédit groupé. Le passage au dispatch **par accès** (ci-dessus) l'a
+supprimé : le compteur **redescend à 132** sur `megast`, `ste` et `megaste` — soit la valeur
+ST, mais cette fois sans plus rien masquer, là où AVANT tout le chantier il cachait un saut
+cumulatif de 1088. Divergences recensées **BL3** et **BL4**, toutes deux ✅, dans
+`docs/HATARI_DIVERGENCES.md`.
+
+**Validation de la ré-entrance.** Build à assertions ACTIVES (`-UNDEBUG` — attention,
+`RelWithDebInfo` réinjecte `-DNDEBUG` APRÈS `CMAKE_CXX_FLAGS`, il faut passer par
+`CMAKE_CXX_FLAGS_RELWITHDEBINFO`) : *Lethal Xcess* `megast` 26000 trames, ~1,6 M
+préemptions, des milliers de tranches à 64 dispatches imbriqués chacune — **aucune**
+assertion de `runTo` déclenchée (`armedInvariant`, `nextDue_ == scanNextDue()`). Idem
+`ste`/`megaste`.
+
+**Complément reversé le 2027-01-01 — texte d'origine des entrées refermées [BL3] et [BL4] de l'inventaire, § 8 (le « § 12 » cité est celui du même inventaire) (retiré de `docs/HATARI_DIVERGENCES.md`).**
+
+- **[BL3] Cycles volés hors de l'horloge de l'ordonnanceur** · haute · 2026-08-25 —
+  `Blitter::onSlice` (`Blitter.cpp`, callback de l'échéance `Scheduler::BLITTER`) facturait
+  des cycles ni dans `ran` ni dans `sched.now()`, perdus puis résorbés par le `syncTo` de
+  `Cpu68k::rebaseQuantumAndSync` : escalier 136 → 1 088 cycles bus sur Lethal Xcess, 2 tics de
+  Timer A mangés, TADR `$3C`, garde `ILLEGAL` du jeu (cassait `megast`, `ste`, `megaste`).
+  Porté par `Blitter::billCycles` (`Blitter.cpp`) → `Scheduler::addStolenCycles`
+  (`Scheduler.hpp`) ≙ `Blitter_AddCycles` (`blitter.c:342-354`), discriminé par
+  `Cpu68k::inRun` (en HOG, `ran` capte déjà le stall). Pas de crochet générique dans
+  `Cpu68k::addBusWaitCycles` : une lecture d'observation hors machine (`bus.read8(0xFFFA01)`
+  de `serialLoopbackSelfTest`) ne doit pas avancer l'horloge. Sonde : `NEOST_QDELTA_DIAG`
+  (§ 12).
+- **[BL4] Facturation par accès** · 2026-08-25 — `Blitter::billCycles` (≙ `Blitter_AddCycles`
+  + `Blitter_FlushCycles`, `blitter.c:356-374`, appel de `CycInt_Process` en `:366`) est appelé
+  par `readWord`/`writeWord` et à chaque arbitrage, à sa position réelle ;
+  `Scheduler::addStolenCycles` dispatche (`syncTo`) au lieu d'avancer `now_` en silence.
+  `Scheduler::runTo` rendu ré-entrant par un garde RAII (`FiringGuard`) sur `firingDue_` (seul
+  état non local), comme `CycInt_Process` (`cycInt.h:85-88`, `while (ActiveInt <= now)
+  CallActiveHandler()`, sans masque anti-relance, ré-entré depuis le handler
+  `INTERRUPT_BLITTER`) ; le membre `inDispatch_` introduit par BL3 est retiré. Mesuré : retard max d'IRQ timer 265 → 132 (Lethal Xcess, `megast`),
+  170 → 132 (`ste`/`megaste`), 265 → 161 au boot EmuTOS `megast` nu ; 26 000 trames et
+  ~1,6 M préemptions sous assertions actives (`-UNDEBUG`) ;
+  `machine=st` bit-identique.
+
+## Le halt du 68000 s'annonce (double faute de bus/adresse) (2026-08-25)
+
+Un `cpuDidHalt()` était disponible côté Moira mais non surchargé : NeoST **arrêtait le
+CPU en silence** sur une double faute. Écran figé, aucune explication — c'est ce qui avait
+fait ouvrir le faux bug « Stardust sur ST : NeoST reste noir là où Hatari halte ».
+**Vérification (2026-08-25) : NeoST HALTE déjà, sur la MÊME instruction que Hatari**
+(`$FC5082`, `A7=$4E7340E7` impair, après la bus error `$FFFF8900` d'un jeu STE lancé sur
+ST) ; 0 instruction exécutée après la trame ~1826, écran noir des deux côtés. Ajouté :
+le message `[cpu] 68000 halted: double bus/address error while taking exception vector N
+(SSP=$…)` (vecteur latché par les délégués d'exception de groupe 0 — `reg.pc0` a déjà
+été avancé par le prefetch, il ne désigne PAS la faute, donc aucun PC n'est affiché,
+comme Hatari `gui-sdl/dlgHalt.c:66-71`), le cas distinct « reset vector fetch failed »
+(`Moira::reset`), l'accesseur `Cpu68k::halted()` et une ligne de bilan headless.
+**Aucun changement de comportement émulé** ; suivis TODO/CASE_STUDIES clos.
+

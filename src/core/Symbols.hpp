@@ -1,20 +1,17 @@
-// =============================================================================
-//  Symbols.hpp — Table de symboles pour le débogueur (noms ↔ adresses 68000).
+// Symbols.hpp — Table de symboles pour le débogueur (noms ↔ adresses 68000).
 //
-//  Deux sources :
+//  Trois sources :
 //    · fichier TEXTE « nm-style » : une ligne « ADDR [TYPE] NAME » (hex), comme la
 //      sortie de `nm`/Hatari (ex. « 00fc0058 T reset »). Adresses ABSOLUES.
 //    · exécutable TOS (.PRG/.TOS/.APP, magic $601A) : symboles DRI (+ noms étendus
-//      GST) parsés depuis la table du programme, DÉCALÉS d'une base de chargement.
+//      GST) de la table du programme, DÉCALÉS d'une base de chargement.
 //    · exécutable ELF 68000 (gcc m68k-elf…) : .symtab, et les lignes de source de
 //      .debug_line (DWARF 2 à 5, core/ElfDebug) : adresse ↔ fichier:ligne. Une saisie
 //      « fichier.c:ligne » se résout alors partout où un symbole est accepté (lookup).
 //
-//  Sert à : --break-sym NAME (headless / GUI), et à annoter le désassemblage
-//  (« $ADDR <name+off> »). Composant du cœur → partagé par les deux frontends.
+//  Sert à --break-sym NAME (headless / GUI) et à annoter le désassemblage (« $ADDR <name+off> »).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstdint>
 #include <string>
@@ -27,7 +24,7 @@ class SymbolTable {
 public:
     struct Sym { std::string name; uint32_t addr; };
 
-    // Auto-détecte le format (magic $601A = exécutable TOS, sinon texte nm-style).
+    // Auto-détecte le format (ELF, magic $601A = exécutable TOS, sinon texte nm-style).
     // baseOffset est l'adresse du segment TEXT, sans effet sur les valeurs absolues.
     // addressMask est celui du bus (24 bits sur ST, 32 sur TT).
     bool load(const std::string& path, uint32_t baseOffset = 0, uint32_t addressMask = 0xFFFFFFu);

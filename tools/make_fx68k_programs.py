@@ -350,7 +350,7 @@ def prog_irq_mulu(a: Asm) -> None:
 
 
 def prog_stop_irq(a: Asm) -> None:
-    """STOP puis IRQ : réveil et prise d'IPL (cf. STOP+8, CHANGELOG 2026-10-22)."""
+    """STOP puis IRQ : réveil et prise d'IPL (cf. STOP+8, docs/archive/CHANGELOG_0.6.md, entrée du 2026-10-22)."""
     prologue(a)
     a.w(0x2E7C).l(STACK)
     a.w(0x4E72, 0x2300)                                  # stop #$2300

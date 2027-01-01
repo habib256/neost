@@ -3,7 +3,7 @@
 //
 //  Une seule table d'actions (kActions) sert les vingt-quatre options de boutons,
 //  les profils par jeu et les descripteurs : ajouter une touche, c'est ajouter une
-//  ligne. Les défauts reproduisent le comportement d'avant ces options : B tire,
+//  ligne. Défauts : B tire,
 //  A pousse le manche vers le haut (saut), Y et Start tapent Espace, X Return,
 //  Select Esc, L et R F1 et F2, L2 et R2 sont les boutons de la souris, R3 change
 //  de disquette — sur la manette du joueur 1 ; celle du joueur 2 tire et saute.
@@ -557,9 +557,7 @@ constexpr char kStateTag[8] = {'L', 'R', 'I', 'N', 'P', 'T', '1', '\0'};
 
 }  // namespace
 
-// =============================================================================
-//  API
-// =============================================================================
+// --- API ---
 
 void appendOptions(std::vector<retro_core_option_v2_definition>& defs, bool fr) {
     auto T = [fr](const char* en, const char* f) { return fr ? f : en; };

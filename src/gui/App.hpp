@@ -1,23 +1,9 @@
 // =============================================================================
 //  App.hpp — l'ÉTAT du frontend fenêtré, en un seul objet.
 //
-//  Pourquoi (chantier A9) : main.cpp portait 84 variables `g_*` à liaison
-//  interne. Chacune était justifiée une par une — un callback GLFW n'a pas de
-//  paramètre où passer un contexte, une requête posée par un menu se consomme en
-//  fin de boucle — mais leur SOMME rendait le fichier inextricable : aucune
-//  fonction ne pouvait sortir de main.cpp sans emporter la moitié du tas, et
-//  chaque page d'interface ajoutée y atterrissait faute d'ailleurs où aller
-//  (+286 lignes pour la seule page MIDI, entre le 2026-08-27 et le 2026-08-29).
-//
-//  Ce fichier ne CHANGE rien au modèle : ce sont les mêmes variables, avec les
-//  mêmes valeurs initiales et les mêmes commentaires — regroupées sous un
-//  propriétaire nommé. Ce qu'il rend possible : une fonction d'interface prend
-//  `App&` et vit dans son propre fichier.
-//
-//  Discipline (héritée de MediaPages, généralisée) : une page ne FAIT rien. Elle
-//  lit un état et pose une REQUÊTE (`*Req`) que la boucle principale consomme à
-//  une frontière de trame. C'est ce qui permet à une page de vivre ailleurs que
-//  dans la boucle qui l'exécute.
+//  Discipline : une page ne FAIT rien. Elle lit un état et pose une REQUÊTE
+//  (`*Req`) que la boucle principale consomme à une frontière de trame. Une
+//  fonction d'interface prend `App&` et vit dans son propre fichier.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -89,10 +75,9 @@ class NatBackend;
 // Pages du menu borne (plein écran, piloté à la manette).
 enum { KIOSK_PAGE_LIST = 0, KIOSK_PAGE_KEYS = 1, KIOSK_PAGE_QUIT = 2,
        KIOSK_PAGE_BROWSE = 3, KIOSK_PAGE_ROMDIRS = 4, KIOSK_PAGE_JOY = 5 };
-// Page liste = DEUX menus qu'on bascule avec gauche/droite : INTÉRIEUR (liste des
-// jeux) et EXTÉRIEUR (Redémarrer / Clavier & souris / Joysticks / Dossiers ROM /
-// Mode bureau / Quitter). zone = quel menu a le focus ; le FEU valide l'item
-// surligné du menu focalisé.
+// Page liste : DEUX menus basculés par gauche/droite, INTÉRIEUR (liste des jeux) et
+// EXTÉRIEUR (Redémarrer / Clavier & souris / Joysticks / Dossiers ROM / Mode bureau /
+// Quitter). Le FEU valide l'item surligné du menu qui a le focus.
 enum { KIOSK_ZONE_LIST = 0, KIOSK_ZONE_ACTIONS = 1 };
 
 // Un message de l'émulateur (gui/MessagesWindow) ; `frames` : trames d'affichage restantes.
@@ -102,7 +87,7 @@ struct UiMessage { std::string text; std::time_t when = 0; int frames = 0, count
 struct App {
     int nfStatus = 0;
     // ─── Fenêtre hôte ────────────────────────────────────────────────────────
-    GLFWwindow* window = nullptr;          // fenêtre GLFW (pour l'interroger/la poser)
+    GLFWwindow* window = nullptr;
 
     // ─── Mode borne ──────────────────────────────────────────────────────────
     // Mode kiosk (borne/expo) : plein écran sans chrome, config figée, sortie par
@@ -150,37 +135,30 @@ struct App {
     void addStateMsg(const std::string& msg, int frames);
 
     // ─── Cadrage ─────────────────────────────────────────────────────────────
-    // Zoom ADAPTATIF (cale le contenu réel sur la hauteur disponible) : ON par
-    // défaut. S'applique aux DEUX modes — plein écran kiosk (viewport GL) et fenêtre
-    // « Atari ST Screen » du bureau (UV de l'image) — pour que le bureau présente le
-    // même cadrage que la borne. OFF = cadre complet fixe (pillarbox, rien ne déborde).
+    // Zoom ADAPTATIF (cale le contenu réel sur la hauteur disponible), ON par défaut, dans
+    // les DEUX modes : plein écran kiosk (viewport GL) et fenêtre « Atari ST Screen » (UV
+    // de l'image). OFF = cadre complet fixe (pillarbox, rien ne déborde).
     // Bascule : Ctrl+Alt+F10 en borne, menu Résolution au bureau.
     bool autoZoom = true;
     neost::FramingLatch framing;
 
     // ─── Sensibilité de la souris ÉMULÉE ─────────────────────────────────────
-    // Facteur appliqué au delta de la souris HÔTE avant qu'il n'atteigne l'IKBD.
-    // Pourquoi c'est nécessaire : le ST compte les crans de sa souris mécanique
-    // (~200 points/pouce) et le TOS n'a aucun réglage d'accélération digne de ce nom.
-    // Une souris moderne à 1600, 3200 voire 8000 dpi envoie donc jusqu'à 40× plus de
-    // pas pour le même geste : le pointeur du bureau GEM traverse l'écran au moindre
-    // mouvement et devient inutilisable. 1,0 = un pas hôte pour un pas ST (comportement
-    // d'origine) ; en dessous, on ralentit. S'applique au bureau ET à la borne — c'est
-    // le seul chemin de MOUVEMENT vers le ST (les autres appels à Ikbd::mouseEvent ne
-    // portent que les boutons).
+    // Facteur appliqué au delta de la souris HÔTE avant l'IKBD : le ST compte les crans
+    // d'une souris mécanique (~200 points/pouce) et le TOS n'a pas de réglage
+    // d'accélération digne de ce nom ; une souris moderne (1600 à 8000 dpi)
+    // envoie jusqu'à 40× plus de pas pour le même geste. 1,0 = un pas hôte pour un pas ST.
+    // Bureau ET borne : c'est le seul chemin de MOUVEMENT vers le ST (les autres appels à
+    // Ikbd::mouseEvent ne portent que les boutons).
     float mouseSpeed = 1.0f;
 
     // ─── Menu borne plein écran (START manette ou Ctrl+Alt+F9) ─────────────────
     // Le jeu est MIS EN PAUSE tant que le menu est ouvert (cf. boucle d'émulation).
-    // Modèle « comme une vraie machine » :
-    //   · INSÉRER une disquette (A) = on échange le contenu du lecteur — JAMAIS de
-    //     reboot (exactement comme glisser une disquette : le jeu en cours continue).
-    //   · REDÉMARRER la machine (X) = bouton reset explicite → la machine reboote sur
-    //     la disquette actuellement insérée. C'est le SEUL moyen de relancer.
-    //   · QUITTER NeoST (Y) = avec confirmation (page QUIT).
+    //   · INSÉRER une disquette (A) échange le contenu du lecteur, JAMAIS de reboot.
+    //   · REDÉMARRER (X) : SEUL moyen de relancer, sur la disquette insérée.
+    //   · QUITTER NeoST (Y) : avec confirmation (page QUIT).
     // `kioskDiskMenu` est consulté par onKey : pendant le menu, les touches de
     // navigation ne sont PAS transmises au ST.
-    bool kioskDiskMenu = false;            // menu ouvert
+    bool kioskDiskMenu = false;
     int  kioskPage     = KIOSK_PAGE_LIST;
     int  kioskDiskSel  = 0;                // index disquette sélectionnée (menu INTÉRIEUR)
     int  kioskZone     = KIOSK_ZONE_LIST;
@@ -198,7 +176,7 @@ struct App {
     int  kioskInjectHold = 0;              // trames restantes avant relâche
     // L'état machine vient d'être REMPLACÉ (reset, reconfiguration, état rechargé,
     // retour arrière) : la relâche en attente n'a plus de MAKE en face. L'envoyer
-    // quand même livrait un BREAK orphelin au TOS qui redémarre (2026-11-12).
+    // quand même livrerait un BREAK orphelin au TOS qui redémarre.
     void cancelKioskInject() {
         kioskInjectHold = 0; kioskKeyRelease = -1;
         kioskMouseRelL = kioskMouseRelR = false;
@@ -225,24 +203,20 @@ struct App {
     // le mode borne réécrit (cf. saveConfig), et non la structure de travail salie en
     // séance.
     neost::appconfig::Config cfgPristine;
-    // NEOST_GEMDOS_DIR / NEOST_ACSI_IMG : surcharges de SESSION. Jusqu'au 2026-11-12
-    // elles étaient écrites dans cfg puis sauvegardées dès le démarrage — un lancement
-    // de test remplaçait durablement le gemdos=/acsi= de l'utilisateur (et effaçait son
-    // cart=, la cartouche système du HD occupant $FA0000). saveConfig écrit désormais
-    // persistableConfig(cfg, envOverrides) : la surcharge ne quitte pas la séance.
+    // NEOST_GEMDOS_DIR / NEOST_ACSI_IMG : surcharges de SESSION, jamais persistées —
+    // saveConfig écrit persistableConfig(cfg, envOverrides). Écrites dans cfg, elles
+    // remplaceraient durablement le gemdos=/acsi= de l'utilisateur (et effaceraient son
+    // cart=, la cartouche système du HD occupant $FA0000).
     neost::appconfig::EnvOverrides envOverrides;
     // Liste blanche de domaines à ÉCRIRE : la dernière qui se lisait, sinon celle du
     // fichier au lancement (cf. saveConfig). Une liste illisible reste affichée, coupe
     // NAT et modem, et ne se persiste pas.
     std::string netDomainsSaved;
     std::string persistedDomains(const std::string& list);
-    // Mode HARNAIS (--run-frames, A9a 2026-08-27) : un run de test ne doit laisser
-    // AUCUNE trace dans l'état utilisateur. Le gel est CENTRAL parce que saveConfig a
-    // une demi-douzaine d'appelants — démarrage (rom=), résolution MIDI à la première
-    // trame (le site qui, lancé d'un contexte sandboxé où CoreMIDI échoue, remettait
-    // silencieusement midi_out_port=0 — incident déjà payé), montages, sortie. Sans ce
-    // gel, brancher le boot GUI dans run_all.py réécrivait le neost.cfg du développeur
-    // à chaque palier (constaté : rom= et rtc= écrasés au premier essai).
+    // Mode HARNAIS (--run-frames) : un run de test ne laisse AUCUNE trace dans l'état
+    // utilisateur. Le gel est CENTRAL parce que saveConfig a une demi-douzaine
+    // d'appelants : démarrage (rom=), résolution MIDI à la première trame (qui, d'un
+    // contexte sandboxé où CoreMIDI échoue, remettrait midi_out_port=0), montages, sortie.
     bool harnessRun = false;
     bool offscreen = false;  // contexte de rendu invisible
     bool silentRun = false;  // parcours piloté, même si sa fenêtre reste visible
@@ -369,10 +343,10 @@ struct App {
     // neost.cfg (showHeat=, heatmap=).
     bool showHeat = false;
     std::string heatOpts;
-    // Sauts vers la vue mémoire et le désassembleur (carte de chaleur, lot 4) : une
-    // fenêtre pose la requête et l'adresse CPU (cf. requestMemoryView et
-    // requestDisassembly, gui/DebugWindows.hpp) ; la fenêtre cible, ouverte si elle
-    // était fermée, la consomme à sa prochaine trame et prend le focus.
+    // Sauts vers la vue mémoire et le désassembleur : une fenêtre pose la requête et
+    // l'adresse CPU (cf. requestMemoryView et requestDisassembly, gui/DebugWindows.hpp) ;
+    // la fenêtre cible, ouverte si elle était fermée, la consomme à sa prochaine trame
+    // et prend le focus.
     bool     gotoMemReq = false;
     uint32_t gotoMemAddr = 0;
     bool     gotoDisasmReq = false;
@@ -447,7 +421,7 @@ struct App {
     bool showPrinter = false;              // fenêtre de l'imprimante (gui/PrinterWindow)
     bool printerOn = false;                // FX-80 branchée sur le port parallèle (printer_fx80=)
     std::string printerModel = "fx80";     // modèle de l'imprimante (printer_model=)
-    bool showCfg = true;                   // fenêtre Configuration
+    bool showCfg = true;
     bool showFloppy = true;                // fenêtre indépendante des disquettes
     std::string cfgFind;                   // réglage trouvé par la recherche, rappelé en tête de sa page
     int  cfgPage = 0;                      // page courante de la fenêtre Configuration
@@ -461,12 +435,12 @@ struct App {
     // du neost.cfg (ou de --crt/--crt-preset).
     neost::CrtEffectStack crt;
     neost::CrtParams      crtParams;
-    bool crtOn   = false;                  // effets CRT activés
+    bool crtOn   = false;
     bool crtInit = false;                  // initialize() déjà tenté (une seule fois)
     bool showCrt = false;                  // fenêtre de réglages CRT visible (fenêtré)
 
     // ─── Débogueur (fenêtré) : breakpoints PC + pause/continue/step ──────────
-    bool showDbg      = false;             // fenêtre « Débogueur » visible
+    bool showDbg      = false;
     bool showWatch    = false;             // fenêtre Watch (valeurs, n'arrête jamais)
     // Inspecteur du faisceau (gui/BeamInspector) : journal attaché au Shifter fenêtre ouverte
     // seulement ; course à l'arrêt vers un point du faisceau. Ni dans neost.cfg ni dans l'état.
@@ -519,33 +493,28 @@ struct App {
     int  lastOtherSpeed = 10;
 
     // ─── Ancrage (docking) ───────────────────────────────────────────────────
-    // Les fenêtres de debug deviennent des ONGLETS d'une disposition persistante au
-    // lieu d'une pile de fenêtres qui se recouvrent. Exige la branche `docking` de
-    // Dear ImGui (IMGUI_HAS_DOCK) — cf. extern/imgui, sous-module épinglé.
+    // Les fenêtres de debug sont des ONGLETS d'une disposition persistante. Exige la
+    // branche `docking` de Dear ImGui (IMGUI_HAS_DOCK) — cf. extern/imgui, sous-module épinglé.
     bool dockOn    = true;                 // mode ancré actif (persisté : neost.cfg dock=)
     bool dockReset = false;                // requête « réinitialiser la disposition »
     unsigned int dockId = 0;               // ImGuiID du nœud racine du dockspace
 
     // ─── Auto-plug (disks/dongles.txt) : mémoire de ce QU'ON a branché ───────
-    // Le montage à chaud enchaîne les jeux (ludothèque, borne). L'auto-plug ne
-    // remplissait que les emplacements vides et ne retirait JAMAIS rien : la clé du jeu
-    // précédent restait en place. Une clé Leader Board oubliée sur le port 1 force
-    // HAUT+BAS en permanence (PortDevices::joyOverlay) — la manette du jeu suivant est
-    // cassée, et cfg.joy1 ayant été persisté, ça survit au redémarrage.
-    // On note donc ce que l'auto-plug a posé, pour le retirer au RESET EXPLICITE suivant
-    // si la disquette de A ne le désigne plus (pas au simple changement de disquette :
-    // une vraie clé ne bouge pas quand on insère le disque 2 — cf. autoDongleSync). On
-    // ne retire QUE ce qu'on a posé ET qui n'a pas bougé depuis : la page Dongles reste
-    // souveraine.
+    // Ce que l'auto-plug a posé, pour le retirer au RESET EXPLICITE suivant si la
+    // disquette de A ne le désigne plus (pas au simple changement de disquette : une
+    // vraie clé ne bouge pas quand on insère le disque 2 — cf. autoDongleSync). Sans ce
+    // retrait, une clé Leader Board oubliée sur le port 1 force HAUT+BAS en permanence
+    // (PortDevices::joyOverlay) et, cfg.joy1 étant persisté, survit au redémarrage.
+    // On ne retire QUE ce qu'on a posé ET qui n'a pas bougé depuis : la page Dongles
+    // reste souveraine.
     PortDevices::Device autoPortDev[int(PortDevices::Port::Count)] = {};
     CartridgeKey::Model autoCartKey = CartridgeKey::Model::None;
 
     // ─── Matériel RÉELLEMENT appliqué (modèle demandé, RAM, FPU, ROM) ────────
-    // `cfg` dit ce qu'on VEUT ; ces champs disent ce qui tourne. Sans eux, une ROM
-    // disparue entre la saisie et l'application (profil, préréglage) laissait une
-    // machine hybride — nouveau modèle, ancienne ROM — et le rom= manquant déjà écrit
-    // dans neost.cfg : « Starting without a TOS » au lancement suivant. applyConfig
-    // revient sur eux quand la ROM voulue ne se charge pas.
+    // `cfg` dit ce qu'on VEUT ; ces champs disent ce qui tourne. applyConfig revient sur
+    // eux quand la ROM voulue ne se charge pas (ROM disparue entre la saisie et
+    // l'application) : sinon machine hybride — nouveau modèle, ancienne ROM — et rom=
+    // manquant déjà écrit dans neost.cfg.
     std::string hwRom, hwMachine, hwMem;
     int hwTtRamMiB = 0;
     bool hwFpu = false;
@@ -556,8 +525,7 @@ struct App {
     bool cfgUiResync = false;
 
     // ─── La SESSION : la machine émulée et ses périphériques hôtes ───────────
-    // Tout ce que main() tenait en variables locales, et que la boucle ET les
-    // services (ci-dessous) doivent tous les deux atteindre. Construits par
+    // Ce que la boucle ET les services (ci-dessous) doivent atteindre. Construits par
     // appInit() dans cet ordre : chemins, config, machine, hôtes, fenêtre.
     std::string exeDir;                    // dossier de l'exécutable (résolu, jamais argv[0] nu)
     std::string disksDir, cartsDir, hdDir, gemdosDir, romsDir;
@@ -611,10 +579,9 @@ struct App {
         bool restartReq = false;           // « Start again » : remise sous tension en fin de tour
         int offTicks = 0;                  // tours de boucle machine éteinte (harnais --run-frames : sortie)
     } ws;
-    // ⚠ L'ORDRE de ces membres est un CONTRAT, pas une présentation : c'est l'ordre
-    // de construction de l'ancien main(), et la destruction le déroule À L'ENVERS.
-    // `audio` doit être détruit avant les synthés MIDI et `machine`, qu'il
-    // référence. `hayesModem` référence machine.mfp : avant `machine`.
+    // ⚠ L'ORDRE de ces membres est un CONTRAT, pas une présentation : la destruction
+    // le déroule À L'ENVERS. `audio` doit être détruit avant les synthés MIDI et
+    // `machine`, qu'il référence. `hayesModem` référence machine.mfp : avant `machine`.
     std::unique_ptr<Machine>        machine;
     std::unique_ptr<HayesModem>     hayesModem;   // nul tant que le modem est OFF
     std::string modemPortBuilt, modemListenBuilt; // port effectif et écoute du modem branché
@@ -649,18 +616,16 @@ struct App {
 
     // Rectangle À L'ÉCRAN de l'image ST (px fenêtre), relevé à chaque trame par
     // drawStScreen/drawStKiosk. Sert à centrer les bandeaux qui parlent de la MACHINE
-    // (« machine gelée ») sur l'écran ST plutôt que sur la fenêtre entière : au bureau
-    // l'écran ST n'occupe qu'une partie de la fenêtre, et un bandeau centré sur celle-ci
-    // recouvrait le menu et le panneau des disquettes.
+    // (« machine gelée ») sur l'écran ST et non sur la fenêtre entière, où ils
+    // recouvriraient le menu et le panneau des disquettes au bureau.
     // stRectValid = false tant qu'aucune trame n'a dessiné l'écran (repli : la fenêtre).
     float stRectX0 = 0, stRectY0 = 0, stRectX1 = 0, stRectY1 = 0;
     bool  stRectValid = false;
 
     // --shot-window PREFIX FROM COUNT : capture de la FENÊTRE RENDUE (glReadPixels du
     // framebuffer par défaut), une PPM par trame. Indispensable pour instruire un défaut
-    // d'AFFICHAGE : --shot ne rend que le framebuffer ÉMULÉ, donc tout ce qui se passe
-    // entre lui et l'écran (échelle, filtrage, passe CRT) était invisible au harnais —
-    // c'est ce qui a laissé passer les bandes rapportées sur Super Hang-On le 2026-09-02.
+    // d'AFFICHAGE : --shot ne rend que le framebuffer ÉMULÉ, tout ce qui se passe entre
+    // lui et l'écran (échelle, filtrage, passe CRT) lui est invisible.
     std::string shotWinPrefix;
     long shotWinFrom = 0;
     int  shotWinMax = 0, shotWinDone = 0;
@@ -675,8 +640,7 @@ struct App {
     App& operator=(const App&) = delete;
 
     // ─── Les SERVICES : ce que la boucle et les menus déclenchent ────────────
-    // Anciennes lambdas de main(), à l'identique. Chacune agit sur la session
-    // ci-dessus ; aucune ne dessine.
+    // Chacun agit sur la session ci-dessus ; aucun ne dessine.
     std::vector<neost::DongleRule> loadDongleTable();
     std::string resolvePath(const std::string& given);
     void usatanApply();
@@ -800,7 +764,7 @@ void workstationAfterFrame(App& A);                // après chaque trame émul�
 bool workstationGuestExited(App& A);               // NF_SHUTDOWN pendant une session : vrai si pris en charge
 void drawWorkstationSession(App& A);               // bandeaux, questions, aide
 
-// ─── Le cycle de vie du frontend (chantier A9) ──────────────────────────────
+// ─── Le cycle de vie du frontend ────────────────────────────────────────────
 // appInit renvoie -1 pour « continuer », sinon le code de sortie du processus
 // (--help / --version / option inconnue / échec d'ouverture de fenêtre).
 int  appInit(App& A, int argc, char** argv);

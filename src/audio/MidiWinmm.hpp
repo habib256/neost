@@ -3,7 +3,7 @@
 //  Partagé par MidiOutHost et MidiInHost : les deux énumèrent de la même façon, et
 //  la seule chose qui les distingue est le préfixe midiOut/midiIn des appels.
 //
-//  ── L'IDENTIFIANT UNIQUE, qu'on croyait absent de Windows ─────────────────────
+//  ── L'identifiant unique ──
 //  MIDIOUTCAPS ne donne que szPname (31 caractères, tronqué), wMid et wPid — le
 //  Circuit Tracks branché ici rend mid=65535 pid=65535, autrement dit RIEN : deux
 //  claviers du même modèle seraient rigoureusement indiscernables, et l'index se

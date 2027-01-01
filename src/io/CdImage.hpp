@@ -1,4 +1,3 @@
-// =============================================================================
 //  CdImage.hpp — Disque compact vu par le lecteur : pistes, sessions et secteurs.
 //
 //  Deux formats d'image, ouverts en lecture seule :
@@ -12,7 +11,6 @@
 //  est le bloc MSF 00:02:00 ; la piste de pré-gap de 150 blocs n'est pas adressable).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <array>
 #include <cstdint>

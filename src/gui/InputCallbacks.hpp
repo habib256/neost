@@ -1,4 +1,3 @@
-// =============================================================================
 //  InputCallbacks.hpp — les callbacks GLFW : clavier, souris, erreurs.
 //
 //  Signature IMPOSÉE par GLFW, donc sans paramètre où passer un contexte : ces
@@ -6,7 +5,6 @@
 //  qu'en argument. C'est la raison d'être de l'instance unique (cf. App.hpp).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <cstdint>
@@ -22,8 +20,7 @@ constexpr int MOUSE_Y_SIGN = +1;
 
 // La souris hôte atteint-elle le ST ? Question posée par les DEUX chemins d'entrée
 // souris — le mouvement (scruté par trame, dans la boucle) et les boutons (callback
-// événementiel) — justement parce que leur divergence est ce qui a laissé les clics
-// traverser un port 0 occupé par un joystick.
+// événementiel) : s'ils divergent, les clics traversent un port 0 occupé par un joystick.
 bool mouseReachesSt();
 
 // État hôte lu directement (hors rappels) : la vraie souris, ou, pendant un run piloté

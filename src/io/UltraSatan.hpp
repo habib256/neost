@@ -1,12 +1,10 @@
-// =============================================================================
-//  UltraSatan.hpp — Interface SD/MMC « UltraSatan » (Jookie) sur le bus ACSI.
+// UltraSatan.hpp — Interface SD/MMC « UltraSatan » (Jookie) sur le bus ACSI.
 //
-//  L'UltraSatan est LA réponse historique de l'écosystème ST au stockage de masse
-//  moderne : un boîtier ACSI à deux slots SD/MMC, chaque slot étant une cible
-//  ACSI (ID n et n+1, configurables), plus une horloge temps réel sauvegardée par
-//  pile. Les pilotes d'époque (HDDRIVER, ICD PRO, AHDI, EmuTOS) le voient comme
-//  deux disques SCSI ordinaires ; ses commandes PROPRES (version du firmware,
-//  horloge, nom INQUIRY, réglages…) passent par un paquet ICD de 11 octets :
+// Boîtier ACSI à deux slots SD/MMC, chaque slot étant une cible ACSI (ID n et n+1,
+// configurables), plus une horloge temps réel sur pile. Les pilotes (HDDRIVER, ICD PRO,
+// AHDI, EmuTOS) le voient comme deux disques SCSI ordinaires ; ses commandes PROPRES
+// (version du firmware, horloge, nom INQUIRY, réglages…) passent par un paquet ICD de
+// 11 octets :
 //
 //      octet 0 : (ID << 5) | $1F            marqueur ICD étendu
 //      octet 1 : $20                        groupe 1 (10 octets) — jamais un opcode SCSI utile
@@ -15,20 +13,19 @@
 //                                           'RdSt'/'WrSt', 'RdLog', 'RdFW'/'WrFW')
 //      octets 8-10 : 3 octets de paramètres (magie 'RTC' pour WrCl, $83 $03 $17 pour WrSt)
 //
-//  puis UN secteur (512 octets) est transféré par DMA dans le sens de la commande.
-//  Source de vérité : firmware UltraSatan v1.20 (atarijookie/ce-atari, `ultrasatan/
-//  UltraSatan/scsi_icd.c`, `special.c`, `rtc.c`) et l'outil ST `US_CONF.C`.
-//  Hatari n'a aucun équivalent (il n'émule qu'un disque ACSI générique) — extension
-//  NeoST, inactive par défaut, cf. docs/HATARI_DIVERGENCES.md § Extensions.
+// puis UN secteur (512 octets) est transféré par DMA dans le sens de la commande.
+// Source : firmware UltraSatan v1.20 (atarijookie/ce-atari, `ultrasatan/UltraSatan/
+// scsi_icd.c`, `special.c`, `rtc.c`) et l'outil ST `US_CONF.C`. Hatari n'a aucun
+// équivalent (il n'émule qu'un disque ACSI générique) — extension NeoST, inactive par défaut, cf. docs/HATARI_DIVERGENCES.md
+// § Extensions.
 //
-//  Cette classe ne fait que la LOGIQUE propre à l'UltraSatan ; la réception des
-//  paquets, les commandes SCSI standard et l'accès aux images SD restent dans
-//  `Acsi` (port de hdc.c), qui la consulte pour l'INQUIRY et les paquets 'US'.
-//  Dans la couche ACSI, l'octet 0 (marqueur) est CONSOMMÉ par Fdc : `Acsi::command_`
-//  commence à l'octet 1 ($20) — d'où le décalage de −1 dans `execute`.
+// Cette classe ne porte que la LOGIQUE propre à l'UltraSatan ; la réception des paquets,
+// les commandes SCSI standard et l'accès aux images SD restent dans `Acsi` (port de
+// hdc.c), qui la consulte pour l'INQUIRY et les paquets 'US'. L'octet 0 (marqueur) est
+// CONSOMMÉ par Fdc : `Acsi::command_` commence à l'octet 1 ($20) — d'où le décalage
+// de −1 dans `execute`.
 //
-//  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
+// (c) 2026 VERHILLE Arnaud — projet NeoST.
 #pragma once
 #include "core/Pacing.hpp"
 #include <cstdint>
@@ -57,8 +54,7 @@ public:
     void     setDateTime(const DateTime& dt);
     DateTime getDateTime();
 
-    // Nom INQUIRY (10 caractères, « UltraSatan » par défaut — modifiable par
-    // l'outil US_CONF via 'WrINQRN', comme sur le vrai appareil).
+    // Nom INQUIRY (10 caractères, « UltraSatan » par défaut), modifiable par 'WrINQRN'.
     const std::string& inquiryName() const { return name_; }
     void setInquiryName(const std::string& n);
 
@@ -71,7 +67,7 @@ public:
     // CONDITION). Si 0 : dataLen() vaut 512 et soit readBuffer() est prêt (sens
     // appareil→ST), soit isWrite() est vrai et l'appelant DOIT livrer le secteur
     // ST→appareil via writeData(). Les commandes flash ('RdFW'/'WrFW') sont
-    // REFUSÉES : NeoST n'émule pas la dataflash — impossible de briquer l'appareil.
+    // REFUSÉES : NeoST n'émule pas la dataflash.
     int  execute(const uint8_t* cdb);
     int  writeData(const uint8_t* src, int len);   // secteur ST→appareil (WrCl/WrINQRN/WrSt)
     bool isWrite() const { return pendingWrite_ != Pending::None; }
@@ -80,7 +76,7 @@ public:
     void clearData() { dataLen_ = 0; pendingWrite_ = Pending::None; }
 
     // Reset protocole (power-cycle de l'appareil) : purge la commande en vol.
-    // Le nom, les réglages et l'horloge SURVIVENT (flash + pile), comme en vrai.
+    // Le nom, les réglages et l'horloge SURVIVENT (flash + pile).
     void reset() { clearData(); }
 
     void serialize(StateArchive& ar);

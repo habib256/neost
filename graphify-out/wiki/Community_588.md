@@ -1,40 +1,43 @@
 # Community 588
 
-> 13 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **makeDisk()** (9 connections) — `src/util/SpectrumDisk.cpp`
-- **SpectrumDisk.cpp** (8 connections) — `src/util/SpectrumDisk.cpp`
-- **make_disk.cpp** (5 connections) — `tools/paint512/make_disk.cpp`
-- **SpectrumDisk.hpp** (4 connections) — `src/util/SpectrumDisk.hpp`
-- **clusterOffset()** (3 connections) — `src/util/SpectrumDisk.cpp`
-- **putLe16()** (3 connections) — `src/util/SpectrumDisk.cpp`
-- **setEntry()** (3 connections) — `src/util/SpectrumDisk.cpp`
-- **main()** (3 connections) — `tools/paint512/make_disk.cpp`
-- **setFat()** (2 connections) — `src/util/SpectrumDisk.cpp`
-- **iostream** (2 connections)
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **Picture** (1 connections)
+- **expand()** (25 connections) — `src/gui/HeatMapHarness.cpp`
+- **App** (11 connections)
+- **HeatWindow** (11 connections)
+- **injKey()** (8 connections) — `src/gui/HeatMapHarness.cpp`
+- **onKey()** (7 connections) — `src/gui/InputCallbacks.cpp`
+- **injButton()** (6 connections) — `src/gui/HeatMapHarness.cpp`
+- **heatHarnessFrame()** (5 connections) — `src/gui/HeatMapHarness.cpp`
+- **injModKeys()** (5 connections) — `src/gui/HeatMapHarness.cpp`
+- **injPos()** (4 connections) — `src/gui/HeatMapHarness.cpp`
+- **outsidePoint()** (4 connections) — `src/gui/HeatMapHarness.cpp`
+- **postMods()** (4 connections) — `src/gui/HeatMapHarness.cpp`
+- **push()** (4 connections) — `src/gui/HeatMapHarness.cpp`
+- **cellPoint()** (3 connections) — `src/gui/HeatMapHarness.cpp`
+- **physicalNoise()** (3 connections) — `src/gui/HeatMapHarness.cpp`
+- **sendKey()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- **function** (1 connections)
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
+- [Community 216](Community_216.md) (24 shared connections)
+- [Community 121](Community_121.md) (4 shared connections)
+- [Community 541](Community_541.md) (3 shared connections)
+- [Community 880](Community_880.md) (2 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
-- [Community 679](Community_679.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/SpectrumDisk.cpp`
-- `src/util/SpectrumDisk.hpp`
-- `tools/paint512/make_disk.cpp`
+- `src/gui/HeatMapHarness.cpp`
+- `src/gui/InputCallbacks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (89%)
-- INFERRED: 3 (11%)
+- EXTRACTED: 62 (90%)
+- INFERRED: 7 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -6,12 +6,20 @@ Les deux ports peuvent être occupés simultanément ; changer de périphérique
 Configuration → Network produit un débranchement/rebranchement USB. Tout est désactivé
 par défaut. Les périphériques USB physiques de l'hôte ne sont pas ouverts.
 
+Cette page fait foi pour le NetUSBee : sonde `NETREGS.PRG` des registres de la RTL8019AS à froid,
+options `--usb1` et `--usb2`, pilotes à charger, modèle de l'ISP1160 et ses limites, sources, bancs.
+L'ouvrir avant de toucher à `io/Isp1160` ou `io/UsbDevice`, pour relever une vraie carte, ou pour
+rejouer le banc USB4TOS ou FreeMiNT. Le plan d'adresses du port cartouche
+est dans [EXTENSIONS.md](EXTENSIONS.md#netusbee--ne2000--hôte-usb-isp1160-sur-le-port-cartouche---netusbee-gui-network).
+Ce qui reste à valider : item du [TODO](../TODO.md) « NetUSBee : validation sur le matériel ».
+
 ## Relevé Ethernet avant chargement du pilote
 
 La sonde 68000 `NETREGS.PRG` sert à comparer le modèle aux registres d’une
 RTL8019AS à froid. Elle n’émet aucune trame et ne programme pas l’EEPROM.
-[B] Realtek LS003.8 du 20 août 2000, p. 10–12 et 16–23, SHA-256 `c6147648…`.
-Voir aussi les [dix vérifications du bouclage et de la réception](EXTENSIONS.md#dix-vérifications-de-la-rtl8019as-2026-12-29).
+[B] Realtek LS003.8 du 20 août 2000, p. 10–12 et 16–23 (`extern/datasheets/RTL8019AS_LS003.8_2000.pdf`,
+SHA-256 `c6147648322daec48b200d0f2dfd4491d3690eac294e8d245dbd2191a989f62b`).
+Voir aussi les [dix vérifications du bouclage et de la réception](EXTENSIONS.md#diagnostics-de-la-rtl8019as--bouclage-fifo-crc-interruptions).
 
 Avec les outils GNU `m68k-elf-as`, `m68k-elf-objdump` et `m68k-elf-objcopy`,
 lancer `python3 tools/make_netusbee_regs.py --check`. Le script écrit le
@@ -72,6 +80,8 @@ exec u:/bin/ifconfig en0 addr 10.0.2.15 netmask 255.255.255.0 up
 exec u:/bin/route add default en0 gw 10.0.2.2
 ```
 
+Ces adresses sont celles du [NAT intégré](EXTENSIONS.md#nat-intégré---nat-gui-network).
+
 Le paquet « tt_falcon_clones » contient déjà `netusbee.ucd`, `storage.udd`, `keyboard.udd`
 et `mouse.udd` dans `usb/`. Le disque USB reçoit la première lettre libre.
 
@@ -106,9 +116,9 @@ même image doivent être remontés avant le chargement. L'état n'ouvre jamais 
 issu de son contenu. Comme pour l'ACSI, les secteurs vivent dans le fichier hôte et
 ne sont pas rembobinés par un save-state.
 
-## Preuves et reproduction
+## Sources [B] et [C]
 
-- `[B]` ISP1160/01, Rev. 07, 29/09/2009 (`extern/datasheets/ISP1160_Rev07_2009.pdf`, sha256 `a799abc8…`) : mêmes paragraphes que la Rev. 05 ci-dessous. F6h remet tous les registres sauf la mémoire tampon (p. 61) ; HCR épargne le hub racine (p. 39), qui ne s'écrit qu'en USBOperational (p. 47).
+- `[B]` ISP1160/01, Rev. 07, 29/09/2009 (`extern/datasheets/ISP1160_Rev07_2009.pdf`, sha256 `a799abc8427f89d3587e798391de9ad5a205c693cd477da06323252532d59917`) : mêmes paragraphes que la Rev. 05 ci-dessous. F6h remet tous les registres sauf la mémoire tampon (p. 61) ; HCR épargne le hub racine (p. 39), qui ne s'écrit qu'en USBOperational (p. 47).
 - `[B]` Philips **ISP1160**, Rev.05, 24/12/2004, §9.3–9.4 (PTD/FIFO), §10.3
   (hub), §10.4.3 et §10.6.7 (compteur/EOT). Copie dans l'[archive du concepteur](https://hardware.atari.org/files/netusbee.zip),
   `netusbee/datasheets/ISP1160-05.pdf`, SHA-256
@@ -120,14 +130,22 @@ ne sont pas rembobinés par un save-state.
 - `[C]` FreeMiNT/USB4TOS **098f002a**, `sys/usb/src.km/ucd/netusbee/isp116x.h`
   et `isp116x-hcd.c` (`pack_fifo`, `unpack_fifo`), contrats réellement exécutés.
 - Le texte `program_spec.txt` de 2006, distribué avec les plans de 2007, place le
-  latch USB en `$FA8000`, tandis que le pilote exécuté utilise `$FA0000`. Cette
-  différence de révision reste à mesurer sur une carte réelle. Dans le modèle courant,
+  latch USB en `$FA8000` `[E]` (pièce absente de `extern/`, connue ici par le seul
+  commentaire de `src/io/Isp1160.hpp:19-23` ; à rouvrir, si elle s'y trouve, dans l'archive
+  du concepteur ci-dessus), tandis que le pilote exécuté utilise `$FA0000` (`[C]`
+  `netusbee.prg` de `extern/usb4tos/usb4tos-1-19-098f002a.zip`, décalage `$688` du fichier :
+  `0280 0000 01FE`, `0680 00FA 0000`, `2040`, `3010`, soit l'octet décalé d'un bit, masqué
+  par `$1FE`, ajouté à `$FA0000` puis lu ; l'en-tête `isp116x.h` n'est pas sous `extern/`).
+  Cette différence de révision `[F]` reste à mesurer sur une carte réelle. Dans le modèle courant,
   `$FA0000` est aussi une **lecture** du CR Ethernet : le latch ne le modifie pas.
   L'ancienne documentation qui le décrivait comme une écriture du CR était erronée.
 
+## Bancs : selftest et USB4TOS
+
 `./build/neost-headless --netusbee-selftest` couvre le protocole cartouche, les
 périphériques, les erreurs, les images, le save-state et l'horloge USB (42 contrôles).
-Ce test est dans le palier fast ; il ne prétend pas constituer une mesure matérielle.
+Le palier fast le joue par l'étape `selftest-etalons` (id `netusbee_selftest` de
+`tools/etalons.json`) ; il ne prétend pas constituer une mesure matérielle.
 
 Le banc logiciel utilise l'[archive officielle USB4TOS 098f002a](https://atari.joska.no/snapshots/freemint/usb4tos/usb4tos-1-19-098f002a.zip),
 SHA-256 `5aa775555b3a8a73d1b122c131ece1fb24f3b09a7654f8faf1125d13d0110e99`.
@@ -146,7 +164,7 @@ python3 tools/make_netusbee_test.py /tmp/usb4tos.zip /tmp/usbhid.st --hid
   --keys-at 1800 a --mouse-at 1830 RRRRR --serial-dump /tmp/usbhid.txt
 ```
 
-Validé le 2026-11-10 sous macOS : `usbdisk PASS`, `usbkey PASS`, `usbmouse PASS`.
+Verdict attendu : `usbdisk PASS`, `usbkey PASS`, `usbmouse PASS`.
 Le premier passe par les appels **GEMDOS** et écrit `C:\USBTEST.TXT` (`USB!`), les autres
 par **Bconin** et **mousevec** du TOS. L'énumération seule n'est donc pas le verdict.
 Le pointeur GEM n'est pas encore initialisé pendant AUTO : le probe souris sonde
@@ -164,8 +182,8 @@ python3 tools/run_os_judges.py --media DIR --only mint-netusbee
 ```
 
 `DIR` contient `freemint-1-19-816d5f70-tt_falcon_clones.zip` et `ENEC3.MIF`
-([sources et empreintes](TEST_SOFTWARE.md#tt-et-falcon--systèmes-et-pilotes-réels)). Validé
-le 2026-12-12 sur le Falcon à 68040 générique (32 MHz, 14 + 64 Mio, EmuTOS 512 Ko, IDE), avec
+([sources et empreintes](TEST_SOFTWARE.md#tt-et-falcon--systèmes-et-pilotes-réels)). Verdict
+attendu sur le Falcon à 68040 générique (32 MHz, 14 + 64 Mio, EmuTOS 512 Ko, IDE), avec
 la NE2000, un clavier et un disque USB branchés ensemble :
 
 - `ENEC3.XIF` crée `en0` ; trois `ping` sur trois reviennent de la passerelle du NAT ;
@@ -174,4 +192,5 @@ la NE2000, un clavier et un disque USB branchés ensemble :
 - une touche du clavier USB arrive à `bash`. Sans `keyboard.udd`, elle n'arrive pas.
 
 Ce verdict porte sur le contrat des pilotes ([C]), pas sur les durées du port cartouche.
-La souris USB sous MiNT n'est pas essayée.
+La souris USB sous MiNT n'est pas essayée : elle figure à l'item du [TODO](../TODO.md)
+« NetUSBee : validation sur le matériel ».

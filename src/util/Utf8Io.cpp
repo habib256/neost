@@ -1,8 +1,4 @@
-// =============================================================================
-//  Utf8Io.cpp — cf. Utf8Io.hpp.
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "util/Utf8Io.hpp"
 
 #include <cerrno>
@@ -31,12 +27,12 @@ std::wstring widen(const std::string& utf8) {
     if (utf8.empty()) return {};
     // MB_ERR_INVALID_CHARS : sans lui, Windows (depuis Vista) remplace chaque séquence
     // invalide par U+FFFD et n'échoue jamais ([B] Microsoft Learn, MultiByteToWideChar,
-    // « MB_ERR_INVALID_CHARS ») ; le repli ANSI ci-dessous était mort, et deux noms GEMDOS
-    // qui ne différaient que par un octet ≥ $80 (« A\x84 », « A\x94 ») ouvraient le même
+    // « MB_ERR_INVALID_CHARS ») : le repli ANSI ci-dessous serait mort, et deux noms GEMDOS
+    // ne différant que par un octet ≥ $80 (« A\x84 », « A\x94 ») ouvriraient le même
     // fichier hôte « A\uFFFD ».
     const int n = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, utf8.data(), int(utf8.size()), nullptr, 0);
     if (n <= 0) {
-        // Pas de l'UTF-8 valide : lu comme de l'ANSI, la conduite d'avant.
+        // Pas de l'UTF-8 valide : lu comme de l'ANSI.
         const int a = MultiByteToWideChar(CP_ACP, 0, utf8.data(), int(utf8.size()), nullptr, 0);
         std::wstring w(std::size_t(a > 0 ? a : 0), L'\0');
         if (a > 0) MultiByteToWideChar(CP_ACP, 0, utf8.data(), int(utf8.size()), w.data(), a);

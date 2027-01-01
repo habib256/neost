@@ -1,26 +1,35 @@
 # Community 728
 
-> 4 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
-- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **Options** (13 connections) — `src/headless/Server.hpp`
+- **function** (1 connections)
+- **string** (1 connections)
+- **SymbolTable** (1 connections)
+- **destinationConflict** (1 connections) — `src/headless/Server.hpp`
+- **identityHead** (1 connections) — `src/headless/Server.hpp`
+- **identityTail** (1 connections) — `src/headless/Server.hpp`
+- **mountFloppy** (1 connections) — `src/headless/Server.hpp`
+- **probes** (1 connections) — `src/headless/Server.hpp`
+- **slots** (1 connections) — `src/headless/Server.hpp`
+- **symbols** (1 connections) — `src/headless/Server.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/headless/Server.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

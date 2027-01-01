@@ -1,42 +1,50 @@
 # Community 405
 
-> 16 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **.deliverFrame()** (10 connections) — `src/io/Ne2000.hpp`
-- **.setIsr()** (10 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::transmit()** (9 connections) — `src/io/Ne2000.cpp`
-- **.receiveLoop()** (6 connections) — `src/io/Ne2000.hpp`
-- **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
-- **.acceptsAddress()** (5 connections) — `src/io/Ne2000.hpp`
-- **.localDmaOff()** (5 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::remoteDmaReadByte()** (5 connections) — `src/io/Ne2000.cpp`
-- **.page0Read()** (4 connections) — `src/io/Ne2000.hpp`
-- **.loopMode()** (4 connections) — `src/io/Ne2000.hpp`
-- **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
-- **.multicastHit()** (3 connections) — `src/io/Ne2000.hpp`
-- **.trace()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::countMissed()** (3 connections) — `src/io/Ne2000.cpp`
-- **.poweredDown()** (3 connections) — `src/io/Ne2000.hpp`
-- **.countMissed()** (2 connections) — `src/io/Ne2000.hpp`
+- **DriveSound** (29 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
+- **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setMotor()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setSpeed()** (2 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.operator=()** (1 connections) — `src/audio/DriveSound.hpp`
+- **array** (1 connections)
+- **atomic** (1 connections)
+- **device_** (1 connections) — `src/audio/DriveSound.hpp`
+- **enabled_** (1 connections) — `src/audio/DriveSound.hpp`
+- **events_** (1 connections) — `src/audio/DriveSound.hpp`
+- **gain_** (1 connections) — `src/audio/DriveSound.hpp`
+- **kEventCapacity** (1 connections) — `src/audio/DriveSound.hpp`
+- **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
+- **read_** (1 connections) — `src/audio/DriveSound.hpp`
+- **silent_** (1 connections) — `src/audio/DriveSound.hpp`
+- **speed_** (1 connections) — `src/audio/DriveSound.hpp`
+- **write_** (1 connections) — `src/audio/DriveSound.hpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (16 shared connections)
-- [Community 355](Community_355.md) (14 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 541](Community_541.md) (7 shared connections)
+- [Community 436](Community_436.md) (2 shared connections)
+- [Community 154](Community_154.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (67%)
-- INFERRED: 19 (33%)
+- EXTRACTED: 30 (83%)
+- INFERRED: 6 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,7 @@
 // =============================================================================
-//  PlayerOptions.hpp — Options du cœur libretro ajoutées pour le joueur : image (aspect,
-//  messages), son (volumes YM et DMA, séparation stéréo), système (norme vidéo),
-//  disquettes (démarrage accéléré, lecteur B, protection, écritures gardées ou jetées).
-//
-//  Chaque option est réellement branchée (neost_libretro.cpp) ; les clés et valeurs ne
-//  changent pas avec la langue, les libellés sont en anglais et en français. Les
-//  messages à l'écran passent par L() : en français quand RetroArch l'est.
+//  PlayerOptions.hpp — Options du cœur libretro pour le joueur, branchées dans
+//  neost_libretro.cpp. Clés et valeurs ne changent pas avec la langue ; libellés en
+//  anglais et en français ; messages à l'écran par L(), en français quand RetroArch l'est.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================

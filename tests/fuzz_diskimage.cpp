@@ -6,7 +6,7 @@
 //  fonctions du projet qui digèrent un fichier venu de l'EXTÉRIEUR — une image
 //  téléchargée, tronquée, corrompue, ou forgée. Ce sont des fonctions pures
 //  `octets → bool`. Leur bornage manuel est déjà excellent (il corrige même une
-//  lecture hors bornes présente dans Hatari, cf. CHANGELOG) — mais rien ne le
+//  lecture hors bornes présente dans Hatari, cf. docs/archive/CHANGELOG_0.6.md, entrée du 2026-08-28) — mais rien ne le
 //  PROUVAIT ni ne le GARDAIT : la prochaine optimisation d'un décodeur pouvait
 //  rouvrir le trou sans qu'aucun palier ne s'en aperçoive.
 //

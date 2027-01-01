@@ -1,26 +1,26 @@
 # Community 919
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **scc_auto_enables_logic.cpp** (4 connections) — `tests/scc_auto_enables_logic.cpp`
-- **testSccAutoEnables()** (3 connections) — `tests/scc_auto_enables_logic.cpp`
-- **main()** (2 connections) — `tests/scc_auto_enables_logic.cpp`
+- **Clip** (4 connections) — `src/core/NatFeats.hpp`
+- **Closed** (1 connections) — `src/core/NatFeats.hpp`
+- **Read** (1 connections) — `src/core/NatFeats.hpp`
+- **Write** (1 connections) — `src/core/NatFeats.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_auto_enables_logic.cpp`
+- `src/core/NatFeats.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -9,12 +9,10 @@
 //      CLK = CLK16 quelle que soit la vitesse du 68000 (Atari MegaSTe Service Manual § 2.2.2,
 //      techpubs PGSTREAM/MEGASTE/MEGASERV.TXT, sha256 255b1a59…), SIZE = VCC et A0 = GND :
 //      bus de 16 bits. DSACK1 seul câblé, aucune ligne d'interruption.
-//  Le logiciel dialogue « à la main » : écrire le mot de
-//  commande F-line dans le Command CIR ($FFFA4A), scruter le Response CIR
-//  ($FFFA40) tant qu'il vaut $8900 (« null, come again » = occupé), puis
-//  transférer les opérandes via l'Operand CIR ($FFFA50). Réf. : MC68881/MC68882
-//  User's Manual §7, note d'application Motorola AN-947, et la glue SFP004 de
-//  Michael Ritzert (MiNTLib) qui est la spec de facto côté logiciel.
+//  Le logiciel dialogue « à la main » : Command CIR ($FFFA4A), Response CIR ($FFFA40,
+//  $8900 = « null, come again » = occupé), Operand CIR ($FFFA50) ; déroulé en tête de
+//  Fpu.cpp. Réf. : MC68881/MC68882 User's Manual §7, note d'application Motorola AN-947,
+//  et la glue SFP004 de Michael Ritzert (MiNTLib), spec de facto côté logiciel.
 //
 //  Hatari N'ÉMULE PAS ce socket ($FFFA40 reste une bus error → « FPU not
 //  found »). Son moteur 6888x fournit toutefois la référence des opérations,
@@ -58,11 +56,9 @@ public:
     // ar(fpu)) : chaque octet de l'objet part dans le save-state et entre dans son
     // CRC. Le bourrage implicite du compilateur n'est jamais initialisé — valgrind :
     // « Syscall param writev points to uninitialised byte(s) », 61 octets par état,
-    // CRC dépendant de mémoire indéfinie, et des octets de mémoire du processus dans
-    // tout .state partagé. Les pads reproduisent EXACTEMENT les trous mesurés (sonde à
-    // 0xAA sur un objet construit en place), donc les offsets et sizeof ne bougent
-    // pas : format inchangé, états existants toujours lisibles. Verrou : les
-    // static_assert de taille ci-dessous.
+    // CRC indéfini et mémoire du processus dans tout .state partagé. Les pads
+    // reproduisent EXACTEMENT les trous mesurés (sonde à 0xAA sur un objet construit en
+    // place) : offsets et sizeof inchangés. Verrou : les static_assert de taille ci-dessous.
     uint8_t pad0_[7] = {};                  // 1..7 : bool → Ext aligné sur 8
 
     static constexpr uint32_t BASE = 0xFFFA40;   // premier CIR (Response)
@@ -85,11 +81,10 @@ private:
         uint8_t  pad_[6] = {};             // 2..7 : uint16 → uint64 aligné sur 8 (cf. pad0_)
         uint64_t man = 0xFFFFFFFFFFFFFFFFull;
         // Constructeurs EXPLICITES : avec pad_ au milieu, une initialisation agrégée
-        // « Ext{se, man} » (une dizaine dans Fpu.cpp) rangeait la mantisse dans pad_[0]
-        // — narrowing, et man laissé à sa valeur par défaut. Un constructeur à deux
-        // arguments retire à Ext son statut d'agrégat : chaque Ext{a, b} l'appelle,
-        // aucun site d'appel ne change, et la classe reste trivialement copiable
-        // (exigence de StateArchive).
+        // « Ext{se, man} » (une dizaine dans Fpu.cpp) rangerait la mantisse dans pad_[0]
+        // — narrowing, et man laissé à sa valeur par défaut. Le constructeur à deux
+        // arguments retire à Ext son statut d'agrégat : chaque Ext{a, b} l'appelle, et la
+        // classe reste trivialement copiable (exigence de StateArchive).
         Ext() = default;
         Ext(uint16_t s, uint64_t m) : se(s), man(m) {}
     };
@@ -112,7 +107,7 @@ public:
     // Le FPU n'a pas de serialize() : Bus le copie en bloc (POD). Cette garde permet
     // au Bus de valider les index APRÈS restauration sans changer le format du
     // save-state. Sans elle, un état forgé passant le CRC (bufIn_, bufPos_=0,
-    // bufLen_ > 96) faisait écrire Fpu::write8 au-delà de buf_[96] — corruption du tas.
+    // bufLen_ > 96) fait écrire Fpu::write8 au-delà de buf_[96] — corruption du tas.
     bool stateValid() const {
         return bufLen_ >= 0 && bufLen_ <= int(sizeof buf_)
             && bufPos_ >= 0 && bufPos_ <= bufLen_;

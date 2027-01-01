@@ -64,7 +64,5 @@ SDL_AUDIODRIVER=dummy SDL_AUDIO_DRIVER=dummy python3 tools/run_all.py --tier ful
 ```
 
 Le deuxième banc utilise les fichiers privés locaux et monte des copies.
-Le format 107 ajoute au bloc optionnel du clavier le contrôle de RAM,
-la valeur haute en attente, son indicateur de validité et l’inhibition du
-comparateur. À la reprise d'un ancien format, la RAM est activée sans
-écriture ni inhibition en attente.
+Champs du format d'état 107 et reprise d'un ancien format :
+[Clavier, souris, joystick](IMPLEMENTED.md#clavier-souris-joystick-acia-6850--ikbd-hd6301).

@@ -1,4 +1,3 @@
-// =============================================================================
 //  TouchHold.hpp — Boutons et joystick tactiles de la page web : durée minimale.
 //
 //  La page reçoit l'appui et le relâchement d'un doigt ENTRE deux trames émulées :
@@ -6,17 +5,18 @@
 //  suivante, sans qu'aucun temps émulé ne passe entre les deux. Or, en mode joystick
 //  ($12, $14, $15…), l'IKBD ne lit les boutons et le joystick qu'à sa scrutation :
 //  [D] src/io/Ikbd.cpp:1111-1119 @ 6d18c0fc8 (Ikbd::onAutoSend), toutes les
-//  150000 cycles (≈ 18,7 ms à 8 MHz). Depuis le 2026-12-28, c'est encore vrai des boutons de la souris ;
-//  le joystick suit l'anti-rebond de la ROM (5 ms, 10 ms pour le feu). Mesuré le 2026-12-16 (Ikbd HLE, $12 + $14, 200 phases) : un appui bref du
-//  bouton 2 (= bouton de souris) était perdu 200 fois sur 200 ; FIRE, tenu une trame,
+//  150000 cycles (≈ 18,7 ms à 8 MHz). Depuis le 2026-12-28, c'est encore vrai
+//  des boutons de la souris ;
+//  le joystick suit l'anti-rebond de la ROM (5 ms, 10 ms pour le feu). Mesuré le
+//  2026-12-16 (Ikbd HLE, $12 + $14, 200 phases) : un appui bref du bouton 2
+//  (= bouton de souris) était perdu 200 fois sur 200 ; FIRE, tenu une trame,
 //  l'était 16 fois sur 200 à 60 Hz (133600 cycles) et 38 fois sur 200 à 71 Hz.
 //
 //  Règle : un appui, et aussi un relâchement, est vu au moins kMinFrames trames. Deux
 //  trames font au moins 224000 cycles (71 Hz), plus qu'une période de scrutation. Le
 //  changement demandé avant reste en attente (un appui et un relâchement au plus) ; un
 //  doigt tenu plus longtemps n'est pas retardé. Sans le maintien du relâchement, un tir
-//  automatique de 25 Hz ou plus, ou tout tir en vitesse ralentie, devenait un feu tenu
-//  (passe 7 du 2026-12-17) ; la 0.7.7, sans maintien, en laissait passer une partie.
+//  automatique de 25 Hz ou plus, ou tout tir en vitesse ralentie, devient un feu tenu.
 //  Exercé par tests/touch_hold_logic.cpp (avec l'IKBD), sans navigateur.
 //
 //  JoyHold sert aussi aux manettes physiques et au joystick au clavier des trois
@@ -28,7 +28,6 @@
 //  état seulement, aucun événement) reste perdu : rien ne peut le rattraper.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <cstdint>
@@ -39,10 +38,9 @@ inline constexpr int kMinFrames = 2;   // appui ou relâchement : vu au moins de
 inline constexpr int kTapFrames = 4;   // clic d'un tap du pavé (constat de l'APK)
 
 // Contacts (bits) dont chaque changement, appui comme relâchement, reste au moins kMinFrames
-// trames à l'IKBD : un relâchement bref (tir automatique, vitesse ralentie) doit être vu par
-// la scrutation autant qu'un appui bref, sinon deux appuis rapprochés se fondent en un feu
-// tenu. Par contact, au plus deux changements en attente (un appui et un relâchement) : les
-// changements plus rapides que la scrutation se fondent deux à deux, sans file qui retarde.
+// trames à l'IKBD. Par contact, au plus deux changements en attente (un appui et un
+// relâchement) : les changements plus rapides que la scrutation se fondent deux à deux,
+// sans file qui retarde.
 struct Holds {
     uint8_t host = 0;                  // contacts tenus par l'hôte
     uint8_t out = 0;                   // contacts envoyés
@@ -85,8 +83,8 @@ struct JoyHold {
         h.sample(bits);
         // Une direction tenue par l'hôte finit son opposée relâchée (maintien et attente) :
         // un vrai joystick ne ferme jamais haut et bas (ni gauche et droite) à la fois, et un
-        // demi-tour bref (gauche vue une scrutation, puis droite) envoyait les deux. L'hôte qui
-        // tient deux contacts opposés (deux flèches du clavier) les garde, comme avant.
+        // demi-tour bref (gauche vue une scrutation, puis droite) enverrait les deux. L'hôte qui
+        // tient deux contacts opposés (deux flèches du clavier) les garde.
         h.drop(uint8_t(opposite(bits) & ~bits));
         return value();
     }

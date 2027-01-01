@@ -1,13 +1,5 @@
-// =============================================================================
 //  ConfigWindow.hpp — la fenêtre « Configuration » et celle des disquettes.
-//
-//  Elle ne fait RIEN elle-même : tout sort en requêtes (ConfigUi::req*) que la
-//  boucle consomme en fin de trame, seul endroit qui sait enchaîner un reset et
-//  persister neost.cfg. C'est la discipline de MediaPages, à l'échelle d'une
-//  fenêtre entière — et c'est ce qui permet à ces 800 lignes de vivre ici.
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include "Workstation.hpp"
@@ -38,29 +30,14 @@ struct CdRequest {
 
 using neost::appconfig::Config;
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Contenu des fenêtres de supports et pages de « Configuration ». Ce sont des
-// FRAGMENTS (pas de Begin/End). Aucun ne monte ni ne démonte quoi que ce soit —
-// elles remplissent des requêtes consommées en fin de trame, seul endroit qui sait
-// enchaîner un reset et persister neost.cfg.
-// ─────────────────────────────────────────────────────────────────────────────
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Fenêtre « Configuration » — réglages de la machine.
-//
-// Elle remplace six sous-menus (Modèle, Mémoire, ROM, Cartouche, Disque dur,
-// Résolution/Joystick/Son). Les disquettes, que l'on change couramment en jouant,
-// vivent volontairement dans leur propre fenêtre indépendante.
-//
-// Deux principes qui expliquent la forme :
-//  · Elle ne fait RIEN elle-même. Tout sort en requêtes (`ConfigUi::req*`) consommées
-//    en fin de trame, seul endroit qui sait enchaîner reset + persistance. C'est la
-//    discipline des anciennes bibliothèques, conservée.
-//  · Les quatre réglages qui EXIGENT de reconstruire la machine (modèle, RAM, FPU,
-//    ROM) sont mis EN ATTENTE au lieu de relancer à chaque clic : on les empile, le
-//    pied de page les compte, « Appliquer et redémarrer » relance une seule fois.
-//    Les montages, eux, restent immédiats — monter est une action, pas un réglage.
-// ─────────────────────────────────────────────────────────────────────────────
+// Fenêtre « Configuration » — réglages de la machine. Les disquettes, que l'on change
+// couramment en jouant, vivent volontairement dans leur propre fenêtre indépendante.
+//  · Elle ne fait RIEN elle-même : ses pages sont des FRAGMENTS (pas de Begin/End) qui ne
+//    montent ni ne démontent rien. Tout sort en requêtes (`ConfigUi::req*`) consommées en fin
+//    de trame, seul endroit qui sait enchaîner un reset et persister neost.cfg.
+//  · Les quatre réglages qui EXIGENT de reconstruire la machine (modèle, RAM, FPU, ROM) sont
+//    mis EN ATTENTE : le pied de page les compte, « Appliquer et redémarrer » relance une
+//    seule fois. Les montages, eux, restent immédiats.
 struct ConfigUi {
     // Dossiers scannés (résolus une fois au démarrage).
     std::string disksDir, cartsDir, romsDir, hdDir, gemdosDir;
@@ -144,10 +121,8 @@ struct ConfigUi {
     std::string midiNetStatus;            // lecture : App::midiRingStatus
     bool midiNetOpen = false;             // lecture : anneau ouvert
     uint64_t midiNetRx = 0, midiNetLost = 0;   // lecture : datagrammes reçus / perdus
-    // Appareils MIDI hôtes (page MIDI). Les listes sont RAFRAÎCHIES PAR LA BOUCLE, pas
-    // par la page : énumérer CoreMIDI 60 fois par seconde pour dessiner deux menus
-    // déroulants serait absurde, et un appareil branché à chaud n'a pas besoin
-    // d'apparaître à la milliseconde (cf. le rafraîchissement 1 Hz de la boucle).
+    // Appareils MIDI hôtes (page MIDI). Les listes sont RAFRAÎCHIES PAR LA BOUCLE (1 Hz), pas
+    // par la page : pas d'énumération CoreMIDI à chaque trame.
     std::vector<neost::midi::Endpoint> midiOutDevs, midiInDevs;   // lecture : ce qui est BRANCHÉ
     std::vector<neost::midi::OpenEndpoint> midiOutOpen;         // lecture : destinations OUVERTES
     std::vector<neost::midi::OpenEndpoint> midiInOpen;                // lecture : sources OUVERTES
@@ -213,10 +188,8 @@ bool sameRom(const std::string& a, const std::string& b, const std::string& exeD
 const char* machineLabel(MachineType t);
 // Le modèle RÉEL (Machine::machineType(), après adjustMachineForTos) diffère-t-il du
 // modèle DEMANDÉ (cfg.machine) ? `why` = raison courte, `advice` = quoi changer
-// (en anglais, pour l'interface). La barre d'état, la page Machine et le bandeau
-// de halt affichaient le modèle demandé : avec etos192us et « STE » choisi, la
-// machine tournait en ST, la barre disait STE, la page « up to date », et le bandeau
-// conseillait… de choisir STE — une boucle sans issue.
+// (en anglais, pour l'interface). La barre d'état, la page Machine et le bandeau de halt
+// doivent dire le modèle réel : etos192us avec « STE » choisi tourne en ST.
 bool machineForcedByTos(const std::string& requested, MachineType real,
                         std::string& why, std::string& advice);
 void drawDiskLibraryWindow(App& A, ConfigUi& ui);

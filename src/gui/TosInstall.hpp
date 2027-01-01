@@ -1,4 +1,3 @@
-// =============================================================================
 //  TosInstall — installer son TOS sans chercher.
 //
 //  Les paquets ne livrent qu'EmuTOS. Une image TOS déposée sur la fenêtre est reconnue par
@@ -7,7 +6,6 @@
 //  le dépôt), puis la fenêtre propose les modèles qui l'acceptent. Rien ne redémarre sans clic.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <string>
 

@@ -4,27 +4,27 @@
 
 ## Key Concepts
 
-- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
-- **delay()** (4 connections) — `tools/make_blankline_test.py`
-- **relative()** (4 connections) — `tools/make_blankline_test.py`
-- **label()** (3 connections) — `tools/make_blankline_test.py`
-- **w()** (3 connections) — `tools/make_blankline_test.py`
-- **Path** (1 connections)
+- **Reprise des versions publiées** (6 connections) — `tests/previous_states/README.md`
+- **Grandeurs réenregistrées** (3 connections) — `tests/previous_states/README.md`
+- **Ce que le banc compare** (1 connections) — `tests/previous_states/README.md`
+- **Lancer le banc** (1 connections) — `tests/previous_states/README.md`
+- **Relecture des anciens formats** (1 connections) — `tests/previous_states/README.md`
+- **Régénérer le corpus** (1 connections) — `tests/previous_states/README.md`
 
 ## Relationships
 
-- [Community 229](Community_229.md) (2 shared connections)
-- [Community 735](Community_735.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 752](Community_752.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_blankline_test.py`
+- `tests/previous_states/README.md`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 6 (75%)
+- INFERRED: 2 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

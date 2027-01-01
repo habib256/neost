@@ -40,9 +40,7 @@ public:
     // DAC et donc la fin de trame (→ event-count Timer A du MFP), sur le thread
     // d'émulation. Branché par Machine.
     void setScheduler(Scheduler* s) { sched_ = s; }
-    // Câble le MFP et lui SIGNALE la présence du son DMA (modèle STE/Mega STE) :
-    // le MFP n'XOR la ligne XSINT dans GPIP7 que si ce flag est posé (cf. Hatari
-    // MFP_Main_Compute_GPIP7 : XOR réservé à Config_IsMachineSTE()/TT()).
+    // Câble le MFP et lui signale la présence du son DMA (XOR de XSINT dans GPIP7, cf. DmaSound.cpp).
     void setMfp(Mfp* m);
 
     // Tic HBL (thread émulation) — port de DmaSnd_STE_HBL_Update ([D] dmaSnd.c:727-741 @ f0736b24) :
@@ -88,7 +86,7 @@ public:
     // [D] Hatari dmaSnd.c:547-574 @ f0736b24 et MiSTery gstshifter.v:436-455 @ 4a6db7cc tiennent
     //     tous deux le dernier échantillon. Hatari applique aussi le routage LMC au repos (YM
     //     coupé si mixing ≠ 1), ce que confirme [B] l'addendum STE d'Atari de 1989 (« Set Mix », p. PDF 28,
-    //     cf. DmaSound::lmcYmFactor) : NeoST l'applique depuis le 2026-11-27.
+    //     cf. DmaSound::lmcYmFactor) : NeoST l'applique.
     // NeoST garde le zéro au repos, en attente d'arbitrage (TODO.md, « Tenue du dernier
     // échantillon DMA »).
     //
@@ -105,8 +103,8 @@ public:
     // par le frontend audio « push » (comme YM2149::setCycleClock). Tant qu'elle n'est
     // pas posée, AUCUN événement n'est enregistré (pas de fuite mémoire) et mixStereo
     // retombe sur le rendu live (état CPU courant).
-    // ⚠ Les QUATRE frontends livrés la posent (GUI, headless, WASM, Android) — le
-    // « (headless/WASM) » d'avant était faux, cf. la même note sur YM2149::setCycleClock.
+    // Les CINQ frontends livrés la posent par Machine::armAudioClocks : GUI, WASM, Android,
+    // libretro, et le headless pour --sound-dump seulement.
     void    setCycleClock(std::function<int64_t()> c) { cycleClock_ = std::move(c); events_.reserve(256); }
 
     // Jette les événements de la trame sans rendre (frontend audio non démarré / trame
@@ -264,10 +262,7 @@ private:
 public:
     void onTaiRise();                                     // échéance Scheduler::DMA_TAI
 private:
-    // Compteur de trame $FF8909/0B/0D : synchronise la consommation DAC + le fetch
-    // FIFO jusqu'à l'instant émulé courant puis rend l'adresse de FETCH (port exact
-    // de DmaSnd_GetFrameCount : Sound_Update en tête, puis dma.frameCounterAddr —
-    // le compteur matériel montre où le DMA LIT, en avance de la FIFO sur le DAC).
+    // Compteur de trame $FF8909/0B/0D : adresse de FETCH, DAC et FIFO synchronisés d'abord (cf. DmaSound.cpp).
     uint32_t liveCounter();
 
 public:
@@ -289,7 +284,7 @@ public:
     bool     steNetlist = true;
 private:
     uint8_t  mode_ = 0;              // $FF8921 : bits0-1 fréquence, bit7 = mono
-    uint8_t  pad20_ = 0;             // ex-octet scratch $FF8920 (relu 0 depuis 2026-11-12) : gardé pour le format v42+, inerte
+    uint8_t  pad20_ = 0;             // ex-octet scratch $FF8920 (relu 0) : gardé pour le format v42+, inerte
     uint32_t startAddr_ = 0;         // $FF8903/05/07
     uint32_t endAddr_   = 0;         // $FF890F/11/13
     uint32_t curAddr_   = 0;         // adresse de FETCH du DMA (avance par MOTS, cf. fifoRefill)
@@ -306,8 +301,7 @@ private:
     // Port du modèle Hatari ([D] dmaSnd.c:117-147 @ f0736b24) : le DMA fetche des MOTS en RAM dans
     // une FIFO anneau de 8 octets remplie à chaque HBL ; le DAC la vide à la cadence
     // programmée. Conséquences fidèles : les octets sont figés AU FETCH (un programme
-    // qui modifie le tampon pendant la lecture — Mental Hangover, Power Up Plus —
-    // n'affecte pas les octets déjà fetchés) et la fin de trame tombe au FETCH du
+    // qui modifie le tampon pendant la lecture n'affecte pas les octets déjà fetchés) et la fin de trame tombe au FETCH du
     // dernier mot (XSINT/Timer A en avance d'au plus 8 octets sur le DAC).
     int8_t   fifo_[8] = {};
     uint16_t fifoPos_ = 0;           // prochain octet à tirer (0-7)

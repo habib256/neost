@@ -1,5 +1,5 @@
 // =============================================================================
-//  HeatMap.hpp — Carte de chaleur des accès mémoire (lot 1 : l'enregistreur).
+//  HeatMap.hpp — Carte de chaleur des accès mémoire : l'enregistreur.
 //
 //  Qui touche quelle cellule de la mémoire, comment, et quand. Quatre types
 //  d'accès : lecture et écriture de DONNÉES par le CPU, exécution d'instruction

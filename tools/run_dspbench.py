@@ -41,7 +41,8 @@ def main():
         return 0
     ok = True
     # 'TX' à 2,278 : écart connu de -2,8 %, que --strict refuse. Un flux plus rapide perd un mot dans Warum
-    # (docs/PERFORMANCE.md § Flux séquentiel de mots vers le DSP).
+    # (docs/FALCON_BRINGUP.md § Port hôte vu du 68030 ; relevés : docs/archive/PERFORMANCE_PORT_DSP_2026-12.md
+    # § Flux séquentiel de mots vers le DSP).
     for direction, hardware, baseline in [('TX', 2.343, 2.278), ('RX', 2.758, 2.748)]:
         match = re.search(rf'{direction} \(\s*16b/words\s*\)\s*->\s*([\d.]+) MB/sec', text)
         if not match:

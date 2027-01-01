@@ -1,11 +1,9 @@
-// =============================================================================
 //  Theme — couleurs, formes et échelle de l'interface, posées à un seul endroit.
 //
 //  Règle de couleur : l'accent dit « actif » (coché, sélectionné, en cours), jamais « décoratif ». Vert, orange et
 //  rouge gardent leur sens partout : prêt, à savoir, manque ou danger. Les fenêtres lisent theme::palette().
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstddef>
 #include <string>

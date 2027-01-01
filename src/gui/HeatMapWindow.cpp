@@ -1,10 +1,8 @@
-// =============================================================================
 //  HeatMapWindow.cpp — la fenêtre « Memory Heatmap » : cycle de vie de la carte,
 //  barre d'outils, ligne d'état, raccourcis clavier, gel et script de harnais.
 //  La carte elle-même est dessinée par HeatMapCanvas.cpp. Cf. HeatMapWindow.hpp.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/HeatMapWindow.hpp"
 #include "gui/HeatMapWindowState.hpp"
 
@@ -251,7 +249,6 @@ void toolbar(App& A, HeatWindow& S, Machine& m) {
     f.rects = &S.tbRects;
     const float sp = ImGui::GetStyle().ItemSpacing.x;
 
-    // Mode.
     f.next(buttonWidth("Recent") + buttonWidth("Cumulative") + 2);
     ImGui::BeginGroup();
     if (toggleButton("Recent", !o.cumulative, "Brightness = how recently a cell was accessed (fades over the fade time)."))
@@ -331,7 +328,6 @@ void toolbar(App& A, HeatWindow& S, Machine& m) {
         heatTip("Recent mode: frames for an access to fade to its floor level.");
     ImGui::EndDisabled();
 
-    // Effacer, figer.
     f.next(buttonWidth("Clear") + 2 + buttonWidth("Freeze"));
     ImGui::BeginGroup();
     if (ImGui::Button("Clear")) clearMap(S);
@@ -422,7 +418,6 @@ void toolbar(App& A, HeatWindow& S, Machine& m) {
     }
     ImGui::EndGroup();
 
-    // Largeur de ligne.
     char rowLabel[24];
     if (o.rowCells == hv::kScreenRowCells) std::snprintf(rowLabel, sizeof rowLabel, "screen");
     else std::snprintf(rowLabel, sizeof rowLabel, "%d", o.rowCells);
@@ -443,7 +438,6 @@ void toolbar(App& A, HeatWindow& S, Machine& m) {
     }
     if (ImGui::IsItemHovered()) heatTip("Words per row of the map.");
 
-    // Menu View.
     f.next(buttonWidth("View"));
     if (ImGui::Button("View")) ImGui::OpenPopup("##heatviewmenu");
     if (ImGui::BeginPopup("##heatviewmenu")) {
@@ -462,7 +456,6 @@ void toolbar(App& A, HeatWindow& S, Machine& m) {
         ImGui::EndPopup();
     }
 
-    // Aller à.
     const float gotoW = 170.0f;
     f.next(gotoW);
     if (S.focusGoto) { ImGui::SetKeyboardFocusHere(); S.focusGoto = false; }
@@ -784,7 +777,7 @@ void keyboard(App& A, HeatWindow& S, const HeatMap* heat) {
     }
 }
 
-// ---- Inspecteur (panneau latéral, lot 4) --------------------------------------------------
+// ---- Inspecteur (panneau latéral) --------------------------------------------------
 // La cellule sélectionnée type par type (âge, compte, instruction du dernier lecteur
 // et du dernier écrivain, source du dernier maître), la plage, et les cellules les
 // plus sollicitées depuis Clear. Tant qu'il est ouvert, la couche détail compte.

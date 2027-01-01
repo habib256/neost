@@ -1,4 +1,3 @@
-// =============================================================================
 //  Fdc.cpp — WD1772 + DMA disquette : modèle ROTATIONNEL daté (port Hatari).
 //
 //  Machine à états par commande (cf. extern/hatari/src/fdc.c, chemin « _ST »).
@@ -42,7 +41,6 @@
 //        1772-02 garde les deux (p. 1-32 et 1-34 ; p. 1-35 et 1-37) : à mesurer sur un WD1772.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "io/Fdc.hpp"
 #include "util/Env.hpp"
 #include "util/Utf8Io.hpp"
@@ -271,13 +269,10 @@ static uint8_t cmdType(uint8_t cr) {
 }
 
 // Numéro de secteur logique → offset image (.st : piste, puis face, puis secteur).
-// ⚠ Renvoie un offset 64 bits : en uint32 le produit REBOUCLAIT. Un secteur 0
-// (registre SR_ restauré d'un save-state forgé, ou géométrie absurde) donne
-// lsn = −1 → off = $FFFFFE00, et la garde « off + 512 <= image.size() » se
-// calculait ALORS en uint32 : $FFFFFE00 + 512 = 0, donc la garde PASSAIT et
-// l'accès indexait l'image ~4 Go plus loin. Le 64 bits rend les gardes exactes.
-// Sentinelle « pas d'offset » : assez grande pour être refusée par toutes les
-// gardes, assez petite pour qu'un « off + longueur » ne reboucle pas à son tour.
+// ⚠ Offset 64 bits : en uint32, un secteur 0 (SR restauré d'un état forgé, géométrie
+// absurde) donne lsn = −1 → off = $FFFFFE00, et la garde « off + 512 <= image.size() »
+// reboucle à 0 et PASSE. Sentinelle « pas d'offset » : refusée par toutes les gardes,
+// assez petite pour qu'un « off + longueur » ne reboucle pas à son tour.
 static constexpr uint64_t kNoLsn = uint64_t(1) << 62;
 
 static inline uint64_t lsnOffset(int track, int side, int sector, int spt, int sides) {
@@ -286,14 +281,10 @@ static inline uint64_t lsnOffset(int track, int side, int sector, int spt, int s
     return uint64_t(lsn) * 512u;
 }
 
-// -----------------------------------------------------------------------------
-//  Détection de géométrie (port fidèle de Hatari floppy.c) — le BPB du secteur
-//  de boot est souvent FAUX sur les disquettes de jeux/cracks (Xenon 2 : faces=1
-//  au lieu de 2 ; Epic : BPB entièrement bidon ; Super Hang-On : 9 spt au lieu
-//  de 10). Hatari recoupe le BPB avec la TAILLE RÉELLE de l'image et recalcule
-//  spt/faces en cas d'incohérence — sinon les chargements multi-secteurs lisent
-//  les mauvais octets (bombes / retry infini).
-// -----------------------------------------------------------------------------
+// Détection de géométrie (port de Hatari floppy.c) : le BPB du secteur de boot est souvent
+// FAUX sur les disquettes de jeux (Xenon 2 : 1 face au lieu de 2 ; Super Hang-On : 9 spt au
+// lieu de 10 ; Epic : BPB entièrement bidon). On le recoupe avec la
+// TAILLE RÉELLE de l'image, sinon les chargements multi-secteurs lisent les mauvais octets.
 
 // Cf. Hatari Floppy_DoubleCheckFormat ([D] floppy.c:766 @ f0736b24) : devine faces et spt
 // depuis la taille de l'image quand le BPB ne colle pas.
@@ -331,9 +322,7 @@ static void findDiskDetails(const std::vector<uint8_t>& image, int& spt, int& si
     sides = bpbSides;
 }
 
-// =============================================================================
-//  Décodage des formats d'image (.msa, .dim) — inchangé.
-// =============================================================================
+// --- Décodage des formats d'image (.msa, .dim) ---
 
 // Décompresse une image .msa (Magic Shadow Archiver) en image .st brute.
 // En-tête (mots big-endian) : 0E0F, secteurs/piste, faces-1, piste début, fin.
@@ -353,22 +342,17 @@ static bool looksLikeMsaHeader(const std::vector<uint8_t>& raw) {
 
 static bool decodeMsa(const std::vector<uint8_t>& raw, std::vector<uint8_t>& out) {
     if (raw.size() < 10 || raw[0] != 0x0E || raw[1] != 0x0F) return false;
-    // Avertissement RLE émis UNE FOIS par décodage (A30) : une image douteuse a
-    // typiquement toutes ses pistes atteintes, et le message sortait par piste —
-    // 86 lignes identiques pour un seul fichier. C'est le harnais de fuzzing qui
-    // l'a rendu visible : 130 lignes par run, noyant tout le reste.
-    // NEOST_QUIET_PARSERS=1 le coupe complètement : le harnais décode des dizaines
-    // de milliers d'images DÉLIBÉRÉMENT corrompues, l'avertissement n'y apprend
-    // rien. Un interrupteur explicite plutôt que rediriger stderr côté harnais —
-    // on ne met JAMAIS en sourdine le flux où un sanitizer écrit son rapport.
+    // Avertissement RLE émis UNE FOIS par décodage : une image douteuse a toutes ses pistes
+    // atteintes. NEOST_QUIET_PARSERS=1 le coupe (harnais de fuzzing) : un interrupteur
+    // explicite, car on ne met JAMAIS en sourdine stderr, où un sanitizer écrit son rapport.
     static const bool quiet = neost::env::get("NEOST_QUIET_PARSERS") != nullptr;
     bool rleWarned = quiet;
     const int spt   = (raw[2] << 8) | raw[3];
     const int sides = ((raw[4] << 8) | raw[5]) + 1;
     const int t0    = (raw[6] << 8) | raw[7];
     const int t1    = (raw[8] << 8) | raw[9];
-    // Bornes Hatari (floppies/msa.c:137-140) : spt ≤ 56 (accepte HD/ED étendues,
-    // l'ancien 30 rejetait une .msa ED 36 spt valide), pistes ≤ 86.
+    // Bornes Hatari (floppies/msa.c:137-140) : spt ≤ 56 (HD/ED étendues, dont ED 36 spt),
+    // pistes ≤ 86.
     if (spt < 1 || spt > 56 || sides < 1 || sides > 2 || t1 < t0 || t1 > 86) return false;
     const std::size_t trackBytes = static_cast<std::size_t>(spt) * 512u;
     out.clear();
@@ -420,14 +404,11 @@ static bool decodeDim(const std::vector<uint8_t>& raw, std::vector<uint8_t>& out
     if (raw.size() < 32 + 512) return false;                  // en-tête + ≥ 1 secteur
     if (raw[0x00] != 0x42 || raw[0x01] != 0x42) return false; // ID 'BB'
     if (raw[0x03] != 0 || raw[0x0A] != 0) return false;       // toutes pistes, début piste 0
-    // Hatari se contente de ces 4 octets — mais il ne les teste QUE sur un fichier
-    // dont l'EXTENSION est .dim (DIM_FileNameIsDIM, floppy.c). NeoST, lui, détecte par
-    // CONTENU : la même signature devient alors un piège, car $4242 est aussi
-    // l'encodage de « clr.w d2 », début plausible d'un secteur de boot exécutable, et
-    // les deux autres octets tombent au milieu du nom OEM / du numéro de série. Une
-    // vraie .ST était ainsi montée amputée de 32 octets — donc décalée, de géométrie
-    // fausse et forcée en lecture seule. On exige donc en plus que les champs de
-    // géométrie soient plausibles ET qu'ils rendent compte de la taille du fichier
+    // Hatari se contente de ces 4 octets, mais seulement sur un fichier d'EXTENSION .dim
+    // (DIM_FileNameIsDIM, floppy.c). NeoST détecte par CONTENU : $4242 est aussi « clr.w d2 »,
+    // début plausible d'un secteur de boot, et les deux autres octets tombent dans le nom
+    // OEM / le numéro de série ; une vraie .ST serait montée amputée de 32 octets. On exige
+    // donc des champs de géométrie plausibles ET qui rendent compte de la taille du fichier
     // (dim.c § « .DIM FILE FORMAT » : 0x06 faces−1, 0x08 spt, 0x0C piste de fin).
     const int sides = raw[0x06] + 1, spt = raw[0x08], endTrack = raw[0x0C];
     if (sides > 2 || spt < 1 || spt > 48 || endTrack > 85) return false;
@@ -507,16 +488,12 @@ static bool hasExtension(const std::string& path, const char* ext) {
     return true;
 }
 
-// .DIM à en-tête « LÂCHE » : signature présente, mais champs de géométrie à 0 ou
-// incohérents avec la taille (padding en queue). decodeDim la refuse — à raison quand
-// on détecte par contenu —, et elle partait alors en RAW avec ses 32 octets d'en-tête :
-// chaque secteur décalé de 32 octets, BPB illisible, disquette inutilisable. Hatari la
-// monte sans broncher : DIM_ReadDisk ne teste que la signature puis retire l'en-tête
-// ([D] floppies/dim.c:75-90 @ f0736b24). Ce chemin exige en plus l'EXTENSION .dim
-// (comme Hatari, qui ne lit l'en-tête que d'un fichier DIM_FileNameIsDIM) : une .st
-// dont le secteur de boot commence par $4242 (« clr.w d2 ») n'y entre pas. Et un
-// contenu au secteur près ((taille − 32) multiple de 512), sans quoi rien ne dit
-// où commencent les secteurs.
+// .DIM à en-tête « LÂCHE » : signature présente, champs de géométrie à 0 ou incohérents avec
+// la taille (padding en queue). decodeDim la refuse ; montée en RAW, chaque secteur serait
+// décalé de 32 octets. Hatari la monte : DIM_ReadDisk ne teste que la signature puis retire
+// l'en-tête ([D] floppies/dim.c:75-90 @ f0736b24). Ce chemin exige en plus l'EXTENSION .dim
+// (une .st dont le boot commence par $4242, « clr.w d2 », n'y entre pas) et un contenu au
+// secteur près ((taille − 32) multiple de 512).
 static bool decodeDimLax(const std::string& path, const std::vector<uint8_t>& raw,
                          std::vector<uint8_t>& out) {
     if (!hasExtension(path, ".dim") || !dimSignature(raw)) return false;
@@ -525,10 +502,8 @@ static bool decodeDimLax(const std::string& path, const std::vector<uint8_t>& ra
     return true;
 }
 
-// -----------------------------------------------------------------------------
 //  Ré-encodage .MSA — port de MSA_WriteDisk / MSA_FindRunOfBytes
 //  (extern/hatari/src/floppies/msa.c:275-420). Symétrique de decodeMsa ci-dessus.
-// -----------------------------------------------------------------------------
 
 // Longueur du run d'octets identiques en tête de [p, p+n). 0 = « pas de run » →
 // l'appelant émet l'octet tel quel. Port littéral de MSA_FindRunOfBytes : un run de
@@ -545,37 +520,29 @@ static int msaFindRun(const uint8_t* p, int n) {
     return run;
 }
 
-// Comprime `image` (secteurs bruts) au format .MSA complet, en-tête 10 o inclus.
-// Renvoie false si la géométrie ne rend pas compte de la taille de l'image.
-// Façade TESTABLE des deux décodeurs (cf. io/DiskImageCodec.hpp) : même ordre
-// d'essai que Fdc::loadImage. Existe pour que le harnais de fuzzing d'A30 puisse
-// atteindre des fonctions qui, sans elle, resteraient `static` — et donc hors de
-// portée du seul outil capable de prouver leur bornage.
+// Façade TESTABLE des décodeurs (cf. io/DiskImageCodec.hpp), même ordre d'essai que
+// Fdc::loadImage : le harnais de fuzzing atteint ainsi des fonctions sinon `static`.
 namespace diskimg {
 bool decodeContainer(const std::vector<uint8_t>& raw, std::vector<uint8_t>& out) {
-    // PAS de out.clear() entre les deux essais : Fdc::loadImage n'en fait pas non
-    // plus (`if (decodeMsa(raw, conv)) … else if (decodeDim(raw, conv))`), et une
-    // façade qui « nettoie » ce que l'appelant réel ne nettoie pas cache justement
-    // la classe de bugs qu'on veut attraper — un décodeur qui refuse en laissant
-    // des octets derrière lui. Constaté en écrivant le harnais : avec un clear(),
-    // la mutation « plafond RLE retiré » passait inaperçue.
+    // PAS de out.clear() entre les essais : Fdc::loadImage n'en fait pas non plus, et un
+    // clear() cacherait un décodeur qui refuse en laissant des octets derrière lui.
     if (decodeMsa(raw, out)) return true;
     if (decodeDim(raw, out)) return true;
     return decodeDimUsed(raw, out);
 }
 }  // namespace diskimg
 
+// Comprime `image` (secteurs bruts) au format .MSA complet, en-tête 10 o inclus.
+// Renvoie false si la géométrie ne rend pas compte de la taille de l'image.
 static bool encodeMsa(const std::vector<uint8_t>& image, int spt, int sides,
                       std::vector<uint8_t>& out) {
     if (spt < 1 || spt > 56 || sides < 1 || sides > 2) return false;
     const std::size_t trackBytes = static_cast<std::size_t>(spt) * 512u;
     if (trackBytes == 0 || image.empty()) return false;
     const std::size_t tracks = image.size() / (trackBytes * static_cast<std::size_t>(sides));
-    // L'image doit être un nombre ENTIER de pistes : sinon la dernière serait tronquée
-    // et le fichier réécrit ne se relirait pas. La borne est SYMÉTRIQUE de decodeMsa
-    // (piste de fin ≤ 86, index 0-based → jusqu'à 87 pistes) : la mettre à 86 rejetait
-    // une .msa de 87 pistes que decodeMsa monte pourtant inscriptible → toute
-    // sauvegarde y était acceptée en RAM puis JAMAIS persistée (perdue au remontage).
+    // L'image doit être un nombre ENTIER de pistes, sinon le fichier réécrit ne se relirait
+    // pas. Borne SYMÉTRIQUE de decodeMsa (piste de fin ≤ 86, donc jusqu'à 87 pistes) : à 86,
+    // une .msa de 87 pistes, montée inscriptible, ne serait JAMAIS persistée.
     if (tracks == 0 || tracks > 87 ||
         tracks * trackBytes * static_cast<std::size_t>(sides) != image.size()) return false;
 
@@ -629,10 +596,8 @@ static bool encodeMsa(const std::vector<uint8_t>& image, int spt, int sides,
     return true;
 }
 
-// Auto-test DÉTERMINISTE du couple encodeMsa/decodeMsa (aucun disque ni oracle requis).
-// Le ré-encodage .MSA écrit PAR-DESSUS le fichier de l'utilisateur : si l'aller-retour
-// n'est pas byte-exact, on détruit sa disquette en silence. On vérifie donc, sur des
-// motifs qui couvrent chaque branche de l'encodeur, que decodeMsa(encodeMsa(x)) == x.
+// Auto-test déterministe (cf. Fdc.hpp) : decodeMsa(encodeMsa(x)) == x sur des motifs qui
+// couvrent chaque branche de l'encodeur.
 bool Fdc::msaSelfTest() {
     int ok = 0, fail = 0;
     // (spt, sides, tracks, nom, générateur d'octet) — les motifs visent : incompressible
@@ -660,8 +625,7 @@ bool Fdc::msaSelfTest() {
         { 36, 2, 80 },    // ED
         { 9, 2, 1 },      // cas limite : une seule piste
         { 9, 2, 87 },     // cas limite HAUT : 87 pistes = max que decodeMsa accepte
-                          // (piste de fin 86, 0-based) — encodeMsa doit le persister
-                          // aussi (régression « 87 pistes montées mais non sauvables »).
+                          // (piste de fin 86, 0-based) — encodeMsa doit le persister aussi.
     };
     for (const auto& g : geos)
         for (const auto& m : motifs) {
@@ -688,11 +652,9 @@ bool Fdc::msaSelfTest() {
             }
             ++ok;
         }
-    // --- Phase 2 : le VRAI chemin fichier (montage → écriture → remontage) ---------
-    // La phase 1 ne teste que le codec en mémoire. Ici on vérifie ce qui casse pour de
-    // bon : qu'une .msa/.dim se monte INSCRIPTIBLE (le bit WPRT ne doit plus dépendre du
-    // format), que writeBack met le fichier à jour dans son conteneur, et qu'un
-    // remontage relit bien l'octet écrit.
+    // Phase 2, le VRAI chemin fichier : une .msa/.dim se monte INSCRIPTIBLE (WPRT ne dépend
+    // pas du format), writeBack met le fichier à jour dans son conteneur, un remontage
+    // relit l'octet écrit.
     {
         const char* td = neost::env::get("TMPDIR");
         const std::string dir = (td && *td) ? std::string(td) : std::string("/tmp");
@@ -725,7 +687,7 @@ bool Fdc::msaSelfTest() {
                 ++fail; std::remove(path.c_str()); continue;
             }
             FloppyDisk& dk = drive_[1];
-            if (dk.writeProtect) {                     // LE bug d'origine
+            if (dk.writeProtect) {
                 neost::log::err("[msa-selftest] FAIL %s: mounted WRITE-PROTECTED "
                                         "(the format must no longer force WPRT)\n", c.nom);
                 ++fail;
@@ -806,15 +768,12 @@ bool Fdc::loadImage(const std::string& path, int drive) {
 
 bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
     FloppyDisk& dk = drive_[drive & 1];
-    // UNE image, UN lecteur. Le même fichier dans A et dans B donnait deux copies en
-    // mémoire réécrivant chacune le même fichier hôte : en .msa, chaque écriture
-    // ré-encode tout le fichier depuis SA copie et efface celles de l'autre lecteur ; en
-    // .st, chaque lecteur garde une FAT périmée ; en STX, les deux partagent le .wd1772.
-    // Refus, comme Hatari ([D] floppy.c:403-408 @ f0736b24, « Cannot insert same floppy
-    // to multiple drives »). La garde est ICI, avant tout effet, pour que chaque frontal
-    // en profite : elle ne vivait que dans la GUI, si bien que --disk X --diskb X, la
-    // commande « insert » du serveur, diskb= au démarrage ou le web passaient. Un
-    // compagnon .wd1772 commun est refusé plus bas, après identification du format.
+    // UNE image, UN lecteur : le même fichier dans A et B donnerait deux copies en mémoire
+    // réécrivant le même fichier hôte (.msa ré-encodée depuis chaque copie, FAT périmée en
+    // .st, .wd1772 partagé en STX). Refus, comme Hatari ([D] floppy.c:403-408 @ f0736b24,
+    // « Cannot insert same floppy to multiple drives »). La garde est ICI, avant tout effet,
+    // pour tous les frontaux. Un compagnon .wd1772 commun est refusé plus bas, après
+    // identification du format.
     const FloppyDisk& other = drive_[(drive & 1) ^ 1];
     if (sameHostFile(path, other.path)) {
         neost::log::err("[FDC] refused: %s is already in drive %c "
@@ -846,10 +805,8 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
     f.seekg(0);
     std::vector<uint8_t> raw(static_cast<std::size_t>(n));
     f.read(reinterpret_cast<char*>(raw.data()), n);
-    // Lecture COURTE contrôlée (E/S défaillante, fichier tronqué entre le tellg et le
-    // read, support amovible retiré) : sans ce test l'image était complétée de zéros en
-    // silence et montée comme valide — le joueur voyait une disquette illisible sans
-    // savoir pourquoi. StxImage::loadWd1772 fait déjà ce contrôle.
+    // Lecture COURTE (E/S défaillante, fichier tronqué entre tellg et read, support retiré) :
+    // sans ce test, l'image serait complétée de zéros en silence et montée comme valide.
     if (f.gcount() != n) {
         neost::log::err("[FDC] incomplete read (%lld/%lld B): %s\n",
                         static_cast<long long>(f.gcount()), static_cast<long long>(n), path.c_str());
@@ -955,14 +912,11 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         // Écritures en overlay (persistées dans le .wd1772), mais la languette suit les
         // droits du fichier image, comme pour une .st : Hatari applique le même
         // Floppy_IsWriteProtected à tous les formats, STX compris ([D] floppy.c:205-225
-        // @ f0736b24, mode automatique : stat() de sFileName). Une .stx mise en lecture
-        // seule par l'utilisateur restait inscriptible — et son .wd1772 grossissait.
+        // @ f0736b24, mode automatique : stat() de sFileName).
         dk.writeProtect = !hostFileWritable(path);
         dk.writeProtectTab = false;
-        // Fichier compagnon des écritures (cf. Hatari STX_FileNameToSave) : on
-        // remplace l'extension .stx (ou .ipf) par .wd1772 et on recharge les
-        // overlays d'une session précédente s'il existe. L'IPF elle-même n'est
-        // JAMAIS réécrite.
+        // Compagnon .wd1772 (cf. wd1772Companion) : overlays d'une session précédente
+        // rechargés s'il existe. L'IPF elle-même n'est JAMAIS réécrite.
         dk.wd1772Path = std::move(companion);
         if (!isStt && dk.stx->loadWd1772(dk.wd1772Path))
             neost::log::err("[FDC] writes restored: %s (%zu sector(s), %zu track(s))\n",
@@ -1005,9 +959,8 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
                         "its FAT, mounted READ-ONLY: %s\n", path.c_str());
     } else if (decodeDimLax(path, raw, conv)) {
         // En-tête lâche : contenu au bon offset, mais LECTURE SEULE (dk.raw = false
-        // neutralise writeBack et force WPRT plus bas). Un en-tête qui ne rend pas
-        // compte de la taille ne garantit pas que la queue du fichier soit de la piste :
-        // on ne réécrit pas un fichier qu'on ne comprend qu'à moitié.
+        // neutralise writeBack et force WPRT plus bas) : rien ne garantit que la queue du
+        // fichier soit de la piste.
         logicalFormat = FloppyDisk::FMT_DIM;
         fixedLayout = false;
         neost::log::err("[FDC] %s: .dim header with inconsistent geometry — 32 B header "
@@ -1018,22 +971,17 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
                             path.c_str());
             return false;
         }
-        // Un en-tête .msa PLAUSIBLE (mêmes contrôles que decodeMsa) qui ne se décode
-        // pas ne doit surtout pas repartir en « .st brut inscriptible » : dk.raw
-        // réactiverait writeBack, qui recopierait des secteurs bruts par-dessus le
-        // fichier .msa source et le détruirait. dk.raw = false neutralise writeBack
-        // ET force dk.writeProtect (plus bas).
+        // Un en-tête .msa PLAUSIBLE (mêmes contrôles que decodeMsa) qui ne se décode pas ne
+        // doit pas repartir en « .st brut inscriptible » : writeBack recopierait des secteurs
+        // bruts par-dessus le fichier .msa et le détruirait. dk.raw = false neutralise
+        // writeBack ET force dk.writeProtect (plus bas).
         const bool msaLike = looksLikeMsaHeader(raw);
-        // MÊME raisonnement pour le .dim : depuis que decodeDim exige une géométrie
-        // d'en-tête cohérente, il REJETTE des images qu'Hatari monte sans broncher
-        // (padding en queue, champs à 0 — il n'inspecte jamais ces champs). Sans cette
-        // garde, une telle image repartait en « .st brut INSCRIPTIBLE » et writeBack
-        // recopiait les secteurs invités par-dessus le fichier .dim source, DÉCALÉS de
-        // 32 octets : destruction silencieuse du fichier de l'utilisateur.
+        // MÊME raisonnement pour un .dim que decodeDim REJETTE (géométrie d'en-tête
+        // incohérente, padding en queue) : brut et inscriptible, writeBack recopierait les
+        // secteurs par-dessus le fichier, DÉCALÉS de 32 octets.
         // Les QUATRE octets d'identité d'Hatari ([D] dim.c:75 @ f0736b24), pas seulement « BB » : $4242
-        // est aussi l'encodage de « clr.w d2 », début plausible d'un secteur de boot —
-        // sniffer 2 octets mettait des .ST parfaitement valides en LECTURE SEULE, et les
-        // sauvegardes en jeu cessaient de persister sans le moindre message.
+        // est aussi « clr.w d2 », début plausible d'un secteur de boot — sur 2 octets, des
+        // .ST valides passeraient en LECTURE SEULE et leurs sauvegardes ne persisteraient plus.
         // Idem pour un .dim « secteurs utilisés » (octets $02 et $03 à 1) que decodeDimUsed
         // refuse : monté brut et inscriptible, writeBack l'écraserait.
         const bool dimLike = dimSignature(raw)
@@ -1083,18 +1031,12 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         transitionSetState(drive, FloppyDisk::TRANS_INSERT);
     }
 
-    // Write-protect auto-détecté d'après les permissions du fichier (cf. Hatari
-    // floppy.c:Floppy_IsWriteProtected, mode « automatic » : le réglage et stat(),
-    // JAMAIS le format d'image). Les .msa/.dim ne sont donc plus protégées du seul
-    // fait de leur format : writeBack sait désormais les ré-écrire (MSA_WriteDisk /
-    // en-tête .dim préservé). Auparavant ce drapeau ne bloquait pas que la recopie
-    // hôte — il pilote le bit WPRT du WD1772 (updateWriteSectors/updateWriteTrack et
-    // le statut type I) — si bien que sur toute .msa/.dim les sauvegardes en jeu, les
-    // high-scores et les écritures depuis le bureau échouaient « disque protégé »
-    // alors que la même disquette en .st fonctionnait.
-    // `!dk.raw` subsiste pour le seul cas où l'on ne SAIT PAS réécrire sans risque :
-    // en-tête .msa/.dim reconnu mais indécodable, ou .dim à en-tête lâche. Y écrire
-    // détruirait le fichier (les STX ont leur propre branche, plus haut).
+    // Write-protect d'après les permissions du fichier (cf. Hatari
+    // floppy.c:Floppy_IsWriteProtected, mode « automatic » : le réglage et stat(), JAMAIS le
+    // format d'image). ⚠ Ce drapeau pilote aussi le bit WPRT du WD1772
+    // (updateWriteSectors/updateWriteTrack et le statut type I), pas seulement la recopie hôte.
+    // `!dk.raw` : le seul cas où l'on ne SAIT PAS réécrire sans risque — en-tête .msa/.dim
+    // reconnu mais indécodable, ou .dim à en-tête lâche (les STX ont leur branche, plus haut).
     dk.writeProtect = !dk.raw || !hostFileWritable(path);
     dk.writeProtectTab = false;
 
@@ -1146,7 +1088,6 @@ void Fdc::eject(int drive) {
     neost::log::err("[FDC] drive %c ejected\n", drive & 1 ? 'B' : 'A');
 }
 
-// =============================================================================
 //  Reset matériel — port de Hatari FDC_Reset ([D] fdc.c:1189 @ f0736b24) : registres WD1772,
 //  machine à états, IRQ et DMA/FIFO remis au repos. Les images montées et la
 //  position PHYSIQUE des têtes (headTrack) survivent, comme sur le vrai matériel.
@@ -1156,7 +1097,6 @@ void Fdc::eject(int drive) {
 //  [B] DMA au reset, HW Spec 1986 p. PDF 7 (§ 2.3) : adresse et compteur de secteurs à zéro, statut à un,
 //  registre de mode « not affected ». ⚠ Ici le mode passe à 0, comme chez Hatari (grade D) : écart sans effet visible, le
 //  registre est en écriture seule.
-// =============================================================================
 void Fdc::reset(bool cold) {
     // Un reset machine annule aussi le paquet et la phase de données ACSI en
     // vol. Le simple toggle du bit DMA 8 reste, lui, un resetCommand() limité
@@ -1219,9 +1159,7 @@ void Fdc::reset(bool cold) {
     }
 }
 
-// =============================================================================
-//  Sélection lecteur/face (port A du PSG) et géométrie.
-// =============================================================================
+// --- Sélection lecteur/face (port A du PSG) et géométrie ---
 int Fdc::currentSide() const {
     // Port A du PSG (registre 14), bit0 actif bas : 0 = face 1, 1 = face 0 ([B] HW Spec 1986 p. PDF 31).
     return (psg_.portALines() & 0x01) ? 0 : 1;
@@ -1260,10 +1198,8 @@ int Fdc::tracksPerDisk(int drive) const {
 // secteurs/piste (cf. Hatari FDC_GetBytesPerTrack : ≥36 spt → ED ×4, ≥18 → HD ×2).
 int Fdc::bytesPerTrack() const {
     const FloppyDisk& dk = drive_[driveSel_ < 0 ? 0 : driveSel_];
-    // .stx : longueur RÉELLE de la piste sous la tête (dispatch comme Hatari
-    // FDC_GetBytesPerTrack) — dk.spt n'est pas renseigné au montage STX et
-    // gardait la valeur du média PRÉCÉDENT (bruit READ TRACK jusqu'à 4× trop
-    // long après un hot-swap .st ED → .stx).
+    // .stx : longueur RÉELLE de la piste sous la tête (comme Hatari FDC_GetBytesPerTrack) —
+    // dk.spt n'est pas renseigné au montage STX et garde la valeur du média PRÉCÉDENT.
     if (dk.imgType == FloppyDisk::IMG_STX && dk.stx)
         return bytesPerTrackStx(dk.headTrack, side_);
     if (dk.spt >= 36) return BYTES_PER_TRACK * 4;
@@ -1271,14 +1207,12 @@ int Fdc::bytesPerTrack() const {
     return BYTES_PER_TRACK;
 }
 
-// =============================================================================
 //  Densité du média (cf. Hatari FDC_ComputeFloppyDensity / FDC_UpdateFloppyDensity).
 //  Modèle : l'horloge reste comptée à 8 MHz, une piste HD porte 2× plus d'octets et le
 //  débit MFM est 2× plus rapide (128 cyc/octet), la rotation (300 tr/min) ne change pas.
 //  [D] fdc.c:133 @ f0736b24 : sur Mega STE c'est l'horloge FDC qui passe à 16 MHz ; ce facteur
 //  en est l'équivalent, pas le WD1772 « resté à 8 MHz ». [B] WD177X-00 p. 1-1, 1-2 : muette
 //  sur le HD (8 MHz, 250 kbit/s au plus).
-// =============================================================================
 int Fdc::computeFloppyDensity(const FloppyDisk& dk, int track, int side) const {
     int trackSize;
     if (dk.imgType == FloppyDisk::IMG_STX && dk.stx) {
@@ -1418,7 +1352,7 @@ int64_t Fdc::fdcToBusCycles(int64_t cycles) const {
 // Le reste est donc porté d'un événement enchaîné au suivant : la durée cumulée est celle
 // des cycles FCCLK cumulés, à un cycle bus près. Une chaîne rompue (départ de commande,
 // délai cadencé sur l'index, appel sans échéance) repart de l'arrondi au plus près.
-// STE, Mega STE et TT depuis le 2026-12-28 : 256,34 cycles bus par octet au lieu de 256.
+// STE, Mega STE et TT : 256,34 cycles bus par octet.
 int64_t Fdc::fdcToBusChained(int64_t cycles, bool chained) {
     const int64_t fdc = fdcClockHz(bus_.machine);
     if (fdc == 0) return cycles;
@@ -1445,8 +1379,6 @@ int64_t Fdc::cyclesPerRev() const {
     return neost::pacing::busHzExact() / 5;   // 1 604 249 au quartz par défaut
 }
 
-// Relit lecteur/face du PSG ; au changement de lecteur, réinitialise la référence
-// d'index (cf. Hatari FDC_SetDriveSide).
 void Fdc::updateTtDiskChange() {
     if (!bus_.mfpTt) return;
     // [B] TT030/32 C301762-001 (cartouche du 7 mai 1990, SHA-256 e9c28f0e…), feuilles 4 et 6 : DCH du lecteur
@@ -1508,6 +1440,8 @@ void Fdc::invalidateMediaTransfer() {
     if (sched_) sched_->schedule(Scheduler::FDC, nowCyc() + 1);
 }
 
+// Relit lecteur/face du PSG ; au changement de lecteur, réinitialise la référence
+// d'index (cf. Hatari FDC_SetDriveSide).
 void Fdc::refreshDriveSide() {
     const int nd = selectedDrive();
     const uint8_t ns = uint8_t(currentSide());
@@ -1587,9 +1521,7 @@ Fdc::FloppyActivity Fdc::floppyActivity(int drive) const {
     }
 }
 
-// =============================================================================
-//  Modèle rotationnel : impulsions d'index.
-// =============================================================================
+// --- Modèle rotationnel : impulsions d'index ---
 void Fdc::indexInit() {
     // Position initiale « dans le passé » (< 1 tour) déterministe mais variable
     // d'un démarrage à l'autre : reproductible pour le headless byte-exact, comme
@@ -1613,13 +1545,10 @@ void Fdc::indexCheckUpdate() {
     const int64_t rev = cyclesPerRev();
     if (rev <= 0) return;
     // Rattrapage BORNÉ. Hatari fait un simple `if` ici (FDC_IndexPulse_CheckUpdate,
-    // [D] fdc.c:2033 @ f0736b24) — la fonction est appelée toutes les 200-500 cycles FDC, donc au plus
-    // une impulsion par appel, et la boucle y est structurellement impossible. NeoST
-    // boucle, et chaque tour émet un son et peut lever une IRQ : un indexTime_ très en
-    // retard sur l'horloge (save-state forgé, ou horloge recalée) demandait des milliers
-    // de MILLIARDS d'itérations — gel définitif à 100 % de CPU. Au-delà de quelques
-    // révolutions de retard, on se recale d'un coup : les impulsions manquées sont de
-    // toute façon sans consommateur.
+    // [D] fdc.c:2033 @ f0736b24), appelé toutes les 200-500 cycles FDC. NeoST boucle, et
+    // chaque tour émet un son et peut lever une IRQ : un indexTime_ très en retard (état
+    // forgé, horloge recalée) gèlerait la machine. Au-delà de 8 tours de retard, on se
+    // recale d'un coup : les impulsions manquées sont sans consommateur.
     const int64_t late = nowCyc() - indexTime_;
     if (late >= 8 * rev) { indexTime_ = nowCyc() - (late % rev); return; }
     while (nowCyc() - indexTime_ >= rev)
@@ -1666,15 +1595,14 @@ int64_t Fdc::nextIndexCycles() const {
 // les annuler). ÉCART ASSUMÉ avec Hatari : les délais cadencés sur la rotation
 // (spin-up, arrêt moteur, attente d'index — delayIndexPaced_) gardent leur durée
 // réelle, alors qu'Hatari divise TOUT ([D] fdc.c:459 @ f0736b24 « Divide all delays »). Son
-// --fastfdc « can break some programs » (ex. l'écran-titre d'Arkanoid gèle) ; le
-// nôtre reste inoffensif au prix de chargements moins accélérés (ex. Dragon Ninja
-// met ~16 s de plus que Hatari fastfdc à atteindre son titre, 200 ms réels/piste).
+// --fastfdc « can break some programs » (l'écran-titre d'Arkanoid gèle) ; le nôtre reste
+// inoffensif au prix de chargements
+// moins accélérés (Dragon Ninja : ~16 s de plus que Hatari fastfdc, 200 ms réels/piste).
 int Fdc::applyFastFdc(int fdcCycles) const {
-    // ÉCART assumé avec Hatari (anti-piège) : les protections des images STX
-    // MESURENT les durées (timing par octet, rotation) — un FDC accéléré les
-    // casse (Stunt Car Racer : 11 bombes ; Hatari avertit lui-même que son
-    // --fastfdc « can break some programs »). Une image STX montée dans le
-    // lecteur sélectionné neutralise donc l'accélération, avec avertissement.
+    // ÉCART assumé avec Hatari : les protections des images STX MESURENT les durées
+    // (timing par octet, rotation), un FDC accéléré les casse (Stunt Car Racer : 11 bombes).
+    // Une image STX montée dans
+    // le lecteur sélectionné neutralise donc l'accélération, avec avertissement.
     if (fastFloppy_ && fdcCycles > FDC_FAST_FACTOR) {
         const int dr = driveSel_ < 0 ? 0 : driveSel_;
         if (drive_[dr].imgType == FloppyDisk::IMG_STX) {
@@ -1704,9 +1632,7 @@ int Fdc::spinWaitDelay() {
     return REFRESH_INDEX;
 }
 
-// =============================================================================
-//  IRQ / INTRQ (câblée sur GPIP5 + canal 7 du MFP, [B] HW Spec 1986 p. PDF 33).
-// =============================================================================
+// --- IRQ / INTRQ (câblée sur GPIP5 + canal 7 du MFP, [B] HW Spec 1986 p. PDF 33) ---
 void Fdc::setIntrqLine(bool on) {
     static const bool fdcDebug = neost::env::get("NEOST_FDC_DEBUG") != nullptr;
     if (fdcDebug)
@@ -1753,9 +1679,7 @@ void Fdc::clearHdcIrq() {
     if (irqSignal_ == 0) setIntrqLine(false);
 }
 
-// =============================================================================
-//  Tampon FDC↔DMA et blocs de 16 octets.
-// =============================================================================
+// --- Tampon FDC↔DMA et blocs de 16 octets ---
 // Le compteur inclut le bloc en cours. Une réponse courte (INQUIRY…)
 // en consomme une partie, même si le logiciel recharge ensuite le compteur
 // sans réinitialiser la FIFO. Zéro octet restant est aussi l’état laissé
@@ -1774,19 +1698,15 @@ static constexpr int kDmaFlushCycles = 4 * 16 / 2;
 
 // Facture au CPU les cycles de bus pris par le DMA du FDC — port de
 // `M68000_AddCycles_CE ( 4 * FDC_DMA_FIFO_SIZE / 2 )` (fdc.c, FDC_DMA_FIFO_Push et
-// _Pull) : le transfert FIFO↔RAM prend 4 cycles par MOT, soit 32 cycles pour les
-// 16 octets, et le CPU est STALLÉ pendant ce temps.
-//
-// ⚠ MÊME INVARIANT QUE BL3, et c'est le piège de ce chantier : ces flushs ont lieu
-// depuis `Fdc::onFdcEvent`, callback de l'échéance `Scheduler::FDC` — donc HORS de
-// tout `cpu.run()`. Avancer la seule horloge de Moira laisserait ces cycles
-// invisibles de l'ordonnanceur, exactement le bug qui plantait Lethal Xcess. On
-// crédite donc AUSSI `Scheduler::addStolenCycles`, discriminé par `Cpu68k::inRun`
-// (dans le quantum, `ran` capte déjà l'avance et créditer la compterait deux fois).
+// _Pull) : 4 cycles par MOT, 32 pour 16 octets, CPU STALLÉ pendant ce temps.
+// ⚠ Ces flushs ont lieu depuis `Fdc::onFdcEvent`, callback de `Scheduler::FDC`, donc HORS
+// de tout `cpu.run()` : avancer la seule horloge de Moira les cacherait à l'ordonnanceur
+// (le bug qui plantait Lethal Xcess).
+// On crédite donc AUSSI `Scheduler::addStolenCycles`, discriminé par `Cpu68k::inRun` (dans
+// le quantum, `ran` capte déjà l'avance et créditer la compterait deux fois). L'invariant
+// vit dans Bus::stealBusCycles, même primitive que Blitter::billCycles.
 void Fdc::billDmaCycles(int n) {
     if (n <= 0) return;
-    // L'invariant stall CPU + crédit ordonnanceur (discriminant Cpu68k::inRun) vit
-    // dans Bus::stealBusCycles (A23) — même primitive que Blitter::billCycles.
     bus_.stealBusCycles(sched_, n);
     // [B] WD177X-00 p. 1-1, 1-5, 1-13 (SHA-256 a2b26709…fe8388) : le flux
     // série et DRQ suivent CLK et le disque, pas le bus mémoire du CPU. Le vol
@@ -1795,18 +1715,11 @@ void Fdc::billDmaCycles(int n) {
 
 // SONDE (NEOST_FDC_FLUSH_DIAG=1) : cycles écoulés entre deux flushs FIFO de 16 o.
 // Cadence DD attendue : 4096 cycles, indépendamment des 32 cycles de bus CPU.
-// L'ancien alignement sur les ~4127 cycles d'Hatari ralentissait aussi le disque.
-//
-// ⚠ ELLE EST APPELÉE DEPUIS LES SITES DE FLUSH, PAS DEPUIS billDmaCycles. Le
-// 2026-08-26 elle y était logée, et comme `billDmaCycles` n'est appelée QUE si le
-// stall D3 est en place, la mesure « avant correctif » ne mesurait RIEN : zéro
-// ligne de sonde, que j'ai lue comme « aucun flush régulier » et qui m'a fait
-// conclure à tort que l'ancrage doublait le débit DMA. Un banc de comparaison doit
-// être ACTIF DES DEUX CÔTÉS de ce qu'il compare.
-//
-// La moyenne est restreinte au régime de RAFALE (intervalle < 8000 cyc) : sur tous
-// les flushs elle est polluée par les seeks et les silences entre commandes, et
-// donne ~19000 cyc/flush — sans rapport avec un débit de rafale.
+// S'aligner sur les ~4127 cycles d'Hatari ralentirait aussi le disque.
+// ⚠ Appelée depuis les SITES DE FLUSH, pas depuis billDmaCycles : la sonde doit rester
+// ACTIVE DES DEUX CÔTÉS de ce qu'elle compare, stall en place ou non.
+// Moyenne restreinte au régime de RAFALE (intervalle < 8000 cyc) : sur tous les flushs,
+// seeks et silences entre commandes la portent à ~19000 cyc/flush.
 void Fdc::noteFifoFlush() {
     static const bool diag = neost::env::get("NEOST_FDC_FLUSH_DIAG") != nullptr;
     if (!diag || !sched_) return;
@@ -1924,10 +1837,9 @@ void Fdc::dmaResetFifo() {
     fifoSize_ = 0;
     dmaBytesInSector_ = 512;
     dmaSectorCount_ = 0;            // [B] Guide ACSI 1991 p. 17 : la bascule vide la FIFO et le compteur (vérifié sur STF réel)
-    // Une bascule de WRBIT écourte le transfert. Mettre seulement le reste
-    // à zéro envoyait le préfixe du tampon au CRC ou au formatage comme si
-    // tout le secteur ou toute la piste avait été reçu. La dernière rafale
-    // DMA peut déjà être chargée alors que le WD attend encore des octets.
+    // Une bascule de WRBIT écourte le transfert : le préfixe du tampon ne doit pas partir
+    // au CRC ou au formatage comme un secteur ou une piste reçus en entier. La dernière
+    // rafale DMA peut déjà être chargée alors que le WD attend encore des octets.
     // [F] Abandon du tampon incomplet avec LOST DATA. À vérifier sur ST en
     // basculant WRBIT sous WG, puis en relevant INTRQ, le statut et la piste.
     if (dmaBytesToTransfer_ > 0 &&
@@ -1990,9 +1902,7 @@ void Fdc::registerWait() {
         bus_.cpu->addBusWaitCycles(bus_.cpu->megaSte16Mhz() ? 2 : 4);
 }
 
-// =============================================================================
-//  Accès « bas niveau » à l'image .ST (cf. Hatari FDC_*_ST).
-// =============================================================================
+// --- Accès « bas niveau » à l'image .ST (cf. Hatari FDC_*_ST) ---
 uint8_t Fdc::readSectorST(uint8_t track, uint8_t sector, uint8_t side, int* pSize) {
     if (!selectedHeadPresent()) return STR_RNF;
     if (drive_[driveSel_].imgType == FloppyDisk::IMG_STX) return readSectorStx(pSize);
@@ -2423,12 +2333,9 @@ void Fdc::writeBack(FloppyDisk& dk, uint64_t off, uint64_t len) {
     }
 
     if (dk.imgFormat == FloppyDisk::FMT_MSA) {
-        // .MSA : format COMPRIMÉ par piste — aucune correspondance entre un offset de
-        // secteur et une position dans le fichier. Il faut donc tout ré-encoder
-        // (port de MSA_WriteDisk). Coût : une passe RLE sur ~720 Ko, négligeable
-        // devant la rareté des écritures secteur, et ça préserve la sémantique
-        // « write-through » que NeoST applique déjà aux .st (Hatari, lui, ne sauve
-        // qu'à l'éjection — une coupure y perd la partie sauvegardée).
+        // .MSA : COMPRIMÉ par piste, aucune correspondance entre un offset de secteur et
+        // une position dans le fichier : tout ré-encoder (port de MSA_WriteDisk), ce qui
+        // garde le « write-through » des .st (Hatari ne sauve qu'à l'éjection).
         std::vector<uint8_t> enc;
         // Préférer la géométrie BPB courante, comme MSA_WriteDisk. Si elle n'est
         // pas représentable (ex. 720 Ko, 9 spt, 1 face → 160 pistes), conserver
@@ -2442,12 +2349,10 @@ void Fdc::writeBack(FloppyDisk& dk, uint64_t off, uint64_t len) {
                             dk.path.c_str(), dk.spt, dk.sides, dk.image.size());
             return;
         }
-        // Écriture ATOMIQUE (tmp + rename) : réécrire un .msa en place, c'est le
-        // reconstruire ENTIÈREMENT. Une coupure à mi-course laisserait un fichier
-        // tronqué — donc une disquette définitivement illisible, là où le .st ne
-        // perdrait qu'un secteur. Même précaution que l'écriture de neost.cfg. Un fichier
-        // en lecture seule est refusé, comme l'ouverture d'une .st le serait : une reprise
-        // d'état arrive ici sans que WPRT ait été consulté.
+        // Écriture ATOMIQUE (tmp + rename) : un .msa se reconstruit ENTIÈREMENT, une coupure
+        // à mi-course laisserait une disquette illisible, là où le .st ne perdrait qu'un
+        // secteur. Un fichier en lecture seule est refusé : une reprise d'état arrive ici
+        // sans que WPRT ait été consulté.
         std::string why;
         if (neost::hostfile::replaceContents(dk.path, enc.data(), enc.size(), why)) {
             dk.host->image = dk.image;
@@ -2475,10 +2380,8 @@ void Fdc::writeBack(FloppyDisk& dk, uint64_t off, uint64_t len) {
     f.seekp(static_cast<std::streamoff>(fileOff));
     f.write(reinterpret_cast<const char*>(dk.image.data() + off), static_cast<std::streamsize>(len));
     f.close();   // vérifier aussi les erreurs d'E/S à la fermeture
-    // Écriture in situ (pas d'atomicité possible sans réécrire tout le fichier) : on
-    // ne peut plus annuler un secteur déchiré, mais on PRÉVIENT au lieu d'échouer en
-    // silence — un disque plein laissait sinon une sauvegarde à moitié écrite sans
-    // aucun signe (le .msa, lui, est atomique tmp+rename ci-dessus).
+    // Écriture in situ, sans atomicité : un secteur déchiré ne s'annule plus, mais on
+    // PRÉVIENT (disque plein) au lieu d'échouer en silence.
     if (f.good()) {
         std::copy_n(dk.image.data() + off, len, dk.host->image.data() + off);
         dk.writePending = false;
@@ -2488,23 +2391,11 @@ void Fdc::writeBack(FloppyDisk& dk, uint64_t off, uint64_t len) {
                         dk.path.c_str(), static_cast<unsigned long long>(fileOff));
 }
 
-// =============================================================================
 //  Chemin STX (Pasti) — port d'extern/hatari/src/floppies/stx.c (FDC_*_STX).
 //  Champs ID RÉELS, statut FDC par secteur, bits fuzzy, timing variable. La
 //  position angulaire vient de BitPosition (en BITS, 1 bit = 32 cycles FDC).
-// =============================================================================
 static constexpr int MFM_BIT = 32;   // 4 µs/bit × 8 MHz = 32 cycles FDC (FDC_DELAY_CYCLE_MFM_BIT), en DD ([B] WD177X-00 p. 1-1)
 
-// Latence jusqu'au prochain champ ID + champs ID du secteur trouvé (stxNextSector_).
-// Cf. FDC_NextSectorID_FdcCycles_STX.
-//
-// DENSITÉ (correction au-delà de Hatari) : BitPosition est exprimée en CELLULES DD
-// dans le conteneur STX. Or `indexCurrentPosCycles` et `cyclesPerRev` suivent déjà
-// le débit du média (÷ densité). Pour qu'une piste HD/ED (2×/4× plus d'octets, donc
-// 2×/4× plus de bits) reste cohérente avec ce tour, on convertit bit→cycles et
-// octet→cycles à la densité courante (MFM_BIT/dens, MFM_BYTE/dens). En DD (dens=1)
-// les valeurs sont inchangées (32, 256) — aucune régression. Hatari multiplie par la
-// constante DD brute, ce qui désaligne ses positions sur les images HD.
 unsigned Fdc::captureTurn(unsigned turns) const {
     // L'horloge de l'index appartient à l'état FDC. Elle progresse d'une
     // période à chaque tour, indépendamment du compteur de délais des commandes.
@@ -2520,6 +2411,13 @@ StxImage::Sector* Fdc::foundStxSector() {
     return track && i < track->sectorsView().size() ? &track->sectorsView()[i] : nullptr;
 }
 
+// Latence jusqu'au prochain champ ID + champs ID du secteur trouvé (stxNextSector_).
+// Cf. FDC_NextSectorID_FdcCycles_STX.
+// DENSITÉ (écart avec Hatari) : BitPosition est en CELLULES DD dans le conteneur STX, alors
+// que `indexCurrentPosCycles` et `cyclesPerRev` suivent le débit du média (÷ densité). On
+// convertit donc bit→cycles et octet→cycles à la densité courante (MFM_BIT/dens,
+// MFM_BYTE/dens ; 32 et 256 en DD). Hatari multiplie par la constante DD brute, ce qui
+// désaligne ses positions sur les images HD.
 int Fdc::nextSectorIDStx(int* pFdcCycles) {
     const int curPos = indexCurrentPosCycles();
     if (curPos < 0) return RET_NO_DRIVE;
@@ -2589,9 +2487,9 @@ uint8_t Fdc::readSectorStx(int* pSize) {
         recordType = save.dataMark == 0xF8 ? StxImage::FLAG_RECORD_TYPE : 0;
         readTime = 0;
     }
-    // Valeur standard : 32 µs/octet en DD, divisée par la densité du média (16 µs
-    // en HD, 8 en ED) — même correction que nextSectorIDStx, sans quoi un secteur
-    // HD durait deux secteurs et le suivant d'un multi-secteurs coûtait un tour.
+    // Valeur standard : 32 µs/octet en DD, divisée par la densité du média (16 µs en HD,
+    // 8 en ED), comme dans nextSectorIDStx : sinon un secteur HD durerait deux secteurs
+    // et le suivant d'un multi-secteurs coûterait un tour.
     // Hatari (floppies/stx.c) garde la constante DD.
     if (readTime == 0) readTime = 32u * sec.sectorSize / uint32_t(densityFactor());
     readTime *= 8;                                        // µs → cycles FDC à 8 MHz
@@ -2679,12 +2577,7 @@ uint8_t Fdc::writeSectorStx(int size) {
         ss.track = uint8_t(dk.headTrack); ss.side = side_; ss.bitPos = sec.bitPosition;
         ss.idTrack = sec.idTrack; ss.idHead = sec.idHead;       // champ ID → bloc SECT
         ss.idSector = sec.idSector; ss.idSize = sec.idSize; ss.idCrc = sec.idCrc;
-        // Dimensionné sur sec.sectorSize, PAS sur `size` : `size` vient du nextID_LEN_
-        // figé au début du transfert, alors que la cible est re-résolue ici — et la
-        // face peut avoir changé entre-temps (refreshDriveSide() relit le PSG à chaque
-        // lecture du registre de statut, ce que l'invité fait en boucle). Les relectures
-        // bouclent, elles, sur sec.sectorSize : un overlay plus court se lirait hors du
-        // vector. Même garde que le chemin de chargement (StxImage::loadWd1772).
+        // Dimensionné sur sec.sectorSize, PAS sur `size` (raison plus bas, à la copie).
         ss.data.resize(sec.sectorSize, 0);
         dk.stx->saveSectors.push_back(std::move(ss));
         sec.saveIndex = int(dk.stx->saveSectors.size()) - 1;
@@ -2973,13 +2866,10 @@ uint8_t Fdc::readTrackStx(int track, int side) {
         double totalPrev = 0;
         for (int i = 0; i < t->trackImageSize; ++i) {
             const double totalCur = (readTime * (i + 1)) / t->trackImageSize;
-            // Borner AVANT la conversion : `trackImageSize` vient du FICHIER et n'est
-            // borné que par le haut (StxImage::clampImage rend min(taille annoncée,
-            // octets restants), sans plancher). Le delta vaut 1 600 000 / taille, donc
-            // il déborde uint16_t dès qu'une piste porte moins de 25 octets d'image —
-            // et une conversion flottant→entier hors domaine est un comportement
-            // INDÉFINI ([conv.fpint]), pas un enroulement : c'est ce que signale
-            // -fsanitize=float-cast-overflow, utilisé ailleurs dans ce dépôt.
+            // Borner AVANT la conversion : `trackImageSize` vient du FICHIER, sans plancher
+            // (StxImage::clampImage). Le delta vaut 1 600 000 / taille et déborde uint16_t
+            // sous 25 octets d'image ; une conversion flottant→entier hors domaine est un
+            // comportement INDÉFINI ([conv.fpint], -fsanitize=float-cast-overflow).
             const double raw = std::rint(totalCur - totalPrev);
             const uint16_t timing = uint16_t(std::min(raw, 65535.0));
             totalPrev += timing;
@@ -3027,9 +2917,7 @@ uint8_t Fdc::readTrackStx(int track, int side) {
     return 0;
 }
 
-// =============================================================================
-//  Recherche du prochain champ ID (latence rotationnelle), cf. FDC_NextSectorID_ST.
-// =============================================================================
+// --- Recherche du prochain champ ID (latence rotationnelle), cf. FDC_NextSectorID_ST ---
 int Fdc::nextSectorID(int* pFdcCycles) {
     // Densité du média ≠ mode $FF860E (Mega STE, TT AJAX) → aucun champ ID lisible : la
     // commande tourne à vide et finit en RNF après 5 tours ([B] WD177X-00 p. 1-10 ; cf. Hatari
@@ -3057,9 +2945,9 @@ int Fdc::nextSectorID(int* pFdcCycles) {
     // ([D] fdc.c:5184, 1165 @ f0736b24, = 2 par défaut). Les champs
     // ID sont synthétisés depuis le BPB quelle que soit la face (FDC_GetSectorsPerTrack
     // ignore Side, [D] fdc.c:1795 @ f0736b24) ; c'est la lecture des DONNÉES qui échoue sur la face
-    // absente ([D] floppy.c:908 @ f0736b24 Side >= nSides → RNF en < 1 tour, cf. readSectorST). Les
-    // jeux qui sondent la face 2 (Drakkhen, Bolo) obtiennent le RNF rapide, pas le
-    // timeout 5 tours de l'ancien RET_NO_DRIVE (~1 s par sonde).
+    // absente ([D] floppy.c:908 @ f0736b24 Side >= nSides → RNF en < 1 tour, cf. readSectorST). Un
+    // programme qui sonde la face 2 (Drakkhen, Bolo) obtient le RNF rapide, pas le timeout de 5 tours
+    // d'un RET_NO_DRIVE (~1 s par sonde).
     // [B] WD177X-00 p. 1-6 : le 1772 n'a pas de comparaison de face (C/S : 1773 seul).
     // [B] WD177X-00, organigramme type II p. 1-10 (sha256 a2b26709) : une piste
     // sans ID attend cinq index. Vérifié après WRITE TRACK de $4E (testFdcTrackIdLocation).
@@ -3093,9 +2981,7 @@ int Fdc::nextSectorID(int* pFdcCycles) {
     return RET_OK;
 }
 
-// =============================================================================
-//  Moteur, fin de commande, vérification de piste.
-// =============================================================================
+// --- Moteur, fin de commande, vérification de piste ---
 bool Fdc::setMotorOn(uint8_t cr) {
     bool spinUp;
     // [B] WD177X-00 p. 1-7, 1-8 : h=0 et MO bas → MO monte et 6 tours d'attente ; MO haut → aucune
@@ -3165,9 +3051,7 @@ int Fdc::updateMotorStop() {
     return fdcCycles;
 }
 
-// =============================================================================
-//  Machine à états : commandes type I (RESTORE / SEEK / STEP).
-// =============================================================================
+// --- Machine à états : commandes type I (RESTORE / SEEK / STEP) ---
 int Fdc::updateRestore() {
     int fdcCycles = 0;
     switch (commandState_) {
@@ -3203,8 +3087,7 @@ int Fdc::updateRestore() {
         // La tête bouge dès qu'un lecteur ACTIVÉ est sélectionné — disque monté ou
         // pas (Hatari [D] fdc.c:2670-2678 @ f0736b24 teste `Enabled`, jamais l'insertion ; les
         // lecteurs NeoST sont toujours activés). RESTORE lecteur vide atteint donc
-        // la piste 0 avec TR00=1 (l'ancien gate present() décomptait 255 essais
-        // sans bouger → RNF + TR00=0, ~1,5 s de délai fantôme).
+        // la piste 0 avec TR00=1.
         if (driveSel_ < 0 || drive_[driveSel_].headTrack != 0) {
             updateStr(STR_TR00, 0);
             tr_--;
@@ -3386,9 +3269,7 @@ int Fdc::updateStep() {
     return fdcCycles;
 }
 
-// =============================================================================
-//  Machine à états : commandes type II (READ/WRITE SECTOR).
-// =============================================================================
+// --- Machine à états : commandes type II (READ/WRITE SECTOR) ---
 int Fdc::updateReadSectors() {
     int fdcCycles = 0;
     switch (commandState_) {
@@ -3525,9 +3406,8 @@ int Fdc::updateWriteSectors() {
         // connecteur 4 de la p. 1-9).
         // Sans disquette, le lecteur présente WPRT actif — la règle que le statut type I
         // applique déjà ([D] fdc.c:4875-4880 @ f0736b24) — et la puce termine donc
-        // sur WRITE PROTECT ([B] WD177X-00 p. 1-9). Ne tester la languette que d'un
-        // disque PRÉSENT laissait la commande chercher un ID sous une tête sans média :
-        // BUSY sans fin, INTRQ jamais levée.
+        // sur WRITE PROTECT ([B] WD177X-00 p. 1-9). Sinon la commande chercherait un ID
+        // sous une tête sans média : BUSY sans fin, INTRQ jamais levée.
         if (driveSel_ >= 0 && (!drive_[driveSel_].present() || diskWriteProtected(driveSel_))) {
             updateStr(0, STR_WPRT);
             fdcCycles = cmdComplete(true);
@@ -3619,9 +3499,7 @@ int Fdc::updateWriteSectors() {
     return fdcCycles;
 }
 
-// =============================================================================
-//  Machine à états : commandes type III (READ ADDRESS / READ TRACK / WRITE TRACK).
-// =============================================================================
+// --- Machine à états : commandes type III (READ ADDRESS / READ TRACK / WRITE TRACK) ---
 int Fdc::updateReadAddress() {
     int fdcCycles = 0;
     switch (commandState_) {
@@ -3797,8 +3675,7 @@ int Fdc::updateWriteTrack() {
         commandState_ = RUN_WT_TRANSFER_LOOP;
         fdcCycles = CMD_IMMEDIATE;
         break;
-     // [B] WD177X-00 p. 1-13, 1-15 : d'un index au suivant, une DRQ par octet chargé. Mais $F7 écrit DEUX
-     // octets de CRC pour une seule DRQ.
+     // [B] WD177X-00 p. 1-13, 1-15 : d'un index au suivant, une DRQ par octet chargé.
      // [B] p. 1-15 : $F7 écrit deux octets de CRC pour une seule DRQ. [D] fdc.c:3996-4005 @ f0736b24 le compte
      // pour un octet, et l'adresse DMA finale d'un format 9 secteurs y dépasse d'environ 18 octets : la fiche prime.
      case RUN_WT_TRANSFER_LOOP:
@@ -3838,9 +3715,7 @@ int Fdc::updateWriteTrack() {
     return fdcCycles;
 }
 
-// =============================================================================
-//  Décodage des commandes (écriture du registre CR) et amorçage.
-// =============================================================================
+// --- Décodage des commandes (écriture du registre CR) et amorçage ---
 void Fdc::executeCommand(uint8_t cmd) {
     refreshDriveSide();
     cr_ = cmd;
@@ -3967,9 +3842,8 @@ void Fdc::onFdcEvent() {
     // on force une période de respiration.
     if (guard >= 100000 && fdcCycles == 0) fdcCycles = REFRESH_INDEX;
 
-    // Trace des TRANSITIONS d'état (NEOST_FDC_DEBUG=1) : une ligne par changement
-    // de commande/sous-état — complète la trace des écritures de commande
-    // (executeCommand) pour suivre spin-up, latence rotationnelle et transferts.
+    // Trace des TRANSITIONS d'état (NEOST_FDC_DEBUG=1) : une ligne par changement de
+    // commande/sous-état, en complément de la trace d'executeCommand.
     static const bool fdcDebug = neost::env::get("NEOST_FDC_DEBUG") != nullptr;
     if (fdcDebug) {
         static int lastCmd = -1, lastState = -1;
@@ -4019,9 +3893,7 @@ void Fdc::onFdcEvent() {
     }
 }
 
-// =============================================================================
-//  Transition de média (cf. Hatari Floppy_DriveTransitionUpdateState).
-// =============================================================================
+// --- Transition de média (cf. Hatari Floppy_DriveTransitionUpdateState) ---
 // [D] floppy.c:475-501 et floppy.h:20 @ f0736b24 (18 VBL). Fiche WD177X-00 muette : WPRT vient du lecteur.
 // Floppy_DriveTransitionUpdateState compare nVBLs : les changements PAL/NTSC
 // ou monochrome n'altèrent pas le nombre de VBL restant dans chaque action.
@@ -4060,9 +3932,7 @@ void Fdc::transitionSetState(int drive, int phase) {
     }
 }
 
-// =============================================================================
-//  Accès mémoire MMIO $FF8600-$FF860F.
-// =============================================================================
+// --- Accès mémoire MMIO $FF8600-$FF860F ---
 uint8_t Fdc::read8(uint32_t addr) {
     // $FF8604/06 : accès octet → bus error sur ST (registres mot-seulement, cf. fdc.c).
     // Sauf sur Falcon : [A] relevés sur machine réelle tests/buserror/results/fal_n_b.txt et
@@ -4292,11 +4162,9 @@ void Fdc::write8(uint32_t addr, uint8_t v) {
     }
 }
 
-// =============================================================================
 //  Contrôleur ACSI (disque dur) — délégation au port de hdc.c (cf. io/Acsi.cpp).
 //  Le DMA/FDC reçoit les octets de commande et orchestre le transfert RAM↔image ;
 //  toute la logique « disque » (commandes SCSI, accès image) est dans Acsi.
-// =============================================================================
 
 // Réception d'un octet de commande ACSI (port de Acsi_WriteCommandByte).
 void Fdc::writeAcsi(uint32_t /*addr*/, uint8_t v) {
@@ -4466,8 +4334,7 @@ void Fdc::acsiDmaTransfer() {
     }
     acsi_.clearData();
     // FDC_SetDMAStatus(bDmaError) : bit0 de $8606 = 1 quand PAS d'erreur —
-    // dmaError_ (« erreur ») = l'erreur ACSI telle quelle. L'ancien `!` inversé
-    // rapportait une erreur DMA après chaque transfert RÉUSSI.
+    // dmaError_ (« erreur ») = l'erreur ACSI telle quelle, sans inversion.
     dmaError_ = acsi_.dmaError() || !rangeOk;
     // Hatari hdc.c:ACSI_TRANSFER_MIN_CYCLES : la copie reste immédiate, mais
     // Idris OS attend un délai avant l'IRQ de fin. 1000 cycles CPU est
@@ -4480,7 +4347,6 @@ void Fdc::acsiDmaTransfer() {
     else onAcsiIrq();  // contrôleur isolé sans horloge : conserver la fin synchrone
 }
 
-// =============================================================================
 //  SCSI du Falcon030 : le 53C80 derrière le DMA ST (SDMA), en mode HDC.
 //  [B] Schéma Falcon030 rév. A, feuille 7 (lu sur image) : U7 L53C80, A0-A2 ← CADDR0-2,
 //      CS ← HCS, IOR ← XCRW, IOW ← CRW, DRQ → HDRQ, DACK ← ACK, IRQ → HDINT, EOP tiré au
@@ -4496,7 +4362,6 @@ void Fdc::acsiDmaTransfer() {
 //  [C] EmuTOS bios/scsi.c : fscsi_data $88 … fscsi_reset $8F ; DMA lancé par $FF8606 =
 //      $0000 (lecture) ou $0100 (écriture) après un registre de départ DMA du 5380.
 //  [D] Hatari hdc.c:1319-1350 et ncr5380.c:686-790 @ a03cd7c3 : même routage (Mode & 7).
-// =============================================================================
 uint8_t Fdc::falconScsiRead(unsigned reg) {
     const uint8_t v = scsi_->readReg(reg);
     if (reg == 7) syncFalconScsiIrq();   // Reset Parity/Interrupt : IRQ acquittée
@@ -4578,10 +4443,8 @@ void Fdc::onFalconScsiEvent() {
     syncFalconScsiIrq();
 }
 
-// =============================================================================
 //  Retour arrière : copie et restauration d'un média (cf. Fdc.hpp, core/Rewind.hpp).
 //  Le STT vient avec son image STEM. STX/IPF/CTR gardent leur chemin et l'overlay.
-// =============================================================================
 struct Fdc::MediaCopy {
     std::shared_ptr<const MediaSession> session;   // absente pour un état autonome
     std::shared_ptr<HostMedia> host;   // uniquement pour les copies locales

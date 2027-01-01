@@ -1,30 +1,45 @@
 # Community 609
 
-> 7 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **initializer_list** (1 connections)
-- **path** (1 connections)
-- **vector** (1 connections)
+- **LibraryEntry** (17 connections) — `src/gui/MediaPages.cpp`
+- **GameSetup** (11 connections) — `src/gui/MediaPages.hpp`
+- **optional** (2 connections)
+- **string** (1 connections)
+- **label** (1 connections) — `src/gui/MediaPages.hpp`
+- **machine** (1 connections) — `src/gui/MediaPages.hpp`
+- **mem** (1 connections) — `src/gui/MediaPages.hpp`
+- **compatibility** (1 connections) — `src/gui/MediaPages.cpp`
+- **compilation** (1 connections) — `src/gui/MediaPages.cpp`
+- **key** (1 connections) — `src/gui/MediaPages.cpp`
+- **media** (1 connections) — `src/gui/MediaPages.cpp`
+- **mountedAlias** (1 connections) — `src/gui/MediaPages.cpp`
+- **rel** (1 connections) — `src/gui/MediaPages.cpp`
+- **title** (1 connections) — `src/gui/MediaPages.cpp`
+- **titleKey** (1 connections) — `src/gui/MediaPages.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 555](Community_555.md) (1 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 751](Community_751.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `src/gui/MediaPages.cpp`
+- `src/gui/MediaPages.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

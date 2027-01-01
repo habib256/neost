@@ -1,57 +1,16 @@
-// =============================================================================
-//  Server.cpp — mode serveur du headless : une commande par ligne sur stdin,
-//  une réponse par ligne sur stdout.
+// Server.cpp — mode serveur du headless : une commande par ligne sur stdin, une
+// réponse « ok … » ou « err … » par ligne sur stdout. Le processus vit et les états
+// tiennent dans des emplacements EN MÉMOIRE.
 //
-//  POURQUOI. Une boucle d'exploration d'états (planner, fuzzer, Go-Explore)
-//  passe son temps à reprendre un état, jouer quelques dizaines de trames et
-//  observer. En ligne de commande, chaque itération paie un lancement de
-//  processus, un chargement de ROM et un save-state de 1,4 Mo qui fait
-//  l'aller-retour par le disque — pour 40 ms d'émulation utile. Ici le
-//  processus vit, et les états tiennent dans des emplacements EN MÉMOIRE.
+// CONTRAT. Une session doit produire EXACTEMENT les mêmes octets que la boucle
+// --frames équivalente : même ordre (entrées posées AVANT la trame), même format
+// d'observation (Observe.hpp), même grammaire de script (JoyScript.hpp). Vérifié
+// par tools/run_server_equiv.py (docs/SERVER.md § Équivalence avec la boucle
+// `--frames`, vérifiée en CI).
+// Protocole : docs/SERVER.md § Spécification du protocole (pour écrire un client)
+// et § Commandes de débogage. « insert » accepte .st/.msa/.dim/.stx/.ipf.
 //
-//  CONTRAT. Une session serveur doit produire EXACTEMENT les mêmes octets
-//  qu'une invocation équivalente de la boucle --frames : même ordre
-//  (entrées posées AVANT la trame), même format d'observation (Observe.hpp est
-//  partagé), même grammaire de script (JoyScript.hpp est partagé). C'est
-//  vérifiable, et c'est vérifié : cf. docs/SERVER.md § acceptation.
-//
-//  PROTOCOLE (texte, une commande par ligne ; réponse « ok … » ou « err … ») :
-//    hello                    identité : version, machine, RAM, médias
-//    run N                    exécute N trames, entrées inchangées
-//    play SCRIPT              script joystick (JoyScript.hpp) : 1 masque = 1 trame ;
-//                             pilote le port 1 et NEUTRALISE le port 0 (comme --joy-script)
-//    joy P1 [P0]              état joystick TENU (masques hexa)
-//    key make|break SC        touche, scancode ST en hexa (ex. 39 = espace)
-//    mouse DX DY BTN          souris relative ; BTN bit0 gauche, bit1 droite
-//    peek ADR LEN             LEN octets (≤ 4096) en hexa, sans effet de bord
-//    observe                  un échantillon SANS avancer d'une trame
-//    save N | load N          emplacement d'état en mémoire
-//    export N FICHIER         grave l'emplacement (relisible par --load-state)
-//    import N FICHIER         charge un fichier d'état dans un emplacement
-//    probe SPEC               ajoute une sonde à chaud (NOM=ADR:LEN)
-//    shot FICHIER.ppm         capture d'écran
-//    insert A|B FICHIER       change la disquette À CHAUD (.st/.msa/.dim/.stx/.ipf)
-//    eject A|B                retire la disquette (lecteur vide)
-//    slots                    occupation des emplacements
-//    quit                     fin de session
-//  Débogage (cf. docs/SERVER.md § 5, « Commandes de débogage ») :
-//    break ADDR|SYM           point d'arrêt d'exécution (avant l'instruction)
-//    watch SPEC               surveillance mémoire (après l'accès) : ADDR|SYM[:r|w|rw], LO-HI[:r|w|rw]
-//    breaks / delete ID|all   liste, retrait (identifiants stables)
-//    cont [N]                 jusqu'à un arrêt, N trames au plus (3000 par défaut)
-//    step [N] / next / finish instruction(s), par-dessus un appel, jusqu'au retour
-//    regs                     registres du processeur
-//    poke ADDR HEX            écriture en RAM (jamais ROM ni registre)
-//    disasm [ADDR|SYM] [N]    désassemblage
-//    symbols FILE [BASE|auto] / sym NAME|ADDR   table de symboles
-//    heat on|off|clear|top N  carte de chaleur des accès mémoire
-//  « run » et « play » s'arrêtent aussi sur un point d'arrêt ; leur réponse porte
-//  alors « stop=… » AVANT les champs d'observation.
-//  « run », « play », « load » et « observe » répondent avec les champs
-//  d'observation (frame=, screen=, ram=, sondes) : UN aller-retour par rollout.
-//
-//  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
+// (c) 2026 VERHILLE Arnaud — projet NeoST.
 #include "headless/Server.hpp"
 #include "core/BreakList.hpp"
 #include "core/HeatMap.hpp"
@@ -77,9 +36,8 @@
 namespace neost::server {
 namespace {
 
-// Un emplacement retient l'état ET le numéro de trame : une cellule d'archive
-// qu'on reprend doit reprendre AUSSI sa datation, sinon les trames rapportées
-// au pilote ne veulent plus rien dire d'une branche à l'autre.
+// Un emplacement retient l'état ET le numéro de trame : reprendre une cellule,
+// c'est reprendre AUSSI sa datation.
 struct Slot {
     std::vector<uint8_t> data;
     long long            frame = 0;
@@ -89,9 +47,10 @@ struct Slot {
     bool                 used  = false;
 };
 
-// Renvoie false si la ligne n'a pas pu être écrite : un stdout plein ou fermé
-// laissait le serveur « répondre » dans le vide et sortir 0 (mesuré sur /dev/full).
-// fwrite et non printf : un NUL dans une ligne du client tronquait l'écho.
+// Renvoie false si la ligne n'a pas pu être écrite (stdout plein ou fermé) : le
+// serveur doit alors s'arrêter, pas « répondre » dans le vide et sortir 0 (mesuré
+// sur /dev/full).
+// fwrite et non printf : un NUL dans une ligne du client tronquerait l'écho.
 bool reply(const std::string& s) {
     const bool ok = std::fwrite(s.data(), 1, s.size(), stdout) == s.size()
                  && std::fputc('\n', stdout) != EOF
@@ -101,16 +60,13 @@ bool reply(const std::string& s) {
 }
 
 // Longueur maximale d'un « run » : celle d'un script (JoyScript::kMaxFrames, ~55 h
-// de temps ST). « run 9223372036854775807 » gelait la session sans recours ; un
-// fuzz aléatoire a trouvé le cas seul (« run 53453622 »).
+// de temps ST). Sans borne, un compte géant gèle la session sans recours.
 constexpr long kMaxRunFrames = 10L * 1000L * 1000L;
 
 // Découpe « verbe reste-de-la-ligne ». Le reste n'est PAS re-découpé : un script
 // joystick et un chemin de fichier contiennent des espaces.
-//
 // Le '\r' est retiré de la LIGNE ENTIÈRE en amont (cf. la boucle) et non du seul
-// reste : un client Windows écrivant dans le tuyau en mode texte émet des CRLF,
-// et « quit\r » ne se reconnaissait pas — la session ne se terminait jamais.
+// reste : un client Windows émet des CRLF, et « quit\r » ne serait pas reconnu.
 void splitFirst(const std::string& line, std::string& head, std::string& rest) {
     std::size_t i = 0;
     while (i < line.size() && (line[i] == ' ' || line[i] == '\t')) ++i;
@@ -124,9 +80,8 @@ void splitFirst(const std::string& line, std::string& head, std::string& rest) {
 }
 
 // Entier décimal STRICT : le jeton doit être consommé en entier. std::strtol seul
-// acceptait « save abc » (slot 0), « load zzz » (slot 0) et « run 1e9 » (UNE
-// trame), en répondant « ok » — sur un protocole dont tout l'intérêt est le rejeu
-// déterministe, une faute de frappe du pilote corrompait l'archive en silence.
+// accepte « save abc » (slot 0) et « run 1e9 » (UNE trame) : une faute de frappe
+// du pilote corromprait l'archive en silence.
 bool parseLong(const std::string& t, long& out) {
     if (t.empty()) return false;
     char* end = nullptr;
@@ -150,15 +105,13 @@ std::vector<std::string> words(const std::string& s) {
     return out;
 }
 
-// Arité STRICTE : « save 0 nimportequoi » répondait « ok » en ignorant la suite —
-// la classe de faute que parseLong ferme sur les nombres, rouverte sur le compte.
+// Arité STRICTE : un argument en trop est une erreur, jamais ignoré.
 bool arity(const std::vector<std::string>& a, std::size_t lo, std::size_t hi) {
     return a.size() >= lo && a.size() <= hi;
 }
 
 // Pose l'état joystick sur les DEUX chemins (IKBD et pads STE $FF9200/02),
-// exactement comme la boucle --frames — un frontend qui n'en poserait qu'un
-// rendrait le rejoué au tuyau différent du rejoué en ligne de commande.
+// exactement comme la boucle --frames (contrat d'équivalence).
 void applyJoy(Machine& m, uint8_t p0, uint8_t p1) {
     m.ikbd.setJoystick(p0, p1);
     m.bus.setStePadInput(p0, p1);
@@ -166,13 +119,11 @@ void applyJoy(Machine& m, uint8_t p0, uint8_t p1) {
 }
 
 
-// ---------------------------------------------------------------------------
 //  Débogage au tuyau. Le moteur est celui du débogueur du bureau : points d'arrêt
 //  et surveillances de Cpu68k, tenus par core/BreakList (comptes, raison de
 //  l'arrêt), pas à pas de Machine::stepInstruction, pas par-dessus et retour de
 //  Cpu68k::beginStepOver/beginStepOut. Rien de tout cela n'entre dans l'état
 //  sauvegardé : un « save » au milieu d'une trame arrêtée est celui du bureau.
-// ---------------------------------------------------------------------------
 
 // Budget par défaut de « cont », « next » et « finish » : une minute de temps ST
 // à 50 Hz. Un client qui veut attendre davantage le dit (« cont 100000 »).
@@ -330,9 +281,8 @@ int run(Machine& machine, const Options& opts) {
     std::vector<Slot> slots(std::size_t(opts.slots > 0 ? opts.slots : 1));
     long long frame = 0;
     // Copie du joystick TENU, amorcée sur la machine et non sur 0 : --joy (et l'état
-    // d'un --load-state) y ont déjà posé une entrée. Partir de 0 faisait qu'un
-    // « save N ; load N » relâchait le feu de « --server --joy 80 » (mesuré : deux
-    // hachages RAM différents pour une paire save/load censée ne rien changer).
+    // d'un --load-state) y ont déjà posé une entrée, qu'un « save N ; load N »
+    // relâcherait sinon.
     uint8_t   joy0 = 0, joy1 = 0;
     machine.ikbd.hostJoystick(joy0, joy1);
     Debugger dbg;
@@ -343,9 +293,9 @@ int run(Machine& machine, const Options& opts) {
     std::fprintf(stderr, "[server] ready — %zu slots, %zu probes. Commands on stdin.\n",
                  slots.size(), set.probes.size());
 
-    // Un client mort faisait mourir le serveur par SIGPIPE AVANT la fermeture propre de
-    // la trace (fichier tronqué, code de signal). Ignoré, l'écriture échoue en EPIPE,
-    // reply() le voit et la boucle sort par le chemin normal.
+    // SIGPIPE ignoré : sinon un client mort tue le serveur AVANT la fermeture propre de
+    // la trace (fichier tronqué). L'écriture échoue en EPIPE, reply() le voit et la
+    // boucle sort par le chemin normal.
     // Windows ne définit pas SIGPIPE : le tuyau fermé y échoue directement en écriture.
 #ifdef SIGPIPE
     std::signal(SIGPIPE, SIG_IGN);
@@ -388,8 +338,8 @@ int run(Machine& machine, const Options& opts) {
             long n = 0;
             if (!parseLong(a[0], n) || n < 0) { if (!reply("err run expects a non-negative frame count")) return 1; continue; }
             if (n > kMaxRunFrames) { if (!reply("err run: at most 10000000 frames per command")) return 1; continue; }
-            // Sans point d'arrêt, la boucle d'avant à l'identique (contrat d'équivalence
-            // avec --frames). Avec, la trame interrompue ne compte qu'une fois finie.
+            // Sans point d'arrêt, boucle identique à --frames (contrat d'équivalence).
+            // Avec, la trame interrompue ne compte qu'une fois finie.
             resumeCpu(machine);
             StopInfo stop;
             for (long i = 0; i < n; ++i) {
@@ -406,10 +356,9 @@ int run(Machine& machine, const Options& opts) {
             if (!joyscript::parse(rest, masks, err)) { if (!reply("err " + err)) return 1; continue; }
             // MÊME ordre que la boucle --frames : l'entrée est posée AVANT la
             // trame qu'elle doit influencer.
-            // Un script décrit l'état COMPLET des deux ports, trame par trame : la
-            // boucle --frames écrit le port 0 à zéro pendant qu'il joue (setJoystick(0,
-            // st)). « play » préservait le port 0 tenu par « joy » — divergence
-            // serveur ↔ boucle dès qu'un port 0 est tenu. Même sémantique ici.
+            // Un script décrit l'état COMPLET des deux ports, trame par trame : comme
+            // la boucle --frames (setJoystick(0, st)), le port 0 est écrit à zéro, même
+            // s'il était tenu par « joy ».
             // Un arrêt interrompt le script : le reste n'est pas joué (« frame= » dit
             // où il en était).
             resumeCpu(machine);
@@ -469,7 +418,7 @@ int run(Machine& machine, const Options& opts) {
 
         if (cmd == "peek") {
             uint32_t addr = 0;
-            // Un symbole chargé l'emporte (« counter »), sinon l'hexadécimal d'avant.
+            // Un symbole chargé l'emporte (« counter »), sinon l'hexadécimal.
             if (!arity(a, 2, 2) || !(dbg.syms.lookup(a[0], addr) || joyscript::parseHexU32(a[0], addr))) {
                 if (!reply("err peek expects 'ADDR|SYMBOL LEN' (address in hex)")) return 1;
                 continue;
@@ -532,14 +481,12 @@ int run(Machine& machine, const Options& opts) {
                 continue;
             }
             frame = slots[s].frame;
-            // Reprendre une cellule, c'est reprendre AUSSI l'entrée qui y était tenue.
-            // Reposer le joystick tenu MAINTENANT (ancienne version) rendait le rejeu
-            // dépendant de la branche explorée entre-temps : même cellule, deux
-            // hachages RAM différents (mesuré). Pour un état importé (fichier), le
-            // tenu est celui que l'état porte (hostJoy_ et les pads STE sont
-            // sérialisés) : on le RELIT au lieu de l'écraser — sinon « import ; load »
-            // relâchait un feu tenu dans le fichier et le serveur ne valait plus
-            // « --load-state FICHIER » (contrat de déterminisme, run_server_equiv.py).
+            // Reprendre une cellule, c'est reprendre AUSSI l'entrée qui y était tenue,
+            // pas celle tenue MAINTENANT : sinon le rejeu dépend de la branche explorée
+            // entre-temps. Pour un état importé (fichier), le tenu est celui que l'état
+            // porte (hostJoy_ et les pads STE sont sérialisés) : on le RELIT au lieu de
+            // l'écraser, pour valoir « --load-state FICHIER » (contrat de déterminisme,
+            // run_server_equiv.py).
             if (slots[s].joyKnown) {
                 joy0 = slots[s].joy0;
                 joy1 = slots[s].joy1;
@@ -616,7 +563,7 @@ int run(Machine& machine, const Options& opts) {
                 if (!reply("err shot: destination conflicts with " + std::string(conflict))) return 1;
                 continue;
             }
-            // « .png » (casse indifférente) : PNG compressé, sinon PPM (P6) comme avant.
+            // « .png » (casse indifférente) : PNG compressé, sinon PPM (P6).
             const bool png = neost::png::hasPngExtension(rest.c_str());
             if (!(png ? neost::png::write(rest.c_str(), machine.shifter.pixels(),
                                           machine.shifter.width(), machine.shifter.height())

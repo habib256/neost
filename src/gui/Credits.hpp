@@ -1,15 +1,11 @@
-// =============================================================================
 //  Credits — les personnes et les projets sur lesquels NeoST repose (fenêtre Thank you).
-//
 //  Un nom est ici parce qu'un fichier du dépôt ou une page citée dit pourquoi. Ajouter de même : jamais de nom ni de
 //  rôle de mémoire. Pour un projet, les auteurs ne sont nommés que si une source du dépôt les nomme.
 //    Atari, GEM, MiNT : Wikipedia (Atari ST, Atari TOS, MiNT), lues le 2026-12-13.
 //    Mesures et captures : docs/HARDWARE_SOURCES.md. Émulateurs, RTL, composants : README, packaging/licenses,
 //    docs/REFERENCE_LADDER.md, en-têtes des sources, extern/hatari/doc/authors.txt. Démos : disks/etalons/demos/README.txt.
 //  L'interface sait dessiner le latin étendu (DejaVu Sans).
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 struct CreditLine {

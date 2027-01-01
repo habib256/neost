@@ -1,18 +1,12 @@
 // =============================================================================
-//  VideoGlue.cpp — la MACHINE À ÉTATS du GLUE vidéo (chantier A32, 2026-08-28).
-//
-//  Rôle 2 des six que portait Shifter.cpp : décider, ligne par ligne, où commence
-//  et où finit le display-enable, quelles bordures sont retirées, et où tombe le
-//  tic Timer B. C'est le port de Video_Update_Glue_State / Video_WriteToGlueRes
-//  (Hatari video.c) — le cœur des tricks d'overscan.
+//  VideoGlue.cpp — la machine à états du GLUE vidéo : ligne par ligne, où commence
+//  et où finit le display-enable, quelles bordures sont retirées, où tombe le tic
+//  Timer B. Port de Video_Update_Glue_State / Video_WriteToGlueRes (Hatari video.c).
 //
 //  Ces méthodes restent MEMBRES de Shifter : elles partagent son état par-ligne
-//  (glue_.lines, glue_.lineStart, liveGlue*). Les séparer en une classe demande
-//  d'abord de trancher qui possède cet état — c'est la suite du chantier, écrite
-//  au TODO. Ce que ce fichier apporte tout de suite : on ouvre VideoGlue.cpp pour
-//  une bordure, VideoCounter.cpp pour $FF8205/07/09, Shifter.cpp pour un pixel.
-//
-//  Les CONSTANTES et la table de timings vivent dans core/VideoGlue.hpp.
+//  (glue_.lines, glue_.lineStart, liveGlue*). Bordure : ici ; $FF8205/07/09 :
+//  VideoCounter.cpp ; pixel : Shifter.cpp ; constantes et table de timings :
+//  core/VideoGlue.hpp.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -41,18 +35,14 @@ void Shifter::setWakeState(int ws) {
     if (ws >= 1 && ws <= 4) glue_.wakeState = ws;
 }
 
-// Avance la machine Glue LIVE jusqu'à la ligne `targetLine` incluse : startHBL sur
-// les lignes nouvellement atteintes + consommation des écritures freq/res déjà
-// enregistrées, en ordre chronologique — exactement la boucle de replayGlue, mais
-// au fil de la trame (les écritures arrivent triées : recordSyncWrite est daté live).
 // Position ABSOLUE (cycle trame) du tic Timer B de la ligne `line`, sur la grille
 // RÉELLE des débuts de ligne (glue_.lineStart, canal NEOST_LINELEN_ATTR) quand elle est
 // disponible — la même échelle que la lecture du compteur $8209. Renvoie -1 si la
 // trame n'a pas de grille réelle (pas d'écritures freq/res, LINELEN off…) : la
-// Machine retombe alors sur la planification nominale historique. Sans cette
-// échelle, le balayage per-line de Closure (lignes 508) décalait le callback : aux
-// phases défavorables il tombait AVANT l'écriture 60 Hz@374 → tic à la position
-// par défaut (400) au lieu du DE réel (488) — 2 phases sur 5, mesuré vs oracle.
+// Machine retombe alors sur la planification nominale. Sans cette échelle, sur des
+// lignes de 508 le callback peut tomber AVANT l'écriture 60 Hz@374 → tic à la
+// position par défaut (400) au lieu du DE réel (488) — balayage per-line de Closure,
+// 2 phases sur 5, mesuré vs oracle.
 int64_t Shifter::timerBFrameCycleForLine(int line, bool startOfLine) {
     if (nativeTiming()) return -1;
     const bool lineLen = lineLenAttrEnv();
@@ -78,7 +68,7 @@ int64_t Shifter::timerBFrameCycleForLine(int line, bool startOfLine) {
 
 // Cf. la déclaration (Shifter.hpp) : position du tic Timer B pour UNE ligne, DE
 // réel de la machine Glue compris — port de Video_TimerB_GetPosFromDE appliqué à
-// ShifterLines[n]. Hors trame à écritures freq/res : défaut global historique.
+// ShifterLines[n]. Hors trame à écritures freq/res : défaut global.
 int Shifter::timerBPosForLine(int line, bool startOfLine) {
     if (videlGrid()) {   // Falcon : DE de la ligne latchée (Videl::startLine)
         const Videl::LineTiming lt = videlLine(line);
@@ -100,17 +90,20 @@ int Shifter::timerBPosForLine(int line, bool startOfLine) {
 
 // Longueur de ligne IMPLIQUÉE par l'état freq/res au début d'une ligne — ce que
 // Video_StartHBL pose dans nCyclesPerLine chez Hatari, ligne après ligne, écriture
-// ou pas. Chantier V3 (2026-09-01) : jusqu'ici, sous NEOST_LINELEN_ATTR, la longueur
-// retombait à cpl à CHAQUE ligne et n'était corrigée que par un « Freq_match » tombant
-// SUR la ligne ; 140 lignes de 60 Hz sans écriture restaient donc à 512 et la grille
-// réelle ne dérivait jamais — le verrou ne pouvait pas produire l'effet pour lequel
-// il existe (mesuré sur l'exhibiteur make_freqswitch_test.py : le cycle bougeait de
-// 4, la ligne jamais, alors qu'Hatari attribuait 1 à 2 lignes plus loin).
+// ou pas. Sous NEOST_LINELEN_ATTR, des lignes de 60 Hz SANS écriture doivent elles
+// aussi faire dériver la grille réelle. Mesuré sur l'exhibiteur
+// make_freqswitch_test.py : avec une longueur retombant à cpl à chaque ligne, 140
+// lignes de 60 Hz sans écriture restaient à 512 — le cycle bougeait de 4, la ligne
+// jamais, alors qu'Hatari attribuait 1 à 2 lignes plus loin.
 static inline int glueLineLenFor(int freqHz) {
     return (freqHz == 71) ? glue::CyclesLine_Hi
          : (freqHz == 60) ? glue::CyclesLine_60 : glue::CyclesLine_50;
 }
 
+// Avance la machine Glue LIVE jusqu'à la ligne `targetLine` incluse : startHBL sur
+// les lignes nouvellement atteintes + consommation des écritures freq/res déjà
+// enregistrées, en ordre chronologique — exactement la boucle de replayGlue, mais
+// au fil de la trame (les écritures arrivent triées : recordSyncWrite est daté live).
 void VideoGlue::liveGlueCatchUp(int targetLine) {
     if (frame.mode == kHigh || lines.size() < 2) return;
     const int maxLine = static_cast<int>(lines.size()) - 2;
@@ -162,10 +155,10 @@ void VideoGlue::liveGlueCatchUp(int targetLine) {
                 // rendre à N+1 son état d'avant l'initialisation prématurée, appliquer
                 // l'écriture (elle peut pré-positionner N+1 : retrait gauche, ligne
                 // blanche), puis refaire l'initialisation dans l'ordre d'Hatari.
-                // Cas : menu Pompey Pirates n° 1 v2 (LGD CD, PP_001V2) — retrait bas
-                // en 60 Hz à 262/492, haute résolution à 262/508 : N+1 démarré en
-                // « 60 Hz basse » gardait left+2 sous le retrait gauche → 232 octets,
-                // tout le bas de l'écran décalé d'un mot (plans permutés).
+                // Cas (menu Pompey Pirates n° 1 v2, LGD CD, PP_001V2) : retrait bas en 60 Hz à 262/492,
+                // haute résolution à 262/508 — N+1 démarré en « 60 Hz basse » garderait
+                // left+2 sous le retrait gauche → 232 octets, bas de l'écran décalé
+                // d'un mot (plans permutés).
                 const bool restart = wl == liveLine - 1 && preStartLine == liveLine;
                 if (restart) lines[liveLine] = preStart;
                 updateGlueState(wl, lc, w.isRes, freqHz, (startedRes & 0x02) != 0);
@@ -181,8 +174,8 @@ void VideoGlue::liveGlueCatchUp(int targetLine) {
                     if (lineLen) liveLen = glueLineLenFor(hzStart);   // nCyclesPerLine de la HBL
                 } else if (wl < liveLine && lines[wl + 1].displayStartCycle < 0) {
                     // Plusieurs lignes d'avance : seul le départ annulé se répare.
-                    // Régression : shforstv, ligne BLANK + RIGHT_OFF comptée 160 au
-                    // lieu de 204 octets ; tous les plans suivants étaient décalés.
+                    // Sinon une ligne BLANK + RIGHT_OFF compte 160 au lieu de 204 octets
+                    // et décale tous les plans suivants (shforstv).
                     startHBL(wl + 1, liveRes,
                              liveRes == 2 ? 71 : (liveFreq50 ? 50 : 60));
                 }
@@ -304,14 +297,12 @@ int Shifter::glueLineBytes(int scanline) const {
     if (glue_.vOverscan & glue::VO_NO_DE) return 0;
     // Hors de la fenêtre verticale [nStartHBL, nEndHBL + BlankLines) : même branche
     // « total blank line » d'Hatari, qui n'avance pas non plus pVideoRaster
-    // ([D] video.c:4007 @ f0736b24). Le garde-fou de commitScanline ne couvrait QUE le cas d'une
-    // fenêtre plus LONGUE que curAH_ (bordure basse retirée) car il est imbriqué
-    // dans `vc_.lineY >= curAH_` ; une fenêtre plus COURTE — VO_BOTTOM_SHORT_50, un
-    // écran 50 Hz qui se termine à la position 60 Hz, soit 29 lignes de moins —
-    // laissait le compteur avancer sur des lignes non affichées. On borne ici
-    // plutôt que dans la boucle de commit : la CADENCE de capture lineSnap_ reste
-    // intacte (c'est elle qui tient les sprites d'Enchanted Land et l'ancre de
-    // Lethal Xcess), seul le stride devient nul, comme chez Hatari.
+    // ([D] video.c:4007 @ f0736b24). Le garde-fou de commitScanline ne couvre QUE une fenêtre
+    // plus LONGUE que curAH_ (il est imbriqué dans `vc_.lineY >= curAH_`) ; une fenêtre
+    // plus COURTE — VO_BOTTOM_SHORT_50, écran 50 Hz terminé à la position 60 Hz, 29 lignes
+    // de moins, où le compteur ne doit pas avancer — se borne ici et non dans la
+    // boucle de commit : la CADENCE de capture lineSnap_ reste intacte (sprites
+    // d'Enchanted Land, ancre de Lethal Xcess), seul le stride devient nul.
     if (scanline < glue_.vdeOn || scanline >= glue_.vdeOff + glue_.blankLines) return 0;
     if (L.borderMask & glue::LEFT_CUT) return 14;        // DE de 4 à 32, cf. updateGlueState
     if (L.borderMask & glue::LINE_CARRY) return glue::CARRY_LINE_BYTES;
@@ -360,16 +351,14 @@ int64_t Shifter::datedResWriteCycle() const {
     // NEOST_SYNC_MODE=0 restaure le « fcRaw + 2 » constant pour l'A/B). Loi Hatari
     // CE (Cycles_GetInternalCycleOnWriteAccess : « currcycle + 4 » = position
     // WinUAE de l'accès + 4) transposée à Moira : pour les accès que Moira place à
-    // into ≡ 2 (mod 4) — la classe historique : move Dn,(An)/abs, l'écrasante
-    // majorité — l'accès WinUAE est 2 cyc PLUS TÔT → datation = fcRaw + 2
-    // (l'ancienne constante, tout le parc calibré inchangé : nocooper oracle 0 px
-    // exige start+8 pour les move vers abs.w, into=6 → +2 ✓). Pour into ≡ 0
-    // (mod 4) — move An,(An) du classificateur de wakeup state de Closure — Moira
-    // place l'accès PILE où WinUAE le date → +0 (l'ancien +2 donnait 56 >
-    // Line_Set_Pal 55 → Freq_match refusé → ligne 64 restée 508 → grille −4 →
-    // right-off manqué → delta $A2 → verdict 0 → opcode $19C0 illégal → crash).
+    // into ≡ 2 (mod 4) — move Dn,(An)/abs, l'écrasante majorité — l'accès WinUAE
+    // est 2 cyc PLUS TÔT → datation = fcRaw + 2 (nocooper oracle 0 px exige start+8
+    // pour les move vers abs.w, into=6 → +2). Pour into ≡ 0 (mod 4) — move An,(An)
+    // du classificateur de wakeup state de Closure — Moira place l'accès PILE où
+    // WinUAE le date → +0 (un +2 donnerait 56 > Line_Set_Pal 55 → Freq_match refusé →
+    // ligne 64 restée 508 → grille −4 → right-off manqué → opcode $19C0 illégal).
     // Mesures : 60Hz into=2 : 38+2=40 = oracle ; 50Hz into=4 : 54+0=54 = oracle.
-    // Chaîne causale complète → docs/CLOSURE_CHANTIER.md § Cycles 4-5.
+    // Chaîne causale complète → docs/CLOSURE_CHANTIER.md § Cycles 1 à 4 et § Cycle 5.
     static const int syncMode = [] { const char* s = neost::env::get("NEOST_SYNC_MODE");
                                      return s ? std::atoi(s) : 1; }();
     if (syncMode == 1 && bus_.cpu) {
@@ -395,7 +384,7 @@ void Shifter::recordSyncWrite(bool isRes, uint8_t val) {
     if (fc < 0) return;
     // DEBUG (NEOST_SYNC_TRACE) : trace TOUTES les écritures freq/res (ligne/cycle) pour
     // diagnostiquer la détection des retraits de bordure (≠ NEOST_BORDER_TRACE qui n'émet
-    // QUE si un trick est déjà armé). Cf. menu Cuddly : retrait bordure basse non détecté.
+    // QUE si un trick est déjà armé).
     if (syncTraceEnv()) {
         const int cpl = geometry().cyclesPerLine;
         neost::log::err("[SYNC] %s val=%02x line=%lld cyc=%lld pc=%06x\n",
@@ -405,13 +394,14 @@ void Shifter::recordSyncWrite(bool isRes, uint8_t val) {
     // DIAG (NEOST_WRITE_DIAG) : tranche le modèle de datation. fcRaw = liveFrameClock
     // (avant offset) ; into = cycles BUS écoulés DANS l'instruction au write8 (≈ P+2 si
     // liveFrameClock est LIVE, ≈0 s'il est épinglé au début d'instr). Permet de comparer
-    // au modèle Hatari CE (fin d'accès = fcRaw + 2).
-    // CONCLU (2026-06-18) : into=2..16 selon l'instr → liveFrameClock est LIVE, capte DÉJÀ
-    // la position sous-instr → la datation faithful Hatari-CE = fcRaw+2 CONSTANT (pas
-    // par-instruction). Cf. docs/MOIRA_WINUAE_CONVERGENCE.md §7 : datation par-instruction
-    // RÉFUTÉE. Le résidu EL = un stabilisateur nop-slide qui ne verrouille pas (videoCounter
-    // read daté +10 vs Hatari) + hacks write(+16 ≥+14 loader)/read(+4) co-calibrés → refonte
-    // coordonnée, pas la datation d'écriture seule.
+    // au modèle Hatari CE (fin d'accès = fcRaw + 2). Constat : into=2..16 selon l'instr →
+    // liveFrameClock est LIVE et capte déjà la position sous-instr ; datation
+    // par-instruction réfutée, cf. docs/MOIRA_WINUAE_CONVERGENCE.md §7. Ce « fcRaw + 2 »
+    // constant est le constat du 2026-06-18 : datedResWriteCycle ne l'applique plus que si
+    // into ≡ 2 (mod 4), +0 sinon (datation par parité ; NEOST_SYNC_MODE=0 le rétablit). Résidu Enchanted
+    // Land : stabilisateur nop-slide qui ne verrouille pas (lecture videoCounter datée +10
+    // vs Hatari) + décalages write (+16, ≥+14 pour le loader) / read (+4) co-calibrés →
+    // refonte coordonnée, pas la datation d'écriture seule.
     static const bool writeDiag = neost::env::get("NEOST_WRITE_DIAG") != nullptr;
     if (writeDiag && bus_.cpu) {
         const int cpl = geometry().cyclesPerLine;
@@ -568,18 +558,17 @@ bool Shifter::lineStoppedOver(int sl) const {
 // RETRAIT de bordure HAUTE (port du comportement de Hatari Video_Update_Glue_State /
 // nStartHBL, video.c ~2895). Sur le vrai matériel, une bascule 60 Hz pendant la
 // bordure haute (avant VDE_On 50 Hz = ligne 63) ouvre le haut de l'écran : la 1ʳᵉ
-// ligne affichée passe à 34 (VDE_On 60 Hz) et le compteur d'adresse vidéo commence
-// donc à monter dès la ligne 34 au lieu de 63. C'est exactement ce dont dépendent les
-// boucles d'auto-synchro fullscreen (Cuddly Demo) qui sondent $FF8209 pour se caler.
-//
+// ligne affichée passe à 34 (VDE_On 60 Hz) et le compteur d'adresse vidéo monte dès
+// la ligne 34 au lieu de 63 — ce que sondent en $FF8209 les boucles d'auto-synchro
+// fullscreen (Cuddly Demo).
 // Modèle (approximation fidèle au RÉSULTAT) : toute bascule 60 Hz dans la bordure haute
-// VERROUILLE VDE_On=34 pour la trame — on ne fait que BAISSER (jamais remonter). En
-// effet la boucle d'auto-synchro toggle 60→50 Hz à chaque itération ; sur le matériel
-// la décision est latchée au passage de la ligne et le 50 Hz qui suit ne la ré-ferme
-// pas. Un retrait gauche/droite (sur les lignes AFFICHÉES ≥ 63) ou bas (ligne 262)
-// n'entre pas dans la fenêtre [0,63) → non concerné. Un écran 50 Hz ordinaire ne fait
-// AUCUNE bascule freq → glue_.liveStartHBL reste 63 (zéro régression). On NE touche QUE
-// glue_.liveStartHBL (lu par videoCounter) ; la géométrie de rendu (replayGlue) est inchangée.
+// VERROUILLE VDE_On=34 pour la trame — on ne fait que BAISSER (jamais remonter) : la
+// boucle d'auto-synchro bascule 60→50 Hz à chaque itération ; sur le matériel la
+// décision est latchée au passage de la ligne et le 50 Hz qui suit ne la referme pas.
+// Un retrait gauche/droite (lignes AFFICHÉES ≥ 63) ou bas (ligne 262) tombe hors de la
+// fenêtre [0,63) : non concerné ; sans bascule freq, glue_.liveStartHBL reste 63.
+// On NE touche QUE glue_.liveStartHBL (lu par videoCounter) ; la géométrie de rendu
+// (replayGlue) est inchangée.
 void VideoGlue::updateLiveStartHBL(int32_t frameCycle, bool isRes, uint8_t val) {
     if (frame.mode == kHigh) return;            // mono : pas concerné
     if (isRes) return;                               // seules les bascules freq bougent VDE_On ici
@@ -986,9 +975,6 @@ void VideoGlue::updateGlueState(int line, int lineCycles, bool writeToRes, int f
     GL.borderMask        = BorderMask;
 }
 
-// Rejoue la machine Glue sur les écritures freq/res datées de la trame, ligne par
-// ligne (StartHBL defaults → écritures via updateGlueState). Remplit lines,
-// startHBL/endHBL et arme bordersTrick si une bordure est retirée.
 // V2 — port de Video_WriteToGlueRes ([D] video.c:1622 @ f0736b24), post-traitement d'une
 // écriture $FF8260 APRÈS la machine d'état commune. Les fenêtres LINE_* sont des
 // constantes FIXES (hors table wakestate). Non portés, documentés : les hacks
@@ -1068,7 +1054,7 @@ void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes)
         else if (lineCycles == 40) GL.displayPixelShift = 1;
     }
     // Haute résolution TENUE 16 cycles en tête de ligne, puis basse : la ligne plein écran
-    // « optimisée » de Closure (r10, 2026-12-05, docs/CLOSURE_CHANTIER.md § Cycle 8).
+    // « optimisée » de Closure (docs/CLOSURE_CHANTIER.md § Cycle 8).
     // [A] tiers, témoin : Troed (Sync, auteur de la démo), *Overscan and sync scrolling*,
     //     STNICCC 2015, diapos 18-20 (https://www.stniccc.com/html/down2015/sync.pptx, SHA-256
     //     0ad3e27d…29fa3f) : « 0: HI 8: 50Hz 16: LO 376: 60Hz », sans stabilisateur, à côté de la
@@ -1165,6 +1151,9 @@ void VideoGlue::detectPhaseScroll(int line, int lineCycles, int32_t frameCycle, 
     }
 }
 
+// Rejoue la machine Glue sur les écritures freq/res datées de la trame, ligne par
+// ligne (StartHBL defaults → écritures via updateGlueState). Remplit lines,
+// startHBL/endHBL et arme bordersTrick si une bordure est retirée.
 void VideoGlue::replayGlue() {
     bordersTrick = false;
     lateHiOn = false;                               // le rejeu repart du début de trame, pas de l'état laissé par le direct
@@ -1181,19 +1170,14 @@ void VideoGlue::replayGlue() {
     const int baseEnd   = baseStart + g.displayLines;    // VDE_Off (263/234)
 
     lines.assign(static_cast<std::size_t>(lpf) + 2, GlueLine{ -1, 0, 0, 0 });
-    // A16b — INVARIANT : lineStart (échelle des débuts de ligne réels, canal
+    // INVARIANT : lineStart (échelle des débuts de ligne réels, canal
     // NEOST_LINELEN_ATTR) a TOUJOURS la taille de lines. C'est le même invariant
     // que celui revalidé au chargement d'un save-state (cf. Shifter::serialize) : les
     // sites d'attribution (liveGlueCatchUp) indexent lineStart[wl] SANS garde,
     // en s'appuyant sur wl ≤ liveLine < lines.size().
-    // Il était tenu par beginFrame — et par lui SEUL. replayGlue redimensionnait
-    // lines tout court, ce qui le rompait dans deux cas :
-    //   · glueSelfTest(), qui appelle replayGlue() SANS beginFrame() : lineStart
-    //     restait VIDE, et le premier liveLineDisplayed() du test déréférençait
-    //     data() == nullptr → SIGSEGV muet (aucune sortie, code 139) ;
-    //   · en production, une trame dont lpf change en cours de route (le commentaire
-    //     de serialize l'admet explicitement) : lineStart restait plus COURT et
-    //     les lectures live sortaient du tas — silencieusement.
+    // beginFrame ne suffit pas à le tenir : glueSelfTest() appelle replayGlue() SANS
+    // beginFrame() (lineStart vide → SIGSEGV muet), et lpf peut changer en cours de
+    // trame (lineStart trop court → lectures hors du tas).
     // `resize` et non `assign` : les débuts de ligne déjà calculés par le passage LIVE
     // de la trame en cours sont CONSERVÉS (replayGlue rejoue l'état d'affichage, il
     // n'invalide pas l'échelle) ; seules les lignes nouvelles sont mises à zéro.
@@ -1216,7 +1200,7 @@ void VideoGlue::replayGlue() {
     // une ligne où tombe une impulsion hi-res PRÉCOCE (≤56) ne fait que 224 cyc
     // (port HBL_Pos/nCyclesPerLine), COHÉRENT avec le raccourcissement live
     // (Machine setHblShorten) : sans ça l'état glue ne refléterait pas les lignes
-    // raccourcies. Hors V2 : attribution fixe `frameCycle/cpl` historique (inchangée).
+    // raccourcies. Hors V2 : attribution fixe `frameCycle/cpl`.
     static const bool v2 = neost::env::get("NEOST_V2") != nullptr;
     // Longueurs de ligne PAR-LIGNE (NEOST_LINELEN_ATTR) : l'attribution suit la grille
     // RÉELLE — la longueur d'une ligne évolue au fil de ses PROPRES écritures
@@ -1260,11 +1244,9 @@ void VideoGlue::replayGlue() {
             if (w.isRes) updateGlueRes(line, lc, prevRes, curRes);
             if (w.isRes) detectPhaseScroll(line, lc, w.frameCycle, prevRes, curRes);
             if (lineLen && cyclesLine > 0) len = cyclesLine;
-            // Chantier V3 : dire à quelle ligne l'écriture a RÉELLEMENT été
-            // attribuée dans CE replay, et avec quelle longueur de ligne
-            // courante. Le trace `[varline]` voisin compare deux modèles en
-            // théorie ; celui-ci dit lequel a tourné — sans quoi on lit un
-            // écart annoncé sans savoir s'il a le moindre effet.
+            // DIAG : ligne et longueur courante auxquelles l'écriture a RÉELLEMENT
+            // été attribuée dans CE replay (le trace `[varline]` voisin compare deux
+            // modèles en théorie ; celui-ci dit lequel a tourné).
             static const bool attrTrace = neost::env::get("NEOST_VARLINE_TRACE") != nullptr;
             if (attrTrace)
                 neost::log::err("[attr] lineLen=%d %s=%02x fc=%d -> L%d/c%d len=%d\n",
@@ -1282,18 +1264,13 @@ void VideoGlue::replayGlue() {
     const int nominalOffset = glue::timing(*machine, wakeState).inc;
     const int nomStart = g.lineStartCycle + nominalOffset;
     const int nomEnd   = g.lineEndCycle + nominalOffset;
-    // ⚠ Ce balayage n'est plus conditionné à `!bordersTrick`. Il l'était, et c'est
-    // ce qui rendait le trick LATÉRAL indétectable dès qu'un trick VERTICAL avait
-    // mordu : un titre qui ouvre seulement la bordure HAUTE (Enchanted Land) sortait
-    // avec le même signal qu'un titre qui déborde vraiment sur les côtés (Closure),
-    // et le cadrage adaptatif élargissait à 416 px une image de 320 (cf.
-    // core/Framing.cpp). Le coût est un balayage des lignes affichées par trame.
-    // On COMPTE les lignes élargies au lieu de poser un simple booléen : c'est ce qui
-    // sépare un vrai débordement latéral d'un artefact de synchro. Mesuré le 2026-09-02 :
-    // Closure élargit 272-275 lignes sur 276 (99 %), là où Enchanted Land en élargit 4
-    // sur 229 et l'étalon overscan_top 5 sur 229 (~2 %) — chez ces deux-là les lignes
-    // élargies rendent du noir, l'image n'occupe que la zone active. Le cadrage adaptatif
-    // tranche sur cette proportion (cf. core/Framing.cpp).
+    // ⚠ Balayage NON conditionné à `!bordersTrick` : sinon le trick LATÉRAL est
+    // indétectable dès qu'un trick VERTICAL a mordu, et le cadrage adaptatif élargit à
+    // 416 px une image de 320 (cf. core/Framing.cpp). On COMPTE les lignes élargies au
+    // lieu de poser un booléen, pour séparer un vrai débordement latéral d'un artefact
+    // de synchro. Mesuré (2026-09-02) : Closure élargit 272-275 lignes sur 276 (99 %), Enchanted Land
+    // 4 sur 229 et l'étalon overscan_top 5 sur 229 (~2 %, lignes élargies rendues en
+    // noir). Le cadrage adaptatif tranche sur cette proportion.
     sideTrickLines = 0;
     // vdeOff peut dépasser la trame (434 quand $FF8260=2 est tenu jusqu'à la fin d'une
     // trame couleur 50 Hz) alors que `lines` n'a que lpf+2 entrées : sans la borne, ~1,4 Ko
@@ -1339,12 +1316,11 @@ void VideoGlue::replayGlue() {
         if (nRight) neost::log::err("detect remove right x%d\n", nRight);
     }
 
-    // INSTRUMENTATION (gated NEOST_VARLINE_TRACE) — chantier « longueur de ligne variable » :
-    // calcule l'attribution ligne/lineCyc à LONGUEUR VARIABLE (508 pour une ligne 60 Hz,
-    // 512 pour 50 Hz, 224 hi — façon Hatari ShifterLines[].StartCycle / Video_ConvertPosition)
-    // et la compare à l'attribution FIXE (fc/cpl) utilisée actuellement. Ne change RIEN au
-    // comportement ; sert à mesurer la divergence avant de porter le modèle. La longueur d'une
-    // ligne est fixée par la freq au comparateur HBL (~cyc 502).
+    // INSTRUMENTATION (gated NEOST_VARLINE_TRACE) : calcule l'attribution ligne/lineCyc à
+    // LONGUEUR VARIABLE (508 pour une ligne 60 Hz, 512 pour 50 Hz, 224 hi — façon Hatari
+    // ShifterLines[].StartCycle / Video_ConvertPosition) et la compare à l'attribution FIXE
+    // (fc/cpl). Ne change RIEN au comportement. La longueur d'une ligne est fixée par la
+    // freq au comparateur HBL (~cyc 502).
     static const bool varlineTrace = neost::env::get("NEOST_VARLINE_TRACE") != nullptr;
     if (varlineTrace && !syncWrites.empty()) {
         int res = (frame.mode == kMedium) ? 1 : (frame.mode == kHigh ? 2 : 0);
@@ -1380,9 +1356,6 @@ void VideoGlue::replayGlue() {
     }
 }
 
-// Auto-test déterministe de la machine Glue (cf. déclaration). Chaque scénario
-// injecte des écritures freq/res à des cycles exacts puis vérifie l'état calculé
-// contre les valeurs Hatari. Affiche un récap sur stderr ; renvoie true si tout OK.
 bool Shifter::outsideHorizontalDe() {
     if (!liveFrameClock_) return true;
     const int64_t fc = liveFrameClock_();
@@ -1435,6 +1408,9 @@ Shifter::GlueProbe Shifter::glueBenchLine(int line) const {
     return { L.displayStartCycle, L.displayEndCycle, glueLineBytes(line), L.borderMask, glue_.benchStarts[i] };
 }
 
+// Auto-test déterministe de la machine Glue (cf. déclaration). Chaque scénario
+// injecte des écritures freq/res à des cycles exacts puis vérifie l'état calculé
+// contre les valeurs Hatari. Affiche un récap sur stderr ; renvoie true si tout OK.
 bool Shifter::glueSelfTest() {
     frameMode_ = Mode::Low;                       // STF 50 Hz basse rés
     frameSync_ = 0x02;
@@ -1468,8 +1444,8 @@ bool Shifter::glueSelfTest() {
 
     // 2. Bordure GAUCHE : hi-rés @ 2 puis lo-rés @ 8, ligne 100 (le retour lo doit
     // tomber APRÈS la fenêtre de restauration ≤ HDE_On_Hi — 5 en WS3, 4 en WS1 ;
-    // l'ancien stimulus @6 (4 cyc d'écart, impossible sur vrai HW) retombait dans
-    // la fenêtre WS3 et annulait le trick, fidèlement).
+    // un retour @6 (4 cyc d'écart, impossible sur vrai HW) retombe dans la fenêtre
+    // WS3 et annule le trick).
     run({ {100,2,1,0x02}, {100,8,1,0x00} });
     chk("left DE_start",  glue_.lines[100].displayStartCycle, T.HDE_On_Hi);
     chk("left DE_end",    glue_.lines[100].displayEndCycle,   T.HDE_Off_Low_50);
@@ -1729,7 +1705,7 @@ bool Shifter::glueSelfTest() {
         beamClock_ = oldBeam; setLiveFrameClock(oldLive);
     }
 
-    // B15 — compteur et fetch vidéo repliés sur 22 bits ; $FF8261 (Shifter seul) et
+    // Compteur et fetch vidéo repliés sur 22 bits ; $FF8261 (Shifter seul) et
     // res 3 (Shifter arrêté, scroll hard Troed/Sync). Horloges synthétiques.
     {
         const auto oldBeam = beamClock_;
@@ -2165,7 +2141,7 @@ bool Shifter::glueSelfTest() {
 }
 
 
-// A32 : recopie dans la Glue ce qu'elle doit savoir de la trame verrouillée et de la machine.
+// Recopie dans la Glue ce qu'elle doit savoir de la trame verrouillée et de la machine.
 void Shifter::syncGlueFrame() {
     glue_.frame.mode     = static_cast<int>(frameMode_);
     glue_.frame.sync     = frameSync_;

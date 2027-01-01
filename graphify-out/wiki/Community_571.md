@@ -1,39 +1,53 @@
 # Community 571
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter** (16 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **mfp_cpu_blitter.md** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **10. Interruption parasite (vecteur `$60`)** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **11. Quartz du MFP différent sur STE** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **12. Départ et arrêt des timers, délai vers l'IRQ** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **13. HBL et VBL : date d'effacement de la requête** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **14. Retard de TAI par le 74LS164** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **1. YM2149 : `MOVEM` vers `$FF8800`, attentes manquantes dans NeoST** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **2. Timer B en comptage d'événements : TBI échantillonnée par le quartz du MFP** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **4. Lecture de TxDR : le sens de l'écart est établi** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **5. Prescaler changé timer en marche** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **6. Accès du blitter : attentes de DTACK et bus error** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **7. Tranche du blitter sous EXG : Steem rend la valeur réglable** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **8. STOP qui efface S : PC empilé** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **9. Bus error : 4 cycles de plus dans Steem** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
-- **Écarté : déjà tranché, ou sans apport** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **testDebuggerTools()** (15 connections) — `tests/debugger_tools_logic.cpp`
+- **check()** (12 connections) — `tests/debugger_tools_logic.cpp`
+- **0.7.9 — Débogueur complet, Paint editor, Workstation en un clic, serveur MCP (2026-12-20)** (12 connections) — `docs/archive/CHANGELOG_0.7.md`
+- **testStepBack()** (10 connections) — `tests/debugger_tools_logic.cpp`
+- **.archHash()** (8 connections) — `src/core/Machine.hpp`
+- **.detach()** (8 connections) — `src/core/StepBack.hpp`
+- **testStepBackGemdos()** (8 connections) — `tests/debugger_tools_logic.cpp`
+- **.setInputTap()** (6 connections) — `src/core/Machine.hpp`
+- **.clear()** (5 connections) — `src/core/StepBack.hpp`
+- **fileText()** (4 connections) — `tests/debugger_tools_logic.cpp`
+- **hashOf()** (4 connections) — `tests/debugger_tools_logic.cpp`
+- **testExpr()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **testHandWritten()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **testRoundTrip()** (3 connections) — `tests/debugger_tools_logic.cpp`
+- **string** (2 connections)
+- **path** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 906](Community_906.md) (1 shared connections)
+- [Community 67](Community_67.md) (9 shared connections)
+- [Community 228](Community_228.md) (8 shared connections)
+- [Community 98](Community_98.md) (8 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 213](Community_213.md) (4 shared connections)
+- [Community 743](Community_743.md) (3 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 147](Community_147.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- `docs/archive/CHANGELOG_0.7.md`
+- `src/core/Machine.hpp`
+- `src/core/StepBack.hpp`
+- `tests/debugger_tools_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 46 (57%)
+- INFERRED: 34 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

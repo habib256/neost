@@ -5,10 +5,10 @@
 ## Key Concepts
 
 - **presentFrame()** (10 connections) — `src/web/main_web.cpp`
+- **currentVideo()** (8 connections) — `src/web/main_web.cpp`
 - **VideoFrame** (7 connections) — `src/web/main_web.cpp`
-- **currentVideo()** (7 connections) — `src/web/main_web.cpp`
 - **deliverScreenshot()** (5 connections) — `src/web/main_web.cpp`
-- **Plein écran WASM : zoom adaptatif (2026-08-11)** (4 connections) — `CHANGELOG.md`
+- **Plein écran WASM : zoom adaptatif (2026-08-11)** (4 connections) — `docs/archive/CHANGELOG_0.5_et_avant.md`
 - **displaySize()** (3 connections) — `src/web/main_web.cpp`
 - **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
 - **updateMouseScale()** (3 connections) — `src/web/main_web.cpp`
@@ -22,21 +22,20 @@
 ## Relationships
 
 - [Community 68](Community_68.md) (9 shared connections)
+- [Community 128](Community_128.md) (3 shared connections)
 - [Community 293](Community_293.md) (2 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 484](Community_484.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `docs/archive/CHANGELOG_0.5_et_avant.md`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (91%)
-- INFERRED: 3 (9%)
+- EXTRACTED: 31 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

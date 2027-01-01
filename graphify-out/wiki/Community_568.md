@@ -1,30 +1,46 @@
 # Community 568
 
-> 8 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/WorkstationBoot.hpp`
-- **Alert** (1 connections) — `src/WorkstationBoot.hpp`
-- **Confirm** (1 connections) — `src/WorkstationBoot.hpp`
-- **Idle** (1 connections) — `src/WorkstationBoot.hpp`
-- **Keys** (1 connections) — `src/WorkstationBoot.hpp`
-- **NoAlert** (1 connections) — `src/WorkstationBoot.hpp`
-- **NoAnswer** (1 connections) — `src/WorkstationBoot.hpp`
-- **Waiting** (1 connections) — `src/WorkstationBoot.hpp`
+- **Rig** (19 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.advance()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.next()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.due()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.data()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.queued()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.fullRdr()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.drainKeys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.froggies()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
+- `tests/ikbd_output_capacity_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

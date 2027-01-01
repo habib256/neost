@@ -49,10 +49,9 @@
 
 class Machine {
 public:
-    // Timing PAL basse résolution 50 Hz = valeurs de RÉFÉRENCE (et défaut). La
-    // géométrie RÉELLE d'une trame est désormais dynamique (50/60/71 Hz), dérivée
-    // de la résolution + $FF820A et verrouillée à beginFrame — cf. Shifter::Geometry
-    // et les membres cpl_/lpf_/disp_ ci-dessous.
+    // Timing PAL basse résolution 50 Hz = valeurs de RÉFÉRENCE (et défaut). La géométrie
+    // RÉELLE d'une trame est dynamique (50/60/71 Hz), dérivée de la résolution + $FF820A
+    // et verrouillée à beginFrame — cf. Shifter::Geometry et cpl_/lpf_/disp_.
     static constexpr int CYCLES_PER_LINE = 512;
     static constexpr int LINES_PER_FRAME = 313;
     static constexpr int VISIBLE_LINES   = 200;
@@ -85,7 +84,7 @@ public:
                               const std::string& romPath, neost::pacing::Quartz& out);
     static neost::pacing::Quartz quartzForRegion(MachineType machine, bool ntsc);
 
-    // --- Audio « push » (Phase C) : horloge pour dater les écritures registres -----
+    // --- Audio « push » : horloge pour dater les écritures registres -----
     // Durée de la trame courante en cycles CPU (lignes × cycles/ligne). Sert à calibrer
     // le nombre d'échantillons produits et à mapper les écritures horodatées.
     int64_t frameCycles() const { return static_cast<int64_t>(lpf_) * cpl_; }
@@ -230,7 +229,7 @@ public:
         ports.reset();
         bus.seedResetVectors();    // vecteurs SSP/PC $0-$7 : miroir ROM en RAM (stMemory.c)
         cpu.reset();
-        frameStartInit_ = false;   // FIX1 : ré-ancre frameStart_ sur sched.now() à la 1re trame post-reset
+        frameStartInit_ = false;   // ré-ancre frameStart_ sur sched.now() à la 1re trame post-reset
         frameInProgress_ = false;  // débogueur : un reset repart sur une trame neuve
         vblDone_ = false;          // Falcon : la 1re trame post-reset donne sa VBL (repli)
     }
@@ -279,7 +278,7 @@ public:
         if (bus.glue) bus.glue->memConfig_ = 0;
         bus.seedResetVectors();    // vecteurs SSP/PC $0-$7 (après l'effacement RAM !)
         cpu.reset();
-        frameStartInit_ = false;   // FIX1 : ré-ancre frameStart_ sur sched.now() à la 1re trame post-reset
+        frameStartInit_ = false;   // ré-ancre frameStart_ sur sched.now() à la 1re trame post-reset
         frameInProgress_ = false;  // débogueur : un reset repart sur une trame neuve
         vblDone_ = false;          // Falcon : la 1re trame post-reset donne sa VBL (repli)
     }
@@ -397,12 +396,9 @@ public:
     }
 
     // Exécute UNE trame complète : 313 lignes de cycles CPU, 4 tics Timer C
-    // (≈200 Hz) et un VBL niveau 4. Décode l'image en fin de trame.
-    //
-    //  Depuis la Phase 1 de cycle-accuracy (cf. docs/CYCLE_ACCURACY.md), la trame
-    //  est pilotée par `sched` : on exécute le CPU jusqu'au prochain événement
-    //  daté (HBL/Timer C/VBL) puis on déclenche son handler. Le quantum CPU reste
-    //  la ligne (512 cycles) → timing IDENTIQUE au modèle « par blocs » d'avant.
+    // (≈200 Hz) et un VBL niveau 4. Décode l'image en fin de trame. La trame est
+    // pilotée par `sched` (docs/CYCLE_ACCURACY.md) : CPU jusqu'au prochain événement
+    // daté (HBL/Timer C/VBL), puis son handler. Quantum CPU = la ligne (512 cycles).
     void runFrame();
     // Trames FINALISÉES par le dernier runFrame : 1 d'ordinaire, 0 après un point
     // d'arrêt, davantage quand un blit HOG parti dans une instruction a franchi une ou
@@ -606,8 +602,7 @@ public:
         return bus.crossbar ? &falconAudio_ : machineType_ == MachineType::Tt ? &ttAudio_ : nullptr;
     }
     // Sortie du Falcon rendue vers l'hôte : casque (défaut), moniteur ou haut-parleur interne,
-    // que coupe XSPKON (IOA6 du PSG). Sans cela, la coupure du haut-parleur n'était jamais
-    // audible (relecture du 2026-12-04).
+    // que coupe XSPKON (IOA6 du PSG) : sans ce choix, la coupure n'est jamais audible.
     void setFalconOutput(Crossbar::Output o) { falconAudio_.output = uint8_t(o); }
     // Sortie du TT rendue vers l'hôte : prises RCA (défaut) ou haut-parleur interne, mono,
     // que coupe le bit 6 du port A du PSG (cf. neost::mixEmulatedFrame). Hors état.
@@ -711,10 +706,9 @@ public:
     // reset comme un power-cycle de la carte.
     bool enableEtherNec() {
         if (!bus.cart.empty()) return false;   // cartouche présente : conflit
-        // Clé Steinberg déjà branchée : MÊME exclusivité que dans setDongle, mais dans
-        // l'autre sens. Ne la tester que là-bas rendait l'interdit dépendant de l'ORDRE
-        // (clé d'abord → les deux cohabitaient sur le port cartouche, alors que réseau
-        // d'abord était refusé). L'EtherNEC décode toute la fenêtre : c'est exclusif.
+        // Clé Steinberg déjà branchée : MÊME exclusivité que dans setDongle, dans l'autre
+        // sens — sinon l'interdit dépend de l'ORDRE de branchement. L'EtherNEC décode
+        // toute la fenêtre : c'est exclusif.
         if (dongle.attached()) return false;
         ne2000.setEnabled(true);
         ne2000.powerCycle();
@@ -774,9 +768,8 @@ public:
         keyEvent_(scancode, down);
     }
     // État des deux ports joystick (bits stjoy::, io/StJoyBits.hpp), vu à la fois par
-    // l'IKBD et par les ports manette du STE ($FF9200/02, s'ils sont câblés) : chaque
-    // frontend posait les deux à la main. L'appelant réévalue l'IPL (cpu.updateIpl)
-    // une fois TOUTES ses entrées de la trame posées.
+    // l'IKBD et par les ports manette du STE ($FF9200/02, s'ils sont câblés). L'appelant
+    // réévalue l'IPL (cpu.updateIpl) une fois TOUTES ses entrées de la trame posées.
     void setJoysticks(uint8_t joy0, uint8_t joy1) {
         if (inputTap_) { HostInput in; in.kind = HostInput::Kind::Joysticks; in.a = joy0; in.b = joy1; inputTap_(in); }
         ikbd.setJoystick(joy0, joy1);
@@ -959,8 +952,8 @@ private:
     static void onDspHreq(void* ctx, bool level);
     // Arme le premier événement de chaque source pour la trame courante.
     void scheduleFrameEvents(bool scheduleVbl = true);
-    void beginFrame_();
-    int64_t rtcSecondCycles_() const;   // seconde du calendrier (cf. Machine.cpp)     // amorce une trame (ancre + événements) — cf. runFrame/stepInstruction
+    void beginFrame_();                 // amorce une trame (ancre + événements) — cf. runFrame/stepInstruction
+    int64_t rtcSecondCycles_() const;   // seconde du calendrier (cf. Machine.cpp)
     void finalizeFrame_();  // finalise une trame (rattrapage + décodage lignes + spec512)
     void rollFrameInInstruction_();  // fin de trame franchie en cours d'instruction (blit HOG)
     void runFrameBody_();            // corps de runFrame (sur la coroutine si elle existe)
@@ -1027,7 +1020,7 @@ private:
 
     int64_t frameStart_ = 0;  // cycle (horloge continue) du début de la trame courante
     uint64_t timeline_ = 0;   // cf. timeline()
-    bool    frameStartInit_ = false;  // FIX1 : frameStart_ ancré au VBL THÉORIQUE (avance de
+    bool    frameStartInit_ = false;  // frameStart_ ancré au VBL THÉORIQUE (avance de
                                       // lpf_*cpl_) après la 1re trame, au lieu de sched.now()
     // Trame RÉSUMABLE (débogueur) : au breakpoint on rend la main SANS finaliser la trame
     // (frameInProgress_ reste vrai) → la reprise/le pas continue la MÊME trame, sans
@@ -1058,7 +1051,6 @@ private:
         frameEnd_ = frameStart_ + static_cast<int64_t>(lpf_) * cpl_ - lineCarry_
                   - (cpl_ - curLineLen_);
     }
-    // (Le RTC avance en paresseux à la lecture, cf. Rtc::catchUp — plus de compteur ici.)
 
     // Géométrie de la trame COURANTE (50/60/71 Hz), verrouillée par scheduleFrameEvents
     // depuis Shifter::geometry() juste après beginFrame. Défauts = 50 Hz PAL.
@@ -1069,7 +1061,6 @@ private:
     // Numéro de la PREMIÈRE scanline affichée (VDE_On : 63/34/34, cf. Shifter::Geometry).
     // L'affichage actif occupe les scanlines [dispStart_, dispStart_+disp_) ; les lignes
     // 0..dispStart_-1 sont la bordure HAUTE, dispStart_+disp_..lpf_-1 la bordure BASSE.
-    // Avant, l'affichage commençait à la ligne 0 (pas de bordure haute dans la timeline).
     int dispStart_ = 63;            // VDE_On de la trame courante (verrouillé par scheduleFrameEvents)
 
     // Positions au cycle DANS la ligne (STF PAL 50 Hz, cf. Hatari video.h).
@@ -1088,9 +1079,8 @@ private:
     // [B] Sans imprimante, l'entrée reste haute (occupée) : rappel de 1 kΩ au +5 V, Atari ST
     //     Engineering Hardware Specification, 7 janv. 1986, § 5.3, p. PDF 18 (impr. 16), et
     //     schéma 520ST C070231 rév. M, feuille 1, R107.
-    // La ligne n'était posée qu'au premier strobe : un système qui la teste AVANT
-    // d'émettre (EmuTOS, Bcostat et Bconout sur PRN) attendait sans fin une imprimante
-    // pourtant branchée, et rien ne s'imprimait. Reposée après chaque reset du MFP.
+    // Reposée après chaque reset du MFP, pas au premier strobe : un système qui la teste
+    // AVANT d'émettre (EmuTOS, Bcostat et Bconout sur PRN) attendrait sans fin.
     void syncPrinterLine_() {
         mfp.setTaiIsBusy(machineType_ == MachineType::St || machineType_ == MachineType::MegaSt);
         if (mfp.loopback()) return;      // fixture de diagnostic : BUSY suit le port B

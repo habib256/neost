@@ -1,8 +1,6 @@
-// =============================================================================
 //  DriveSound.cpp — Sortie hôte indépendante pour les bruits du lecteur.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "audio/DriveSound.hpp"
 #include "miniaudio.h"
 #include "util/Log.hpp"

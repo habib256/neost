@@ -1,4 +1,3 @@
-// =============================================================================
 //  DriveSoundMix.cpp — cf. DriveSoundMix.hpp.
 //
 //  Format : [B] IBM/Microsoft « Multimedia Programming Interface and Data Specifications
@@ -7,7 +6,6 @@
 //  16 bits signé petit-boutiste.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "audio/DriveSoundMix.hpp"
 #include "util/Utf8Io.hpp"
 

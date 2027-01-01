@@ -1,9 +1,7 @@
-// =============================================================================
 //  ImGuiProbe.cpp — cf. ImGuiProbe.hpp. Définit aussi les quatre crochets que
 //  IMGUI_ENABLE_TEST_ENGINE demande à l'éditeur de liens.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/ImGuiProbe.hpp"
 
 #include <cstdarg>
@@ -100,7 +98,7 @@ const Item* find(const std::string& spec, const char* prefer) {
 
 }  // namespace imguiprobe
 
-// ---- Crochets « test engine » d'ImGui (imgui_internal.h, IMGUI_ENABLE_TEST_ENGINE) -----
+// Crochets « test engine » d'ImGui (imgui_internal.h, IMGUI_ENABLE_TEST_ENGINE).
 void ImGuiTestEngineHook_ItemAdd(ImGuiContext* ctx, ImGuiID id, const ImRect& bb, const ImGuiLastItemData* item) {
     ImGuiWindow* w = ctx->CurrentWindow;
     imguiprobe::Item it;

@@ -5,16 +5,16 @@
 ## Key Concepts
 
 - **.neBackend()** (2 connections) — `src/gui/App.hpp`
-- **Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)** (2 connections) — `CHANGELOG.md`
+- **Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
 
 ## Relationships
 
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `docs/archive/CHANGELOG_0.6.md`
 - `src/gui/App.hpp`
 
 ## Audit Trail

@@ -1,11 +1,9 @@
-// =============================================================================
 //  HeatReport.hpp — Sorties headless de la carte de chaleur (--heatmap,
 //  --heatmap-top) : l'image de toute la mémoire, dessinée par core/HeatMapView
 //  comme la fenêtre du débogueur la dessinera, et la liste des cellules les plus
 //  sollicitées.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include "core/Bus.hpp"
 #include "core/HeatMap.hpp"

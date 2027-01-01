@@ -15,8 +15,7 @@
 
 namespace {
 // Munt écrit ses messages sur stderr SANS préfixe (Synth.cpp, printDebug par défaut) :
-// ils se mêlaient au journal de NeoST sans qu'on sache d'où ils venaient — visible dès
-// que le MT-32 est passé actif par défaut. On les récupère pour les préfixer.
+// on les récupère pour les préfixer [mt32].
 //
 // Cas particulier du « Header not intended for this device manufacturer » : un SysEx
 // adressé à un AUTRE fabricant que Roland ($41) n'est pas une anomalie — c'est le
@@ -180,9 +179,7 @@ void Mt32Synth::close() {
     pending_.clear(); model_.clear();
 }
 
-// -----------------------------------------------------------------------------
-//  Parseur : octets → événements datés (attente du rendu de la trame)
-// -----------------------------------------------------------------------------
+// --- Parseur : octets → événements datés (attente du rendu de la trame) ---
 namespace {
 int dataBytesFor(uint8_t st) {
     switch (st & 0xF0) {
@@ -248,9 +245,7 @@ void Mt32Synth::parse(uint8_t b, int64_t cycle) {
     }
 }
 
-// -----------------------------------------------------------------------------
-//  Rendu d'une trame : événements datés → Munt, puis conversion de fréquence + mix
-// -----------------------------------------------------------------------------
+// --- Rendu d'une trame : événements datés → Munt, puis conversion de fréquence + mix ---
 void Mt32Synth::render(float* lr, int frames, int64_t frameStartCycle, int64_t frameCycles) {
 #ifdef NEOST_WITH_MT32
     if (!synth_ || frames <= 0) { pending_.clear(); return; }

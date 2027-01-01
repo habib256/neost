@@ -1,8 +1,5 @@
 // =============================================================================
-//  Framing.cpp — cf. Framing.hpp. Déplacé depuis main.cpp (stContentRegion).
-//
-//  RÉVISÉ le 2026-09-02 (chantier « autozoom Enchanted Land »), cf. le bandeau
-//  de Framing.hpp pour la règle et le CHANGELOG pour les mesures.
+//  Framing.cpp — cf. Framing.hpp pour la règle.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -17,11 +14,10 @@
 namespace neost {
 
 namespace {
-// Part des lignes affichées qui doivent déborder latéralement pour qu'on élargisse
-// le cadre aux bordures gauche/droite. MESURÉ, pas choisi au goût (2026-09-02) :
-// Closure élargit 272-275 lignes sur 276 (99 %), Enchanted Land 4 sur 229 et
-// l'étalon overscan_top 5 sur 229 (~2 %). Un quart sépare les deux régimes avec
-// deux ordres de grandeur de marge de chaque côté.
+// Part des lignes affichées qui doivent déborder latéralement pour élargir le cadre
+// aux bordures gauche/droite. Mesuré : Closure élargit 272-275 lignes sur 276 (99 %),
+// Enchanted Land 4 sur 229 et l'étalon overscan_top 5 sur 229 (~2 %) ; un quart sépare
+// les deux régimes.
 constexpr int kSideNum = 1, kSideDen = 4;
 }  // namespace
 
@@ -58,9 +54,8 @@ ContentRegion stContentRegion(const Shifter& sh, FramingLatch& latch) {
     int&  latchBot      = latch.latchBot;
     bool& latchWide     = latch.latchWide;
 
-    // snapBordersOpen/snapLive* : snapshot capturé à finishFrame(), stable au rendu
-    // (les champs live glueStartHBL_/glueEndHBL_ sont remis à zéro par beginFrame_()
-    // du cycle suivant AVANT que le rendu ne s'exécute).
+    // snapBordersOpen/snapLive* : capturés à finishFrame(), stables au rendu (beginFrame_()
+    // remet glueStartHBL_/glueEndHBL_ à zéro AVANT que le rendu ne s'exécute).
     if (!latch.updateOverscan(sh.snapBordersOpen())) {   // régime normal : zone active
         latchTop = latchBot = 0; latchWide = false;
         // (openStreak n'est PAS remis ici : il suit l'état de la Glue, pas le verrou.)
@@ -68,30 +63,24 @@ ContentRegion stContentRegion(const Shifter& sh, FramingLatch& latch) {
         return {(W - activeW) / 2, sh.activeTop(), activeW, sh.activeHeight()};
     }
 
-    // --- VERTICAL : ce que la Glue AFFICHE réellement ---------------------------
-    // On prend l'étendue LIVE (haut et bas), et non plus « zone active remontée de
-    // 2 lignes ». Ce -2 était un ajustement cosmétique qui ROGNAIT du contenu :
-    // sur Enchanted Land il coupait les 2 dernières lignes de l'image, et sur
-    // l'étalon overscan_top les 29 lignes du haut, que ce programme dessine
-    // vraiment (mesuré : sa boîte de contenu commence à y=0).
+    // Vertical : l'étendue LIVE que la Glue affiche (haut et bas), jamais la zone active
+    // remontée de 2 lignes, qui rognait du contenu : les 2 dernières lignes d'Enchanted
+    // Land, les 29 du haut de l'étalon overscan_top (il dessine dès y=0, mesuré).
     int liveTop = std::max(0, sh.snapLiveTop());
     int liveBot = std::min(sh.height(), liveTop + std::max(1, sh.snapLiveHeight()));
 
-    // --- LARGEUR : la moitié LATÉRALE du trick, en PROPORTION -------------------
-    // `snapBordersOpen()` est vrai dès qu'une bordure — HAUTE, BASSE ou LATÉRALE —
-    // bouge, et l'ancien code en déduisait « l'image occupe aussi les bordures
-    // latérales → tout le buffer ». C'était faux pour tout titre qui n'ouvre que le
-    // haut : Enchanted Land voyait son cadre élargi à 416 px pour une image qui n'en
-    // occupe que 320, donc un zoom 1,3× trop petit et deux bandes noires. On tranche
-    // désormais sur la PROPORTION de lignes réellement élargies (cf. kSideNum/Den).
+    // Largeur : `snapBordersOpen()` est vrai dès qu'une bordure HAUTE, BASSE ou LATÉRALE
+    // bouge ; il ne dit donc pas que l'image occupe les bordures latérales (Enchanted
+    // Land n'ouvre que le haut et garde 320 px sur 416). On tranche sur la PROPORTION de lignes
+    // réellement élargies (cf. kSideNum/Den).
     const int shown = std::max(1, liveBot - liveTop);
     const bool wide = sh.snapSideTrickLines() * kSideDen >= shown * kSideNum;
 
     // Hors plein overscan, garder la zone active et deux paliers par bordure :
-    // une marge de 8 lignes, puis la bordure entière. Dans Enchanted Land, le
-    // score dépasse de 4 lignes : montrer les 29 décentrait toute l'image.
-    // Les paliers évitent de suivre au pixel une animation qui entre dans le
-    // cadre. Toute couleur, même un seul point de raster, doit rester visible.
+    // une marge de 8 lignes, puis la bordure entière (le score d'Enchanted Land dépasse
+    // de 4 lignes : cela ne doit pas faire montrer les 29 et décentrer l'image). Les paliers évitent de
+    // suivre au pixel une animation qui entre dans le cadre. Toute couleur, même un
+    // seul point de raster, doit rester visible.
     constexpr int kMargin = 8;
     const int aTop = sh.activeTop(), aBot = aTop + sh.activeHeight();
     const uint32_t* px = sh.pixels();
@@ -113,12 +102,9 @@ ContentRegion stContentRegion(const Shifter& sh, FramingLatch& latch) {
             liveBot = blackRows(std::max(aBot, liveTop), innerBot) ? aBot : innerBot;
     }
 
-    // --- HYSTÉRÉSIS : le cadre ne RÉTRÉCIT jamais tant que le latch tient ---------
-    // Même intention que les deux latches d'origine — « cadrages francs, jamais au
-    // pixel, zéro saccade » — mais appliquée à l'étendue elle-même : on retient
-    // l'UNION de ce qui a été affiché pendant la fenêtre de maintien. Une trame
-    // isolée qui rouvre une bordure ne fait donc pas « respirer » le zoom, et une
-    // démo qui ouvre progressivement ses bordures ne le fait pas sauter en arrière.
+    // Hystérésis : le cadre ne RÉTRÉCIT jamais tant que le latch tient. On retient
+    // l'UNION de ce qui a été affiché pendant la fenêtre de maintien : ni une trame
+    // isolée qui rouvre une bordure, ni une ouverture progressive ne font sauter le zoom.
     // Repère ST-LOW : les neuf lignes ajoutées ou retirées en tête de tampon
     // déplacent les coordonnées du buffer, pas le contenu suivi par le verrou.
     if (latchBot == 0) { latchTop = liveTop - aTop; latchBot = liveBot - aTop; }

@@ -54,10 +54,10 @@
 - .peek8() `EXTRACTED`
 - .read32() `EXTRACTED`
 - .write8Slow() `EXTRACTED`
+- .falconFastRam() `EXTRACTED`
 - .dmaWrite8() `EXTRACTED`
+- .busFaultN() `EXTRACTED`
 - .mmioWrite8() `EXTRACTED`
-- Bus::peripheralReset() `EXTRACTED`
-- .dmaRead8() `EXTRACTED`
 - *…and 200 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references

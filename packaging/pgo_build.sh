@@ -13,8 +13,9 @@
 #     Dsp56001, sinon ÉCHEC (un PGO sans profil sort sans gain et sans message) ;
 #  4. reconfigure DANS LE MÊME DOSSIER avec -fprofile-use + LTO, compile tout.
 #
-#  Gain mesuré (docs/PERFORMANCE.md § 8, clang d'Apple, M1) : −22 à −28 % de
-#  cycles sur ST, STE, TT et Falcon, état identique à l'octet.
+#  Gain mesuré (docs/PERFORMANCE.md § 5, « PGO et LTO des paquets de bureau »,
+#  clang d'Apple, M1) : −22 à −28 % de cycles sur ST, STE, TT et Falcon, état
+#  identique à l'octet.
 #
 #  Environnement :
 #    PGO_LDFLAGS   drapeaux d'édition de liens du paquet (-static…) : ne PAS les

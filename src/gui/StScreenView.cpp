@@ -1,9 +1,5 @@
-// =============================================================================
 //  StScreenView.cpp — cf. StScreenView.hpp.
-//
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/StScreenView.hpp"
 
 #include <algorithm>
@@ -26,15 +22,10 @@ GLuint crtApply(App& A, const GlScreen& s, int dstW, int dstH) {
     if (s.tex == 0) return s.tex;
     // ⚠ LA PASSE SERT AUSSI DE RÉÉCHANTILLONNEUR QUAND LES EFFETS SONT ÉTEINTS.
     // Sinon `ImGui::Image` étire la texture ST BRUTE (416×276) en GL_NEAREST à une
-    // échelle presque toujours NON ENTIÈRE : chaque ligne source reçoit alors 2 ou 3
-    // rangées écran selon sa position. Mesuré (NEOST_SCALE_DIAG=1) dans la disposition
+    // échelle presque toujours NON ENTIÈRE. Mesuré (NEOST_SCALE_DIAG=1) dans la disposition
     // par défaut : 549 px pour 200 lignes = 2,745 px/ligne, donc 149 lignes à 3 px et
-    // 51 à 2 px — un quart des lignes 33 % plus fines que les autres. Sur des détails
-    // horizontaux fins (marquages de route, séparateurs du bandeau), ça se voit comme
-    // des BANDES pleine largeur, à hauteur arbitraire, claires ou sombres, qui se
-    // déplacent quand l'image défile. C'est le défaut rapporté sur Super Hang-On le
-    // 2026-09-02 — et il est STABLE d'une trame à l'autre, ce qui l'a longtemps caché :
-    // comparer deux trames consécutives ne le montre pas, il faut comparer à la vérité.
+    // 51 à 2 px : des BANDES pleine largeur sur les détails horizontaux fins, STABLES
+    // d'une trame à l'autre (comparer deux trames consécutives ne les montre pas).
     // La passe, elle, force GL_LINEAR sur la source et interpole en Catmull-Rom dès
     // qu'elle agrandit (cf. sampleSrc) : les lignes y gardent toutes le même poids.
     const bool neutral = !A.crtOn;
@@ -109,7 +100,6 @@ void drawStKiosk(App& A, const GlScreen& s, int fbw, int fbh, neost::ContentRegi
 // ×1/×2, mono ×1/×1 — l'écran actif occupe ~640×400 en mono, ~640×457 en couleur, dont
 // les lignes suivent le SC1224 (neost::lineStretch).
 // Le clic sur la molette ou Ctrl+Alt+G accroche/décroche la souris.
-//
 void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
                   neost::ContentRegion content) {
     if (s.w <= 0 || s.h <= 0 || content.w <= 0 || content.h <= 0) return;

@@ -54,7 +54,7 @@ void Hd6301::reset() {
     pc_ = read16(0xFFFE);
 }
 
-// --- mémoire et registres ----------------------------------------------------
+// Mémoire et registres
 uint8_t Hd6301::read(uint16_t a) {
     if (a >= 0xF000) return rom_[a & 0x0FFF];
     // [B] Handbook p. 246 : RAME à zéro interdit lecture et écriture internes.
@@ -165,7 +165,7 @@ void Hd6301::ioWrite(uint8_t a, uint8_t v) {
     }
 }
 
-// --- périphériques -----------------------------------------------------------
+// Périphériques
 void Hd6301::startTx() {
     const int bit = bitCycles();
     if (!(trcsr_ & TE) || !bit || cycle_ < txEnd_ || (cycle_ & (bit - 1))) return;
@@ -207,7 +207,7 @@ void Hd6301::advance(int n) {
     if ((trcsr_ & WU) && bitCycles() && cycle_ - lastLow_ >= 10 * bitCycles()) trcsr_ &= uint8_t(~WU);
 }
 
-// --- interruptions -----------------------------------------------------------
+// Interruptions
 void Hd6301::stackAll() { push16(pc_); push16(x_); push(a_); push(b_); push(cc_); }
 void Hd6301::enter(uint16_t vector) {
     if (!stacked_) stackAll();
@@ -243,7 +243,7 @@ int Hd6301::step() {
     return execute(op);
 }
 
-// --- arithmétique ------------------------------------------------------------
+// Arithmétique
 uint8_t Hd6301::add8(uint8_t a, uint8_t m, int c) {
     const int r = a + m + c;
     flag(H, ((a ^ m ^ r) & 0x10) != 0);

@@ -275,8 +275,8 @@ void HayesModem::dial(const std::string& target) {
         t.erase(0, 1);
     const auto colon = t.rfind(':');
     const std::string host = colon == std::string::npos ? t : t.substr(0, colon);
-    // Port : chiffres seuls, borné AVANT conversion. std::atoi ne détecte pas le
-    // débordement : « ATDhost:4294967319 » composait le port 23 (fuzz du 2026-11-16).
+    // Port : chiffres seuls, borné AVANT conversion (std::atoi ne détecte pas le
+    // débordement : « ATDhost:4294967319 » composerait le port 23).
     int port = 23;
     if (colon != std::string::npos) {
         const std::string p = t.substr(colon + 1);
@@ -284,10 +284,9 @@ void HayesModem::dial(const std::string& target) {
                && p.find_first_not_of("0123456789") == std::string::npos ? std::stoi(p) : 0;
     }
     if (host.empty() || port <= 0 || port > 65535) { sendResult(Result::Error); return; }
-    // Liste blanche (2026-11-12) : refus AVANT toute résolution — un nom hors
-    // liste ne part pas au résolveur de l'hôte. Le journal le dit toujours, pas
-    // seulement sous NEOST_NET_TRACE ; l'ST lit un NO CARRIER ordinaire, que tous
-    // les terminaux et scripts de numérotation connaissent.
+    // Liste blanche : refus AVANT toute résolution — un nom hors liste ne part pas au
+    // résolveur de l'hôte. Journal toujours, pas seulement sous NEOST_NET_TRACE ; l'ST lit
+    // un NO CARRIER ordinaire.
     if (barred_ || (!allowed_.empty() && !nat::domainAllowed(allowed_, host))) {
         std::fprintf(stderr, "[WARN] Net: modem dial to %s refused — %s "
                              "allowlist (net_allow_domains)\n", host.c_str(),
@@ -297,9 +296,8 @@ void HayesModem::dial(const std::string& target) {
     }
 
     // Un abandon (tout octet émis pendant l'établissement) rend la main au modem mais pas
-    // son fil hôte, qui vit jusqu'à l'issue de la résolution et de la connexion. Un
-    // programme invité qui enchaîne « ATD… » et un octet en créait des centaines par
-    // seconde de temps série, sans plafond.
+    // son fil hôte, qui vit jusqu'à l'issue de la résolution et de la connexion : sans
+    // plafond, un invité qui enchaîne « ATD… » et un octet en crée des centaines par seconde.
     if (gDialThreads.load() >= kMaxDialThreads) {
         std::fprintf(stderr, "[WARN] Net: modem dial to %s refused — %d earlier dials still pending\n",
                      host.c_str(), kMaxDialThreads);
@@ -312,8 +310,8 @@ void HayesModem::dial(const std::string& target) {
     // sous ATS0 la sonnerie suivante décrochait en fermant l'appel établi.
     dropIncoming();
 
-    // La résolution DNS et la connexion (jusqu'à 5 s) tournent hors du fil
-    // d'émulation : elles le gelaient, GUI compris. L'issue est relevée par poll().
+    // Résolution DNS et connexion (jusqu'à 5 s) hors du fil d'émulation, qu'elles
+    // gèleraient, GUI compris. L'issue est relevée par poll().
     auto job = std::make_shared<DialJob>();
     const Connector connect = gConnector ? gConnector : Connector(neonet::tcpConnect);
     ++gDialThreads;
@@ -455,8 +453,7 @@ void HayesModem::execute(const std::string& line) {
         }
         default:
             // M, L, B, C… : tolérés, argument numérique compris. Commandes
-            // étendues (+FCLASS=0, \N3, %C…) : tolérées jusqu'au « ; » suivant, comme
-            // l'ancienne réponse OK à toute ligne inconnue.
+            // étendues (+FCLASS=0, \N3, %C…) : tolérées jusqu'au « ; » suivant.
             if (std::isalpha(uint8_t(c))) { digits(0); break; }
             while (i < body.size() && body[i] != ';') ++i;
             if (i < body.size()) ++i;
@@ -490,7 +487,7 @@ void HayesModem::dtrDropped() {
     // raccroche et repasse en mode commande (OK), &D3 réinitialise le modem (aucun code).
     // Le OK de &D2 est propre à cet événement (effets H et S de la table) : il l'emporte sur la p. PDF 40 (1-29),
     // qui donne NO CARRIER pour un raccroché en général.
-    // Défaut &D2, choix de NeoST (2026-12-27) : un BBS ou un terminal qui raccroche par DTR marche sans rien régler.
+    // Défaut &D2, choix de NeoST : un BBS ou un terminal qui raccroche par DTR marche sans rien régler.
     // [B] Hayes livre &D0 (p. PDF 120, B-9 : « Modem ignores changes in DTR status (factory setting) » ; profil de &V,
     // p. PDF 37, 1-26), mais les profils varient d'un modem à l'autre (même page). Seul un FRONT agit : un
     // logiciel qui ne touche jamais à DTR (le TOS la laisse au repos) garde un modem utilisable.
@@ -532,12 +529,11 @@ void HayesModem::onTx(uint8_t b) {
         return;
     }
     if (dataMode_) {
-        // Échappement « +++ » AVEC temps de garde (2026-11-12). [B] Hayes 44-012,
+        // Échappement « +++ » AVEC temps de garde. [B] Hayes 44-012,
         // p. PDF 64 (1-53) et 47 (1-36, registre S12) : une seconde de silence par défaut,
         // trois '+' espacés de moins que ce délai, une seconde de silence, puis OK. Brevet
         // US 4 549 302, cité par le manuel, non relu. poll() conclut.
-        // Sans garde, tout « +++ » d'un transfert binaire (ZMODEM, archive, image)
-        // basculait en mode commande, avalait les trois octets et répondait « OK » au
+        // Sans garde, un « +++ » de transfert binaire basculerait en mode commande au
         // milieu du flux. Le temps se compte en appels de poll() (une trame émulée,
         // déterministe) : 1 s à 50 Hz, ~0,83 s à 60 Hz, ~0,7 s en haute résolution.
         // [B] Même manuel, p. PDF 45 et 47 : S2 est le caractère d'échappement, au-delà de 127 il n'y en a plus ;
@@ -564,7 +560,6 @@ void HayesModem::onTx(uint8_t b) {
         return;
     }
 
-    // Mode commande : écho + accumulation jusqu'au CR.
     constexpr std::size_t maxLine = 200;         // préfixe AT compris
     if (echo_) out(b);
     if (b == sreg_[3]) {
@@ -647,18 +642,15 @@ void HayesModem::poll() {
         }
     }
     // DCD suit la porteuse (&C1) EN PERMANENCE : le reset du MFP et le branchement d'un
-    // adaptateur de port la remettaient « présente » sans connexion, alors qu'elle
-    // retombait après ATH — deux états de repos différents selon l'historique.
+    // adaptateur de port la remettent « présente » sans connexion.
     port_->setDcd(neonet::socketValid(fd_));
     pollRing();
     if (!neonet::socketValid(fd_)) return;
-    // Mode commande (après « +++ ») : un modem retient les données distantes. Les lire
-    // les mêlait à l'écho et aux réponses OK/CONNECT des commandes AT ; elles restent
-    // dans le socket jusqu'à ATO.
+    // Mode commande (après « +++ ») : un modem retient les données distantes ; elles
+    // restent dans le socket jusqu'à ATO, sans se mêler à l'écho ni aux réponses AT.
     if (!dataMode_) return;
-    // La livraison à l'ordinateur reste cadencée au débit série par la puce.
-    // Pompe le TCP entrant tant que la file du port a de la place, sans jamais lire
-    // plus qu'elle ne peut prendre : la file du SCC ne tient que 256 octets.
+    // Livraison cadencée au débit série par la puce. Ne jamais lire plus que la file du
+    // port ne peut prendre : celle du SCC ne tient que 256 octets.
     while (port_->rxRoom() > 0 && neonet::sockHasData(fd_)) {
         uint8_t tmp[512];
         const int want = std::min(int(sizeof tmp), port_->rxRoom());

@@ -21,7 +21,7 @@
 //        la machine hôte, et l'instrument 1 peut aller ailleurs que l'instrument 2.
 //        (b) ne remplace pas (c) : une source virtuelle est PASSIVE, c'est au
 //        logiciel d'en face de s'y abonner, et l'appareil matériel, lui, ne s'abonne
-//        à rien — il fallait jusqu'ici un patchbay tiers pour relier les deux.
+//        à rien (sans (c), il faut un patchbay tiers pour relier les deux).
 //
 //  Les appareils sont désignés par leur NOM, jamais par leur index : débrancher un
 //  périphérique renumérote tous les autres, et une config mémorisée en index se
@@ -57,18 +57,16 @@ public:
     static bool portAvailable();        // port virtuel : CoreMIDI (macOS) / ALSA (Linux)
     // Appareils MATÉRIELS (c) : CoreMIDI, ALSA **et winmm**. À NE PAS confondre avec
     // portAvailable() — Windows n'a aucune API de port virtuel (il faut un pilote
-    // tiers, loopMIDI) mais pilote parfaitement les appareils branchés. L'interface
-    // gardait l'aiguillage matériel derrière portAvailable() : sous Windows elle
-    // aurait caché la seule moitié qui marche.
+    // tiers, loopMIDI) mais pilote les appareils branchés : garder l'aiguillage
+    // matériel derrière portAvailable() y cacherait la seule moitié qui marche.
     static bool destinationsAvailable();
     static const char* portKindName();  // « CoreMIDI » / « ALSA » / « — », pour l'interface
     // Nom du backend d'appareils, pour l'interface et les journaux.
     static const char* backendName();   // « CoreMIDI » / « ALSA » / « winmm » / « — »
 
     // Panique MIDI : All Sound Off (CC 120), Reset All Controllers (CC 121) et All
-    // Notes Off (CC 123) sur les 16 canaux. Indispensable dès qu'on coupe une sortie
-    // ou qu'on remet la machine à zéro pendant qu'un accord tient : sans ça les notes
-    // restent BLOQUÉES dans le synthé, qui n'a aucune raison de les relâcher tout seul.
+    // Notes Off (CC 123) sur les 16 canaux, à chaque coupure de sortie ou remise à
+    // zéro (raison et ordre : cf. panic() dans le .cpp).
     void panic();
 
     bool openSynth();                   // synthé GM intégré (DLSMusicDevice)
@@ -80,12 +78,8 @@ public:
     bool portOpen() const { return src_ != 0; }
 
     // --- Destinations MATÉRIELLES (expandeurs, groovebox, claviers) ---------------
-    // PLUSIEURS appareils, chacun avec le masque des canaux MIDI qu'il reçoit : c'est
-    // un AIGUILLAGE, pas un simple Thru box. « Instrument 1 de Cubase vers le piano
-    // logiciel, instrument 2 vers la groovebox » = canal 1 vers l'un, canal 2 vers
-    // l'autre, sans avoir à reconfigurer les appareils eux-mêmes. Un même canal peut
-    // partir vers plusieurs destinations (superposition).
-    //
+    // PLUSIEURS appareils, chacun avec le masque des canaux MIDI qu'il reçoit (cf. (c)
+    // de l'en-tête). Un même canal peut partir vers plusieurs destinations (superposition).
     // ⚠ Les messages SYSTÈME (horloge, start/stop, SysEx, $F0-$FF) n'ont pas de canal
     // et vont à TOUTES les destinations : les filtrer casserait la synchro.
     struct Dest {
@@ -120,14 +114,12 @@ public:
     // DOIT commencer (`anchor`, = l'échéance emuNext du GUI) et chaque octet est
     // programmé à anchor + (cycle − cycleAncre)/CPU_HZ + kLeadMs. Un thread le
     // délivre à l'heure dite : latence fixe (inaudible), gigue nulle.
-    // A28 : UNE seule définition de l'horloge CPU/bus, dans core/Pacing.hpp.
-    // Horloge CPU EN SERVICE (quartz choisi) : neost::pacing::cpuHz().
-    // AVANCE de livraison, en ms. C'est un ARBITRAGE, et il appartient à
-    // l'utilisateur : plus elle est courte, plus le jeu au clavier est direct ; plus
-    // elle est longue, mieux elle absorbe un à-coup de la boucle GUI (drag de
+    // A28 : UNE seule définition de l'horloge CPU/bus, dans core/Pacing.hpp ; horloge CPU
+    // EN SERVICE (quartz choisi) : neost::pacing::cpuHz().
+    // AVANCE de livraison, en ms : un ARBITRAGE laissé à l'utilisateur. Courte, le jeu
+    // au clavier est direct ; longue, elle absorbe un à-coup de la boucle GUI (drag de
     // fenêtre, rafale disque). Trop courte, l'octet est déjà en RETARD au moment
-    // d'être programmé et part immédiatement — la gigue revient. C'est ce que compte
-    // lateBytes() : le réglage a un témoin, on n'a pas à deviner où est la limite.
+    // d'être programmé et part immédiatement — la gigue revient : lateBytes() le compte.
     static constexpr int kDefaultLeadMs = 30;
     void setLeadMs(int ms);
     int  leadMs() const { return leadMs_; }
@@ -176,9 +168,8 @@ private:
     // peut ni attendre (le thread de livraison porte tout le MIDI), ni libérer.
     void* sysex_ = nullptr;
     // Windows : résolution du minuteur système portée à 1 ms tant qu'une sortie est
-    // ouverte (cf. raiseTimerRes_). Sans elle, le cadencement de la livraison
-    // horodatée serait quantifié à ~15,6 ms — tout le mécanisme de lead/gigue
-    // ci-dessus deviendrait décoratif.
+    // ouverte, sinon la livraison horodatée est quantifiée à ~15,6 ms (cf.
+    // updateTimerRes_ dans le .cpp).
     bool timerRaised_ = false;
     void updateTimerRes_();             // (verrou outMtx_ DÉJÀ pris)
     bool userPort_ = false;             // le port virtuel a-t-il été demandé POUR LUI-MÊME ?

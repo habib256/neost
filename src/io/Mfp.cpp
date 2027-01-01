@@ -13,15 +13,13 @@
 #include <cstdlib>
 #include <string>
 
-// NEOST_MFP_EXACT : broche IRQ MFP au cycle exact (port fidèle du couple
-// MFP_TimerB_EventCount + MFP_ProcessIRQ de Hatari, [D] mfp.c:1297,899 @ f0736b24). bit0 = ANTI-DATATION du tic
-// Timer B event-count (l'IRQ est datée à l'échéance TIMER_B servie — ≙
-// Delayed_Cycles=PendingCycles — et non à la frontière de bloc, en retard de
-// 0..24 cyc) ; bit1 = PRISE À LA FRONTIÈRE courante quand le délai de 4 cyc est
-// déjà écoulé (l'événement MFP_IRQ est armé à l'horloge live → commit de l'IPL à
-// cette frontière, ≙ MFP_ProcessIRQ « clock − IRQ_Time ≥ 4 → exception » ; l'ancien
-// modèle n'armait RIEN dans ce cas → broche seule, reconnue UNE instruction plus
-// tard). Défaut 3 (les deux) ; =0 restaure l'ancien comportement.
+// NEOST_MFP_EXACT : broche IRQ MFP au cycle exact (port du couple MFP_TimerB_EventCount +
+// MFP_ProcessIRQ de Hatari, [D] mfp.c:1297,899 @ f0736b24). bit0 = ANTI-DATATION du tic Timer B
+// event-count (IRQ datée à l'échéance TIMER_B servie — ≙ Delayed_Cycles=PendingCycles — et non à la
+// frontière de bloc, en retard de 0..24 cyc) ; bit1 = PRISE À LA FRONTIÈRE courante quand le délai de
+// 4 cyc est déjà écoulé (MFP_IRQ armé à l'horloge live → commit de l'IPL à cette frontière,
+// ≙ MFP_ProcessIRQ « clock − IRQ_Time ≥ 4 → exception » ; sans lui rien n'est armé → broche seule,
+// reconnue UNE instruction plus tard). Défaut 3 (les deux) ; =0 désactive les deux.
 namespace { const int g_mfpExact = []{ const char* s = neost::env::get("NEOST_MFP_EXACT");
                                        return s ? std::atoi(s) : 3; }(); }
 
@@ -41,10 +39,9 @@ namespace { const bool g_mfpUpdTimers = []{ const char* s = neost::env::get("NEO
 // write will be completed », un accès mémoire du 68000 durant 4 cycles. Côté NeoST,
 // `liveNow()` vaut déjà « cycles avant l'accès + 2 » (Moira a facturé le SYNC(2) de
 // tête), donc la fin d'accès est à +2 — la convention est écrite dans
-// `Cpu68k::cyclesIntoInstr`, et le Shifter l'applique déjà à ses écritures palette.
-// Le MFP, lui, ne l'appliquait PAS : ses IRQ nées d'une écriture registre étaient
-// antidatées de 2 cycles, et comme la visibilité CPU court depuis cet instant
-// (irqTime_ + 4), l'exception partait 2 cycles trop tôt.
+// `Cpu68k::cyclesIntoInstr`, et le Shifter l'applique à ses écritures palette.
+// Sans ce +2, une IRQ née d'une écriture registre est antidatée de 2 cycles, et comme la
+// visibilité CPU court depuis cet instant (irqTime_ + 4), l'exception part 2 cycles trop tôt.
 //
 // Hatari nomme le titre que ça corrige ([D] mfp.c:113 @ f0736b24, entrée du 2013/03/14) : « When
 // writing to the MFP's registers, take the write cycles into account when updating
@@ -77,10 +74,9 @@ void Mfp::updateTimers() {
 // RESET matériel du MC68901 (port de MFP_Reset, [D] mfp.c:519-569 @ f0736b24). Le MFP a sa broche
 // RESET, qui initialise registres, timers, GPIP et USART ([B] MC68901 § 2.1.3.7 p. 2-3, § 2.2.3 p. 2-8) ;
 // sur le ST, /RESET du 68000 la pilote ([B] schéma 520ST, br. 21 ; ordre : [D] reset.c:77 @ f0736b24, AVANT
-// M68000_Reset). NeoST l'omettait → des IRQ
-// Timer A / GPIP7 pouvaient survivre à un reset à chaud (musique chip qui s'emballe ou
-// notes parasites après Ctrl+reset). On remet ici tout l'état d'interruption et les
-// timers à zéro. PRÉSERVÉ : colorMonitor_/hasDmaSound_/loopback_ (propriétés posées
+// M68000_Reset). Sans lui, des IRQ Timer A / GPIP7 survivent à un reset à chaud (musique chip
+// qui s'emballe ou notes parasites après Ctrl+reset).
+// PRÉSERVÉ : colorMonitor_/hasDmaSound_/loopback_ (propriétés posées
 // AVANT le reset) et les lignes d'ENTRÉE des autres puces (FDC/ACIA/RS232), reforcées
 // à la lecture du GPIP et resynchronisées par leurs puces respectives.
 void Mfp::resetChip() {
@@ -89,10 +85,8 @@ void Mfp::resetChip() {
     // GPIP au reset : **0x00, comme Hatari** ([D] mfp.c:523 @ f0736b24 `pMFP->GPIP = 0`) — les
     // lignes démarrent BASSES et ce sont les périphériques qui les assertent
     // (moniteur bit7, FDC bit5, ACIA bit4 : forcés en lecture par readGpip).
-    // L'ancien 0xFF (« entrées non assertées = 1 ») rendait bits 6 (RI) et 3 à 1 :
-    // l'inventaire matériel de CLOSURE (Sync) lit $FA01 dans sa table d'identité
-    // ($2E22F) et la machine générée divergeait de l'oracle dès cet octet
-    // (NeoST $F9 vs Hatari $B1, cf. docs/CLOSURE_CHANTIER.md).
+    // 0xFF (« entrées non assertées = 1 ») rendrait bits 6 (RI) et 3 à 1 : CLOSURE (Sync) lit
+    // $FA01 dans sa table d'identité ($2E22F), NeoST $F9 vs Hatari $B1, cf. docs/CLOSURE_CHANTIER.md.
     gpip = 0x00; aer = 0; ddr = 0;
     iera = ierb = 0;                      // enable
     ipra = iprb = 0;                      // pending
@@ -153,12 +147,10 @@ void Mfp::reset() {
     // bouclage ou la capture imprimante restait donc coincé après reset.
     busyLine_ = false;
     // RI (GPIP6) : MÊME raison que CTS/DCD et BUSY ci-dessus — une entrée, jamais
-    // recalculée à la lecture (repos HAUT, cf. gpipInput). Deux sources la tirent et
-    // aucune ne la relâchait après un reset machine :
-    //  · bouclage RS-232 (DTR→RI), comme la désassertion CTS/DCD décrite plus haut ;
-    //  · bouton Ultimate Ripper, RELÂCHÉ à la VBL par PortDevices::onVbl — or
-    //    Machine::reset appelle ports.reset(), qui remet pressed_ à faux : la VBL
-    //    sortait aussitôt et la ligne restait assertée POUR TOUJOURS.
+    // recalculée à la lecture (repos HAUT, cf. gpipInput). Deux sources la tirent sans
+    // la relâcher après un reset machine : le bouclage RS-232 (DTR→RI), et le bouton
+    // Ultimate Ripper, RELÂCHÉ à la VBL par PortDevices::onVbl — or Machine::reset appelle
+    // ports.reset(), qui remet pressed_ à faux : sans cette remise, la ligne reste assertée.
     riLine_ = false;             // repos DÉSASSERTÉ (bit6 = 1, MC1489 entrée ouverte)
     monButton_ = false;                   // bouton Multiface relâché (PortDevices::reset l'oublie aussi)
     rxByte_ = 0; rxFull_ = false; rxOverrun_ = rxPendingOverrun_ = false;   // USART : tampon vidé (pas de RXFULL fantôme)
@@ -180,13 +172,11 @@ void Mfp::reset() {
     serialRxCycle_ = 0; serialRxRemainder_ = 0; serialRxDivisor_ = 1;
 }
 
-// -----------------------------------------------------------------------------
 //  Injection RX série côté hôte (modem Hayes). Les octets sont
 //  mis en file puis livrés UN PAR UN au débit et au format série configurés,
 //  avec IRQ RxFull à chaque livraison — un pilote d'époque qui compte sur le
 //  rythme du fil (STiK/STinG en SLIP) ne perd ainsi aucun octet. La file est
 //  bornée : l'appelant re-pompe quand hostRxPending() redescend.
-// -----------------------------------------------------------------------------
 void Mfp::receiveByte(uint8_t b) {
     if (hostRx_.size() >= kHostRxMax) return;    // pleine : l'octet attend côté hôte
     hostRx_.push_back(b);
@@ -422,7 +412,7 @@ void Mfp::advanceSerialTx(int64_t when) {
             // pour observer chaque frontière normale pendant le BREAK.
             // [D] MAME mc68901.cpp:1387, 1409, 1470-1474 @ ce391499d37d (tx_clock) laisse aussi le TSR inchangé
             // (pas d'UE sous BREAK), mais n'y lève AUCUNE interruption : l'IRQ à chaque
-            // frontière ne repose que sur [B] (vérifié le 2026-11-10).
+            // frontière ne repose que sur [B].
             if (!serialTxUnderrun_ && !(ipra & (1u << (SRC_TXERR & 7)))) raiseAt(SRC_TXERR, when);
             startSerialTx(true);
         } else if (serialTxFull_ || sendBreak) startSerialTx(true);
@@ -462,7 +452,6 @@ uint8_t Mfp::read8(uint32_t addr) {
             // Lignes en SORTIE (DDR=1) → on relit le verrou écrit par le CPU ; lignes
             // en ENTRÉE (DDR=0) → la valeur calculée par gpipInput() ([D] Hatari
             // MFP_GPIP_ReadByte_Main, mfp.c:2015-2016 @ f0736b24 : GPIP = (GPIP & DDR) | (entrées & ~DDR)).
-            // ddr vaut 0 par défaut (tout en entrée) → le résultat reste exactement les entrées.
             const uint8_t v = gpipInput();
             uint8_t r = uint8_t((gpip & ddr) | (v & ~ddr));
             if (gpipHook_) gpipHook_(r);     // adaptateur sur le port série (PortDevices)
@@ -478,7 +467,6 @@ uint8_t Mfp::read8(uint32_t addr) {
         case 0x11: return isrb;
         case 0x13: return imra;
         case 0x15: return imrb;
-        // (diag lectures TBDR : cf. case 0x21 ci-dessous)
         // [B] MC68901 Fig. 3-2 p. 3-2 ; MC68HC901 § 4.1.3 p. 4-3 ;
         // [D] MAME mc68901.cpp:641, 510 @ ce391499d37d (REGISTER_VR) : bits2..0 inutilisés,
         // toujours lus à zéro, y compris depuis un ancien état brut sauvegardé.
@@ -487,8 +475,7 @@ uint8_t Mfp::read8(uint32_t addr) {
         case 0x1F: {                          // TADR : compteur VIVANT de Timer A
             const uint8_t r = readTimerData(0);
             // DIAG (NEOST_MFPRD_DIAG=1) : lectures TADR/TBDR datées — à diff'er
-            // contre Hatari --trace mfp_read (chantier Closure : la démo mesure
-            // par les compteurs de timers, cf. docs/CLOSURE_CHANTIER.md).
+            // contre Hatari --trace mfp_read (cf. docs/CLOSURE_CHANTIER.md).
             static const bool d = neost::env::get("NEOST_MFPRD_DIAG") != nullptr;
             if (d) neost::log::err("[MFPRD] TADR=%02X\n", r);
             return r;
@@ -722,10 +709,8 @@ void Mfp::write8(uint32_t addr, uint8_t v) {
                    // canaux 10 (buffer vide) et 9 (underrun) si le TRANSMETTEUR est activé
                    // (TSR bit0 TE), branché ou non : Hatari lève TRN_BUF_EMPTY à CHAQUE
                    // émission ([D] rs232.c:569 @ f0736b24), sans condition de bouclage ni de récepteur.
-                   // L'ancien gating « loopback ET RE » tuait la TX pilotée par IRQ : un
-                   // terminal qui arme IERA bit2 et attend le canal 10 pour envoyer
-                   // l'octet suivant (STiK, streaming modem) émettait UN octet puis
-                   // attendait pour toujours. raise() ne pose l'IPR que si IER arme le
+                   // Un terminal qui arme IERA bit2 attend le canal 10 pour envoyer l'octet
+                   // suivant (STiK, streaming modem). raise() ne pose l'IPR que si IER arme le
                    // canal → aucune IRQ parasite pour les impressions série normales.
                    if (timer_[0x2D] & 0x01) {          // TSR bit0 = Transmitter Enable
                        raise(SRC_TXERR);               // canal 9  : underrun (TX idle après envoi)
@@ -738,7 +723,6 @@ void Mfp::write8(uint32_t addr, uint8_t v) {
     }
 }
 
-// -----------------------------------------------------------------------------
 //  [B] MC68901 § 2.1.6.3 p. 2-4, Fig. 7-3 p. 7-3, Fig. 6-2 p. 6-3 ; MC68HC901 § 7.1.3.
 //  [D] MAME mc68901.cpp:175, 233-258, 1248, 1455-1463 @ ce391499d37d (PRESCALER, timer_count,
 //  /16 de rx_clock et tx_clock). [B] Horloge 2,4576 MHz, TDO relié à TC et RC : schémas 520ST, 1040ST, Mega ST,
@@ -747,7 +731,6 @@ void Mfp::write8(uint32_t addr, uint8_t v) {
 //  expiration (/2). UCR bit7 choisit
 //  /16 ou /1 en synchrone comme en asynchrone (Fig. 6-2).
 //  Aucun arrondi tty hôte : le débit effectif appartient au matériel émulé.
-// -----------------------------------------------------------------------------
 void Mfp::updateSerialConfig() {
     const int ctrl = timer_[0x1D] & 0x07;          // prescaler Timer D (mode délai)
     if (!ctrl) return;                             // Timer D arrêté → config inchangée
@@ -762,13 +745,11 @@ void Mfp::updateSerialConfig() {
     if (baud == serialBaud_ && ucr == serialUcr_) return;   // rien de neuf → silence
     serialBaud_ = baud;
     serialUcr_  = ucr;
-    // ⚠ ZONE CHAUDE — trace PLAFONNÉE. Le Timer D cadence l'USART, mais les jeux le
-    // reprogramment en permanence pour tout autre chose (interruptions musique/raster) :
-    // chaque écriture recalculait un « nouveau débit » et écrivait sur stderr. New Zealand
-    // Story inondait ainsi le terminal de « USART : 3 bauds » à la trame, et l'écriture
-    // synchrone sur un terminal attaché coûtait des trames (underruns audio observés).
-    // Hatari ne journalise cela qu'en LOG_TRACE (rs232.c). On garde les premières lignes —
-    // celles du boot TOS sont informatives — puis on se tait. NEOST_MFP_TRACE=1 rétablit tout.
+    // ⚠ ZONE CHAUDE — trace PLAFONNÉE. Les jeux reprogramment le Timer D en permanence pour
+    // tout autre chose que l'USART (musique/raster) ; une écriture synchrone sur stderr à chaque
+    // « nouveau débit » coûte des trames (underruns audio observés ; New Zealand Story :
+    // « USART : 3 bauds » à la trame). Hatari ne journalise cela qu'en LOG_TRACE (rs232.c). On garde les premières
+    // lignes — celles du boot TOS — puis on se tait. NEOST_MFP_TRACE=1 rétablit tout.
     static const int  kMaxLogs = 8;
     static int        nLogs    = 0;
     static const bool traceAll = neost::env::get("NEOST_MFP_TRACE") != nullptr;
@@ -788,13 +769,11 @@ void Mfp::updateSerialConfig() {
                     kStops[(ucr >> 3) & 3], ucr, data, kDiv[ctrl]);
 }
 
-// -----------------------------------------------------------------------------
 //  Timers en mode DÉLAI (A/C/D) datés sur l'ordonnanceur (cf. docs/CYCLE_ACCURACY).
 //  [B] Quartz de 2,4576 MHz : schémas 520ST, 1040ST, Mega ST, STE, Mega STE. [D] CPU et ratio : Hatari cycInt.c:38-45 @ f0736b24.
 //  Le MFP tourne à 2457600 Hz, le CPU à 8021248 Hz : ratio EXACT 31333/9600
 //  (même conversion entière qu'Hatari cycInt.c, sans flottant). Ce rapport est celui du
 //  quartz PAL par défaut ; un autre quartz CPU (setClock) donne cpuHz/2 457 600, réduit.
-// -----------------------------------------------------------------------------
 // [B] MC68901 Fig. 5-3 p. 5-6 : codes de contrôle et prescalers.
 // Prescalers MFP et utilitaires communs aux timers. Ctrl 8 = event-count, géré par
 // hblank()/TAI ; ctrl 9-15 = modes « pulse » des timers A/B (bit3 + bits 0-2 ≠ 0).
@@ -930,8 +909,8 @@ int64_t Mfp::timerPeriodSubCycles(int timer, bool fromCounter) const {
     const int64_t mfpCycles = static_cast<int64_t>(kMfpDiv[ctrl]) * count;
     // Même unité interne qu'Hatari (CYCINT_SHIFT=8) : la conversion est tronquée
     // UNE FOIS à 1/256 cycle, puis cette fraction est conservée entre les périodes.
-    // L'ancien calcul tronquait à chaque recharge en cycles entiers (ex. Timer C
-    // 200 Hz : 40106 au lieu de 40106,238), d'où une dérive monotone timer/faisceau.
+    // Tronquer à chaque recharge en cycles entiers (ex. Timer C 200 Hz : 40106 au lieu
+    // de 40106,238) donne une dérive monotone timer/faisceau.
     return ((mfpCycles << 8) * clkNum_) / clkDen_;
 }
 
@@ -997,14 +976,11 @@ void Mfp::writeTimerCtrl(int timer, uint8_t newCtrl) {
 // sans changer le compteur ; seul le résidu du prescaler est perdu.
 // Divergence volontaire avec [D] Hatari mfp.c:1645-1657 @ 36a8acf0 (MFP_ReadTimer_CD, même
 // règle dans MFP_ReadTimer_AB) : sa recharge anticipée dans tout le dernier intervalle de
-// prescaler contredit la fiche, et le titre qu'Hatari cite pour elle la contredit aussi.
-// La routine de sauvegarde du MFP de ST Connexion (Punish Your Machine, écran F8 du menu
-// HELP, $4F50 : TACR=1, TACR=0, relire TADR jusqu'à 01) se bloque avec cette règle dès
-// qu'une impulsion marche→arrêt décompte : à 2→1 le compteur s'arrête à 01 dans son
-// dernier intervalle, la règle le recharge et la boucle ne lit jamais 01. Chez Hatari
-// l'impulsion dure exactement une période de prescaler et la règle ne joue qu'au dernier
-// pas : elle imite le décompte qu'un vrai 68901 fait PENDANT une impulsion courte, que
-// modélise `tickLatched` ci-dessous (docs/CASE_STUDIES.md, « Punish Your Machine »).
+// prescaler contredit la fiche, et bloque la boucle $4F50 de ST Connexion (TACR=1, TACR=0,
+// relire TADR jusqu'à 01) dès qu'une impulsion marche→arrêt décompte. Chez Hatari elle imite
+// le décompte qu'un vrai 68901 fait PENDANT une impulsion courte, que modélise `tickLatched`
+// ci-dessous : docs/CASE_STUDIES.md § Punish Your Machine : ST Connexion sauve le MFP par
+// impulsions de Timer A (2026-12-05).
 //
 // tickLatched (arrêt par TxCR = 0) : [D] RTL MiSTery atarist/mfp_timer.v:119,145-177,202 @ a00deb5
 // (tools/setup_silicon_refs.sh) — le prescaler bascule `timer_tick` au div-ième front de
@@ -1055,9 +1031,8 @@ void Mfp::storeStoppedCounter(int timer, int64_t when, bool tickLatched) {
                     raiseAt(kTimerSrc[timer], (dueSub + 255) >> 8);
                 }
             }
-            // Même compte que readTimerData (liveTimerCount). L'ancien plancher
-            // `max(1, …)` ne faisait que masquer le $00 de l'arrondi par défaut ; le
-            // compte exact est ≥ 1 dès que remSub > 0.
+            // Même compte que readTimerData (liveTimerCount) : exact, ≥ 1 dès que
+            // remSub > 0, sans plancher `max(1, …)`.
             if (remSub > 0) {
                 const uint8_t start = timerCounterRef(timer);
                 count = static_cast<uint8_t>(
@@ -1074,7 +1049,7 @@ void Mfp::storeStoppedCounter(int timer, int64_t when, bool tickLatched) {
 //     cycles d'horloge des timers) décrémente ; à 01 la suivante RECHARGE. Le compteur vaut
 //     donc k tant que le reste est dans ]div·(k−1), div·k] cycles MFP, et une donnée non
 //     nulle ne se relit jamais $00 : count = ceil(reste / div), EXACT, sans tronquer d'abord
-//     le reste en cycles MFP entiers. Tronquer (ce que faisait ce code, comme [D] Hatari
+//     le reste en cycles MFP entiers. Tronquer (comme [D] Hatari
 //     MFP_CYCLE_TO_REG mfp.c:393 @ f0736b24 sur un reste déjà entier) rend un cran trop bas
 //     pendant la fraction de cycle MFP qui précède chaque décompte — et $00 juste avant
 //     l'échéance. Grade inférieur, non suivi.
@@ -1102,13 +1077,11 @@ uint8_t Mfp::readTimerData(int timer) const {
         // fraction), PAS celle que voit le Scheduler — qui en est le PLAFOND entier
         // (`next = (nextSub + 255) >> 8`, cf. scheduleTimerAt) et surestime donc le
         // reste de presque un cycle CPU. Comme le compte est un ceil (MFP_CYCLE_TO_REG),
-        // cette fraction perdue faisait lire UN CRAN DE TROP chaque fois que le reste
-        // tombait pile sur un multiple du prescaler. Mesuré à l'oracle Hatari sur
-        // l'étalon `mfp_poll` (2026-09-02) : 6 lignes sur 100, toutes NeoST = Hatari+1,
-        // 80 px — closes par ce seul changement. Hatari ne peut pas avoir le défaut :
-        // son `InterruptHandlers[].Cycles` EST la valeur fractionnaire (unités internes
-        // CPU<<8, CYCINT_SHIFT), et `CycInt_FindCyclesRemaining` la soustrait telle
-        // quelle de l'horloge live (cycInt.c) — c'est exactement ce qu'on fait ici.
+        // cette fraction perdue fait lire UN CRAN DE TROP chaque fois que le reste tombe
+        // pile sur un multiple du prescaler (oracle Hatari, étalon `mfp_poll`, 2026-09-02 : 6 lignes
+        // sur 100, toutes NeoST = Hatari+1, 80 px). Chez Hatari, `InterruptHandlers[].Cycles`
+        // EST la valeur fractionnaire (unités internes CPU<<8, CYCINT_SHIFT), que
+        // `CycInt_FindCyclesRemaining` soustrait telle quelle de l'horloge live (cycInt.c).
         const int64_t dueSub = timerDueSub_[timer];
         if (dueSub > 0 && sched_->rawCyclesUntil(timerSource(timer)) != INT64_MIN) {
             int64_t remSub = dueSub - sched_->liveNow() * 256;
@@ -1348,8 +1321,6 @@ void Mfp::setXsintLine(bool a) {
     gpipSetLine(xsint_, a);
 }
 
-// Octet des 8 lignes d'ENTRÉE du GPIP (actives BAS), tel que le voit le détecteur de
-// front. Identique au calcul de read8($FFFA01) avant application du DDR.
 bool Mfp::mfpSelfTest() {
     int pass = 0, fail = 0;
     auto chk = [&](const char* n, long got, long want) {
@@ -1378,8 +1349,8 @@ bool Mfp::mfpSelfTest() {
     chk("bit4 ACIA midi→0 (wire-OR)", (gpipInput() & 0x10) ? 1 : 0, 0);
     aciaLineMidi_ = false; chk("bit4 ACIA repos→1", (gpipInput() & 0x10) ? 1 : 0, 1);
     // Bits 6 (RI) et 3 (blitter) : SUIVENT leur ligne —
-    // figés à 0 ils courts-circuiteraient le détecteur de front (bug 2026-08-13 :
-    // IRQ fin de blit et RI mortes, gpipInput invariant sous ces lignes).
+    // figés à 0 ils courts-circuiteraient le détecteur de front (IRQ fin de blit et
+    // RI mortes, gpipInput invariant sous ces lignes).
     gpuLine_ = true;  chk("bit3 blit en cours→1", (gpipInput() & 0x08) ? 1 : 0, 1);
     gpuLine_ = false; chk("bit3 repos→0",         (gpipInput() & 0x08) ? 1 : 0, 0);
     riLine_ = true;   chk("bit6 RI assertée→0",    (gpipInput() & 0x40) ? 1 : 0, 0);
@@ -1427,7 +1398,7 @@ bool Mfp::mfpSelfTest() {
 
     // --- (d) Conversion MFP→CPU fractionnaire : aucune dérive à chaque recharge ----
     // Timer C TCDR=192, prescaler /64 = 12288 cycles MFP = 40106,23828125 cycles
-    // CPU. Avec l'ancien arrondi indépendant, 25 périodes finissaient à 1002650 ;
+    // CPU. Avec un arrondi indépendant par période, 25 périodes finiraient à 1002650 ;
     // la grille Hatari ×256 finit à ceil(25*10267197/256) = 1002656.
     Scheduler timerSched;
     Mfp timerProbe;
@@ -1512,9 +1483,7 @@ bool Mfp::mfpSelfTest() {
 
     // --- (e) reset() RELÂCHE toutes les lignes d'ENTRÉE ------------------------------
     // Ce sont des entrées, jamais recalculées à la lecture : celle qu'un reset oublie
-    // reste coincée POUR TOUJOURS. RI l'était (bouclage DTR→RI, et bouton Ultimate
-    // Ripper dont le relâchement à la VBL ne vient jamais — Machine::reset remet
-    // PortDevices::pressed_ à faux avant). En DERNIER : reset() touche tout l'état.
+    // reste coincée POUR TOUJOURS (cf. reset(), RI). En DERNIER : reset() touche tout l'état.
     {
         Mfp probe;
         probe.ddr = 0; probe.hasDmaSound_ = false; probe.colorMonitor_ = true;
@@ -1534,9 +1503,8 @@ bool Mfp::mfpSelfTest() {
 
     // --- (f) ÉLECTION DE L'EXCEPTION : priorité fixe, front daté de la plus ancienne ---
     // [B] MC68901 janv. 1984 § 3.1 et § 3.1.1 p. 3-1 : seule la priorité fixe choisit le
-    // canal. Jusqu'au 2026-11-10, NeoST suivait [D] Hatari mfp.c:998 @ f0736b24 (la plus
-    // ANCIENNE d'une instruction l'emportait), règle posée pour les Fuzion CD Menus 77, 78,
-    // 84 ; ces disques tournent sous la fiche (docs/CASE_STUDIES.md § Fuzion). La ligne IRQ
+    // canal, contre [D] Hatari mfp.c:998 @ f0736b24 (la plus ANCIENNE d'une instruction
+    // l'emporte), cf. checkPendingInterrupts. La ligne IRQ
     // reste datée de la plus ancienne requête éligible : c'est elle qui l'a fait monter.
     // Les cas exigent l'élection groupée (flushIrqUpdate) : deux entrées, une seule élection.
     {
@@ -1583,7 +1551,7 @@ bool Mfp::setTtGpipLine(unsigned bit, bool high) {
 
 uint8_t Mfp::gpipInput() const {
     if (secondTtMfp_) return ttGpipInput_;
-    // Repos des lignes, d'après le MATÉRIEL (et non plus d'après Hatari) :
+    // Repos des lignes, d'après le MATÉRIEL (et non d'après Hatari) :
     //
     //  · bit6 = RS-232 RI. [B] Schémas 520ST, 1040ST, Mega ST, STE (U207) :
     //    CTS, DCD et RI entrent au MFP via des récepteurs 1489. Le MC1489 INVERSE et,
@@ -1605,11 +1573,11 @@ uint8_t Mfp::gpipInput() const {
     // Conséquence (moniteur couleur, CTS/DCD au repos actif à la Hatari) : $FFFA01
     // au repos vaut $F9 sur ST et $F1 sur Mega ST/STE/Mega STE, contre $B1 chez
     // Hatari — un diff de trace sur ce registre est ATTENDU, pas une régression.
-    // L'inventaire de CLOSURE stocke cet octet (docs/CLOSURE_CHANTIER.md) mais la
-    // convergence vers $B1 n'avait PAS corrigé sa mort : ce n'en était pas la cause.
+    // L'inventaire de CLOSURE stocke cet octet (docs/CLOSURE_CHANTIER.md) : converger
+    // vers $B1 ne corrige PAS sa mort, ce n'en est pas la cause.
     // ⚠ Les bits 6 et 3 SUIVENT leur ligne (riLine_/gpuLine_) : les figer court-
     // circuiterait le détecteur de front de gpipSetLine (IRQ fin de blit, canal 3, et
-    // IRQ RI du bouclage, canal 14, mortes — bug du 2026-08-13).
+    // IRQ RI du bouclage, canal 14, mortes).
     // TT (MFP-ST, sans blitter) : [B] Atari, schéma TT030/32 C301762-001 (cartouche REV « 1 »,
     //     7 mai 1990), SHA-256 e9c28f0e…, f. 3 : IO3 (br. 28) = net CLKDIR « (7) », rappel R310
     //     10 k au +5 V ; f. 7 : CLKDIR sort du PAL16L8 U702 de l'interface VME, qui reçoit aussi
@@ -1686,8 +1654,8 @@ void Mfp::gpipEdges(uint8_t gpipOld, uint8_t gpipNew, uint8_t aerOld, uint8_t ae
 // Port de MFP_InputOnChannel ([D] mfp.c:1088-1131 @ f0736b24) : une requête sur un canal ACTIVÉ
 // (IER=1) pose le bit pendant et DATE son arrivée (pendingTime_) ; sur un canal
 // désactivé elle l'EFFACE. pendingTimeMin_ (plus ancienne requête non masquée de la
-// fenêtre) reste tenu et sérialisé, mais ne départage plus l'élection depuis le
-// 2026-11-10. `when` peut être ANTÉRIEUR à l'horloge (timer servi en retard).
+// fenêtre) reste tenu et sérialisé, mais ne départage pas l'élection.
+// `when` peut être ANTÉRIEUR à l'horloge (timer servi en retard).
 void Mfp::raise(int source) {
     raiseAt(source, sched_ ? sched_->liveNow() : 0);
 }

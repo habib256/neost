@@ -97,9 +97,7 @@ void Videl::reset() {
     // La palette survit : comme sur ST, rien n'indique qu'un reset la touche ([F]).
 }
 
-// -----------------------------------------------------------------------------
-//  Décodage du mode
-// -----------------------------------------------------------------------------
+// --- Décodage du mode ---
 
 // [D] Hatari VIDEL_getScreenBpp @ a03cd7c3, même règle dans [C] EmuTOS get_videl_bpp :
 // SPSHIFT bit 10 (2 couleurs) > bit 8 (16 bits) > bit 4 (256 couleurs) ; sinon 4 plans
@@ -136,8 +134,8 @@ Videl::LineMode Videl::currentMode() const {
 // Retard d'un accès à la ST-RAM par la lecture vidéo : loi et durée des rafales dans
 // core/FalconRam.hpp.
 // Dates des rafales d'une ligne. [A] Falcon030 de redpixel, Atari-Forum p486989, p487001, p487008
-// (RGB) et captures VGA du même fil, VREQ et DE relevés à 250 Méch/s, 600 lignes par mode, relus le
-// 2026-12-28 (docs/BUS_FALCON_MESURES.md, § « Dates des demandes ») :
+// (RGB) et captures VGA du même fil, VREQ et DE relevés à 250 Méch/s, 600 lignes par mode
+// (docs/BUS_FALCON_MESURES.md, § « Dates de VREQ par rapport à RAS0 et à DE ») :
 //   · première demande avant DE : 4,23 µs en 320 pixels RGB, 3,11 en 640, 3,29 en 640 VGA, soit
 //     64 + 18 × (horloges par pixel) de l'horloge de base, à une près, en plans comme en 16 bits.
 //     [F] Modèle : retard de DE sur HDB (deDelay) et deux pixels, extrapolé aux autres modes,
@@ -278,9 +276,8 @@ bool Videl::beforeFirstFetch() const {
 // un logiciel réel : « 124 Beers Later » (Trio, 1994) affiche du 320 × 240 true color avec
 // VMD = 1 et les timings VGA de TOS (HHT $C6), ce qui ne donne la ligne VGA de 31,5 kHz
 // qu'avec des pixels de deux horloges ; il en tire aussi un 640 × 240 avec VMD bit 3 (une
-// horloge). Le pixel vaut donc 2 horloges, 1 si VMD bit 3, et l'unité un pixel. Les modes
-// true color de TOS sur VGA (VMD $4 et $5) donnent la même chose qu'avant ; seuls VMD bits
-// 3-2 = 00 et 1x changent. ≠ [D] Hatari falcon/videl.c @ 36a8acf0, Videl_GetPixelCyclesAndDivider (4 horloges
+// horloge). Le pixel vaut donc 2 horloges, 1 si VMD bit 3, et l'unité un pixel.
+// ≠ [D] Hatari falcon/videl.c @ 36a8acf0, Videl_GetPixelCyclesAndDivider (4 horloges
 // et diviseur 4 pour VMD bits 3-2 = 00).
 // [F] Non mesuré sur un Falcon.
 int Videl::cyclesPerPixel() const {
@@ -322,9 +319,7 @@ uint16_t Videl::reg16(unsigned off) const {
     return uint16_t((read8Const(off) << 8) | read8Const(off + 1));
 }
 
-// -----------------------------------------------------------------------------
-//  Image : zone active et bordures
-// -----------------------------------------------------------------------------
+// --- Image : zone active et bordures ---
 Videl::Layout Videl::layout() const {
     Layout L;
     L.bpp = bpp();
@@ -379,10 +374,10 @@ Videl::Layout Videl::layout() const {
     // Ce tableau redonne exactement les décalages de Hatari en true color et en mode ST (17 et
     // 21 unités de 2 MHz en ST basse, colonnes 2 et 4 µs), mais 16 pixels et non 18 en
     // plans Falcon, où d3 compte 2 pixels de plus que le Cook Book. [A] Falcon030 de redpixel,
-    // Atari-Forum p486989, p487001 et p487008, relu le 2026-12-28 : entre DE et l'image, 19 pixels en
+    // Atari-Forum p486989, p487001 et p487008 : entre DE et l'image, 19 pixels en
     // 256 couleurs et 1 en True Color, soit 18 d'écart ; ces 18 pixels sont aussi l'écart des HDB
     // de TOS ([C] $1C et $2E), et l'image tombe au même point des deux modes, 14,952 µs après
-    // HSYNC. NeoST suivait le Cook Book jusque-là, 2 pixels trop à gauche. [C] En 16 couleurs les
+    // HSYNC. [C] En 16 couleurs les
     // HDB de TOS donnent 34 pixels, 128 / 4 + 2. Les deux
     // colonnes d1 et le choix de TOS (bit 8 posé partout sauf en ST compatible RGB/TV, où seul
     // le retard de 4 µs remplit LWD) rattachent le bit 8 de VCO à la rafale de 2 µs : [B]+[C]
@@ -428,9 +423,7 @@ Videl::Layout Videl::layout() const {
     return L;
 }
 
-// -----------------------------------------------------------------------------
-//  Cadence
-// -----------------------------------------------------------------------------
+// --- Cadence ---
 // [B] Spécification Falcon 1992 § 4.4.2 : HHT = unités par demi-ligne (exemple VGA :
 // « HHT = 410/2 − 2 » : une demi-ligne dure HHT + 2 unités) ; VFT = demi-lignes par trame
 // ou par champ moins une, impaire hors entrelacé ; le compteur vertical compte les
@@ -481,11 +474,11 @@ Videl::HLine Videl::hline(int64_t busHz, int dbl) const {
     // HDE dans la seconde demi-ligne, HDB dans la première sauf bit 9 (seconde demi-ligne
     // de la ligne précédente).
     // La broche DE monte après d1 + d2 (deDelay), et tombe à HDE. [A] Falcon030 de redpixel,
-    // Atari-Forum p486989, p487001, p487008, 37 000 lignes relues le 2026-12-28 : DE dure 320 ou
+    // Atari-Forum p486989, p487001, p487008, 37 000 lignes : DE dure 320 ou
     // 640 pixels exactement, et monte 33 unités (320) ou 49 (640) après HDB, HSS programmé selon TOS
     // ([C]) et HSYNC pris pour origine. [C] Les tables de TOS 4.04 donnent ainsi un DE de la largeur
     // affichée (selftest « DE = largeur affichée »), sauf en VGA à 2 couleurs et en True Color, plus larges de
-    // 4 unités (3 pour le mode $0010). Avant le 2026-12-28 le DE partait de HDB : 352 unités pour 320 pixels en 256 couleurs.
+    // 4 unités (3 pour le mode $0010).
     const int hdb = hreg_[4];
     h.start = (hdb & 0x1FF) + 1 + deDelay() / h.div - ((hdb & 0x200) ? half : 0);
     const int end = half + (hreg_[5] & 0x1FF);
@@ -527,9 +520,7 @@ Videl::Timing Videl::timing(int64_t busHz, int field) const {
     return t;
 }
 
-// -----------------------------------------------------------------------------
-//  Grille ligne à ligne
-// -----------------------------------------------------------------------------
+// --- Grille ligne à ligne ---
 // Prise d'effet de HHT et HDB, de l'horloge (VCO bit 2) et de la
 // largeur de pixel (VMD bits 3-2, diviseur et unité qui en découlent) : au début de chaque
 // ligne. [D] Falcon_MiSTer rtl/falcon/falcon_videl.sv @ 03d7ec28 (en-tête et bloc
@@ -846,9 +837,7 @@ void Videl::pictureHorizontalSpan(int& left, int& right) const {
     }
 }
 
-// -----------------------------------------------------------------------------
-//  Trame et rendu
-// -----------------------------------------------------------------------------
+// --- Trame et rendu ---
 void Videl::beginFrame(int64_t busHz) {
     field_ ^= 1;
     frame_.timing = timing(busHz, field_);
@@ -966,9 +955,7 @@ void Videl::logBorder() {
     else borderLog_.back().argb = c;
 }
 
-// -----------------------------------------------------------------------------
-//  Balayage : prise d'effet des écritures pendant la trame
-// -----------------------------------------------------------------------------
+// --- Balayage : prise d'effet des écritures pendant la trame ---
 // Palette : agit au pixel en cours de balayage. [B] « Falcon specification » 1992 § 4.1.1
 // (conception à RAMDAC, abandonnée, mais même principe d'une table de couleurs dans le
 // chemin des pixels) : « changing palette values on the fly during active video will
@@ -1147,7 +1134,6 @@ void Videl::buildColors(const LineMode& m, const uint16_t* stp, const uint8_t* f
         // [C] EmuTOS use_ste_palette : modes ST basse et 4 couleurs par la palette STE.
         for (int i = 0; i < 16; ++i) colors[size_t(i)] = steToArgb(stp[i]);
     } else {
-        // Banque : cf. `first`.
         for (int i = 0; i < (1 << bpp); ++i) colors[size_t(i)] = falconArgb(fp, first + unsigned(i));
     }
 }
@@ -1325,8 +1311,7 @@ void Videl::paintBorders() {
     };
     // Trame sans bordure : rien à peindre tant que chaque ligne affichée est celle de la
     // trame (DE, fenêtre visible, affichage, effacement) ; le parcours des lignes latchées
-    // coûte bien moins que la peinture (relecture 2026-12-04 : la grille ligne à ligne
-    // faisait peindre chaque trame du Falcon).
+    // coûte bien moins que la peinture.
     if (!borders) {
         if (!dated || lines_.size() <= 1) return;
         bool same = true;
@@ -1407,9 +1392,7 @@ uint32_t Videl::counter() const {
     return (lineAddress(y) + (uint32_t(done) & ~3u)) & 0xFFFFFFu;
 }
 
-// -----------------------------------------------------------------------------
-//  Registres
-// -----------------------------------------------------------------------------
+// --- Registres ---
 uint8_t Videl::read8Const(unsigned o) const {
     switch (o) {
         case 0x01: return baseHi_;
@@ -1593,9 +1576,7 @@ void Videl::write8(uint32_t a, uint8_t v, int width) {
     if (o >= 0xC2 && o <= 0xC3) { vmd_ = (o & 1) ? uint16_t((vmd_ & 0xFF00) | v) : uint16_t((vmd_ & 0xFF) | (v << 8)); return; }
 }
 
-// -----------------------------------------------------------------------------
-//  État (section réservée au lot K des sauvegardes Falcon)
-// -----------------------------------------------------------------------------
+// --- État ---
 void Videl::serialize(StateArchive& ar, bool hasFetch) {
     ar(baseHi_); ar(baseMid_); ar(baseLo_); ar(sync_);
     ar(lof_); ar(lwd_); ar(stPal_); ar(stShift_); ar(stShifter_);
@@ -1606,7 +1587,7 @@ void Videl::serialize(StateArchive& ar, bool hasFetch) {
     if (ar.loading())
         ar.check(stShift_ <= 3 && scroll_ <= 15 && (field_ == 0 || field_ == 1),
                  "VIDEL register state out of range");
-    // Trame verrouillée (lot K) : une sauvegarde peut tomber en pleine trame (débogueur),
+    // Trame verrouillée : une sauvegarde peut tomber en pleine trame (débogueur),
     // et le compteur vidéo, le pas des lignes et le rendu en dépendent. Champ par champ :
     // les structures ont des octets de bourrage.
     Timing& t = frame_.timing;

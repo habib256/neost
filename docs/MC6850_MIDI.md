@@ -10,7 +10,7 @@ immédiatement. Elle ne donne pas de chronogramme lors d’une écriture en
 plein caractère. NeoST applique la nouvelle sélection aux fronts à venir.
 Le pont MIDI hôte livre un octet à la date du dernier stop.
 
-## Dix vérifications du 29 décembre 2026
+## Dix règles du MC6850 vérifiées par le banc : format, parité reçue, débordement
 
 | Passe | Règle ou limite de la fiche | Contrôle du modèle |
 |---|---|---|
@@ -30,8 +30,11 @@ formats initiaux, huit formats finaux, trois diviseurs et trois dates
 (avant, sur et après le front de D7). À chaque fois, il vérifie l’octet, la
 date et l’unicité de la livraison. Les sauvegardes v111 conservent aussi le
 D7 initial et PE. Pour les anciennes versions, voir la [migration](../tests/previous_states/README.md).
+Les tests de NeoST n’exigent pas de périphérique MIDI physique.
 
 ## Ce que le banc ne mesure pas
+
+Item du [TODO](../TODO.md) : « ACIA MIDI ».
 
 - [F] Quand écriture et front coïncident, NeoST sert le front avant le registre.
   Mesurer sur ST les transitions de MIDI OUT et le signal E du 6850, en décalant
@@ -46,7 +49,7 @@ D7 initial et PE. Pour les anciennes versions, voir la [migration](../tests/prev
   provoquer une parité fausse en 7E1, passer en 8N1 et relever SR avant RDR.
   Le modèle conserve PE jusqu’à la lecture de RDR ou au reset.
 
-[D] Hatari `36a8acf0`, `src/acia.c:915–922`, prépare le format de son ACIA
-générique au chargement du TSR. Son chemin MIDI distinct
-(`src/midi.c:39–45`) n’expose que les indicateurs IRQ, TX vide et RX plein.
-Les tests de NeoST n’exigent pas de périphérique MIDI physique.
+## Comparaison avec Hatari
+
+Le traitement du format par Hatari est décrit dans les
+[écarts de l’ACIA, du clavier et du MIDI](HATARI_DIVERGENCES.md#6-acia-6850-ikbd-hd6301-midi--ikbdcpp-midiaciacpp--aciac-ikbdc-midic).

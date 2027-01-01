@@ -1,4 +1,3 @@
-// =============================================================================
 //  Dsp56001Sci.cpp — SCI (Serial Communication Interface) du DSP56001.
 //
 //  Absent de Hatari (dsp_core.c @ a03cd7c3 ne connaît ni SCR, ni SSR, ni SCCR) : écrit
@@ -39,7 +38,6 @@
 //  fosc / (64 · (7·SCP+1) · (CD+1)) (fig. 11-13, « BPS »).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST, GPL v3.
-// =============================================================================
 #include "io/Dsp56001Core.hpp"
 
 #include <algorithm>
@@ -147,8 +145,8 @@ void Dsp56001::Core::sciStop() {
 //  - réception (RIE) : RDRF sans erreur, ou RDRF avec PE, FE ou OR (exception) ;
 //  - ligne au repos (ILIE) et minuterie (TMIE) : bascules effacées à l'acceptation
 //    (« automatically reset when the interrupt is accepted »), cf. DSP_INTER_EDGE_MASK.
-// Correction d'un défaut repris de Hatari : ses masques du SCI étaient lus dans PBC
-// (X:$FFE0) au lieu de SCR ([D] dsp_cpu.c:1381-1388 @ a03cd7c3), cf. write_memory.
+// Écart avec Hatari, qui lit les masques du SCI dans PBC (X:$FFE0) au lieu de SCR
+// ([D] dsp_cpu.c:1381-1388 @ a03cd7c3), cf. write_memory.
 // Les lignes d'émission et de réception sont tenues à 0 tant que leur validation est
 // coupée : sans SCI programmé, interrupt_status reste celui de Hatari (banc dsp_lockstep).
 void Dsp56001::Core::sciIrq() {

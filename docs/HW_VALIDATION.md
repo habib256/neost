@@ -1,11 +1,33 @@
 # Validation sur matériel réel — registre par cible
 
-(c) 2026 VERHILLE Arnaud. **Chantier A12.** Une ligne par cible de livraison, avec
+(c) 2026 VERHILLE Arnaud. Registre de l'item du [TODO § 7](../TODO.md#7--livraison-et-interface)
+« A12 — validation des paquets sur machines hôtes » : une ligne par cible de livraison, avec
 la CONFIG de la machine qui a servi. Ouvert le 2026-09-01.
 
-## Pourquoi ce fichier
+**À ouvrir avant de prétendre qu'un paquet tourne sur une cible.** Le document contient la mesure de
+débit (`--budget`), le protocole en cinq pas, le contrôle du contenu des huit paquets, une section
+par cible avec ses mesures, les vérifications et gardes qui ne demandent pas la cible, et un relevé des
+navigateurs essayés avec la page web (2026-12-19, hors protocole). Les défauts trouvés en chemin sont racontés dans
+[l'entrée A12 du CHANGELOG 0.6](archive/CHANGELOG_0.6.md#a12--la-première-cible-de-livraison-est-validée-sur-du-vrai-matériel-et-le-paquet-macos-nenregistrait-rien-2026-09-01).
 
-NeoST livre huit paquets et **aucun n'avait été validé sur du matériel réel** : la CI
+**Toutes les passes visent la release 0.6** (sauf Android : artefact de CI `dev-ede89f6`). Aucune passe
+n'est consignée sur les 0.7 ni sur la 0.8.0 (`project(NeoST VERSION 0.8.0)` dans `CMakeLists.txt`).
+
+| Cible | Paquet | Pas 1-2 | Pas 3 confiance | Pas 4 exécution | Pas 5 débit | Date |
+|---|---|---|---|---|---|---|
+| [macOS arm64](#macos-arm64) | `NeoST-0.6-macOS-universal2.dmg` | ✅ | ◐ scellé ad hoc, non notarisé | ◐ headless seul, interface non observée | ✅ pire ×26,88 | 2026-09-01 |
+| [Windows x64](#windows-x64) | `NeoST-0.6-windows-x86_64.zip` | ✅ | ⭘ | ⭘ jamais lancé hors CI | ⭘ | — |
+| [Android arm64](#android-arm64) | `NeoST-0.6-android-arm64-debug.apk` (pas 1-2), artefact CI `dev-ede89f6` (pas 3-4) | ✅ | ✅ émulateur | ✅ émulateur arm64 API 36 ; **aucun appareil réel** | — non mesuré | 2026-11-12 |
+| [Raspberry Pi (borne)](#raspberry-pi-borne) | `NeoST-0.6-raspberry-aarch64.AppImage`, `-pi400-` | ✅ | ⭘ | ⭘ | ⭘ aucun budget temps réel mesuré | — |
+| [Linux x86_64](#linux-x86_64) | `NeoST-0.6-x86_64.AppImage`, `-aarch64` | ✅ | ⭘ | ⭘ non consigné | ⭘ | — |
+| Web | `web-wasm.zip` (release 0.6) | ✅ somme ; licences absentes du paquet 0.6, ajoutées par la CI le 2026-09-01 | — | ⭘ non consigné | — | — |
+
+✅ passé · ◐ partiel · ⭘ jamais fait · — sans objet. Les pas 1 et 2 datent du 2026-09-01
+([détail](#contenu-et-sommes-des-huit-paquets-release-06)).
+
+## Règle du registre : rien que du mesuré
+
+NeoST livre huit paquets ([procédure de release](RELEASE.md#la-procédure)) et **aucun n'avait été validé sur du matériel réel** : la CI
 construit, elle n'exécute pas ; le perfbench garde des *ratios* — machine-indépendants
 par construction, donc incapables de dire si une cible tient le temps réel ; et l'APK
 n'avait jamais quitté QEMU. Un émulateur temps réel qu'on n'a jamais lancé sur la
@@ -51,7 +73,7 @@ Cinq pas. Une passe partielle se consigne comme partielle.
 
 ---
 
-## Pas 1 et 2 — passés sur les HUIT paquets (2026-09-01)
+## Contenu et sommes des huit paquets (release 0.6)
 
 Ces deux pas ne demandent **aucun matériel** : ils se font depuis n'importe quelle
 machine, sur les assets publiés. Ils sont donc soldés pour toute la surface livrée,
@@ -83,29 +105,22 @@ vérifiée que sur le *script* qui fabrique. Elle l'est désormais sur **les hui
 réellement servis** : aucune ROM Atari nulle part, y compris dans le bundle web dont
 c'était le troisième canal (fermé le 2026-08-30, ici re-vérifié sur le paquet publié).
 
-🐞 **Et ils ont trouvé une non-conformité GPL encore vivante** : le paquet **web** ne
-contenait **aucun texte de licence** — quatre fichiers, `index.*`, rien d'autre — et sa
-page ne mentionne ni GPL ni licence. Or il est distribué **deux fois** : le `.zip` de la
-release ET le site GitHub Pages. C'est exactement la non-conformité corrigée le
-2026-08-19 pour les paquets de bureau ; le job `wasm` avait été oublié, et il était l'un
-des **deux** jobs de paquet sans garde de licence. Corrigé le 2026-09-01 : le job pose
-les trois fichiers dans `wasm/licenses/`, les vérifie sur le patron des six autres, et
-les zippe — le site Pages les reçoit aussi, l'artefact Pages étant le dossier `wasm/`.
-**Après ce correctif, huit jobs distincts gardent les licences** — ce que
-`docs/RELEASE.md` affirmait déjà alors qu'ils n'étaient que sept.
-L'autre job non gardé, `android`, s'est révélé sain : `stage_assets.sh` pose les trois
-licences sous `set -euo pipefail`, donc un `cp` qui échoue casse le build. Garantie par
-construction, aucune garde redondante ajoutée.
-⚠ Ce correctif est de la **CI** : il ne sera exercé qu'à la prochaine construction de
-release. Vérifié ici autant que ce poste le permet — YAML valide, et la logique de
-l'étape rejouée à la main produit bien un zip portant `licenses/`.
+**Licences du paquet web.** Le paquet web 0.6 publié ne contenait **aucun texte de licence** (quatre
+fichiers `index.*`) alors qu'il est distribué deux fois, par le `.zip` de la release et par le site GitHub
+Pages. Depuis le 2026-09-01, le job `wasm` de `.github/workflows/release.yml` pose les trois fichiers dans
+`wasm/licenses/` et les vérifie, et les zippe ; le site Pages les reçoit aussi, son artefact étant le dossier
+`wasm/`. Huit jobs distincts gardent les licences : sept dans `release.yml` (`linux-bionic`, `linux-arm64`,
+`raspberry`, `pi400`, `macos`, `wasm`, `windows`) et `borne` dans `.github/workflows/pi-borne.yml`. Le job
+`android` n'a pas de garde propre : `packaging/android/stage_assets.sh` pose les trois licences sous
+`set -euo pipefail`, un `cp` qui échoue casse le build. Récit :
+[entrée A12 du CHANGELOG 0.6](archive/CHANGELOG_0.6.md#a12--la-première-cible-de-livraison-est-validée-sur-du-vrai-matériel-et-le-paquet-macos-nenregistrait-rien-2026-09-01).
 
-📌 Reste ouvert (UX, pas conformité) : la page web ne **renvoie** vers aucune licence.
-Livrer les fichiers satisfait la GPL ; un lien en pied de page serait mieux.
+📌 Reste ouvert (UX, pas conformité) : la page web ne **renvoie** vers aucune licence — item « Page web :
+lien vers les licences » du [TODO § 7](../TODO.md#7--livraison-et-interface).
 
 ---
 
-## macOS arm64 — ◐ passe faite le 2026-09-01, le VISUEL reste
+## macOS arm64
 
 **Cible** : MacBook Air M1, 8 cœurs, 8 GiO, Darwin 24.6.0 (macOS 15.6), charge 1 min
 ≈ 10,8 pendant la mesure (indexation Spotlight — les chiffres tombent malgré tout à
@@ -120,32 +135,22 @@ Livrer les fichiers satisfait la GPL ; un lien en pied de page serait mieux.
 | 4. Exécution | ◐ Les deux binaires sont vraiment `universal2` (`x86_64 arm64`). `--version` dit `0.6`. Le headless livré boote EmuTOS et monte `diskA.st` depuis le paquet monté. **Le rendu de l'interface n'a PAS pu être observé** (cf. ci-dessous). |
 | 5. Débit | ✅ binaire **livré** : boot ×34,56 / blitter ×31,06 / MFP ×26,88 → pire ×26,88, **confort**. Build de dev natif sur la même machine : ×26,44. **Le paquet universal2 ne coûte rien de mesurable** face au build natif. |
 
-**Ce que cette passe a trouvé — et corrigé le jour même**
+Recette de signature, paliers 0 et 1 : [Signature et notarisation : état et recette](RELEASE.md#signature-et-notarisation--état-et-recette).
 
-- 🐞 **Le paquet ne pouvait JAMAIS enregistrer sa configuration, chez tout premier
-  utilisateur.** Sur le `.dmg` monté, `Contents/` est en lecture seule : la règle A36
-  retombe donc, correctement, sur la config utilisateur `~/.config/neost/neost.cfg` —
-  mais **rien ne créait ce dossier**, l'ouverture échouait, le repli sur le répertoire
-  courant échouait aussi (cwd = `/` au lancement Finder), et le paquet annonçait
-  `[cfg] cannot write … configuration NOT saved` à chaque lancement. Tous les réglages
-  perdus à chaque fermeture, en silence côté interface.
-  **Prouvé par expérience, pas par lecture** : (A) sans le dossier → message ;
-  (B) dossier créé à la main, *rien d'autre changé* → config écrite. Correctif :
-  `writeConfigAtomic` crée le dossier parent du chemin retenu (`src/gui/AppConfig.cpp`),
-  et le message d'erreur nomme désormais le chemin VOULU — c'est son écrasement par le
-  repli qui rendait le défaut illisible dans le journal. Revérifié dans les conditions
-  exactes du défaut (bundle chmod `a-w`, `~/.config/neost` supprimé) : plus de message,
-  `neost.cfg` écrit.
-- ✅ **Le `.dmg` ne contenait pas de lien vers `/Applications`** — pas d'installation par
-  glisser-déposer, il fallait copier le `.app` à la main. **Corrigé le 2026-09-01** :
-  `package_macos.sh` monte un dossier de présentation (le `.app` + le lien) au lieu de
-  passer le seul bundle à `hdiutil`. ⚠ `ditto` et non `cp -R` — lui seul préserve la
-  signature — et le sceau est vérifié APRÈS la copie, sinon on rejoue le « NeoST est
-  endommagé » que le palier 0 vient d'éteindre. Disposition et sceau vérifiés sur un
-  `.dmg` réellement fabriqué et monté ici.
-- 📌 Pour la **notarisation** (palier 1, 99 $/an) : `syspolicy_check notary-submission`
-  bute d'abord sur `Contents/MacOS/neost-headless`. La recette de `docs/RELEASE.md`
-  prévoit déjà de signer le binaire secondaire en premier — elle vise juste.
+**Défauts trouvés par cette passe, corrigés le 2026-09-01** — récit et expériences :
+[entrée A12 du CHANGELOG 0.6](archive/CHANGELOG_0.6.md#a12--la-première-cible-de-livraison-est-validée-sur-du-vrai-matériel-et-le-paquet-macos-nenregistrait-rien-2026-09-01).
+
+- Le paquet n'enregistrait jamais sa configuration : sur le `.dmg` monté, `Contents/` est en lecture seule,
+  la règle d'emplacement de `neost.cfg` (`src/util/ConfigPath.hpp`) retombe sur `~/.config/neost/neost.cfg`, et rien ne créait ce
+  dossier (`[cfg] cannot write … configuration NOT saved` à chaque lancement). `writeConfigAtomic`
+  (`src/gui/AppConfig.cpp`) crée désormais le dossier parent ; revérifié bundle en `chmod a-w` et
+  `~/.config/neost` supprimé : `neost.cfg` écrit.
+- Le `.dmg` ne contenait pas de lien vers `/Applications`. `package_macos.sh` monte un dossier de présentation
+  (le `.app` et le lien). ⚠ `ditto` et non `cp -R` — lui seul préserve la signature — et le sceau est vérifié
+  APRÈS la copie.
+- 📌 Notarisation (item « Notarisation macOS » du [TODO § 7](../TODO.md#7--livraison-et-interface)) :
+  `syspolicy_check notary-submission` bute d'abord sur `Contents/MacOS/neost-headless`. La recette de
+  `docs/RELEASE.md` prévoit déjà de signer le binaire secondaire en premier — elle vise juste.
 
 **Ce qui reste sur cette cible** : le pas 4 visuel. Lancé depuis une session
 d'automatisation, le `.app` prend la barre de menus mais **aucune fenêtre n'apparaît**.
@@ -154,39 +159,38 @@ donc négatif : rien n'incrimine le paquet, c'est le contexte d'exécution qui n
 pas de fenêtre. À reprendre **à la main, dans une session graphique**, en une minute :
 ouvrir le `.app`, voir le bureau EmuTOS, lire le compteur `fps` de la barre d'état.
 
-## Ce qui se vérifie STATIQUEMENT, sans la cible (2026-09-01)
+## Vérifications statiques, sans la cible
 
-Les pas 3 à 5 demandent la machine. Deux classes de défaut de lancement se tranchent
-pourtant depuis n'importe quel poste, sur l'artefact publié — et ce sont précisément
-celles qui font échouer un premier démarrage.
+Les pas 3 à 5 demandent la machine ; ces quatre résultats, non. Les deux premiers sont des vérifications
+faites le 2026-09-01 sur les artefacts 0.6 publiés, depuis un poste quelconque ; les deux derniers sont
+les gardes posées le même jour. Récit : [entrée A12 du CHANGELOG 0.6](archive/CHANGELOG_0.6.md#a12--la-première-cible-de-livraison-est-validée-sur-du-vrai-matériel-et-le-paquet-macos-nenregistrait-rien-2026-09-01).
 
-**Windows — dépendances DLL : ✅ AUCUNE manquante.** La table d'importation PE des deux
-exécutables ne cite que des DLL **système** — `KERNEL32`, `USER32`, `GDI32`, `OPENGL32`,
-`WINMM`, `WS2_32`, `SHELL32`, `msvcrt` — et le `.zip` n'embarque aucune DLL parce qu'il
-n'en a pas besoin : le build MinGW est statique. Le classique « il manque
-`libstdc++-6.dll` » est donc **exclu**, sans machine Windows. Architecture confirmée
-`x86-64`, PE32+.
+1. **Windows, dépendances DLL : ✅ aucune manquante.** La table d'importation PE des deux exécutables ne
+   cite que des DLL **système** — `KERNEL32`, `USER32`, `GDI32`, `OPENGL32`, `WINMM`, `WS2_32`, `SHELL32`,
+   `msvcrt` — et le `.zip` n'embarque aucune DLL : le build MinGW est statique. Le classique « il manque
+   `libstdc++-6.dll` » est **exclu**, sans machine Windows. Architecture confirmée `x86-64`, PE32+.
+   Gardé par `check_dlls` de `packaging/windows/build_mingw.sh`.
+2. **Raspberry Pi, plancher glibc : gardé en CI.** Les jobs `raspberry` et `pi400` de
+   `.github/workflows/release.yml` extraient le symbole `GLIBC_x.y` le plus haut (`objdump -T`) et
+   **échouent** au-delà de `GLIBC_2.36` (bookworm / Pi OS).
+3. **Paquet en lecture seule** : phase 5/5 de `tools/smoke_package.sh`
+   ([ci-dessous](#smoke-tests-sur-paquet-en-lecture-seule)).
+4. **Écriture de la configuration dans un dossier absent** : `tests/selftest_logic.cpp`
+   ([ci-dessous](#smoke-tests-sur-paquet-en-lecture-seule)).
 
-**Raspberry Pi — plancher glibc : déjà gardé en CI, vérifié.** Le job `raspberry`
-extrait le symbole `GLIBC_x.y` le plus haut (`objdump -T`) et **échoue** au-delà de
-`GLIBC_2.36` (bookworm / Pi OS). Rien à ajouter — le contrôle existe et il est au bon
-endroit.
+**Ce que la CI exerce déjà.** **Six jobs** (`linux-bionic`, `linux-arm64`, `raspberry`, `pi400`, `macos`,
+`windows`) lancent `tools/smoke_package.sh` sur le paquet — version, boot EmuTOS, disquette embarquée, HD
+GEMDOS. Il manque trois choses précises : **l'interface** (aucun affichage en CI), **le matériel réel**
+(thermique, GPU, budget temps réel d'un Pi, un vrai téléphone) et **le chemin d'installation d'un
+utilisateur** (Gatekeeper, SmartScreen, glisser-déposer).
 
-**Et le constat qui va avec** : la CI en fait plus que ce qu'A12 laissait entendre.
-**Six jobs** (`linux-bionic`, `linux-arm64`, `raspberry`, `pi400`, `macos`, `windows`)
-lancent `tools/smoke_package.sh` sur le paquet — version, boot EmuTOS, disquette
-embarquée, HD GEMDOS. Ce qui manque n'est donc pas « le paquet ne démarre jamais » mais
-trois choses précises : **l'interface** (aucun affichage en CI), **le matériel réel**
-(thermique, GPU, budget temps réel d'un Pi, un vrai téléphone) et **le chemin
-d'installation d'un utilisateur** (Gatekeeper, SmartScreen, glisser-déposer).
+### Smoke-tests sur paquet en lecture seule
 
-### ⚠ Le trou structurel que cette passe a mis au jour
-
-**Les six smoke-tests tournent sur un dossier EXTRAIT, donc INSCRIPTIBLE** —
-`squashfs-root/usr`, `dist/NeoST.app/Contents`, `_check/*/`. Le **support de livraison
-réel** — image montée en lecture seule — n'est jamais exercé. C'est exactement ce qui a
-laissé passer le défaut de configuration : dans un dossier extrait, le chemin portable
-est inscriptible et la règle A36 n'atteint jamais la branche « config utilisateur ».
+**Le défaut.** Les quatre premières phases de `smoke_package.sh` tournent sur un dossier EXTRAIT, donc
+INSCRIPTIBLE — `squashfs-root/usr`, `dist/NeoST.app/Contents`, `_check/*/`. Le support de livraison réel,
+une image montée en lecture seule, n'y est jamais exercé. Dans un dossier extrait, le
+chemin portable est inscriptible et la règle d'emplacement de `neost.cfg` (`src/util/ConfigPath.hpp`) n'atteint jamais la
+branche « config utilisateur » : c'est ce qui a laissé passer le défaut de configuration de macOS.
 
 **Portée réelle de ce défaut : 5 paquets sur 8, pas seulement macOS.** Aucun paquet ne
 livre de `neost.cfg` portable (vérifié sur les huit), donc tout support monté en lecture
@@ -195,60 +199,47 @@ dont le contenu est monté en lecture seule par construction. Le `.zip` Windows 
 (l'utilisateur l'extrait dans un dossier inscriptible), l'APK a sa propre logique de
 stockage, le bundle web n'est pas concerné.
 ⚠ Pour le `.dmg`, c'est **mesuré** ; pour les AppImage, c'est **déduit** de trois faits
-vérifiés (aucun `neost.cfg` livré, montage en lecture seule, règle A36) — pas exécuté,
+vérifiés (aucun `neost.cfg` livré, montage en lecture seule, règle d'emplacement de `neost.cfg`) — pas exécuté,
 faute de machine Linux. La distinction est maintenue exprès.
 
-**La garde SYSTÈME est posée** (2026-09-01, après coup) : `smoke_package.sh` reçoit une
-**5ᵉ phase** qui retire le droit d'écriture sur le paquet, relance le binaire livré
-depuis un répertoire EXTÉRIEUR et vérifie qu'il démarre en rendant une image **sans rien
-déposer dans son paquet**. Elle ne prouve pas le réglage lui-même — l'écriture de
-`neost.cfg` est le fait du binaire GUI, qu'aucune CI ne peut lancer faute d'affichage —
-mais la PROPRIÉTÉ dont ce défaut n'était qu'un cas. Mutation : une écriture délibérée
-dans le paquet est détectée ; les permissions sont rendues même en cas d'échec.
-⚠ `chmod` et non un vrai montage : celui-ci dépend de la plateforme (hdiutil, FUSE,
-root) alors que le retrait du droit d'écriture capture la même propriété partout. Sous
-MSYS2 il est largement inopérant — la phase y est faible, et c'est écrit dans le script
-plutôt que sous-entendu.
-📌 Trouvé en la posant : `neost-headless` résout `disks/diskA.st` par rapport au
-RÉPERTOIRE COURANT, là où le frontend GUI résout par rapport au binaire. C'est toujours
-vrai (revérifié le 2026-11-12, disquette par défaut rétablie le même jour) :
-- **sans `--disk`**, la disquette par défaut `disks/diskA.st` est cherchée dans le
-  répertoire courant ; lancé d'ailleurs que du paquet, le headless ne la trouve pas et
-  démarre **lecteur vide, sans échec** (`drive A: empty (default disks/diskA.st not
-  found)`). Trouvée, elle est montée et ses écritures restent en RAM : le fichier
-  livré n'est jamais modifié ;
-- **`--disk` relatif** se résout lui aussi par rapport au répertoire courant, mais un
-  média NOMMÉ et introuvable fait **échouer** le run (code 1).
+**Garde système : phase 5/5 de `tools/smoke_package.sh`** (2026-09-01). Elle retire le droit d'écriture
+sur le paquet, relance le binaire livré depuis un répertoire EXTÉRIEUR et vérifie qu'il démarre en rendant
+une image **sans rien déposer dans son paquet**. Elle ne prouve pas le réglage lui-même — l'écriture de
+`neost.cfg` est le fait du binaire GUI, qu'aucune CI ne peut lancer faute d'affichage — mais la PROPRIÉTÉ
+dont ce défaut n'était qu'un cas. Mutation : une écriture délibérée dans le paquet est détectée ; les
+permissions sont rendues même en cas d'échec.
+⚠ `chmod` et non un vrai montage : celui-ci dépend de la plateforme (hdiutil, FUSE, root) alors que le
+retrait du droit d'écriture capture la même propriété partout. Sous MSYS2 il est largement inopérant — la
+phase y est faible, et c'est écrit dans le script.
+La phase passe ROM et disquette en chemins **absolus**, parce que `neost-headless` résout ses médias par
+rapport au répertoire courant : [DEV § Débogage headless](../DEV.md#débogage-headless-loutil-n1).
 
-Sans conséquence pour l'utilisateur (le headless est l'outil de débogage, lancé depuis
-le dépôt) ; la phase 5 passe donc ROM et disquette en chemins **absolus**.
+**Garde unitaire : `tests/selftest_logic.cpp`**, vérifiée par mutation. Écrire une config dans un dossier
+qui n'existe pas encore doit réussir et créer le dossier ; `src/gui/AppConfig.cpp` entre dans
+`neost-selftest` pour cela (il ne dépend pas d'ImGui). Mutation : correctif retiré → **2 FAIL**. Le test
+voisin de la règle d'emplacement était PUR — il prouvait quel chemin la règle retient, jamais qu'on sache
+y écrire.
 
-**La garde UNITAIRE est posée et vérifiée par mutation.** `tests/selftest_logic.cpp` teste
-désormais l'ÉCRITURE et non plus seulement la règle : écrire une config dans un dossier
-qui n'existe pas encore doit réussir et créer le dossier. `src/gui/AppConfig.cpp` entre
-dans `neost-selftest` pour cela (il ne dépend pas d'ImGui). Mutation : correctif retiré
-→ **2 FAIL**. Le test voisin d'A36 était PUR — il prouvait quel chemin la règle retient,
-jamais qu'on sache y écrire ; le défaut s'est logé dans l'intervalle exact entre les deux.
-
-## Windows x64 — ⭘ jamais lancé hors CI
+## Windows x64
 
 `NeoST-0.6-windows-x86_64.zip`. Aucune machine Windows ici. Le `.zip` n'est pas signé
 (décision assumée : token FIPS/HSM obligatoire depuis 2023, et SmartScreen n'est qu'un
-clic, pas un cul-de-sac — cf. `docs/RELEASE.md`). Le protocole ci-dessus s'applique tel
-quel ; `run_perfbench.py --budget` gère déjà le suffixe `.exe`.
+clic, pas un cul-de-sac —
+[Signature et notarisation : état et recette](RELEASE.md#signature-et-notarisation--état-et-recette)).
+Le protocole ci-dessus s'applique tel quel ; `run_perfbench.py --budget` gère déjà le suffixe `.exe`.
 
-## Android arm64 — ◐ émulateur arm64 API 36, jamais posé sur un appareil
+## Android arm64
 
-`NeoST-0.6-android-arm64-debug.apk`. Le cœur seul a été validé sous `qemu-aarch64`
-(2026-08-11, image et son identiques au bit près, cf. `packaging/android/README.md`) ;
-l'APK **entier** a tourné sur l'**émulateur Android arm64 API 36** le 2026-11-12. Ce
-n'est **pas** un appareil réel : la case « appareil » reste vide — rien ici ne dit le
-GPU (l'émulateur rend en SwiftShader), le tactile, l'audio ni la thermique d'un vrai
-téléphone.
+`NeoST-0.6-android-arm64-debug.apk`. L'APK **entier** a tourné sur l'**émulateur Android arm64 API 36**
+le 2026-11-12. Ce n'est **pas** un appareil réel : la case « appareil » reste vide — rien ici ne dit le
+GPU (l'émulateur rend en SwiftShader), le tactile, l'audio ni la thermique d'un vrai téléphone.
+Lancement de l'AVD, piège de l'AVD par défaut (1 cœur, 2 Go : lancer en `-cores 4 -memory 3072`) et
+recette des touches : [Essayer sur l'émulateur Android](../packaging/android/README.md#essayer-sur-lémulateur-android).
+Cœur seul sous `qemu-aarch64` (2026-08-11) : [Valider le cœur arm64 sous QEMU](../packaging/android/README.md#valider-le-cœur-arm64-sous-qemu).
 
 **Config** : MacBook Air M1, 8 cœurs, 8 GiO, macOS 15.6 ; émulateur 35.4.9, AVD
 `Medium_Phone_API_36` (image `google_apis_playstore/arm64-v8a`, 1080×2400, rendu
-`swangle_indirect`), lancé `-no-window -no-audio -no-snapshot -cores 4 -memory 3072`.
+`swangle_indirect`).
 **APK** : artefact CI `NeoST-dev-ede89f6-android-arm64-debug.apk` (run « Artefacts
 (release) » 43198943692), puis un APK debug construit sur ce poste avec la page ROM.
 
@@ -260,19 +251,39 @@ téléphone.
 | 4. Exécution | ✅ boot EmuTOS (logo puis bureau GEM) depuis les assets déballés ; souris au doigt ; **clavier** : `Ctrl+R`, `Ctrl+O`, `Ctrl+N`, saisie, Échap, Entrée reçus par le ST (captures, recette au README) ; **ROM** : bascule `etos192fr` (50 Hz, saisie AZERTY par la table FR), reprise au relancement ; `etos256fr` en STE. Défaut trouvé et corrigé : « REWIND: OFF » débordait de son bouton dans l'en-tête du menu. |
 | 5. Débit | — non mesuré : `--budget` vise le headless, et un émulateur sur Mac ne dirait rien d'un téléphone. |
 
-⚠ **Piège de l'AVD par défaut** (1 cœur, 2 Go) : la mémoire de l'invité swappe,
-SystemUI part en ANR, et l'application ne reçoit plus rien — on croit à un défaut du
-frontend. `-cores 4 -memory 3072` le lève.
+## Raspberry Pi (borne)
 
-## Raspberry Pi (borne) — ⭘ aucun budget temps réel mesuré
-
-`NeoST-0.6-raspberry-aarch64.AppImage` / `-pi400-`. **C'est la cible qui motive A12** :
+`NeoST-0.6-raspberry-aarch64.AppImage` / `-pi400-`. **C'est la cible qui motive ce registre** :
 le mode borne est un objectif déclaré du projet, et personne ne sait si un Pi tient le
 temps réel. `--budget` a été écrit pour ça, et `_cpu_name()` interroge
 `/proc/device-tree/model` en premier — c'est là que le Pi met son identité. Une passe
 prend cinq minutes le jour où un Pi est branché.
 
-## Linux x86_64 — ⭘ non consigné
+## Linux x86_64
 
 `NeoST-0.6-x86_64.AppImage` / `-aarch64`. La plateforme est un poste de dev du projet
 (CachyOS), mais aucune passe sur le PAQUET n'est consignée.
+
+## Navigateurs (page web) — essais du 2026-12-19
+
+Relevé daté, venu de [DEV § Builds spécialisés](../DEV.md#builds-spécialisés), qui garde la règle JSPI, l'avis
+`#browserNotice`, la boucle de repli et la recette de la sonde Safari
+([WebAssembly : trames garées et JSPI](../DEV.md#webassembly--trames-garées-et-jspi)). Il ne suit pas le
+protocole en cinq pas et ne remplit aucune case de la ligne « Web » du tableau de tête, qui porte sur le
+paquet `web-wasm.zip` de la release 0.6.
+
+**Navigateurs.** Essayés le 2026-12-19 sur macOS : Chrome 159 et Firefox 162 par le banc
+(`--browser firefox`), Safari 27.2 par une page sonde servie en local (Safari n'est pas
+pilotable sans « Allow remote automation ») ; sonde non versionnée, recette : elle charge `index.html` dans un cadre de
+même origine, lit `ready`, `Module.neostJspi` et la barre d'état, capture l'écran du ST par
+`neost_screenshot`, monte la disquette du blit HOG du banc, et poste le tout à son serveur ;
+`open -a Safari http://127.0.0.1:PORT/sonde.html`. Les trois ont JSPI. Sans JSPI, la page le dit
+sous l'écran (`#browserNotice`). Démarrage accéléré de la Workstation mesuré en enveloppant
+`WebAssembly.promising` (temps passé dans chaque trame, trous entre deux) : chiffres au
+[CHANGELOG 0.7.9](archive/CHANGELOG_0.7.md#079--débogueur-complet-paint-editor-workstation-en-un-clic-serveur-mcp-2026-12-20).
+Sans JSPI, la boucle de repli (`mainLoopBody`) enchaîne les trames du démarrage accéléré par tranches de
+50 ms.
+
+**Médias gardés dans le navigateur.** La case « Keep my floppies » (montage IDBFS `/uploads`) date du
+2026-12-19. Verrou Web Locks par base : la page qui se recharge retente 2 s ; l'ancienne page tient le
+verrou ~200 ms, mesuré sous Chrome 159.

@@ -7,10 +7,9 @@
 //    · LIRE le registre `reg`  : lecture à $FA0000 + reg*512            (/ROM4)
 //    · ÉCRIRE `data` dans `reg`: lecture à $FB0000 + reg*512 + data*2   (/ROM3)
 //  Source de vérité : BUSENEC.I du pilote de l'auteur du montage (etherne.zip —
-//  getBUS lit via rom4=$FA0000, putBUS écrit via rom3=$FB0000). ⚠ Les fenêtres
-//  ont été INVERSÉES dans NeoST jusqu'au 2026-08-27 : les selftests passaient
-//  (mêmes constantes des deux côtés) mais le vrai ENEC.STX ne pouvait ni lire ni
-//  écrire — découvert à la première session STinG réelle. NeoST décode cette
+//  getBUS lit via rom4=$FA0000, putBUS écrit via rom3=$FB0000). ⚠ Un selftest aux
+//  mêmes constantes des deux côtés ne prouve pas ce sens : seul le vrai ENEC.STX
+//  le fait. NeoST décode cette
 //  fenêtre dans Bus::read8Slow quand une NE2000 est attachée — extension NeoST,
 //  cf. docs/EXTENSIONS.md § EtherNEC et docs/HATARI_DIVERGENCES.md § Extensions.
 //
@@ -142,9 +141,8 @@ private:
     uint8_t config3_ = 0;               // CONFIG3 : PNP, FUDUP, LEDS1-0, SLEEP, PWRDN, ACTIVEB
 
     // RAM tampon de la NIC (anneau RX + tampon TX). Allouée DÈS la construction :
-    // vide tant qu'enabled_ était faux, serialize() écrivait un vecteur de taille 0
-    // et l'invariant « mem_ taille inattendue » rejetait AU CHARGEMENT tout .state
-    // pris en config par défaut (sans EtherNEC) — F7/« load state » échouait toujours.
+    // vide, serialize() écrirait un vecteur de taille 0 et l'invariant « mem_ taille
+    // inattendue » rejetterait AU CHARGEMENT tout .state pris sans EtherNEC.
     std::vector<uint8_t> mem_ = std::vector<uint8_t>(std::size_t(kMemSize), 0);
 
     void loadProm();                         // PROM d'adresse → mem_[0..31]

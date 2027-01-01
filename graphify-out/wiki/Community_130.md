@@ -1,50 +1,40 @@
 # Community 130
 
-> 393 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Changelog — NeoST** (520 connections) — `CHANGELOG.md`
-- **2026-11-24 — Web : disques durs dans la page, lien de cours, états avec disquettes** (3 connections) — `CHANGELOG.md`
-- **2026-11-25 — Libretro : archives, options en français, netplay au clavier** (3 connections) — `CHANGELOG.md`
-- **2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030** (3 connections) — `CHANGELOG.md`
-- **2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée** (3 connections) — `CHANGELOG.md`
-- **2026-11-18 — Web : save-states, TOS déposé, capture d'écran** (2 connections) — `CHANGELOG.md`
-- **2026-11-26 — GUI et borne : disquettes en archive** (2 connections) — `CHANGELOG.md`
-- **2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro** (2 connections) — `CHANGELOG.md`
-- **2026-12-05 — Falcon : registres verticaux du VIDEL, musique de Lockup, Audio In** (2 connections) — `CHANGELOG.md`
-- **2026-12-05 — MFP : décompte engagé à l'arrêt ; ST Connexion débloqué, Obnoxious réduite** (2 connections) — `CHANGELOG.md`
-- **2026-12-05 — SSI du DSP56001 (suite) ; le son DMA du STE s'arrête sur RESET** (2 connections) — `CHANGELOG.md`
-- **2026-12-09 — Falcon030 : blitter et 68030, Beams passe le tunnel vert** (2 connections) — `CHANGELOG.md`
-- **A42 soldé : l'élection de l'IRQ MFP voit enfin tout le lot de dispatch (2026-09-03)** (2 connections) — `CHANGELOG.md`
-- **Fenêtre « Keyboard » : le clavier ST en photo, toutes ses touches cliquables (2026-08-21)** (2 connections) — `CHANGELOG.md`
-- **Headless : disquette A montée d'office, smoke des paquets (2026-11-12)** (2 connections) — `CHANGELOG.md`
-- **Images IPF (SPS/CAPS) dans les lecteurs A et B, sans libcapsimage (2026-10-22)** (2 connections) — `CHANGELOG.md`
-- **Inventaire des hypothèses ST dans le code (2026-11-10)** (2 connections) — `CHANGELOG.md`
-- **Le poll de timer MFP passe à 0 px de l'oracle — et la divergence qu'on croyait tenir n'existait plus (2026-09-02)** (2 connections) — `CHANGELOG.md`
-- **Le PSG grésillait dans Super Hang-On : un digidrum à 45 kHz décimé de 61 % (2026-09-02)** (2 connections) — `CHANGELOG.md`
-- **Porte d'échange du cœur 68000 (2026-11-10)** (2 connections) — `CHANGELOG.md`
-- **Porte d'échange élargie : parcours, collection, Mega STE à 16 MHz (2026-11-10)** (2 connections) — `CHANGELOG.md`
-- **Réseau : FujiNet + modem Hayes + EtherNEC + anneau MIDI (2026-08-12)** (2 connections) — `CHANGELOG.md`
-- **0.5.2 — la 0.5.1, mais réellement livrée (2026-08-10)** (1 connections) — `CHANGELOG.md`
-- **0.5.4 — dongles, ports, MIDI vérifié (2026-08-23)** (1 connections) — `CHANGELOG.md`
-- **0.5 « Newborn » — première release taguée (2026-08-10)** (1 connections) — `CHANGELOG.md`
-- *... and 368 more nodes in this community*
+- **0.8.0 — Mesures de vrais Atari : Falcon, Mega STE et 68000 (2026-12-30)** (12 connections) — `CHANGELOG.md`
+- **Relevés d'avant et d'après, par banc** (8 connections) — `CHANGELOG.md`
+- **Après la 0.8.0** (5 connections) — `CHANGELOG.md`
+- **Changelog — NeoST** (5 connections) — `CHANGELOG.md`
+- **68000 et 68030** (1 connections) — `CHANGELOG.md`
+- **Bancs, sources et CI** (1 connections) — `CHANGELOG.md`
+- **Bureau, page web et libretro** (1 connections) — `CHANGELOG.md`
+- **Clavier, MIDI, série et réseau** (1 connections) — `CHANGELOG.md`
+- **Disques et page web** (1 connections) — `CHANGELOG.md`
+- **Disquette, disques durs et CD-ROM** (1 connections) — `CHANGELOG.md`
+- **Falcon : coprocesseur et GEMBench 6, avant et après (2026-12-26 → 2026-12-28)** (1 connections) — `CHANGELOG.md`
+- **Falcon : cycles de bus du 68030, valeurs d'avant (2026-12-05 → 2026-12-31)** (1 connections) — `CHANGELOG.md`
+- **Falcon et TT** (1 connections) — `CHANGELOG.md`
+- **Falcon, port hôte du DSP : sonde HIPROBE, contrôle différentiel et banc dsp_lockstep (2026-12-29)** (1 connections) — `CHANGELOG.md`
+- **Libretro** (1 connections) — `CHANGELOG.md`
+- **Linux/m68k** (1 connections) — `CHANGELOG.md`
+- **Mega ST et Mega STE** (1 connections) — `CHANGELOG.md`
+- **Mesures sur machine et documents d'Atari : passes d'ensemble** (1 connections) — `CHANGELOG.md`
+- **Numéros de version sautés** (1 connections) — `CHANGELOG.md`
+- **ST et STE** (1 connections) — `CHANGELOG.md`
+- **TT : banc BUS030, avant et après les cycles de bus du 68030 (2026-12-26)** (1 connections) — `CHANGELOG.md`
+- **TT : cadences de GEMBench 6, avant et après (2026-12-26 → 2026-12-31)** (1 connections) — `CHANGELOG.md`
+- **TT : juge NetBSD, recalages (2026-12-04 → 2026-12-30)** (1 connections) — `CHANGELOG.md`
+- **Versions archivées** (1 connections) — `CHANGELOG.md`
+- **YM2149 : inversions de Sync-Square avant et après le filtre U507 (2026-12-29)** (1 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 683](Community_683.md) (7 shared connections)
-- [Community 154](Community_154.md) (7 shared connections)
-- [Community 71](Community_71.md) (6 shared connections)
-- [Community 587](Community_587.md) (6 shared connections)
-- [Community 314](Community_314.md) (5 shared connections)
-- [Community 906](Community_906.md) (5 shared connections)
-- [Community 350](Community_350.md) (4 shared connections)
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 520 (95%)
-- INFERRED: 25 (5%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -5,6 +5,17 @@ directement dans le dépôt NeoST (« vendorisée ») du cœur 68000 cycle-exact
 [Moira](https://github.com/dirkwhoffmann/Moira) de Dirk W. Hoffmann (licence MIT,
 cf. `LICENSE`).
 
+**Ce que contient ce fichier.** Épingle courante : `990e3d57` (2026-12-11), celle de
+`tools/run_moira_runner.sh`. D'abord le journal des mises à jour amont, de la plus récente à
+la plus ancienne : méthode de fusion, conflits, état sérialisé et contrôles de chacune.
+Ensuite les patches et adaptations de NeoST, une section par sujet (68030, 68000, STOP, IACK,
+watchpoints, opcodes GEMDOS, caches), avec la source gradée et la garde de chacun, et
+l'histoire de la vendorisation (pin d'origine, banc `Runner`). Deux analyses sorties du
+`TODO.md` § 9 y sont rangées : les crochets amont (sous la mise à jour `57a7035f`) et la
+sérialisation amont (sous « Sauvegarde des caches du 68030 »). La liste courte des patches à
+reconfronter à chaque import est dans
+[la porte du cœur](../../docs/CPU_SWAP_GATE.md#patches-de-neost-à-vérifier-à-chaque-import).
+
 ## Import pour la 0.7.0
 
 L'arbre de départ de cet import est le [Moira 6.0b1 officiel de Dirk W.
@@ -22,6 +33,10 @@ Les adaptations NeoST du bus et de la prélecture à la cible des appels sont co
 Les cinq tests amont passent sur le cœur intégré (260 assertions). Dans la suite `Unit`,
 199 cas sur 200 passent. Le sous-cas « 68030 pipe stages » reproduit les deux écarts
 décrits dans la mise à jour du 6 décembre.
+
+Contrôle du 2026-12-11 (épingle `990e3d57`, PR #63 à #67) : les empreintes CPU, machine
+et état complet concordent avec le binaire précédent toutes les 20 trames pendant
+200 trames sur ST (TOS 1.04 FR), TT (3.06 UK) et Falcon (4.04).
 
 ### Mise à jour amont du 2026-12-09 : `6fe85982` → `8668f3d8`
 
@@ -225,6 +240,35 @@ verts sur TT et ST. `tools/run_moira_runner.sh` à la nouvelle épingle, sans
 adaptation : Unit (184 cas, dont `BusErrorTests` et `MmuExecTests` des PR #55 et
 #56, `HookTests`, `SerializationTests`), UnitFast, Smoke, SequenceUAE020/030,
 RetryMoira030/040 verts.
+
+#### Crochets amont à la place de patches locaux — analyse à l'épingle `57a7035f`
+
+Analyse sortie du `TODO.md` § 9 (item *Crochets amont à la place de patches locaux*,
+P3 ⭘, cœur, toujours ouvert là-bas). Elle date de l'épingle `57a7035f` et reste à relire
+contre l'épingle courante `990e3d57`.
+
+L'épingle `57a7035f` ajoute des délégués que NeoST ne surchargeait pas encore (mise à
+jour sans refonte de l'adaptateur).
+
+- **Remplaçable** : `illegalOpcodeHook` (patch `MoiraInterface.h` + `execIllegal`) par une
+  surcharge de `handleIllegal(opcode, pc)`, appelé au même point, qui fait le même
+  `prefetch<C, POLL>()` quand `pc` ne change pas. L'amont l'appelle aussi pour BKPT sur
+  68010 et suivants : $4848-$484F n'est pas un opcode GEMDOS, la surcharge y rendrait
+  `false`.
+- **Observateur de TRAP** (`willExecute(TRAP)`, délégué amont, pas un patch) :
+  `handleTrap` rendant `false` le servirait 4 cycles plus tôt, sans gain.
+- **Non remplaçables** : le verrou TAS (`setBusLock`, arbitrage du blitter) —
+  `acceptsTasWrite` supprime l'écriture (Mega Drive), il ne tient pas le bus ;
+  `MOIRA_NOTIFY_PC`/`didChangePC` ne recoupe aucun patch (ni `pcRelData`, ni la carte de
+  chaleur).
+- **Nouveau, sans patch à retirer** (texte du 2026-11-30) : `ciin` (entrée CIIN du 68030)
+  pour les E/S du TT et du Falcon, aujourd'hui cachables sauf TT0/TT1 ou page PMMU à CI ;
+  brochage à prendre dans les schémas TT/Falcon (`tools/setup_silicon_refs.sh`), [F] tant
+  qu'il n'est pas lu. **Phrase périmée** : `ciin` est surchargé depuis le 2026-12-04
+  (`src/core/Cpu68k.cpp`).
+
+Chaque bascule passe par la porte (`TODO.md` § 2, [porte du cœur](../../docs/CPU_SWAP_GATE.md))
+et `tools/run_moira_runner.sh`.
 
 ### Mise à jour amont du 2026-11-30 : `c6fbb4ea` → `67e7a468`
 
@@ -1025,6 +1069,26 @@ ainsi le contenu vu par le processeur, même quand il diffère de la RAM.
 `operator<<`), dans un autre ordre (tableau par tableau, l'amont entrée par entrée) ; il reste tant que `StateArchive` ne parle pas ce protocole
 (`TODO.md` § 9, *Sérialisation amont du cœur*).
 
+### Sérialisation amont du cœur — analyse du 2026-11-30
+
+Analyse sortie du `TODO.md` § 9 (item *Sérialisation amont du cœur*, P3 ⭘, cœur, toujours
+ouvert là-bas). Les numéros « v71 » et « v72 » datent du 2026-11-30 : le format d'état a
+changé depuis.
+
+`Moira::serialize(A&)` (épingle `57a7035f`) transfère tout l'état du cœur ; NeoST garde son
+format par champ (`serializeState`/`serialize030`, v71) et le patch
+`Cache::serializeStorage`. L'amont n'est aujourd'hui qu'un témoin : `Cpu68k::coreChecksum()`
+et le test « Moira amont — checksum témoin » (`neost-selftest`) vérifient qu'un rechargement
+rend le même checksum. **Limite** : le témoin ne voit pas un champ resté à sa valeur de
+départ des deux côtés (`loopModeDelay`, `fpu.unimp`, PMMU 040 : inertes sur M68000/M68030).
+Depuis le Falcon à 68040 (format v88), `serialize040` (`src/core/Cpu68k.cpp`) sauve la PMMU
+du 68040 et `fpu.unimp` ; seul `loopModeDelay` (68010, non instancié) reste hors état.
+
+À décider : faire parler à `StateArchive` le protocole `operator<<` de l'amont (retire
+`serializeStorage`, suit l'amont sans relecture champ par champ), en gardant les contrôles
+de domaine de NeoST (`ar.check`) et le refus d'une autre version (nouveau format, v72).
+L'amont rejette aussi un état d'une autre version de Moira (`SnapshotError`).
+
 ## MC68030 : défaut de prefetch, adresse de l'étage B et cible d'un changement de flot (2026-12-04)
 
 Avant : la trame $B d'un défaut sur le flot d'instructions (SSW FB + RB) portait 0 à
@@ -1110,7 +1174,10 @@ Deux patches locaux du 2026-12-09 (`2d238cee`), intégrés par l'amont le même 
 forme réécrite (PR #61 et #62, épingle `8668f3d8`) : ce ne sont plus des patches NeoST. Voir
 « Mise à jour amont du 2026-12-09 » en tête de fichier pour ce qui a changé entre la copie
 locale et la version fusionnée. Le récit de la panne de `ld.so` qui les a motivés (relogement
-appliqué deux fois, `nonzero padding in e_ident`) reste dans `CHANGELOG.md` au 2026-12-09.
+appliqué deux fois, `nonzero padding in e_ident`) reste dans
+[`docs/archive/CHANGELOG_0.7.md`](../../docs/archive/CHANGELOG_0.7.md#2026-12-09--linuxm68k-sur-falcon030-falcon-à-68040-et-tt030),
+entrée « 2026-12-09 — Linux/m68k sur Falcon030, Falcon à 68040 et TT030 » (le bourrage `e_ident` y est décrit sans
+le message littéral).
 
 ## MC68030, registres de traduction transparente avec TC.E à zéro
 
@@ -1118,6 +1185,8 @@ appliqué deux fois, `nonzero padding in e_ident`) reste dans `CHANGELOG.md` au 
 lorsque la traduction de pages est coupée. `MMU030::translate` renvoie alors
 l’adresse directement en cas d’absence de correspondance. DSPBench 3.0b sur
 Falcon termine avec TC à zéro et TT1.CI couvrant le port hôte du DSP.
+Correctif du 2026-12-10 : TT0/TT1.CI pris en compte avec TC.E à zéro avant tout
+accès aux tables ; contrôle par le compteur MFP du Falcon et DSPBench 3.0b.
 Le test de régression est dans `tests/tt_ciin_logic.cpp`.
 
 ## MC68030, immédiats vers registre de données (2026-12-11)

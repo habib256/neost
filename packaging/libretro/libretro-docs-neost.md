@@ -6,6 +6,11 @@ description: "RetroArch NeoST core (Atari ST, STE, Mega ST, Mega STE, TT030, Fal
 <!--
   Draft for libretro/docs (docs/library/neost.md), following docs/meta/core-template.md.
   Kept in the NeoST repository until the core is proposed; not published by NeoST.
+  Derived from packaging/libretro/README.md, which is authoritative: sections TOS,
+  Content (with "Private copies"), Core options and automatic behaviour (with "States
+  and cheats") and Controls (with its "Netplay" paragraph). Resynchronise before sending.
+  The relative links (../development/licenses.md, ../guides/softpatching.md) target the
+  libretro/docs tree, not this repository: do not "repair" them.
 -->
 
 # Atari - ST/STE/TT/Falcon (NeoST)

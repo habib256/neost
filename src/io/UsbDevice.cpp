@@ -15,8 +15,8 @@ const std::vector<uint8_t> keyboardReport = {
     0x15,0, 0x25,1, 0x75,1, 0x95,8, 0x81,2, 0x95,1, 0x75,8, 0x81,1,
     0x95,5, 0x75,1, 0x05,8, 0x19,1, 0x29,5, 0x91,2,
     // Logical/Usage Maximum à $7F et non $65 : Help ($75) et Undo ($7A) sont émis par
-    // Machine et tombaient hors de la plage déclarée — [B] HID 1.11 § 6.2.2.7 : une
-    // valeur de tableau hors de Logical Min/Max est ignorée par l'hôte.
+    // Machine — [B] HID 1.11 § 6.2.2.7 : une valeur de tableau hors de Logical Min/Max
+    // est ignorée par l'hôte.
     0x95,1, 0x75,3, 0x91,1, 0x95,6, 0x75,8, 0x15,0, 0x25,0x7F,
     0x05,7, 0x19,0, 0x29,0x7F, 0x81,0, 0xC0
 };

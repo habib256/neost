@@ -110,7 +110,7 @@ cycles. Grade **D**.
     N. Pomarède, `makefile.st` ») et la note « D (attendus du cœur UAE) tant que non rejoués sur le
     fer ».
 
-  Sources : `/Users/gistair/src/neost/CHANGELOG.md:5384` ;
+  Sources : `/Users/gistair/src/neost/CHANGELOG.md:5384` (depuis le 2027-01-01 : `docs/archive/CHANGELOG_0.6.md`, entrée du 2026-10-20) ;
   `/Users/gistair/src/neost/docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md:373`.
 
 ### Inferences

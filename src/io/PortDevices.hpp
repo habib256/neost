@@ -8,8 +8,8 @@
 //  sonder. Le modèle est PHYSIQUE : chaque port reçoit au plus un périphérique, et
 //  ils coexistent (une clé Leader Board dans le joystick 1, un DAC Pro Sound sur
 //  l'imprimante, une clé Cubase dans la cartouche — comme sur une vraie machine).
-//  On peut aussi se tromper de port, comme avec le vrai objet : Leader Board
-//  branchée dans le port souris ne sera pas vue par le jeu.
+//  Chaque périphérique ne se branche que sur le port que sonde son logiciel
+//  (PortDevices::fits) : Leader Board dans le port souris est refusée par plug().
 //
 //  Inventaire repris de Steem SSE 3.9+ (stports.h TDongle, ior.cpp/iow.cpp/ikbd.cpp/
 //  run.cpp, SSE_DONGLE_*) et, pour les protocoles d'origine Amiga, de WinUAE
@@ -81,7 +81,7 @@ public:
     static Port        defaultPort(Device d);          // le port que le logiciel sonde
     static bool        fits(Port p, Device d);         // le port que sonde son logiciel (ou None)
 
-    // Branche `d` sur `p` (None = débranche). Faux si le connecteur ne convient pas.
+    // Branche `d` sur `p` (None = débranche). Faux si `p` n'est pas le port de `d` (fits).
     bool   plug(Port p, Device d);
     Device at(Port p) const { return dev_[size_t(p)]; }
     void   unplugAll();
@@ -92,17 +92,17 @@ public:
 
     void reset();   // état volatil seulement ; les périphériques restent branchés
 
-    // --- Port série ---------------------------------------------------------
+    // Port série.
     // Écriture du port A du PSG (R14) : bits RTS (3) / DTR (4). `now` = cycle CPU.
     void onPortA(uint8_t a, int64_t now, Mfp& mfp);
     // Lecture GPIP ($FFFA01) : recouvre les bits pilotés (B.A.T. II, Music Master).
     void gpipRead(uint8_t& v, int64_t now) const;
 
-    // --- Ports joystick -----------------------------------------------------
+    // Ports joystick.
     // Sonde IKBD : recouvre les nibbles de direction (bits 0-3) des deux ports.
     void onJoystick(uint8_t& joy0, uint8_t& joy1);
 
-    // --- Bouton de cartouche ------------------------------------------------
+    // Bouton de cartouche.
     void pressButton(Mfp& mfp);
     void onVbl(Mfp& mfp);
     bool buttonPressed() const { return pressed_; }

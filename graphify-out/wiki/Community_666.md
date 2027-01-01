@@ -1,63 +1,64 @@
 # Community 666
 
-> 29 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **DEV.md — Guide développeur NeoST** (18 connections) — `DEV.md`
-- **Scu** (17 connections) — `src/io/Scu.hpp`
-- **Architecture** (8 connections) — `DEV.md`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
-- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
-- **Disque dur GEMDOS (`GemdosHd`)** (5 connections) — `DEV.md`
+- **Scu** (16 connections) — `src/io/Scu.hpp`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **SCC Z85C30 (Mega STE, TT, Falcon)** (9 connections) — `docs/IMPLEMENTED.md`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
 - **.wrScu()** (4 connections) — `src/core/Bus.hpp`
-- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.processIack()** (4 connections) — `src/io/Scc.hpp`
+- **.reset()** (4 connections) — `src/io/Scu.hpp`
+- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **SCC et SCU — refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.rdScu()** (3 connections) — `src/core/Bus.hpp`
 - **.read8()** (3 connections) — `src/io/Scu.hpp`
-- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.syncState()** (3 connections) — `src/io/Scu.hpp`
+- **SCC : bouclages** (3 connections) — `docs/IMPLEMENTED.md`
+- **SCC : registres, décodage et validation** (3 connections) — `docs/IMPLEMENTED.md`
 - **.write8()** (2 connections) — `src/io/Scu.hpp`
+- **SCC et SCU — écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **SCC : interruptions et statuts externes** (2 connections) — `docs/IMPLEMENTED.md`
 - **.gatedLevel()** (1 connections) — `src/io/Scu.hpp`
-- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
 - **gpr1** (1 connections) — `src/io/Scu.hpp`
 - **gpr2** (1 connections) — `src/io/Scu.hpp`
 - **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
 - **sysIntMask** (1 connections) — `src/io/Scu.hpp`
-- **sysIntState** (1 connections) — `src/io/Scu.hpp`
-- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
-- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
-- **Bisect** (1 connections) — `DEV.md`
-- *... and 4 more nodes in this community*
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 587](Community_587.md) (4 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 - [Community 676](Community_676.md) (2 shared connections)
-- [Community 103](Community_103.md) (2 shared connections)
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 683](Community_683.md) (1 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 424](Community_424.md) (2 shared connections)
+- [Community 818](Community_818.md) (1 shared connections)
+- [Community 822](Community_822.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `docs/archive/CHANGELOG_0.6.md`
 - `src/core/Bus.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/io/GemdosHd.hpp`
+- `src/io/Scc.hpp`
 - `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (64%)
-- INFERRED: 25 (36%)
+- EXTRACTED: 38 (59%)
+- INFERRED: 26 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -23,11 +23,9 @@ class Profiler;
 class Scheduler;
 class StateArchive;
 
-// NeoST n'a plus qu'UN SEUL cœur 68000 : Moira (cœur de vAmiga, MIT, cycle-exact,
-// timing inter-instructions). L'ancien cœur Musashi — rapide mais NON cycle-exact —
-// a été retiré : il n'apportait plus rien face à Moira. L'énum subsiste avec une
-// seule valeur pour garder les signatures (Machine, headless, WASM, neost.cfg) et
-// la rétro-compat de configuration (cf. parseCore).
+// Un seul cœur 68000 : Moira (cœur de vAmiga, MIT, cycle-exact). L'énum à une valeur
+// garde les signatures (Machine, headless, WASM, neost.cfg) et la rétro-compat de
+// configuration (cf. parseCore).
 enum class CpuCore { Moira };
 
 class Cpu68k {
@@ -98,9 +96,8 @@ public:
 
     // Horloge BUS (8 MHz) ABSOLUE live du cœur, valide à tout instant (même au
     // milieu d'une instruction en PRECISE_TIMING). C'est l'horloge maîtresse :
-    // l'ordonnanceur, le faisceau vidéo et le RTC en dérivent. Remplace l'ancien
-    // sched.now() + cyclesRunInQuantum() (le delta intra-quantum est désormais
-    // intégré au cœur, dispatché par sync()).
+    // l'ordonnanceur, le faisceau vidéo et le RTC en dérivent (le delta intra-quantum
+    // est intégré au cœur, dispatché par sync()).
     int64_t busClockNow() const;
     void rebaseDfbClock(int64_t busDate); // changement du quartz de la carte mère
     int64_t busClockOfInstance() const;   // idem, sans passer par la machine active
@@ -158,11 +155,10 @@ public:
     // événement de l'ordonnanceur ne change l'IPL (pas-à-pas du débogueur).
     bool sleeping() const;
 
-    // A42 (2026-08-30) — CE QUI A GELÉ LA MACHINE. Un halt sans son adresse ne se
-    // diagnostique pas : c'est ce qui a fait passer « No Cooper haltait en Mega ST »
-    // (double faute de bus, FIDÈLE — cf. docs/CASE_STUDIES.md) pour un « ça plante »
-    // pendant des semaines. `valid` est faux tant qu'aucune faute de groupe 0 n'a été
-    // prise ; `addr`/`pc` portent alors la DERNIÈRE (celle qui a doublé la faute).
+    // Ce qui a gelé la machine : un halt sans son adresse ne se diagnostique pas (une
+    // double faute de bus peut être FIDÈLE : No Cooper en Mega ST, cf. docs/CASE_STUDIES.md). `valid` est faux
+    // tant qu'aucune faute de groupe 0 n'a été prise ; `addr`/`pc` portent alors la
+    // DERNIÈRE (celle qui a doublé la faute).
     // Équivalent des `last_*_for_exception_3` d'Hatari ([D] newcpu.c:86-88 @ f0736b24).
     struct Fault {
         bool     valid = false;
@@ -179,8 +175,7 @@ public:
     // tombe hors frontière fait PATIENTER le CPU jusqu'à la prochaine (0..3 cycles). Le
     // Shifter appelle ceci à chaque accès concerné ; le cœur AVANCE son horloge d'autant
     // → l'instruction consomme ces cycles et tous les accès suivants sont décalés (la
-    // contention de bus du vrai matériel). Remplace EN LIVE l'ancien recalage hors-ligne
-    // (applyShifterBusAlignment) : les écritures palette sont désormais datées au cycle
+    // contention de bus du vrai matériel) : les écritures palette sont datées au cycle
     // ALIGNÉ dès recordColorWrite.
     void addBusWaitCycles(int n);
 
@@ -216,7 +211,7 @@ public:
     int64_t cyclesRunInQuantum() const;
     // Horodatage de trace dans le domaine de l'ordonnanceur. Le compteur brut
     // Moira inclut les 40 cycles de reset non facturés au Scheduler ; ce biais
-    // disparaît au premier rebase IACK et faussait les mesures à cheval dessus.
+    // disparaît au premier rebase IACK et fausserait les mesures à cheval dessus.
     int64_t traceClockNow() const;
     // Vrai pendant un appel run(), faux à une frontière d'événement (donc dans un
     // callback de Scheduler::runTo). DISCRIMINANT DE FACTURATION : un stall facturé
@@ -275,13 +270,12 @@ public:
     // VBL niv 4) : la Machine connaît d'avance le cycle bus EXACT de l'événement
     // (grille frameStart + k·cpl) — la broche est alors levée PAR LE HOOK sync()
     // du cœur, EN COURS d'instruction, au cycle près (comme Hatari où CycInt tire
-    // dans do_cycles). Sans ça (modèle bloc), la broche ne montait qu'au dispatch
-    // de l'événement = frontière de bloc, 0..24 cyc APRÈS l'instant vrai (le
-    // dépassement de la dernière instruction) → l'instruction enjambant l'événement
-    // ne la voyait pas à son POLL_IPL → reconnaissance ~1 instruction trop tard,
-    // avec un jitter = dépassement de bloc (cause mesurée au banc poll-entry :
-    // entrées de handler NeoST ≈ Hatari +8..12). Le callback d'événement reste au
-    // bloc (dispatch BLOC conservé) et re-pose la broche (idempotent, filet).
+    // dans do_cycles). Sans ça, la broche ne monterait qu'au dispatch de l'événement
+    // = frontière de bloc, 0..24 cyc APRÈS l'instant vrai (dépassement de la dernière
+    // instruction) : celle qui enjambe l'événement ne la voit pas à son POLL_IPL → reconnaissance ~1
+    // instruction trop tard, avec un jitter = dépassement de bloc (banc poll-entry :
+    // entrées de handler ≈ Hatari +8..12). Le callback d'événement reste au bloc et
+    // re-pose la broche (idempotent, filet).
     void armHblPinAt(int64_t busCycle);
     void armVblPinAt(int64_t busCycle);
 
@@ -451,10 +445,9 @@ public:
 private:
     void initCore();   // (ré)initialise le cœur Moira
 
-    // A33 — ÉTAT PAR INSTANCE. Défini dans le .cpp (il référence des types internes
-    // au cœur) ; possédé ici pour qu'une deuxième machine soit un deuxième objet et
-    // non 25 variables globales à démêler. `activate()` désigne l'instance dont les
-    // callbacks Moira — qui n'ont pas de `this` — doivent voir l'état.
+    // État par instance, défini dans le .cpp (il référence des types internes au
+    // cœur) : une deuxième machine est un deuxième objet. `activate()` désigne
+    // l'instance dont les callbacks Moira — qui n'ont pas de `this` — doivent voir l'état.
     std::unique_ptr<struct CpuState> state_;
     void activate() const;
 

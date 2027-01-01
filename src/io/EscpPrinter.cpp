@@ -1,4 +1,3 @@
-// =============================================================================
 //  EscpPrinter.cpp — cf. EscpPrinter.hpp (modèle, références, limites).
 //
 //  Les pages « C-nn » sont celles de [B] Epson, « ESC/P Reference Manual », éd. de
@@ -6,7 +5,6 @@
 //  suivi d'une page renvoie au manuel de l'imprimante modélisée (référence au même endroit).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "io/EscpPrinter.hpp"
 
 #include <cstring>
@@ -498,9 +496,8 @@ void EscpPrinter::finishArgs() {
     }
     case '*': {                                                 // ESC * m nL nH (C-179)
         const unsigned columns = (unsigned(args_[1]) | unsigned(args_[2]) << 8) & 0x1FFF;
-        // Densité inconnue : les colonnes annoncées sont tout de même consommées, sans
-        // quoi les octets d'image seraient imprimés comme du texte.
-        // Il en va de même d'une densité que ce modèle n'a pas (m = 7 hors EX-800).
+        // Densité inconnue ou absente du modèle (m = 7 hors EX-800) : les colonnes annoncées
+        // sont tout de même consommées, sinon les octets d'image s'imprimeraient en texte.
         const bool known = a <= 7 && (model_->densities >> a & 1);
         beginGraphics(kDensity[known ? a : 0], columns, false);
         if (!known) dataStep_ = -1;                             // données à jeter

@@ -35,17 +35,17 @@
 - ArchState `EXTRACTED`
 - .disassemble() `EXTRACTED`
 - .activate() `EXTRACTED`
-- .serialize() `EXTRACTED`
 - .addMfpWaitCycles() `EXTRACTED`
+- .serialize() `EXTRACTED`
 - .busClockNow() `EXTRACTED`
 - .setBreakpoint() `EXTRACTED`
+- .addPsgWaitCycles() `EXTRACTED`
+- .parseCore() `EXTRACTED`
 - .inRun() `EXTRACTED`
 - .setMegaSteSpeed() `EXTRACTED`
 - .rebaseQuantumAndSync() `EXTRACTED`
 - .breakpointCondition() `EXTRACTED`
 - .normalizeWatchRange() `EXTRACTED`
-- .parseCore() `EXTRACTED`
-- Cpu68k::addAciaWaitCycles() `EXTRACTED`
 - *…and 143 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
@@ -59,9 +59,9 @@
 - drawDebugger() `INFERRED`
 - .reconfigure() `INFERRED`
 - Machine::installSchedulerCallbacks() `INFERRED`
+- retro_run() `INFERRED`
 - .restartLostSession_() `INFERRED`
 - run() `INFERRED`
-- retro_run() `INFERRED`
 - .read8Slow() `INFERRED`
 - drawMenuBar() `INFERRED`
 - drawHeatMapWindow() `INFERRED`

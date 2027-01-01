@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **case_auto_insert_b()** (5 connections) — `tools/run_libretro.py`
-- **drive()** (2 connections) — `tools/run_libretro.py`
-- **swap_in_a()** (2 connections) — `tools/run_libretro.py`
-- **La disquette sœur va dans B lors de l'insertion en A et se restaure avec l'état.** (1 connections) — `tools/run_libretro.py`
+- **WINDOWS_MIDI_SERVICES_2026-11.md** (2 connections) — `docs/archive/WINDOWS_MIDI_SERVICES_2026-11.md`
+- **Port virtuel sous Windows : évaluation de Windows MIDI Services (2026-11-12)** (2 connections) — `docs/archive/WINDOWS_MIDI_SERVICES_2026-11.md`
+- **Port virtuel sous Windows : évaluation de Windows MIDI Services, 2026-11 (archive)** (2 connections) — `docs/archive/WINDOWS_MIDI_SERVICES_2026-11.md`
+- **Recommandation et conditions de réouverture** (1 connections) — `docs/archive/WINDOWS_MIDI_SERVICES_2026-11.md`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `docs/archive/WINDOWS_MIDI_SERVICES_2026-11.md`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

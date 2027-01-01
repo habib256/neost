@@ -1,7 +1,5 @@
-// =============================================================================
 //  GmSynth.cpp — cf. GmSynth.hpp. Seule unité qui instancie TinySoundFont.
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "audio/GmSynth.hpp"
 
 #include <algorithm>
@@ -101,9 +99,7 @@ void GmSynth::close() {
     parser_.reset();
 }
 
-// -----------------------------------------------------------------------------
 //  Octets → événements datés (attente du rendu de la trame)
-// -----------------------------------------------------------------------------
 namespace { constexpr std::size_t kMaxPending = 8192; }   // même filet que Mt32Synth
 
 void GmSynth::byteAt(uint8_t b, int64_t cycle) {
@@ -156,9 +152,7 @@ void GmSynth::apply(const uint8_t* msg, int len) {
     }
 }
 
-// -----------------------------------------------------------------------------
 //  Réglages de voie reçus synthé fermé
-// -----------------------------------------------------------------------------
 //  La page web ne télécharge la banque (5,7 Mo) qu'au premier octet MIDI : un
 //  programme envoie souvent ses Program Change et son volume au démarrage, avant
 //  l'arrivée de la banque. On retient ces réglages et open() les applique ; les notes
@@ -224,9 +218,7 @@ void GmSynth::replayHeld() {
     anyHeld_ = false;
 }
 
-// -----------------------------------------------------------------------------
 //  Rendu d'une trame : le bloc est DÉCOUPÉ aux dates des messages
-// -----------------------------------------------------------------------------
 void GmSynth::render(float* lr, int frames, int64_t frameStartCycle, int64_t frameCycles) {
     if (!synth_ || frames <= 0) { pending_.clear(); return; }
     tsf* f = static_cast<tsf*>(synth_);

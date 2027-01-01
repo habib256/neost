@@ -6,6 +6,25 @@ Orientation et méthode de travail → [`CLAUDE.md`](CLAUDE.md). État → [`CHA
 La [station de travail](docs/WORKSTATION.md) regroupe les options NatFeats et les bancs invités.
 La [Nova VME](docs/NOVA.md) se branche directement sur le bus du TT ou du Mega STE.
 
+**Ce que contient ce document, et quand l'ouvrir** — viser la section par `grep -n '^## ' DEV.md`,
+puis la sous-section par `grep -n '^###' DEV.md` :
+
+- **Architecture**, **Le Bus**, **Le CPU**, **Chaîne d'interruption**, **Ajouter / modifier un
+  composant** : avant de toucher au cœur ou d'y brancher une puce.
+- **Garde-fous (à ne pas faire)** : règles permanentes de conduite d'un chantier.
+- **Modèle d'horloge** : `runFrame`, quartz, wakestate, phase du MFP, trame garée par un blit HOG.
+- **Mode kiosk** : invariants de la borne avant de modifier `gui/App*` ou `KioskMenu`.
+- **Builds spécialisés**, **Bisect** : WebAssembly (construire, JSPI, banc navigateur, IDBFS),
+  Windows, paquets ; bisect à travers `tt-falcon`.
+- **Débogage headless** : options de `neost-headless`, selftest, fuzz, dumps son, sondes
+  `NEOST_*`, pilotage daté, recettes (cartouches de diagnostic, `trace_diff`, oracles Hatari).
+- **Débogueur du bureau**, **Carte de chaleur**, **Éditeur de dessin** : outils du GUI, leurs
+  invariants et leurs bancs.
+- **Référence d’implémentation**, **Disque dur GEMDOS**, **Pièges matériels** : rapport à Hatari,
+  mécanisme de `GemdosHd`, pièges par modèle à relire avant de conclure à un bogue.
+- **Tester sans interrompre le bureau**, **Campagnes locales ST et STE** : bancs sans fenêtre,
+  campagnes de disquettes contre Hatari.
+
 ## Architecture
 
 Deux idées structurantes : **le `Bus` *est* le plan mémoire** (il ne fait que router
@@ -17,11 +36,11 @@ read8/write8 vers les composants), et **le cœur ne dépend pas du GUI**.
   `Machine`, `Scheduler`, `Tracer`/`Symbols`, `Framing`, `MediaScan`, `HostPath`/`ConfigPath` et
   `AppConfig` (le format `neost.cfg` est du parsing pur, donc côté cœur).
 - **`neost_net`** (lib statique, HORS cœur) = la couche réseau hôte : sockets et
-  threads y vivent (`SlirpBackend` toujours ; `Socket`, `HayesModem`, `MidiRing`
+  threads y vivent (`NatBackend` toujours ; `Socket`, `HayesModem`, `MidiRing`
   sous `NEOST_WITH_NET`).
 - **`Machine`** assemble les composants, les branche au `Bus`, encapsule `runFrame()`.
-- **`neost`** (GUI), **`neost-headless`**, **`neost-web`** et l'APK Android partagent
-  `Machine`. Le GUI ajoute GLFW/OpenGL/ImGui/miniaudio et cale la cadence sur la durée
+- **`neost`** (GUI), **`neost-headless`**, **`neost-web`**, le cœur libretro et l'APK Android
+  partagent `Machine`. Le GUI ajoute GLFW/OpenGL/ImGui/miniaudio et cale la cadence sur la durée
   réelle de la trame émulée (50/60/71 Hz, `core/Pacing.hpp`).
 
 ```
@@ -40,13 +59,13 @@ src/
     ShifterMixed.cpp        Trames truquées du ST et du STE rendues par ShifterPixels.
     ShifterInternal.hpp     Outillage commun aux trois unités ci-dessus (non public).
     MmuGlue.hpp             Le MMU + la « colle système » ($FF8001). ⚠ CE N'EST PAS le
-                            GLUE vidéo — il s'appelait Glue.hpp et induisait en erreur.
+                            GLUE vidéo (VideoGlue).
     YM2149.{hpp,cpp}        PSG : registres + synthèse 3 voies + bruit + enveloppe.
     DmaSound.{hpp,cpp}      Son DMA STE + Microwire/LMC1992.
     Blitter.{hpp,cpp}       Blitter ST : données + partage de bus hog ET non-hog (64/64).
     AudioMix.{hpp,cpp}      Chaîne de mixage d'UNE trame (YM horodaté + DMA STE + LMC1992),
-                            partagée par les frontends — elle en était la copie
-                            divergente qui rendait les samples inaudibles en WASM.
+                            partagée par les frontends (une seule copie : ne pas la
+                            redoubler dans un frontend).
     Framing.{hpp,cpp}       Région de CONTENU de la trame (zoom adaptatif) : une seule
                             règle pour le kiosk, la fenêtre bureau et le plein écran WASM.
     BitmapView.{hpp,cpp}    Mémoire lue en plans ST (1/2/4) → ARGB, pour l'explorateur de
@@ -63,7 +82,8 @@ src/
     M68kAsm.{hpp,cpp}       Assembleur d'une ligne 68000 (« Assemble here... »).
     Profiler.{hpp,cpp}      Profileur : cycles et exécutions par adresse (observation, hors état).
     StepBack.{hpp,cpp}      « Step Back » : ancrages aux sorties de pause, rejeu pas à pas.
-    StateArchive.hpp        Sérialisation des save-states.  MachineType.hpp : profils ST→MegaSTE.
+    StateArchive.hpp        Sérialisation des save-states.  MachineType.hpp : profils ST→Falcon.
+    Videl / Crossbar        Falcon030 : vidéo VIDEL, matrice audio (docs/FALCON_BRINGUP.md).
   io/
     Mfp.{hpp,cpp}           MC68901 : IRQ vectorisées, timers A-D, GPIP, USART.
     Ikbd.{hpp,cpp}          ACIA 6850 clavier + commandes/souris/joystick IKBD.
@@ -75,7 +95,9 @@ src/
     IpfImage.{hpp,cpp}      Images IPF SPS/CAPS → flux de cellules → modèle STX (décodeur libre, MAME BSD-3).
     Acsi.{hpp,cpp}          Disque dur ACSI (hdc.c) + rattachement de l'UltraSatan.
     GemdosHd.{hpp,cpp}      Disque dur GEMDOS (dossier hôte → C:), cf. § dédié.
-    Scc.{hpp,cpp}           Z85C30 (Mega STE) ; Scu.hpp : gating d'IRQ Mega STE.
+    Scc.{hpp,cpp}           Z85C30 (Mega STE, TT, Falcon) ; Scu.hpp : gating d'IRQ Mega STE et TT.
+    Tt*.{hpp,cpp}           TT030 : TtRtc, TtScsi (docs/TT_BRINGUP.md).
+    Dsp56001*.{hpp,cpp}     Falcon030 : DSP56001 (cœur, opérations, SCI, désassembleur).
     Fpu.{hpp,cpp}           MC68881 optionnel (SoftFloatX80.hpp).
     Rtc.{hpp,cpp}           RP5C15 (Mega ST/Mega STE).
     MediaScan.{hpp,cpp}     Inventaire des supports (tri, images « sœurs » d'un même jeu).
@@ -85,9 +107,8 @@ src/
     UsbDevice.{hpp,cpp}     Périphériques NetUSBee : énumération, HID clavier/souris et disque BOT/SCSI.
                             Entrées routées par Machine ; temps USB par Isp1160::sync, pas la vidéo.
   net/                      Couche réseau hôte (neost_net) : Socket (TCP/UDP partagé),
-                            HayesModem, MidiRing, NetBackend/SlirpBackend.
-  gui/                      LE frontend fenêtré (A9, 2026-08-30 : main.cpp est passé de
-                            5 100 à 28 lignes, ses 84 globaux `g_*` ont un propriétaire).
+                            HayesModem, MidiRing, NetBackend/NatBackend.
+  gui/                      LE frontend fenêtré.
     App.{hpp,cpp}           `struct App` : TOUT l'état du frontend (ex-`g_*`) + la session
                             (Machine, Audio, MIDI, réseau, écran) + les services que les
                             menus déclenchent (applyConfig, midiOutApply, switchKioskMode…).
@@ -96,7 +117,7 @@ src/
                             chemins, fenêtre, Machine, montages, hôtes audio/MIDI/réseau,
                             ImGui. Renvoie < 0 pour « boucler », sinon un code de sortie.
     AppLoop.cpp             La boucle (entrées → trames dues → dessin → requêtes → swap)
-                            et l'arrêt, en phases `(App&, Frame&)` (A9). Le menu borne :
+                            et l'arrêt, en phases `(App&, Frame&)`. Le menu borne :
                             `runKioskMenu` — 144 lignes de lecture des entrées, une
                             fonction par page (`kioskPage*`) ; les requêtes de la
                             Configuration : neuf groupes `consume*Requests`.
@@ -134,14 +155,30 @@ src/
                             Mt32Synth (Munt), GmSynth (TinySoundFont).
   headless/                 Runner déterministe + traces.
   web/main_web.cpp          Frontend WebAssembly (Emscripten + WebGL).
+  libretro/                 Cœur libretro (neost_libretro.cpp, cf. docs/LIBRETRO.md).
   android/                  Frontend Android (SDL2 + GLES2) + menu tactile (AndroidMenu).
 tests/                      selftest_logic.cpp + *_logic.cpp (cible neost-selftest),
                             fuzz_diskimage.cpp (neost-fuzz-disk), fuzz_state.cpp
                             (neost-fuzz-state), stx_writetrack_test.cpp (neost-stx-test)
                             — tous bâtis par défaut, palier fast.
 extern/  imgui/ miniaudio/ (sous-modules) · moira/ (VENDORISÉ, cf. NEOST_VENDOR.md) · hatari/ (clone gitignoré)
-extern/hatari/src           SOURCE DE VÉRITÉ matérielle (lue, pas compilée)
+extern/hatari/src           Référence comparative (lue, pas compilée) ; le silicium juge
 ```
+
+**Les références se bâtissent.** `extern/hatari`, `extern/fx68k`, `extern/mistery`, `extern/mame` (les seuls fichiers
+cités) et `extern/datasheets` sont gitignorés, absents d'une machine fraîche. `tools/setup_hatari.sh` et
+`tools/setup_silicon_refs.sh` rapatrient leurs références épinglées. Les
+[collectes locales](docs/HARDWARE_SOURCES.md#retrouver-une-preuve) restent dans l’arbre de travail où elles ont été
+réunies. Mode d'emploi : [`docs/HATARI_AUTOMATION.md`](docs/HATARI_AUTOMATION.md).
+
+**Piège GL : passe CRT (`src/gui/CrtEffectStack`, `OpenGLShader`, `CrtParams`) et rendu immediate-mode.** Les points
+d'entrée GL 3.x sont chargés paresseusement par `glfwGetProcAddress` (autonome, sans GLEW/GLAD) ; si le shader ne
+compile pas (contexte compat 2.1 macOS) `available()` reste faux et `process()` est un no-op → l'appelant présente la
+texture brute. **Coexistence immediate-mode** : `process()` sauve/restaure tout l'état GL (FBO, viewport,
+blend/depth/cull, filtres de la texture source) et — CRUCIAL, contrairement à un rendu core-profile — revient au
+programme 0 et **débinde le VBO** (`GL_ARRAY_BUFFER=0`), sinon `imgui_impl_opengl2` (tableaux côté client)
+interpréterait ses pointeurs comme des offsets → UI vide. Effets, repli et réglages :
+[IMPLEMENTED](docs/IMPLEMENTED.md), « Frontend & outillage ».
 
 ## Mode kiosk — invariants d'implémentation (`gui/AppInit.cpp`, `gui/AppLoop.cpp`, `gui/KioskMenu.cpp`)
 
@@ -175,36 +212,40 @@ qu'il ne faut pas casser en touchant au code :
   `glfwWindowShouldClose`.
 - **Latence audio** : `--audio-latency MS` (persisté) fixe le coussin d'amorçage
   (`Audio::setLatencyMs`, défaut 85, borné `[20,250]` — au-delà on s'approche de la
-  capacité de `SampleRing{32768}` = 341 ms à 48 kHz stéréo, et le producteur jetterait des
+  capacité de `SampleRing{65536}` ≈ 683 ms à 48 kHz stéréo, et le producteur jetterait des
   échantillons). À appeler AVANT `start()` : c'est `start()` qui convertit en échantillons,
   la fréquence réelle n'étant connue qu'après `ma_device_init`.
 
 ## Modèle d'horloge (`Machine::runFrame`)
 
-PAL basse résolution : **313 lignes × 512 cycles CPU**. `runFrame` est désormais
+PAL basse résolution : **313 lignes × 512 cycles CPU** ([D] Hatari `clocks_timings.c:141` et
+`includes/video.h:41,47` @ 36a8acf0). `runFrame` est désormais
 **événementiel à horloge continue** (`Scheduler`, cycles datés avec carry du dépassement) :
 vidéo au cycle (rendu au cycle 376, HBL en fin de ligne, **Timer B à une position DÉRIVÉE**
 du Display-Enable et de l'AER bit3 — `Machine::timerBPos` → `Shifter::timerBLinePos`, et non
 un cycle fixe), timers MFP A/C/D en mode délai
 datés par le MFP, Timer C ≈200 Hz, VBL niveau 4 au début du VBlank. Le GUI cale sa cadence
 sur la durée réelle de la trame (`core/Pacing.hpp`) pour que le temps émulé colle au réel. Le quantum **sous la ligne** est ACQUIS
-(`Scheduler::liveNow` + préemption `Cpu68k::endTimeslice`) ; le chantier ouvert est le
-**beam-sync par-ligne** — cf. [`docs/CYCLE_ACCURACY.md`](docs/CYCLE_ACCURACY.md).
+(`Scheduler::liveNow` + préemption `Cpu68k::endTimeslice`) ; état du beam-sync et de la
+précision au cycle : [`docs/CYCLE_ACCURACY.md`](docs/CYCLE_ACCURACY.md).
 
-**Quartz et phase du MFP : options de session (2026-11-12).** Tout se compte en cycles CPU ;
+**Quartz et phase du MFP : options de session.** Tout se compte en cycles CPU ;
 les horloges *indépendantes* du quartz maître s'y convertissent par `neost::pacing::cpuHzInt()`
 / `busHzExact()` (`core/Pacing.hpp`), jamais par un littéral. Défaut : quartz PAL
 32,084988 MHz (8 021 248 Hz pour le MFP et le temps réel, 8 021 247 Hz pour FDC STE, rotation
 et YM — l'écart d'1 Hz d'avant l'option, conservé pour ne déplacer aucune référence).
+[B] Quartz Y2 de 32,084988 MHz en PAL : Atari, Schematic Diagram 520ST, dessin C070231 rév. M, feuille 3
+(relevé dans `core/Pacing.hpp`, `quartzInfo`). [D] 32 084 988 / 4 = 8 021 247 Hz : Hatari `clocks_timings.c:139` @ 36a8acf0.
+Le 8 021 248 Hz est une convention de NeoST, pas une grandeur du matériel.
 
 | Option | Headless | `neost.cfg` / GUI | Effet |
 |---|---|---|---|
-| Quartz maître | `--quartz pal\|32042\|32216\|auto` | `quartz=` / Configuration › Machine | rapport CPU/MFP (`Mfp::setClock`), SCLK→bus (son DMA, FDC STE), IKBD, RTxC du SCC, ISP1160, cadence réelle des trames et audio. Ne bouge pas : géométrie vidéo, DMA disque, blitter (en cycles). `auto` = NTSC si l'en-tête TOS le dit (`os_conf` bit 0), 32216 sur STE/Mega STE et Falcon (U65, schéma rév. L f. 2), 32042 sur ST/Mega ST ; le TT prend toujours 32216. |
+| Quartz maître | `--quartz pal\|32042\|32216\|auto` | `quartz=` / Configuration › Machine | rapport CPU/MFP (`Mfp::setClock`), SCLK→bus (son DMA, FDC STE), IKBD, RTxC du SCC, ISP1160, cadence réelle des trames et audio. Ne bouge pas : géométrie vidéo, DMA disque, blitter (en cycles). `auto` = NTSC si l'en-tête TOS le dit (`os_conf` bit 0), 32216 sur STE/Mega STE et Falcon (U65, schéma rév. L f. 2), 32042 sur ST/Mega ST ; le TT prend toujours 32216. [B] Schémas 520ST C070231 rév. M f. 3, Mega ST4 C100166 rév. 9 f. 3-4, TT030 C301762-001 f. 2 (U203), Falcon030 C303007-001 rév. L f. 2 (U65) ; STe Field Service Manual rév. A p. 12. Citations et empreintes : `core/Machine.cpp`, au-dessus de `resolveQuartz`. |
 | Wakestate vidéo (ST, Mega ST) | `--wakestate 1..4` | `wakestate=` (défaut 3, absent ou invalide = 3) / Configuration › Machine | positions de la Glue, IRQ HBL et VBL du STF (`Shifter::setWakeState`, `kWsInc`). Priorité : `--wakestate`, puis `NEOST_WS` (pour la session, jamais écrit dans `neost.cfg`), puis la clé. Posé avant chaque mise sous tension ; un état pris sous un autre wakestate l'impose au bureau pour la session (bits 6-7 de l'octet 13 de l'en-tête, format inchangé ; retour arrière vidé), comme libretro ; « Switch and load » garde le réglage configuré. La barre du bas affiche « WSn ». |
 | Phase MFP | `--mfp-phase-seed N` | — | front 0 de l'horloge des timers à `p/64` de cycle MFP du cycle CPU 0, `p` tiré de la graine ; 0 = grille historique. Ne joue qu'au **départ frais** d'un timer (`Mfp::firstEdgeSubAtOrAfter`). |
 
 Les deux vont dans l'octet 7 de la configuration de session des états (`Machine::sessionConfig`,
-2 bits de quartz + 6 bits de phase, 0 aux défauts : format v65 inchangé) ; un état pris sous
+2 bits de quartz + 6 bits de phase, 0 aux défauts) ; un état pris sous
 d'autres horloges est refusé. Le quartz est process-global (une machine par processus). Preuve
 que la sonde retrouve le quartz : `tools/run_hwtst_loop.py` (Timer A contre CPU, ±10 Hz).
 Le `hello` du serveur annonce `quartz=` et `mfpphase=`.
@@ -218,41 +259,17 @@ Windows, fil dédié en alternance stricte sous Android et ASan, JSPI sur le web
 l'instruction et rend la main à l'hôte ; l'appel suivant la reprend.
 Pendant le garage, `Machine::parkedInInstruction()` est vrai : save-state, chargement, retour
 arrière et pas-à-pas sont refusés avec un motif (`lastStateError`), reset et reconfiguration
-abandonnent l'instruction. Sur le web, la pile garée ne se reprend que par la boucle de la
-page : la trame est pilotée par une boucle `requestAnimationFrame` en JS pur (jamais une frame
-wasm sous l'export, sinon la pile « ombre » d'Emscripten serait écrasée pendant la
-suspension), et reset, chargement de ROM et changement de moniteur reçus pendant le garage
-attendent le déroulement (`Machine::requestParkedAbort`, `whenUnparked` de
-`src/web/main_web.cpp`). Navigateur sans JSPI, `?fiber=0` ou `NEOST_NO_FIBER=1` :
+abandonnent l'instruction. Navigateur sans JSPI, `?fiber=0` ou `NEOST_NO_FIBER=1` :
 `runFrame` rend la main à la fin de l'instruction et `lastRunFrames()` dit combien de
 trames il a closes. Accord à l'octet entre les deux modes : `tools/check_hog_park.py`
 (`NEOST_HEADLESS=` pour un autre binaire, p. ex. `-DNEOST_EMUFIBER_THREAD=ON`, le dorsal
-d'Android vérifié sur un bureau).
-
-Sur le web, la page rattrape comme `FramePacer::runDue` : la boucle relance la pile garée quand
-la trame suivante est due, et `neost_jspi_park` enchaîne jusqu'à 3 trames de plus tant
-qu'elles sont déjà dues (`Module.neostParkBudget`, 4 par tour au plus). Une exception qui
-remonte d'une trame arrête la machine sans figer la page (`Module.neostHalted`, statut
-« Emulation stopped ») ; reset, ROM ou moniteur la relancent. Banc dans un vrai navigateur,
-hors paliers (un navigateur et le build Emscripten requis) : `node tools/check_web_jspi.mjs`
-(`--browser chrome|firefox`, `--only nominal,catchup,orders,fiber0,exception,firstload,ondemand`, `CHROME=`,
-`FIREFOX=`, `NEOST_WASM_DIR=`). Il sert `wasm/` en local, pilote le navigateur sans écran
-(Chrome par CDP, Firefox par WebDriver BiDi, servi par Firefox lui-même : ni geckodriver
-ni Playwright) et instrumente la page par un script injecté
-(aucun crochet dans le code livré) : trames livrées pendant un blit HOG de 4 096 × 1 000 mots
-monté en disquette de boot, rAF bridé à 30 et 10 Hz, budget forcé à 0 pour comparer, reset,
-ROM et moniteur en plein blit, `?fiber=0`, exception injectée dans une trame garée. Les
-contrôles de CADENCE sur le rAF natif sont sautés (SKIP, pas FAIL) quand le navigateur tourne
-sous la fréquence de la machine avant le blit (témoin « before the blit … rAF turns/s ») ;
-le parcage, les ordres, l'exception et le rattrapage sur rAF bridé restent contrôlés. Safari
-n'est pas pilotable sans « Allow remote automation » coché par l'utilisateur (cf. « Navigateurs »
-plus bas). Le profil du navigateur (`$TMPDIR/neost-jspi-*`) est effacé à toute sortie, échec
-et signal compris, après la fin du navigateur.
+d'Android vérifié sur un bureau). Boucle de la page web, rattrapage et banc dans un navigateur :
+[WebAssembly : trames garées et JSPI](#webassembly--trames-garées-et-jspi).
 
 ## Le Bus
 
-Tout accès CPU passe par `Bus::read8/16/32` et `write8/16/32` (assemblage **big-endian** :
-toujours assembler les mots octet par octet). Aiguillage : RAM (`$0`), ROM (`romBase`), MMIO
+Tout accès CPU passe par `Bus::read8/16/32` et `write8/16/32` (assemblage **big-endian**,
+cf. [Pièges matériels](#pièges-matériels-vérifiés-en-debug)). Aiguillage : RAM (`$0`), ROM (`romBase`), MMIO
 (`$FF8000+`). `mmioRead8`/`mmioWrite8` routent, par la table `Bus::mmioTable` (plages
 disjointes, vérifiées par `Bus::mmioTableDisjoint`), vers Shifter (`$FF8200`), FDC/DMA
 (`$FF8600`), PSG (`$FF8800`), son DMA (`$FF8900`), blitter (`$FF8A00`), SCC (`$FF8C80`), SCU
@@ -262,7 +279,29 @@ disjointes, vérifiées par `Bus::mmioTableDisjoint`), vers Shifter (`$FF8200`),
 `busFault(addr)` renvoie vrai pour les adresses non décodées qui doivent faire une **bus
 error**. Modèle **WHITELIST** porté de Hatari (`ioMem.c`) : tout `$FF8000-$FFFFFF` faute SAUF
 les registres câblés du modèle (+ zones « void » silencieuses). Hors IO, `$400000-$F9FFFF` et
-`$FF0000-$FF7FFF` fautent ; RAM/ROM/port cartouche jamais.
+`$FF0000-$FF7FFF` fautent ; RAM/ROM/port cartouche jamais. [D] Hatari @ 36a8acf0 : `ioMem.c:284` (tout l'espace IO
+en bus error avant les tables), `cpu/memory.c:1799` et `ioMem.c:462` (la banque IO part de `$FF0000` ; sous
+`$FF8000`, bus error), `cpu/memory.c:1592`, `1779` et `1832` (trous de `$400000` à `$F9FFFF`).
+
+- **Règle word/long** : l'accès ne faute que si TOUS ses octets fautent (`busFaultN`).
+- **Protection superviseur (GLUE)** : en mode utilisateur (bit S=0), `$0-$7FF` et TOUT
+  l'espace IO `$FF8000-$FFFFFF` fautent AVANT la whitelist (`busFaultN(addr, n, write)`).
+  Les écritures ROM TOS / cartouche / `$0-$7` fautent même en superviseur. Le CPU seul est
+  concerné — blitter et DMA passent par `read8/write8` sans test (BusMode Hatari).
+  [D] Hatari @ 36a8acf0 : `cpu/memory.c:671-684` (`$0-$7FF`, CPU seul), `cpu/memory.c:734` (`$0-$7`),
+  `cpu/memory.c:1043-1048` (ROM ; la cartouche est dans la même banque, `cpu/memory.c:1792`), `ioMem.c:462`
+  (espace IO).
+- **Provenance du port** : `ioMem.c` + `ioMemTabST/STE.c` + `cpu/memory.c` d'Hatari. La carte est bâtie octet par
+  octet par `Bus::buildIoFault` : liste blanche des registres câblés par modèle, zones void, fixups
+  ST/MegaST/MegaSTE.
+- **Provenance de la protection superviseur** : port des banques `SysMem_*`/`ROMmem_*` de `cpu/memory.c` et
+  d'`is_super_access` d'`ioMem.c`, pour TOUS les modèles. Le bit S est lu par `Cpu68k::supervisor()` ; `$0-$7FF` =
+  variables système ; `$0-$7` est le miroir ROM des vecteurs de reset ; l'exemption du blitter et du DMA équivaut à
+  `BusMode != BUS_MODE_CPU` ; le code fonction (user/super) de la trame d'exception est correct.
+- **Validé** par ROM de test (lecture de `$400` en mode utilisateur → handler de bus error atteint ; écriture en ROM
+  en superviseur → idem ; à l'époque sur les deux cœurs, Musashi compris) ; étalons ST/STE/MegaSTE inchangés (EmuTOS
+  et TOS ne violent jamais ces protections).
+- Exemples et différences par modèle : [Pièges matériels](#pièges-matériels-vérifiés-en-debug).
 
 ## Le CPU (Moira, cycle-exact)
 
@@ -271,12 +310,13 @@ NeoST n'a qu'**un seul cœur 68000 : Moira** (vAmiga, MIT, C++20, **vendorisé**
 L'ancien cœur Musashi — rapide mais **non cycle-exact** — a été retiré : il n'apportait plus
 rien face à Moira et doublait inutilement chaque chemin du wrapper. Moira est **requis** pour
 bâtir (CMake faute si `extern/moira` est absent), et compilé en mode cycle-exact
-(`MOIRA_PRECISE_TIMING=true`, `MOIRA_MIMIC_MUSASHI=false`, cf. `CMakeLists.txt`).
+(`MOIRA_PRECISE_TIMING=true`, `MOIRA_EMULATE_ADDRESS_ERROR=true`, `MOIRA_WILL_EXECUTE=true`,
+cf. `CMakeLists.txt`).
 
 `Cpu68k` (`NeostMoira`, sous-classe de `moira::Moira`) route les accès mémoire vers le `Bus` (`g_cur->bus`) :
 - `read8/16` et `write8/16` consultent `busFaultN` (whitelist Hatari) → lèvent `moira::BusError`
   (trame de groupe 0 reconstruite dans `raiseBusError`) ou haltent le CPU en double faute.
-- `readIrqUserVector` (irqMode USER) reproduit le vectoring ST : vecteur MFP (niveau 6) via
+- `readIrqVector` (rend `IrqMode::USER`, `AUTO` ou `SPURIOUS`) reproduit le vectoring ST : vecteur MFP (niveau 6) via
   `mfp->iack()`, VBL/HBL (4/2) auto-vectorisés. `neostUpdateIpl` recalcule l'IPL (MFP 6 > VBL 4
   > HBL 2 ; gaté par le SCU sur MegaSTE).
 - Le `Tracer` reçoit `onInstruction(pc)` AVANT l'exécution de chaque instruction (hook
@@ -291,40 +331,85 @@ Moira (`Cpu68k::parseCore`).
 ## Chaîne d'interruption (subtile)
 
 Un composant met à jour le `Mfp` (canal ou ligne GPIP), puis le `Bus` appelle
-`cpu->updateIpl()` **après** l'accès MMIO. Lignes câblées : I3 blitter, I4 ACIA (clavier+MIDI
-en OU câblé), I5 FDC, I7 son DMA XSINT, bit7 moniteur.
+`cpu->updateIpl()` **après** l'accès MMIO. Câblage des lignes GPIP, par puce :
+[Interruptions (MFP 68901)](docs/IMPLEMENTED.md#interruptions-mfp-68901) ; pièges (vecteurs,
+bits d'entrée) : [Pièges matériels](#pièges-matériels-vérifiés-en-debug).
 
 ## Ajouter / modifier un composant
 
 1. Créer `Xxx.{hpp,cpp}` exposant `read8(addr)` / `write8(addr,v)` (+ état public pour le
    débogueur).
 2. L'ajouter en membre de `Machine`, le brancher au `Bus` dans le constructeur de `Machine`,
-   router sa plage d'adresses dans `Bus::mmioRead8/Write8`.
+   ajouter sa ligne à `Bus::mmioTable` (une ligne par puce, plages disjointes).
 3. L'ajouter aux sources de `neost_core` dans `CMakeLists.txt`.
 4. **Valider en headless** avant le GUI (`--trace`, `--screenshot`).
-5. Pour lever une IRQ : mettre à jour le `Mfp` (canal / ligne GPIP), `updateIpl` est appelé
-   par le `Bus` après l'accès MMIO.
+5. Pour lever une IRQ : [Chaîne d'interruption](#chaîne-dinterruption-subtile).
+6. État sauvegardé (`kStateVersion`), niveau d'émulation (`core/EmulationLevels.cpp`), variable
+   `NEOST_*` : [CLAUDE.md § Si je touche à…](CLAUDE.md#si-je-touche-à).
+
+## Garde-fous (à ne pas faire)
+
+Règles permanentes de conduite d'un chantier (les identifiants A9, A32, A34, A38 et A41 sont ceux de l'ancien TODO,
+datés par l'[archive du CHANGELOG 0.6](docs/archive/CHANGELOG_0.6.md)).
+
+- **Croire que la liste de l'ouvert se vide** : auditer coûte une journée, réparer des semaines. Arbitrer
+  explicitement entre « ouvrir » et « fermer » à chaque session.
+- **Combiner deux chantiers structurels en un « grand refactor »** : un à la fois, filet de test posé AVANT.
+  Précédents menés ainsi : le découpage de `main.cpp` et du frontend (A9, CHANGELOG 0.6, 2026-08-30) et celui du Shifter
+  et du GLUE vidéo (A32, CHANGELOG 0.6, 2026-08-28).
+- **Patcher `extern/moira` sans le consigner** : le cœur officiel est en place depuis la 0.7.0
+  et se patche quand un correctif l'exige ; chaque patch ajoute sa ligne dans
+  [`docs/CPU_SWAP_GATE.md`](docs/CPU_SWAP_GATE.md) et
+  [`extern/moira/NEOST_VENDOR.md`](extern/moira/NEOST_VENDOR.md), et rejoue la porte (`docs/CPU_SWAP_GATE.md`).
+- **Supprimer une branche d'exécution sur une intuition** : précédent, le passage à un seul modèle d'exécution
+  (A34, CHANGELOG 0.6, 2026-08-28), tranché par la mesure.
+- **Compenser pour égaler un oracle** : ni les délais du blitter pour absorber le résidu IACK,
+  ni les bords STOP_MIDDLE, ni `closure` passé en `hatari` (ses 27 px d'écart sont à Hatari : A41, CHANGELOG 0.6,
+  2026-09-01), **ni Moira ajusté pour égaler fx68k** : un écart du banc se tranche à une source plus haute ou reste
+  écrit.
+- **Garder un contrôle par un autre contrôle** : la tenue du registre des gardes du palier `fast`
+  (`tools/fast_guards.json`, A38 du TODO) ne se traite pas avec un 18ᵉ outil.
+- **Recopier un frontend dans le cœur libretro** *(proposé)* : il passe par les recettes de
+  `Machine` (`switchTos`, `armAudioClocks`, `setJoysticks`…) et les états autonomes ; s'il lui
+  manque une recette, elle va dans le cœur, pour tous. Et jamais de `libretro.h` dans `neost_core`.
 
 ## Builds spécialisés
 
-**WebAssembly** — nécessite l'[emsdk](https://emscripten.org/) activé, Python 3 et mtools.
+### WebAssembly : construire et servir
+
+Nécessite l'[emsdk](https://emscripten.org/) activé, Python 3 et mtools.
 La cible `neost-web` écrit dans `wasm/` et génère le disque de démarrage Ocean.
 Le navigateur doit accepter les exceptions WebAssembly standard (`try_table`), y compris sans JSPI.
-Le premier geste ouvre le contexte audio partagé avec le lecteur. Vérification silencieuse avec
-`node tools/check_web_jspi.mjs --only audioedges` et la variante `--browser firefox`.
+Il faut un serveur HTTP (`file://` ne charge pas le module).
+
+```sh
+emcmake cmake -B build-web -DCMAKE_BUILD_TYPE=Release    # démo hors ligne, contenus libres : -DNEOST_WEB_FREE_ONLY=ON
+cmake --build build-web -j --target neost-web   # → wasm/index.{html,js,wasm}, wasm/data/ et wasm/ocean.img.gz
+python3 -m http.server -d wasm 8000
+```
+
+`-DNEOST_WEB_FREE_ONLY=ON` restreint les fichiers de la page aux contenus libres (c'est ce que fait
+la CI, qui refuse tout fichier de `wasm/data/` hors liste autorisée). Sans lui (défaut, build local), la page reçoit en plus les fichiers à la **racine**
+de `roms/` et de `disks/` que ses menus listent ; les sous-dossiers (`disks/st`,
+`disks/stx`, `disks/etalons`…) n'y sont pas, puisque les menus ne les verraient pas. La page hôte est `web/shell.html` ; `wasm/index.html` est l'artefact GÉNÉRÉ, pas
+la source. Une fois les archives FreeMiNT et fVDI mises en cache, la génération d’Ocean fonctionne hors ligne.
+
+`wasm/` est gitignoré : la démo en ligne est construite et déployée par la CI — le job `wasm`
+de `release.yml` dépose le bundle en artefact Pages, le job `pages` le publie
+(`build_type=workflow`) ; seul le bundle est publié. ⚠ Ne pas revenir à `build_type=legacy` :
+Pages publierait le dépôt en entier, ROM Atari et jeux compris.
+
+Le premier geste ouvre le contexte audio partagé avec le lecteur (scène `audioedges` du banc,
+silencieuse, aussi en `--browser firefox`).
 Pour une sortie à débit adaptatif, la correction ordinaire reste limitée à ±1 %.
 Sous 45 % de réserve, la sortie répète des fragments de 12 à 24 ms avec un fondu de 4 ms
 entre portions proches des deux canaux. Cela peut rendre les attaques répétitives si l’hôte
 est très lent. La file continue à se vider en l’absence de production. Les horloges Atari
 restent inchangées. Le banc `--only falcontrace` donne la durée ajoutée et les coupures.
 
-```sh
-emcmake cmake -B build-web -DCMAKE_BUILD_TYPE=Release
-cmake --build build-web -j --target neost-web   # → wasm/index.{html,js,wasm}, wasm/data/ et wasm/ocean.img.gz
-python3 -m http.server -d wasm 8000
-```
+### WebAssembly : fichiers à la demande
 
-Depuis la 0.7.8, plus d'`index.data` : ROM, disquettes, banque MIDI et bruits du lecteur
+Pas d'`index.data` : ROM, disquettes, banque MIDI et bruits du lecteur
 sont copiés dans `wasm/data/` par `tools/stage_web_data.py` (cible `neost-web-data`, qui
 retire aussi de `wasm/data/` ce qui n'est plus dans la liste). Après le lien, le même
 script injecte dans `wasm/index.html` le manifeste (chemin du FS virtuel → URL versionnée
@@ -334,28 +419,80 @@ La page appelle elle-même `main()` (`noInitialRun`) quand la ROM choisie par le
 télécharge au premier usage par `neostFiles.ensure` (écrit au même chemin, gardé pour la
 séance) : démos, autres ROM, Cubase, banque GM au premier octet MIDI (`neostMidiWanted`,
 puis `neost_midi_ready`), bruits du lecteur une seconde après le démarrage. Taille ou
-empreinte fausse : rien n'est écrit, la barre d'état le dit et propose **Retry**. Il faut
-donc un serveur HTTP, comme avant (`file://` ne charge pas le module).
+empreinte fausse : rien n'est écrit, la barre d'état le dit et propose **Retry**.
 
-`-DNEOST_WEB_FREE_ONLY=ON` restreint les fichiers de la page aux contenus libres (c'est ce que fait
-la CI, qui refuse tout fichier de `wasm/data/` hors liste autorisée). Sans lui (défaut, build local), la page reçoit en plus les fichiers à la **racine**
-de `roms/` et de `disks/` que ses menus listent ; les sous-dossiers (`disks/st`,
-`disks/stx`, `disks/etalons`…) n'y sont pas, puisque les menus ne les verraient pas. La page hôte est `web/shell.html` ; `wasm/index.html` est l'artefact GÉNÉRÉ, pas
-la source. Une fois les archives FreeMiNT et fVDI mises en cache, la génération d’Ocean fonctionne hors ligne.
+**ROM du clavier.** Jamais dans `wasm/data/`, la page la demande à l'utilisateur
+(`neost_set_ikbd_rom`) :
+[Ce qui se bascule](docs/LLE_HLE.md#ce-qui-se-bascule).
 
-Banc du premier chargement et des fichiers à la demande : `node tools/check_web_jspi.mjs
---only firstload,ondemand` (budget de 2,5 Mo compressés avant « prêt », menus complets,
-une requête par fichier, échec puis Retry, fichier tronqué ou altéré refusé, MIDI tardif,
-chaque modèle) ; `--slow4g` ajoute la mesure en « Slow 4G » de Chrome (CDP). La scène
-`ondemand` vérifie aussi les bruits du lecteur (Steem SSE par défaut, MAME téléchargé seulement
-une fois choisi dans le menu « Drive: », choix gardé dans `neost.driveSoundSet`) et l'avis donné
-à un navigateur sans JSPI (simulé en retirant `WebAssembly.Suspending`).
+### WebAssembly : trames garées et JSPI
 
-**Plein écran.** Sur le Web, **Full screen** et Alt+Entrée (Option+Retour sur Mac)
+Principe de la trame garée (blit HOG à cheval sur une fin de trame, `core/EmuFiber`) :
+[Modèle d'horloge](#modèle-dhorloge-machinerunframe).
+
+La pile garée ne se reprend que par la boucle de la page : la trame est pilotée par une boucle `requestAnimationFrame` en JS pur (jamais une frame
+wasm sous l'export, sinon la pile « ombre » d'Emscripten serait écrasée pendant la
+suspension), et reset, chargement de ROM et changement de moniteur reçus pendant le garage
+attendent le déroulement (`Machine::requestParkedAbort`, `whenUnparked` de
+`src/web/main_web.cpp`).
+
+La page rattrape comme `FramePacer::runDue` : la boucle relance la pile garée quand
+la trame suivante est due, et `neost_jspi_park` enchaîne jusqu'à 3 trames de plus tant
+qu'elles sont déjà dues (`Module.neostParkBudget`, 4 par tour au plus). Une exception qui
+remonte d'une trame arrête la machine sans figer la page (`Module.neostHalted`, statut
+« Emulation stopped ») ; reset, ROM ou moniteur la relancent.
+
+**Navigateurs.** JSPI est requis pour garer une trame. Sans JSPI, la page le dit sous l'écran
+(`#browserNotice`) et la boucle de repli (`mainLoopBody`) enchaîne les trames du démarrage
+accéléré par tranches de 50 ms. Safari n'est pas pilotable sans « Allow remote automation »
+coché par l'utilisateur ; il s'essaie par une page sonde servie en local (non versionnée) : elle
+charge `index.html` dans un cadre de même origine, lit `ready`, `Module.neostJspi` et la barre
+d'état, capture l'écran du ST par `neost_screenshot`, monte la disquette du blit HOG du banc, et
+poste le tout à son serveur ; `open -a Safari http://127.0.0.1:PORT/sonde.html`. Démarrage
+accéléré de la Workstation mesuré en enveloppant `WebAssembly.promising` (temps passé dans
+chaque trame, trous entre deux) : chiffres au [CHANGELOG 0.7.9](docs/archive/CHANGELOG_0.7.md). Navigateurs essayés et versions :
+[registre des machines hôtes](docs/HW_VALIDATION.md).
+
+### WebAssembly : banc `check_web_jspi.mjs`
+
+Banc dans un vrai navigateur, hors paliers (un navigateur et le build Emscripten requis) :
+`node tools/check_web_jspi.mjs` (`--browser chrome|firefox`, `--only nom,nom`, `--slow4g`,
+`CHROME=`, `FIREFOX=`, `NEOST_WASM_DIR=`). Il sert `wasm/` en local, pilote le navigateur sans
+écran (Chrome par CDP, Firefox par WebDriver BiDi, servi par Firefox lui-même : ni geckodriver
+ni Playwright) et instrumente la page par un script injecté (aucun crochet dans le code livré).
+Le profil du navigateur (`$TMPDIR/neost-jspi-*`) est effacé à toute sortie, échec et signal
+compris, après la fin du navigateur. Scènes `--only` (liste complète en tête du script) :
+
+- `nominal`, `catchup`, `orders`, `fiber0`, `exception` : trames livrées pendant un blit HOG de
+  4 096 × 1 000 mots monté en disquette de boot, rAF bridé à 30 et 10 Hz, budget forcé à 0 pour
+  comparer, reset, ROM et moniteur en plein blit, `?fiber=0`, exception injectée dans une trame
+  garée. Les contrôles de CADENCE sur le rAF natif sont sautés (SKIP, pas FAIL) quand le
+  navigateur tourne sous la fréquence de la machine avant le blit (témoin « before the blit …
+  rAF turns/s ») ; le parcage, les ordres, l'exception et le rattrapage sur rAF bridé restent
+  contrôlés.
+- `firstload`, `ondemand` : premier chargement et fichiers à la demande (budget de 2,5 Mo
+  compressés avant « prêt », menus complets, une requête par fichier, échec puis Retry, fichier
+  tronqué ou altéré refusé, MIDI tardif, chaque modèle) ; `--slow4g` ajoute la mesure en
+  « Slow 4G » de Chrome (CDP). `ondemand` vérifie aussi les bruits du lecteur (Steem SSE par
+  défaut, MAME téléchargé seulement une fois choisi dans le menu « Drive: », choix gardé dans
+  `neost.driveSoundSet`) et l'avis donné à un navigateur sans JSPI (simulé en retirant
+  `WebAssembly.Suspending`).
+- `audioedges` : ouverture du contexte audio au premier geste. `falcontrace` : durée ajoutée et
+  coupures de la sortie à débit adaptatif.
+- `fullscreen` : plein écran et changement de résolution du TT.
+- `closure` : contrôle Web de Closure, sur la version compilée. La première capture intervient
+  après 20 s. Le banc réessaie chaque seconde pendant 100 s au plus si l’image est uniforme ou
+  si le vert du bureau occupe au moins 30 % de la capture. Les autres démos disposent de 40 s
+  de reprises après leur délai initial.
+- `hdkeep`, `fdkeep` : médias gardés (IDBFS). `ikbdrom` : ROM du clavier.
+
+### WebAssembly : plein écran
+
+Sur le Web, **Full screen** et Alt+Entrée (Option+Retour sur Mac)
 demandent le plein écran natif du cadre `#bezel` pendant le geste utilisateur. Le navigateur
 peut afficher un bandeau de sortie. Si l’API manque ou refuse la demande, le cadre
 `#bezel.immersive` occupe la fenêtre. Alt+Entrée, y compris au pavé numérique, ou Échap
-permettent de revenir à la page. La sortie libère la souris. Le banc `--only fullscreen`
+permettent de revenir à la page. La sortie libère la souris. La scène `fullscreen` du banc
 vérifie aussi le changement de résolution du TT. Dans Chrome sans écran, rappeler
 `Page.bringToFront` après Échap pour que la page suivante reçoive ses trames.
 
@@ -364,31 +501,16 @@ pendant une répétition ne change pas le destinataire de la touche. Une nouvell
 pression sans Alt efface la trace d’un relâchement perdu. La page ne quitte que
 le plein écran de son propre cadre et ignore un refus reçu après la sortie.
 
-Pour reproduire le contrôle Web de Closure, lancer
-`node tools/check_web_jspi.mjs --only closure` sur la version compilée. La première
-capture intervient après 20 s. Le banc réessaie chaque seconde pendant 100 s
-au plus si l’image est uniforme ou si le vert du bureau occupe au moins 30 % de
-la capture. Les autres démos disposent de 40 s de reprises après leur délai initial.
-
 Sur le bureau, Alt+Entrée bascule la fenêtre sur son moniteur. Hors kiosque, NeoST
 revient en fenêtre après 300 ms de perte continue du focus clavier pour tolérer les
 transitions brèves. Sur macOS, `python3 tools/check_fullscreen_two_instances.py build/neost`
 essaie les bascules successives et le passage à une seconde instance.
 
-**Navigateurs.** Essayés le 2026-12-19 sur macOS : Chrome 159 et Firefox 162 par le banc
-(`--browser firefox`), Safari 27.2 par une page sonde servie en local (Safari n'est pas
-pilotable sans « Allow remote automation ») ; sonde non versionnée, recette : elle charge `index.html` dans un cadre de
-même origine, lit `ready`, `Module.neostJspi` et la barre d'état, capture l'écran du ST par
-`neost_screenshot`, monte la disquette du blit HOG du banc, et poste le tout à son serveur ;
-`open -a Safari http://127.0.0.1:PORT/sonde.html`. Les trois ont JSPI. Sans JSPI, la page le dit
-sous l'écran (`#browserNotice`). Démarrage accéléré de la Workstation mesuré en enveloppant
-`WebAssembly.promising` (temps passé dans chaque trame, trous entre deux) : chiffres au
-CHANGELOG 0.7.9. Sans JSPI, la boucle de repli (`mainLoopBody`) enchaîne les trames du
-démarrage accéléré par tranches de 50 ms.
+### WebAssembly : médias gardés (IDBFS)
 
-**Médias gardés dans le navigateur.** Deux montages IDBFS, chacun sa base IndexedDB et sa
+Deux montages IDBFS, chacun sa base IndexedDB et sa
 case : `/keep` (C:/D: sous `/keep/hd`, case « Keep C:/D: ») et `/uploads` (disquettes de
-l'utilisateur, case « Keep my floppies », depuis le 2026-12-19). Chaque base est relue à part
+l'utilisateur, case « Keep my floppies »). Chaque base est relue à part
 avant `main()` (`IDBFS.syncfs(mount, true)`, jamais `FS.syncfs` qui relirait les deux), puis
 recopiée toutes les 2 s et à `pagehide` par `keepSyncOut` (ctime compris : un fichier récrit en
 place garde sa date). Les disquettes gardent leur chemin `/uploads/…` : états sauvés,
@@ -396,44 +518,33 @@ place garde sa date). Les disquettes gardent leur chemin `/uploads/…` : états
 et les noms d'origine sont dans `localStorage` (`neost.floppyA`, `neost.floppyB`,
 `neost.floppyNames`), lus avant `main()` (le cœur annonce sa disquette de départ dès son
 lancement). Un verrou Web Locks par base : un seul onglet écrit ; la page qui se recharge
-retente 2 s (l'ancienne tient le verrou ~200 ms, mesuré sous Chrome 159). Refus du stockage
-(`QuotaExceededError`) : message dans la page avec `navigator.storage.estimate()`. Bancs
-`--only hdkeep` et `--only fdkeep` (le quota plein y est simulé en faisant échouer
+retente 2 s (l'ancienne tient le verrou ~200 ms). Refus du stockage
+(`QuotaExceededError`) : message dans la page avec `navigator.storage.estimate()`. Scènes
+`hdkeep` et `fdkeep` du banc (le quota plein y est simulé en faisant échouer
 `IDBFS.reconcile`).
 
-**ROM du clavier.** Jamais dans `wasm/data/` : `tools/stage_web_data.py` écarte tout fichier
-de 4 096 octets au CRC-32 de la ROM HD6301V1 (`Ikbd::isMcuRom`), même posé à la racine de
-`roms/` d'un build local. La page la demande à l'utilisateur (`neost_set_ikbd_rom`,
-[LLE ou HLE](docs/LLE_HLE.md#ce-qui-se-bascule)).
+### Windows (MinGW)
 
-⚠ **`wasm/` n'est PLUS dans le dépôt** (2026-08-23) : il est gitignoré. La démo en ligne
-est **construite et déployée par la CI** — le job `wasm` de `release.yml` dépose le bundle
-en artefact Pages, le job `pages` le publie (`build_type=workflow`). Une seule
-construction Emscripten par push, et la démo suit les sources toute seule.
-
-Deux étapes intermédiaires ont été essayées et abandonnées, pour mémoire : la garde de
-fraîcheur `tools/wasm_stamp.sh` rendait la CI **rouge** quand le bundle était périmé sans
-le réparer (deux fois en trois jours) ; la **recommission** du bundle par la CI le
-réparait, mais posait un commit de bot sur `main` à chaque push.
-
-✅ Ce que la bascule règle au passage : en `build_type=legacy`, Pages publiait le dépôt
-**en entier** sur habib256.github.io/neost/ — ROM Atari et jeux compris. Le déploiement
-par artefact ne publie QUE le bundle.
-
-Pour une démo hors ligne : `emcmake cmake -B build-web -DCMAKE_BUILD_TYPE=Release
--DNEOST_WEB_FREE_ONLY=ON && cmake --build build-web --target neost-web` régénère `wasm/`.
-
-**Windows** — MinGW-w64 dans un shell MSYS2/UCRT64,
+MinGW-w64 dans un shell MSYS2/UCRT64,
 `NEOST_VERSION=<ver> packaging/windows/build_mingw.sh`. Tout est lié en statique et le
 script REFUSE le paquet s'il importe une DLL non système : une DLL manquante est
 invisible en CI (MSYS2 les a dans son `PATH`) et fatale au double-clic.
 
-**Paquets de release** — 8 artefacts (dont l'APK Android arm64, cf.
-`packaging/android/README.md`), cf. `.github/workflows/release.yml`. Le contenu
+**Piège d'outillage — Windows : `PYTHONUTF8=1` devant les outils Python.** La plupart des `tools/*.py` lisent leurs
+fichiers sans `encoding="utf-8"` ; le cp1252 de Windows échoue alors sur `etalons.json`, et la console de MSYS2 sur
+un « → » imprimé par un banc. La CI pose la variable (`.github/workflows/release.yml`, `libretro-linux.yml`).
+Source : CHANGELOG 2026-08-31, « Le MIDI Windows rejoint macOS et Linux — backend winmm », § « Quatre bugs
+d'outillage que Windows a mis au jour » ([archive du CHANGELOG 0.6](docs/archive/CHANGELOG_0.6.md)). Reste à faire
+(ajouter `encoding=`) : [TODO](TODO.md) § 5.4. Pièges zsh et macOS : [CLAUDE.md § Pièges](CLAUDE.md#pièges).
+
+### Paquets de release
+
+Nombre de paquets et procédure : [La procédure](docs/RELEASE.md#la-procédure) ; jobs dans
+`.github/workflows/release.yml` ; APK Android arm64 : `packaging/android/README.md`. Le contenu
 embarqué est une liste EXPLICITE (`packaging/stage_free_data.sh`) avec un garde-fou qui
 refuse toute ROM hors liste.
 
-## Bisect
+## Bisect : commits non compilables de `tt-falcon` et `tools/bisect_build.sh`
 
 Quatre commits de la branche `tt-falcon` ne compilent pas seuls : `ea0dadfb`, `4b286799`,
 `6a485e22` et `d2ab3a60` (lignes déplacées par une indexation partielle, rendues par
@@ -458,46 +569,73 @@ GUI), qui produit des **traces façon MAME** et des **captures PPM**. Ce qu'il n
 couvrir — les fonctions sans machine ni ROM (chemins hôte, format `neost.cfg`) — l'est par
 `./build/neost-selftest` (`tests/selftest_logic.cpp`), premier pas du palier `fast`.
 
-Depuis A29 (2026-08-28), ce binaire porte aussi des **tables de vérité « puce nue +
-Scheduler »** : on instancie la puce seule (plus un `Bus` de 512 Ko et un `Scheduler`
-quand il en faut un), on écrit ses registres, on lit ce qui en sort. Couvertes : YM2149,
-MFP+ACIA, RTC, **Blitter**, **son DMA STE**, **FDC/DMA disquette**. C'est l'étage manquant
-entre la logique pure et le pixel — sans lui, chaque régression du blitter était une
-enquête (« 3 400 px divergents à (112,57) ») là où une table dit « la tranche non-hog
-s'arrête au 32ᵉ mot au lieu du 33ᵉ ». Chaque table a été **vérifiée par mutation** : couper
-`kNonHogBusBlitter` de 64 à 63, retirer le masque 22 bits du pointeur son, inverser la
-polarité des entrées du WD1772 — les trois font rougir la ligne exacte.
+```sh
+./build/neost-headless <rom> --frames N --trace t.txt --regs --irq
+tail t.txt                                   # localiser la boucle d'attente (PC qui tourne)
+./build/neost-headless <rom> --frames N --screenshot s.ppm   # sips -s format png s.ppm --out s.png
+```
+
+Suite d'étalons (captures et régression, `tools/run_etalons.py`) :
+[Suite headless NeoST](docs/TEST_SOFTWARE.md#suite-headless-neost-toolsrun_etalonspy).
 
 Le mode serveur (`--server`) porte aussi un débogueur au tuyau — points d'arrêt, pas à pas,
 registres, mémoire, désassemblage, symboles, carte de chaleur — et `tools/neost_mcp.py` l'expose
 à un agent par MCP : [serveur](docs/SERVER.md) § 5 et § 12.
 
-À côté, `./build/neost-fuzz-disk` (A30, 2026-08-28) martèle les **parseurs d'images
-disquette** — `decodeMsa`, `decodeDim`, `StxImage::parse`, `ipf::decode`/`ipf::toStx` — et,
-depuis le 2026-11-27, les **archives** (`listZip`/`extractZip`, `gunzip`, `archive::Reader` sur
-un 7z embarqué). Driver **déterministe** (PRNG xorshift semé),
-pas libFuzzer : le clang d'Apple ne livre pas `libclang_rt.fuzzer`, `-fsanitize=fuzzer` ne
-lie pas sur macOS. `--iters N` / `--seed N` ; un cas trouvé se rejoue à l'identique.
+### Paliers de run_all.py et hook pre-push
 
-`./build/neost-fuzz-state` (A44, 2026-11-27) fait de même pour le **chargement des états** —
+Contenu des paliers : listes `FAST` et `FULL` de `tools/run_all.py` et registre `tools/fast_guards.json` ; durées
+actuelles (environ 3 min et 45 min) : [CLAUDE.md § Commandes](CLAUDE.md#commandes).
+
+```sh
+python3 tools/run_all.py --install-hook    # hook git pre-push (opt-in) → lance --tier fast
+python3 tools/run_all.py --uninstall-hook
+```
+
+Description d'origine, **périmée** et gardée pour mémoire : `fast` = P0 (logique pure + tous les `*_selftest`) + P1
+(verdicts série) + cycle-bench + round-trip save-state + disquette livrée + boot GUI + 4 étalons pixel rapides,
+~12 s (mesuré 2026-08-27) ; `full` = `fast` + P2 (étalons pixel + `--verify-refs`).
+
+### Selftest : tables de vérité puce nue
+
+`./build/neost-selftest` porte aussi des **tables de vérité « puce nue + Scheduler »** : on
+instancie la puce seule (plus un `Bus` de 512 Ko et un `Scheduler` quand il en faut un), on
+écrit ses registres, on lit ce qui en sort. Couvertes : YM2149, MFP+ACIA, RTC, **Blitter**,
+**son DMA STE**, **FDC/DMA disquette**. C'est l'étage entre la logique pure et le pixel : une
+table dit « la tranche non-hog s'arrête au 32ᵉ mot au lieu du 33ᵉ » là où une capture dit
+« 3 400 px divergents à (112,57) ». Chaque table est **vérifiée par mutation** : couper
+`kNonHogBusBlitter` de 64 à 63, retirer le masque 22 bits du pointeur son, inverser la
+polarité des entrées du WD1772 — les trois font rougir la ligne exacte.
+
+⚠ Écrire une de ces tables demande de câbler ce que `Machine` câble : le callback
+`Scheduler::BLITTER`/`FDC` notamment. Sans lui l'échéance est POSÉE mais jamais servie —
+le blit non-hog ne démarre pas et le test mesure du vide.
+
+### Fuzz des images et des états
+
+`./build/neost-fuzz-disk` martèle les **parseurs d'images disquette** — `decodeMsa`,
+`decodeDim`, `StxImage::parse`, `ipf::decode`/`ipf::toStx` — et les **archives**
+(`listZip`/`extractZip`, `gunzip`, `archive::Reader` sur un 7z embarqué). Driver
+**déterministe** (PRNG xorshift semé), pas libFuzzer : le clang d'Apple ne livre pas
+`libclang_rt.fuzzer`, `-fsanitize=fuzzer` ne lie pas sur macOS. `--iters N` / `--seed N` ;
+un cas trouvé se rejoue à l'identique.
+
+`./build/neost-fuzz-state` fait de même pour le **chargement des états** —
 autre fichier venu de l'extérieur (état partagé, netplay, page web), dont le CRC ne protège de
 rien. ROM factice, sans dépendance. État nu sur ST, STE et Mega STE (un état accepté doit
 rendre un état relisible) ; état avec média sous un résolveur borné à un dossier (aucun
 fichier hors du dossier n'est modifié ni créé, témoin sans résolveur à l'appui).
 
-⚠ **Le palier `fast` n'est qu'un test de fumée pour ce harnais.** Mesuré en retirant deux
-bornes de `decodeMsa` : en build normal, 20 000 itérations n'ont RIEN vu. C'est sous
-sanitizers qu'il mord — la même mutation (`if (p + len > raw.size()) return false;`
-retirée) donne un `heap-buffer-overflow` ASan en moins de 20 000 itérations, en 2 s. Le
+⚠ **Le palier `fast` n'est qu'un test de fumée pour ce harnais : le fuzz ne mord que sous
+sanitizers.** Deux bornes de `decodeMsa` retirées : en build normal, 20 000 itérations ne
+voient RIEN ; sous ASan, la même mutation (`if (p + len > raw.size()) return false;`
+retirée) donne un `heap-buffer-overflow` en moins de 20 000 itérations, en 2 s. Le
 job `sanitizers` de la CI le couvre, puisqu'il lance `--tier fast`. Pour une campagne
 longue : `ASAN_OPTIONS=detect_leaks=0 ./build-asan/neost-fuzz-disk --iters 500000`.
 
-⚠ Écrire une de ces tables demande de câbler ce que `Machine` câble : le callback
-`Scheduler::BLITTER`/`FDC` notamment. Sans lui l'échéance est POSÉE mais jamais servie —
-le blit non-hog ne démarre pas et le test mesure du vide (erreur commise en écrivant la
-table du blitter).
+### TT030 et Falcon030 : `--inspect-at`, `--translate`, `--dsp-break`
 
-**TT030 et Falcon030.** Le désassembleur est celui de Moira au modèle de la machine :
+Le désassembleur est celui de Moira au modèle de la machine :
 `movec`, `pmove`, champs de bits, FPU 68881/2 sortent en clair dans `--trace`. Les registres
 propres au 68030 et les puces se lisent par `--inspect-at N VUES` (après la trame N, sur
 stdout ; `all` ou une liste de `cpu mmu fpu dsp videl crossbar ide mfp mfp2 scu scc scsi
@@ -514,36 +652,18 @@ l'adresse LOGIQUE à travers la PMMU (sans effet de bord ; page absente lue 0, 2
 le préfixe comparé à MAME (`trace_diff.py`) ne change pas.
 
 ```sh
-./build/neost-headless <rom> --frames N --trace t.txt --regs --irq
 ./build/neost-headless roms/tos404.img --machine falcon --frames 400 --inspect-at 399 dsp,videl
-tail t.txt                                   # localiser la boucle d'attente (PC qui tourne)
-./build/neost-headless <rom> --frames N --screenshot s.ppm   # sips -s format png s.ppm --out s.png
+```
+
+### Dumps son (`--ym-dump`, `--sound-dump`)
+
+```sh
 ./build/neost-headless <rom> --frames N --ym-dump s.ym       # YM6 pour sndh-player, PSG seul
 ./build/neost-headless <rom> --frames N --sound-dump s.wav   # WAV 48 kHz (YM+DMA+LMC, chaîne GUI)
-#   → A/B audio vs oracle Hatari (WAV) ou entre configs ; RMS/profil par seconde en python
-#   DMA STE : NEOST_DMASND_TRACE=1 émet chaque fetch FIFO au format « DMA snd fifo refill »
-#   d'Hatari (--trace dmasound) → diff direct des séquences adr/contenu ; étalon dédié
-#   tools/make_dmasnd_test.py (tampon modifié pendant la lecture, cas Mental Hangover)
-#   Microwire : NEOST_MW_TRACE=1 trace chaque écriture $FF8922-25 (décalages restants)
-#   et chaque commande LMC1992 décodée ; à confronter à Hatari --trace dmasound
-#   DIGIDRUM : tools/make_digidrum_test.py — carré ~997 Hz écrit dans le registre de VOLUME
-#   du YM à 7 979 Hz (Timer A), tonalités coupées. C'est le seul de nos étalons qui
-#   DISCRIMINE une synthèse horodatée d'une lecture « en direct » des registres : un flux
-#   continu (make_dmasnd_test) sort au même niveau dans les deux cas. Chercher la raie à
-#   ~997 Hz dans le WAV — son absence = modèle push non armé (cf. setCycleClock).
-
-#   BASE DE TEMPS : NEOST_QDELTA_DIAG=<seuil> imprime, à chaque entrée de Cpu68k::run,
-#   l'écart busOfClock(horloge CPU) − sched.now() quand il atteint <seuil> (récap tous les
-#   100000 runs). C'est la sonde de non-régression de BL3 (cycles volés par le blitter non
-#   facturés à l'ordonnanceur, cf. docs/HATARI_DIVERGENCES.md). ⚠ Ce delta vaut 40 en régime
-#   NORMAL — décalage de RESET, constant, absorbé au 1er IACK, SANS rapport avec le blitter.
-#   Ce qu'on traque est un ESCALIER (136, 272, … 1088 avant le correctif). Inerte si la
-#   variable n'est pas posée. Blitter : NEOST_BLIT_TRACE=1 journalise chaque blit démarré.
-
-# Suite étalons (captures + régression) : tools/run_etalons.py — voir docs/TEST_SOFTWARE.md
-python3 tools/fetch_etalons.py && python3 tools/run_etalons.py --update-ref
-python3 tools/run_etalons.py
 ```
+
+`--sound-dump` sert l'A/B audio contre l'oracle Hatari (WAV) ou entre configs ; RMS et profil
+par seconde en python.
 
 `--ym-dump` produit un YM6 non compressé lisible par [sndh-player](https://github.com/arnaud-carre/sndh-player).
 Il prend R0 à R13 en fin de trame vidéo. La première trame initialise la forme
@@ -552,12 +672,49 @@ Le fichier garde une cadence unique (la dernière en cas de changement, signalé
 Pour comparer, ajouter `--sound-dump s.wav` à la même commande. Seul le WAV conserve le
 mixage DMA, les filtres et le détail des écritures dans la trame (digidrums, synchronisations).
 
-Options : `--cpu moira` (seul cœur, optionnel), `--machine st|megast|ste|megaste`,
-`--mem 256k|512k|1m|2m|2176k|2560k|4m` (`2.5m` = alias de `2560k`), `--cart FILE`, `--disk`, `--diskb`, `--mono`, `--until-pc HEX`,
+### Sondes audio et base de temps (`NEOST_DMASND_TRACE`, `NEOST_MW_TRACE`, `NEOST_QDELTA_DIAG`, `NEOST_BLIT_TRACE`)
+
+- **DMA STE** : `NEOST_DMASND_TRACE=1` émet chaque fetch FIFO au format « DMA snd fifo
+  refill » d'Hatari (`--trace dmasound`) → diff direct des séquences adr/contenu ; étalon
+  dédié `tools/make_dmasnd_test.py` (tampon modifié pendant la lecture, cas Mental Hangover).
+- **Microwire** : `NEOST_MW_TRACE=1` trace chaque écriture `$FF8922-25` (décalages restants)
+  et chaque commande LMC1992 décodée ; à confronter à Hatari `--trace dmasound`.
+- **Digidrum** : `tools/make_digidrum_test.py` — carré ~997 Hz écrit dans le registre de
+  VOLUME du YM à 7 979 Hz (Timer A), tonalités coupées. C'est le seul de nos étalons qui
+  DISCRIMINE une synthèse horodatée d'une lecture « en direct » des registres : un flux
+  continu (`make_dmasnd_test`) sort au même niveau dans les deux cas. Chercher la raie à
+  ~997 Hz dans le WAV — son absence = modèle push non armé (cf. `setCycleClock`).
+- **Base de temps** : `NEOST_QDELTA_DIAG=<seuil>` imprime, à chaque entrée de `Cpu68k::run`,
+  l'écart busOfClock(horloge CPU) − `sched.now()` quand il atteint `<seuil>` (récap tous les
+  100000 runs). C'est la sonde de non-régression de l'item « [BL3] Cycles volés hors de
+  l'horloge de l'ordonnanceur » (cycles volés par le blitter non facturés à l'ordonnanceur,
+  cf. `docs/HATARI_DIVERGENCES.md`). ⚠ Ce delta vaut 40 en régime NORMAL — décalage de RESET
+  (`Moira::reset` lit SSP/PC avant le démarrage de l'ordonnanceur),
+  constant, absorbé au 1er IACK, SANS rapport avec le blitter. Ce qu'on traque est un
+  ESCALIER (136, 272, … 1088 avant le correctif). Inerte si la variable n'est pas posée.
+- **IACK** : `NEOST_IACK_DISP=1` donne la fréquence des IACK où un événement était échu. Inerte sans la
+  variable. Inventaire des verrous `NEOST_*` : `tools/env_locks.json` (garde `tools/check_env_locks.py`) ;
+  verdicts face à Hatari, à ne pas refaire (`NEOST_RAISE_WINDOW`, `NEOST_PIN_ARM`, `NEOST_VC_WAIT`,
+  `NEOST_IPLFETCH`, `NEOST_SYNC_DISPATCH`) : [HATARI_DIVERGENCES](docs/HATARI_DIVERGENCES.md) § 12,
+  « Verrous du cœur : verdicts ».
+- **Blitter** : `NEOST_BLIT_TRACE=1` journalise chaque blit démarré.
+
+### Options et pilotage daté
+
+Liste complète : `neost-headless --help` (garde : `tools/check_headless_options.py`).
+Options : `--cpu moira` (seul cœur, optionnel), `--machine st|megast|ste|megaste|tt|falcon`,
+`--mem 256k|512k|1m|2m|2176k|2560k|4m|10m|14m` (`2.5m` = alias de `2560k` ; `10m` = TT, `14m` = Falcon), `--cart FILE`, `--disk`, `--diskb`, `--mono`, `--until-pc HEX`,
 `--walk-mouse`, `--keys "STR"`, `--loopback`. **Sans `--disk`, `disks/diskA.st` est montée
 d'office**, résolue depuis le répertoire courant ; ses écritures restent en RAM (le fichier
 est suivi par git), une disquette nommée par `--disk` garde le write-through. Absente, le
-lecteur reste vide sans échec. `--no-disk` laisse le lecteur vide :
+lecteur reste vide sans échec (`drive A: empty (default disks/diskA.st not found)`) : c'est le cas
+dès que le headless est lancé d'ailleurs que du dépôt ou du paquet, puisque le bureau, lui, résout
+`disks/diskA.st` par rapport au BINAIRE (mesuré le 2026-09-01 en posant la phase 5 de
+`tools/smoke_package.sh` ; revérifié le 2026-11-12, disquette par défaut rétablie le même jour).
+Un `--disk` relatif se résout lui aussi depuis le répertoire courant, mais un média NOMMÉ et
+introuvable fait **échouer** le run (code 1). Sans conséquence pour l'utilisateur (le headless est
+l'outil de débogage, lancé depuis le dépôt) ; la phase 5 de `tools/smoke_package.sh` passe donc ROM
+et disquette en chemins **absolus**. `--no-disk` laisse le lecteur vide :
 EmuTOS attend alors le délai de la disquette absente et n'atteint le bureau que vers la
 trame ~900 (~400 avec la disquette).
 `--keys` et `--walk-mouse` tournent **après** les `--frames` trames (`--keys` : 4 trames par
@@ -580,31 +737,62 @@ illisible sort en code 2 au lieu de valoir 0. Un média demandé et introuvable 
 `--acsi`, `--sd1/2`, `--gemdos`, `--cart`) ou une sortie non écrite (`--scc-dump`,
 `--printer`, `--console-log`, `--symbols`, `--break-sym` inconnu) rend un code ≠ 0.
 `--shot-every N P` écrit `P<F>.ppm` après F trames : c'est exactement l'image de
-`--frames F --screenshot` (avant le 2026-11-11, l'index valait F−1). Pilotage daté (menus de jeux/démos) :
-`--keys-at N "STR"` (scancodes étendus : flèches `<>[]`, Esc `=`, F1-F5 `!@#$%`, `.` et
-`|` = point et Enter du **pavé numérique** — même caractère sur tout TOS ; `--azerty` pour
-un TOS FR : A/Q, Z/W, M permutés, sinon « M » tombe en virgule dans un sélecteur GEM),
-`--joy-at N VAL`, `--joy-script N "SCRIPT"` / `--joy-script-file N FICHIER` (1 token =
-1 trame : `U/D/L/R/F/.`, combinaison `[UF]`, masque brut `[$88]`, répétition `TOKEN*N` —
-grammaire et raisons dans `src/util/JoyScript.hpp`, testée par `neost-selftest`). ⚠ Deux
-ruptures assumées avec l'ancien parseur : un caractère inconnu **refuse le run avant le
-boot** (il valait « neutre »), et les minuscules `u/d/l/r/f` valent la direction (elles
-valaient « neutre ») — une recette archivée avec un caractère de remplissage doit être
-réécrite avec `.`,
-`--mouse-at N "SCRIPT"` (L/R/U/D = ±8 px, `l/r/u/d` = idem bouton gauche tenu, `1`/`2` = clic gauche/droit, `.` = idle — c'est
-ainsi qu'on pilote Vroom : clic droit au titre, clic droit en course).
+`--frames F --screenshot`.
 
-Le GUI propose aussi **Configuration → Input → Desktop mouse (GEM, no capture)**
-(`desktop_mouse=1` dans neost.cfg). La position hôte est convertie vers l'écran
-GEM selon le cadrage réel, puis le pilote GEM reçoit des paquets relatifs IKBD
-jusqu'à alignement. Aucun registre invité modifié directement. Les clics sont
-mis en file à leur position ; relâchements hors image transmis, boutons libérés
-à la perte de focus. Le mode relatif capturé reste accessible par molette/Ctrl+Alt+G.
-Le repérage du tableau suit l'ABI documentée par les sources EmuTOS
-[`lineavars.S`](https://github.com/emutos/emutos/blob/master/bios/lineavars.S)
-et [`vdi_asm.S`](https://github.com/emutos/emutos/blob/master/vdi/vdi_asm.S).
+**Pont config GUI↔headless (`--from-cfg`).** Les bugs « seulement en GUI » viennent d'une config ≠ headless.
+`--from-cfg neost.cfg` rejoue la config EXACTE du bureau (machine, TOS, mémoire, cpu, disque, cartouche, mono,
+fastfdc, fpu, gemdos, acsi, entre autres clés : la liste n'est pas figée ici) ; les chemins `./../` du GUI sont
+résolus vers la racine. Les options CLI placées **après** surchargent :
 
-Debug entrées :
+```sh
+# Reproduire headless ce que le GUI a lancé, capturer, diff Hatari
+./build/neost-headless --from-cfg neost.cfg --frames 1651 --screenshot s.ppm
+python3 tools/compare_screenshot.py s.ppm tests/reference/<oracle>.png --crop active --report
+```
+
+**`--console-log FILE`** relève le texte qu'un programme écrit sur la console — l'équivalent de la
+sortie d'Hatari en `--tos none` : copie de `Cconout`/`Cconws`/`Fwrite(1)` au passage du trap #1 de
+la cartouche système, donc seulement avec `--gemdos`, et de `Bconout` sur CON ou l'écran
+brut au trap #13. Seuls comptent les appels émis hors ROM : le GEMDOS du TOS repasse
+par le BIOS (texte compté deux fois sinon) et le desktop n'est pas le programme testé.
+La redirection `Fforce` est suivie comme à l'écran : vers un fichier géré par le TOS
+(octet `p_devx[1]` de la basepage ≥ 0, relevé sous EmuTOS, TOS 1.04 et 2.06),
+`Cconout`/`Cconws`/`Fwrite(1)` partent dans le fichier et ne sont pas relevés ; vers un
+fichier hôte (le TOS n'en sait rien), seul `Fwrite(1)` l'est. Limite assumée : un
+`Fforce(1, h)` de restauration avec `h` issu de `Fdup(1)` laisse `p_devx[1]` ≥ 0 et le
+texte suivant est perdu — échec visible, jamais un faux succès. Usage par le banc :
+[Suite de tests d'Hatari rejouée sous NeoST](docs/HATARI_AUTOMATION.md#suite-de-tests-dhatari-rejouée-sous-neost).
+
+Pilotage daté (menus de jeux/démos) ; autres injections et mode d'emploi :
+[serveur § 3](docs/SERVER.md#3-injecter-les-entrées).
+
+- `--keys-at N "STR"` : scancodes étendus — flèches `<>[]`, Esc `=`, F1-F5 `!@#$%`, `.` et
+  `|` = point et Enter du **pavé numérique** — même caractère sur tout TOS ; `--azerty` pour
+  un TOS FR : A/Q, Z/W, M permutés, sinon « M » tombe en virgule dans un sélecteur GEM.
+- `--joy-at N VAL` : état tenu.
+- `--joy-script N "SCRIPT"` / `--joy-script-file N FICHIER` : un token = une trame, à partir de la trame N. Grammaire
+  complète et raisons du choix dans [`src/util/JoyScript.hpp`](src/util/JoyScript.hpp), testée par `neost-selftest` :
+
+  | Token | Effet |
+  |---|---|
+  | `U` `D` `L` `R` `F` | haut, bas, gauche, droite, feu — une trame (les minuscules `u/d/l/r/f` valent la direction) |
+  | `.` | neutre, une trame (c'est le caractère de remplissage) |
+  | `[UF]` `[DL]` | **combinaison** sur une trame : feu + direction, diagonales |
+  | `[$88]` `[0x88]` | la même trame en masque brut (préfixe `$`/`0x` **obligatoire** : sans lui, `DF` est bas+feu, pas la valeur `$DF`) |
+  | `TOKEN*N` | répète le token N fois **au total** (`R*30` = 30 trames à droite) |
+
+  Blancs et sauts de ligne ignorés, `#` commente jusqu'à la fin de la ligne. ⚠ Un script fautif (caractère inconnu
+  compris) est **refusé avant le démarrage de la machine**, avec un message. Le total est borné à 10 M de trames.
+- `--mouse-at N "SCRIPT"` : L/R/U/D = ±8 px, `l/r/u/d` = idem bouton gauche tenu, `1`/`2` =
+  clic gauche/droit, `.` = idle — c'est ainsi qu'on pilote Vroom : clic droit au titre, clic
+  droit en course.
+
+Bureau : la souris GEM sans capture (`desktop_mouse=1` dans `neost.cfg`, Configuration → Input →
+Desktop mouse) est décrite dans
+[IMPLEMENTED § Clavier, souris, joystick](docs/IMPLEMENTED.md#clavier-souris-joystick-acia-6850--ikbd-hd6301).
+
+### Traces clavier, ACIA et MIDI
+
 `NEOST_KBD_TRACE=1` écrit sur stderr une trace permanente de la chaîne clavier :
 scancodes ST reçus de l'hôte (appui/relâchement et mode), écritures CR/TDR,
 octets reconstruits au stop SCI, commandes complètes, file firmware (et rejets),
@@ -622,25 +810,29 @@ du data register $FFFC02 : valeur, file restante, cycle). MIDI : `--midi-dump FI
 MIDI IN du ST ; bilan « N bytes into the ACIA » en fin de run), `--dongle
 cubase3|cubase2|auto|notator` (clé Steinberg sur /ROM3 ou C-Lab, cf. `docs/EXTENSIONS.md`).
 
-**Mode serveur et pilotage externe déterministe** (`docs/SERVER.md`) : `--probe NOM=ADR:LEN` (répétable),
-`--probe-every N`, `--hash-ram ADR:LEN` émettent sur **stdout** une ligne
-`probe frame=… screen=<hash> ram=<hash> NOM=0x…` par échantillon — lecture `peek8`, **sans
-effet de bord** (l'espace I/O se lit `$FF`). `--dump-at`, lui, lit par `bus.read8` : il relit
-les registres des puces (palette `$FF8240`…), effets de bord MMIO compris. `--server`
-remplace la boucle `--frames` par une **boucle de commandes** stdin/stdout (`run`, `play`,
-`joy`, `key`, `mouse`, `peek`, `probe`, `observe`, `save`/`load` sur des emplacements d'état EN
-MÉMOIRE, `slots`, `export`/`import`, `insert`/`eject` (disquette à chaud), `shot`) : `src/headless/Server.cpp`. L'équivalence serveur ↔
-boucle `--frames` est un verdict du palier `fast` (`tools/run_server_equiv.py`), et il est
-MUTATION-TESTÉ. Oracle DIFFÉRENTIEL NeoST↔Hatari : `tools/drive_oracle.py`, qui exige
-`tools/hatari_neost_oracle.patch` appliqué à `extern/hatari`.
+### Sondes et mode serveur
 
-Format de trace (la séquence de PC est le signal de diff) :
+Mode piloté (`--probe`, `--probe-every`, `--hash-ram`, `--server`) : sondes, protocole, commandes de débogage et pont MCP
+dans [le mode serveur](docs/SERVER.md) — [sondes](docs/SERVER.md#4-observer----probe---probe-every---hash-ram),
+[spécification du protocole](docs/SERVER.md#spécification-du-protocole-pour-écrire-un-client),
+[commandes de débogage](docs/SERVER.md#commandes-de-débogage).
+
+À retenir ici : les sondes lisent par `peek8`, **sans effet de bord** (l'espace I/O se lit `$FF`), alors que
+`--dump-at` lit par `bus.read8` (effets de bord MMIO compris) : § 4 et § 8. L'équivalence de `--server`
+(`src/headless/Server.cpp`) avec la boucle `--frames` est un verdict du palier `fast`
+(`tools/run_server_equiv.py`, mutation-testé) : § 5. Oracle différentiel NeoST↔Hatari `tools/drive_oracle.py`, qui
+exige `tools/hatari_neost_oracle.patch` appliqué à `extern/hatari` : § 9.
+
+### Format de trace
+
+La séquence de PC est le signal de diff :
 ```
 FC0030: bra     $fc004e
 >>> IRQ niveau 6, vecteur $45        (Timer C du MFP)
 ```
 
-### Techniques vérifiées
+### Recettes : cartouches de diagnostic, `--loopback`, `trace_diff`, oracles Hatari
+
 - **Cartouches de diagnostic** (`carts/*.bin|img`, magic `$FA52235F`) : exécutées au reset,
   elles écrivent leur rapport sur le **port série RS-232** (`$FFFA2F`), vidé en fin de run.
   C'est LE moyen de savoir quel sous-système échoue. Bon `--machine` (ST_Diagnostic→st,
@@ -657,13 +849,26 @@ FC0030: bra     $fc004e
   cartouches Field Service émet le MESSAGE D'ERREUR COMME DONNÉES DE SONDE (chaque caractère
   doit revenir par le bouclage) — la chaîne apparaît donc même quand le test PASSE. Verdict
   fiable : l'écran (« Pass ») ou l'absence de « Fail at cycle » dans le dump.
+  [C] MegaSTE_Diagnostic v1.5 (sha256 352d4b87…), `$FA2C34-$FA2C46` : `move.w #1000,d7`, `lea $FAC57C,a5`
+  (la chaîne « No loopback connector »), `bsr $FA2DB0`, puis `tst.b $0676.w` et `bne $FA2D54`. La routine
+  `$FA2DB0-$FA2E10` écrit chaque octet jusqu'au zéro final dans l'UDR du MFP (`$FFFA2F`), attend le bit 7 du RSR
+  (`$FFFA2B`), relit l'UDR et compare. Les motifs `$55 $AA $00 $FF` de `$FAC594` passent ensuite par la même routine
+  (`$FA2C50-$FA2C6A`). [F] Même comportement supposé pour la cartouche ST v4.4 : à trancher par le même désassemblage.
 - **Test J (Hard Disk W/R)** : image ACSI ≥ ~22 Mo (l'exerciseur lit la LBA 40732 en
   supposant le disque interne 48 Mo d'époque — sur 16 Mo, « Command error » est un CHECK
-  CONDITION légitime). **Test D (DMA Port)** : exige le boîtier DMA du kit Field Service —
+  CONDITION légitime ; [C] MegaSTE_Diagnostic v1.5, sha256 352d4b87…, `$FA737A`, `$FA73C4` et `$FA75EC` :
+  `move.l #$9F1C,$0BD4.w` ou `$0BD8.w`, à côté de `move.w #600,$0BD2.w` et `move.w #68,$0BD0.w` ou `$0BE0.w` ;
+  40 732 = 599 × 68 ; [E] le disque de 48 Mo n'a pas de source ; [F] ces constantes font plutôt 600 cylindres de
+  68 secteurs, soit 40 800 secteurs ou 20,9 Mo : à trancher par le désassemblage complet du test J, de `$FA7342`
+  à la routine de commande `$FA781A` ; [B] MegaSTe Service Manual § 3.4.4.18 : « writing and reading one complete
+  track of the hard disk »). **Test D (DMA Port)** : exige le boîtier DMA du kit Field Service
+  ([B] Atari MegaSTe Service Manual § 3.4.4.11, techpubs `PGSTREAM/MEGASTE/MEGASERV.TXT`, sha256 255b1a59… :
+  « written to the RAM on the port test fixture via high speed DMA ») —
   émulé par **`--dma-fixture`** (cible ACSI 0 à un octet de commande `((count-1)<<6)|$10/$08`,
   exclusif d'un disque réel sur la cible 0) ; sans lui, échec D0/D1/D3 FIDÈLE (Hatari n'a
   pas le boîtier et échoue pareil). **Test F formate la disquette A** :
-  toujours passer des copies sacrificielles `--disk`/`--diskb` (piège A14).
+  toujours passer des copies sacrificielles `--disk`/`--diskb`
+  ([Les images disquette ne sont plus modifiées par les runs](docs/TEST_SOFTWARE.md#--disk-ro--images-disquette-en-lecture-seule-pendant-un-essai)).
 - **Sensibilité à `--mem`** : un même diag peut échouer différemment selon la taille RAM →
   révèle un bug de décodage MMU (`mmuTranslate`).
 - **Garde double bus fault** (`Cpu68k.cpp`, `CpuState::inBusError`) : un code en vrille fautait en
@@ -673,52 +878,66 @@ FC0030: bra     $fc004e
   sur un PC commun et localise la première divergence (flux PC + registres) :
   ```sh
   ./build/neost-headless --frames 200 --trace neost.txt --regs --irq
-  SDL_VIDEODRIVER=dummy hatari --trace cpu_disasm,cpu_regs --log-file hatari.txt --tos ... --disk-a ...
+  SDL_VIDEODRIVER=dummy hatari --trace cpu_disasm,cpu_regs --trace-file hatari.txt --tos ... --disk-a ...
   python3 tools/trace_diff.py neost.txt hatari.txt --align-pc FC0030 --regs
   ```
+  Même comparaison sur un jeu, N trames des deux côtés, puis périodes par PC-repère :
+  ```sh
+  # Hatari (référence) headless — cf. docs/HATARI_AUTOMATION.md
+  SDL_VIDEODRIVER=dummy hatari --machine st --monitor rgb --sound off \
+    --tos <TOS> --disk-a <jeu.st> --trace cpu_disasm --trace-file hatari.txt --run-vbls N
+  # NeoST
+  ./build/neost-headless <TOS> --frames N --disk <jeu.st> --trace neost.txt --regs --irq
+  # Diff : première divergence (PC + registres), ou périodes par PC-landmark
+  python3 tools/trace_diff.py neost.txt hatari.txt --align-pc FC0030 --regs
+  python3 tools/trace_diff.py neost.txt hatari.txt --periods 173C 1742   # convergence cycle
+  ```
+  `--periods PC…` donne, pour chaque PC, la période dominante (delta d'horloge entre deux visites) côté NeoST et
+  côté Hatari, et le verdict `OK`/`DIFF` ; il échoue si un PC-repère est absent. Lecture du résultat face à Hatari
+  (pas face au matériel) : [précision cycle](docs/CYCLE_ACCURACY.md), « Indicateur de progrès ».
+
+  **Harnais différentiel de cycles** : même diff, avec une colonne de cycle absolue des deux côtés. L'oracle épinglé
+  et la façon de le lancer sont dans [docs/HATARI_AUTOMATION.md](docs/HATARI_AUTOMATION.md) ; la commande d'origine
+  utilisait `/opt/homebrew/bin/hatari`, `/tmp` et `HOME=/tmp/hatari_home` — ne pas reprendre le `HOME` déplacé.
+  ```sh
+  python3 tools/make_poll_test.py poll.st
+  # NeoST — colonne cycle absolue (opt-in : la trace par défaut reste identique à l'octet sans la variable)
+  NEOST_TRACE_CYC=1 ./build/neost-headless roms/tos102uk.img --disk poll.st \
+      --machine st --mem 512k --frames 150 --trace neost.txt 2>/dev/null >/dev/null
+  # Hatari — colonne cycle absolue (CyclesGlobalClockCounter)
+  SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy hatari --machine st --tos roms/tos102uk.img --monitor rgb \
+      --disk-a poll.st --sound off --fast-forward on --confirm-quit off --statusbar off --frameskips 0 \
+      --alert-level fatal --run-vbls 150 --trace cpu_disasm,cpu_video_cycles \
+      --trace-file hatari.txt >/dev/null 2>&1
+  # Différentiel : périodes par PC-repère (robuste au split de flot)
+  python3 tools/trace_diff.py neost.txt hatari.txt --periods 173C 1742
+  ```
+  - `NEOST_TRACE_CYC=1` (`src/core/Tracer.cpp`) → préfixe `cyc=<horloge absolue>` (= `busClockNow()`, analogue du
+    `CyclesGlobalClockCounter` d'Hatari).
+  - Repères du poll-test : `173C` = `bra.s self`, `1742` = lecture de `$8209` par le handler HBL.
+  - Sortie des traces Hatari : `--trace-file` (l'option employée ici et dans docs/CYCLE_ACCURACY.md).
+
   Pour un jeu, les deux traces d'une fenêtre de trames, mêmes entrées que son parcours :
   `tools/make_ref_traces.py` (recettes `tests/traces/ref_traces.json`, sorties hors dépôt
   sous `build/ref-traces/`) → `docs/HATARI_AUTOMATION.md` § Traces de référence.
-- **Comparaisons temporelles IRQ** : `python3 tools/run_timing_oracle.py`
-  compare les timers MFP (délai + Timer B vidéo), le son DMA STE, les rafales
-  DMA disquette et le blitter HOG/partagé aux traces de référence Hatari,
-  sans oracle local (palier `full`). `--oracle-check` rejoue Hatari
-  deux fois et contrôle ses références sans les modifier (CI hebdomadaire).
-  Vingt sondes : trois tailles de blit, MULU, TAS et exécution en RAM ST,
-  écriture DMA disquette, lecture STX et ordre des cycles de DIVU/DIVS en RAM ;
-  aucune exception KNOWN.
-- **Suite de tests d'Hatari** : `python3 tools/run_hatari_suite.py` rejoue
-  `cycles`, `blitter` et `buserror` (ST, Mega ST, STE, MegaSTE) depuis
-  `C:\AUTO`, résultats comparés aux attendus d'Hatari (palier `full`), plus
-  `cpu` et `gemdos`, dont le verdict est lu sur la console GEMDOS
-  (`neost-headless --gemdos DIR --console-log FILE`).
+- **Comparaisons temporelles IRQ** : `python3 tools/run_timing_oracle.py` (timers MFP, son
+  DMA STE, rafales DMA disquette, blitter HOG/partagé ; palier `full`) →
+  [Comparaison temporelle des IRQ](docs/HATARI_AUTOMATION.md#comparaison-temporelle-des-irq).
+  Mega STE à 16 MHz : `python3 tools/run_megaste_bus_oracle.py` (CPU et cache) et
+  `python3 tools/run_megaste_blitter_checks.py` (blitter et IRQ) →
+  [CPU et cache MegaSTE à 16 MHz](docs/HATARI_AUTOMATION.md#cpu-et-cache-megaste-à-16-mhz) et
+  [Blitter et IRQ MegaSTE](docs/HATARI_MEGASTE_AUDIT.md). Ouvert : TODO.md, item « Résidu
+  blitter/IRQ Mega STE 16 MHz ».
+- **Suite de tests d'Hatari** : `python3 tools/run_hatari_suite.py` (palier `full`) →
+  [Suite de tests d'Hatari rejouée sous NeoST](docs/HATARI_AUTOMATION.md#suite-de-tests-dhatari-rejouée-sous-neost).
 - **Lancer un programme sans souris** : `neost-headless <rom> --disk X.st --auto 'A:\PRG.PRG'`
   (INF virtuel façon Hatari `--auto`, TOS ≥ 1.04/EmuTOS ; chemin sans lecteur → `C:\`).
   Un programme qui écrit sur sa disquette la modifie : ajouter `--disk-ro`.
-- **Registre des contrôles du palier `fast`** (A38) : `tools/fast_guards.json`
+- **Registre des contrôles du palier `fast`** (TODO.md, item « A38 — tenue du registre ») : `tools/fast_guards.json`
   inscrit chaque étape avec son dernier déclenchement RÉEL ; `run_all.py`
   refuse une étape non inscrite, affiche le mur du palier et les contrôles
   muets depuis 180 jours. Consigner un vrai déclenchement dans le commit qui
   corrige le défaut.
-- **Oracles temporels, précisions** : `run_timing_oracle.py --strict` est conservé, la même politique s'applique désormais par défaut.
-  Les traces portent les instructions réelles avant exécution ; IRQ et STOP
-  ne produisent plus de doublons de continuation dans le comptage CPU.
-  `blitter_timer` est maintenant un oracle Hatari : zéro pixel divergent,
-  après alignement RAM au début du cycle et unification PRE_START HOG/partagé.
-  Le CPU/cache MegaSTE 16 MHz est couvert séparément par onze sondes
-  `python3 tools/run_megaste_bus_oracle.py` (égalité exacte, deux captures Hatari
-  pour `--oracle-check`, cycles CPU Hatari /2 = cycles bus NeoST). Ces sondes
-  vérifient les données, désactivent les IRQ et n'exécutent pas de DMA.
-  Douze configurations globales passent les contrôles de données, IRQ et
-  bornes physiques (`python3 tools/run_megaste_blitter_checks.py`). Le mode
-  `--oracle-audit` révèle deux défauts du pin Hatari ; les mesures fautives
-  restent des échecs, sans référence promue. La comparaison temporelle exacte
-  globale reste ouverte : `docs/HATARI_MEGASTE_AUDIT.md`.
-  L'horodatage utilise le domaine Scheduler, sans les 40 cycles CPU du reset
-  absorbés au premier IACK (ancien faux écart initial MFP de 38 cycles).
-  `trace_diff --periods` échoue désormais si un PC-repère est absent.
-  Protocole, limites et génération → `docs/HATARI_AUTOMATION.md`, section
-  « Comparaison temporelle des IRQ ».
 
 ## Débogueur du bureau : démarrer sur une scène, dispositions
 
@@ -815,7 +1034,9 @@ Outil d'observation : qui touche quelle cellule de la mémoire, comment et quand
 **pas** un état de la machine : aucune sérialisation, aucune lecture à effet de bord,
 aucun appel à l'émulation.
 
-**Modèle.** Une **cellule** est un mot de 16 bits (`HeatMap::kCellShift` = 1 ; l'API
+### Carte de chaleur : modèle et régions
+
+Une **cellule** est un mot de 16 bits (`HeatMap::kCellShift` = 1 ; l'API
 prend des octets, passer à l'octet ne change que cette constante et les tests qui
 comptent des cellules). Quatre **types** : lecture et écriture de données par le CPU,
 exécution (l'instruction retirée, datée de sa première adresse ; les prélectures ne
@@ -851,24 +1072,30 @@ hôte, pas une donnée du CPU (`Cpu68k::yieldToHost`). La **couche détail** (co
 dernier lecteur et du dernier écrivain, source du dernier maître) n'est allouée que
 sur demande : mode *Cumulative*, inspecteur ouvert, `--heatmap-top`.
 
-**Crochets et coût nul détachée.** `Bus::setHeatSink` ferme les chemins rapides inline
+### Carte de chaleur : crochets et coût nul détachée
+
+`Bus::setHeatSink` ferme les chemins rapides inline
 du CPU (`cpuFastLimit` à 0, fenêtre ROM vide) : tout accès passe alors par
 `read8Slow`/`write8Slow`, seuls à tester la carte. Détachée, aucun test n'est ajouté
 aux chemins rapides. Les cycles vidéo et DMA gardent `mmuFastLimit`, jamais fermé ; le
 son DMA et les DMA disque se notent chez leur appelant. **Neutralité** : `neost-headless
 --arch-hash-every 10` sur 600 trames donne les mêmes 60 empreintes avec et sans
 `--heatmap`, EmuTOS 192 Ko (ST) et 256 Ko (STE), TOS 1.04 (ST), TOS 2.06 (Mega STE),
-TOS 3.06 (TT), et mêmes sondes RAM sur Falcon (TOS 4.04), rejoué le 2026-11-30 après la
-chasse ; sans carte ni watchpoint, mêmes empreintes et même débit qu'avant elle (3 passes
-de 3 000 trames STE : 2,954 / 2,955 / 2,945 s avant, 2,921 / 2,934 / 2,955 s après).
+TOS 3.06 (TT), et mêmes sondes RAM sur Falcon (TOS 4.04) ; sans carte ni watchpoint, mêmes
+empreintes et même débit qu'avant elle. Coûts : attachée ≈ ×1,55 sur le temps d'émulation,
+fermée ×1,00 (mesures : [performances](docs/PERFORMANCE.md)).
 
-**Cycle de vie de la fenêtre** (`core/HeatSession.hpp`) : carte attachée tant que la
+### Carte de chaleur : cycle de vie de la fenêtre (`core/HeatSession.hpp`)
+
+Carte attachée tant que la
 fenêtre est réellement dessinée ; repliée, onglet caché, borne ou plein écran =
 détachée mais gardée, puis effacée au réaffichage (une carte trouée ne passe pas pour
 vivante) ; fermée = détachée et libérée. `heatMapWindowSync`, appelé à chaque tour de
 boucle, constate l'absence de dessin.
 
-**Dessin** (`core/HeatMapView`, testé par `tests/heatmapview_logic.cpp`) : niveaux par
+### Carte de chaleur : dessin (`core/HeatMapView`)
+
+Testé par `tests/heatmapview_logic.cpp`. Niveaux par
 type depuis les dates (ou les comptes), réduction sur les dates quand une cellule fait
 moins d'un pixel, composition limitée à la partie visible et **incrémentale** (seules
 les rangées qui lisent une page changée), puis une composition complète toutes les
@@ -877,12 +1104,16 @@ les rangées qui lisent une page changée), puis une composition complète toute
 par trame, liste publiée à la fin d'un parcours ; minicarte, historique et plages par
 `placeMinimap`, `NavHistory`, `spanCells`/`summarizeRange`.
 
-**Sauts.** Menu contextuel, double-clic, Entrée ou inspecteur posent `App::gotoMemReq`
+### Carte de chaleur : sauts vers la mémoire et le désassemblage
+
+Menu contextuel, double-clic, Entrée ou inspecteur posent `App::gotoMemReq`
 ou `App::gotoDisasmReq` ; la vue mémoire (`drawHexViewer`, toute adresse CPU lue par
 `Bus::peekMapped8`, E/S « -- ») et le débogueur (« Follow PC » pour revenir) les
 consomment et s'ouvrent si besoin.
 
-**Surveillance.** Le menu contextuel d'une cellule propose les entrées du clic droit
+### Carte de chaleur : surveillance (watchpoints de plage)
+
+Le menu contextuel d'une cellule propose les entrées du clic droit
 du débogueur (`breakMenu` : « Break on execute », « Break on read / write / read or
 write » du mot, « Add to Watch ») ; celui d'une plage, son sous-menu « The range »
 (mêmes types sur toute la plage, « Add to Watch »). Comme les boutons R / W / RW / Off
@@ -907,7 +1138,9 @@ plage apparaît dans la liste du débogueur, qui accepte la même saisie que `--
 Débogueur arrêté (pause, pas, point d'arrêt, watchpoint) : la boucle du GUI valide
 l'instruction en attente de retraite (`heatFlush`), une seule fois.
 
-**Clavier.** Les autres fenêtres du débogueur ne retiennent une touche que pendant une
+### Carte de chaleur : clavier
+
+Les autres fenêtres du débogueur ne retiennent une touche que pendant une
 saisie (`WantCaptureKeyboard`, consulté par `onKey`), et un champ n'entre en saisie que
 cliqué : hors saisie, la boucle annule le saut de Tab vers le premier champ de la fenêtre au
 premier plan (`NavMoveRequestCancel` après `NewFrame`, `AppLoop.cpp`), sans quoi Watch,
@@ -931,21 +1164,27 @@ Une **répétition** (touche tenue) appartient à qui a pris l'appui
 quand le pointeur entre dans la carte, une flèche prise par la carte n'agit plus hors
 d'elle et n'arrive jamais au ST.
 
-**Molette et trackpad.** Zoom continu `1,25^delta` autour du pointeur : les deltas
+### Carte de chaleur : molette et trackpad
+
+Zoom continu `1,25^delta` autour du pointeur : les deltas
 fractionnaires d'un trackpad et leurs rafales inertielles zooment par petits pas,
 point sous le pointeur fixe. Le défilement **horizontal** fait un panoramique (48 px
 par cran), sans zoomer. La vue mémoire accumule les fractions (`hv::wheelRows`). Une
 valeur non finie (NaN, infini) n'entre jamais dans la transformation (`zoomAt`,
 `centreOn`, `fit`, `makeAxis` l'ignorent ou repartent du cadrage).
 
-**Repères écrits.** `hv::axisLabels` place les étiquettes de l'axe des adresses :
+### Carte de chaleur : repères écrits
+
+`hv::axisLabels` place les étiquettes de l'axe des adresses :
 jamais coupées, jamais l'une sur l'autre (écart d'une ligne + 2 px), celle du repère
 d'abord ; `hv::placeTag` rentre un nom de région entier dans la vue (« VEC » en bas de
 carte) ; la règle des décalages ne coupe pas ses étiquettes aux bords. La minicarte
 relève tout accès visible à un niveau lisible et éclaircit le fond
 (`hv::minimapColor`), sur un cadre gris clair, colonnes bordées, cadre de vue jaune.
 
-**Headless.** `--heatmap FICHIER` (carte entière, même dessin que la fenêtre ; PNG si
+### Carte de chaleur : options headless `--heatmap*`
+
+`--heatmap FICHIER` (carte entière, même dessin que la fenêtre ; PNG si
 le nom finit par `.png`, sinon PPM), `--heatmap-mode recent|cumulative`,
 `--heatmap-fade N` (ces deux-là exigent `--heatmap`), `--heatmap-top N` (les N plus
 sollicitées par type, même classement que l'inspecteur, `hv::hottest`) ; refusés avec
@@ -957,8 +1196,9 @@ extension, toute autre extension refusée (`hv::exportType`) ; un fichier exista
 (`util/Png`, deflate à codes de Huffman fixes et LZ77, repli sur des blocs stockés,
 sans dépendance) ; le selftest le relit par le décodeur stb_image du dépôt.
 
-**Harnais `--heat-at N CMD`** (`gui/HeatMapHarness.cpp`, grammaire en tête du fichier) :
-commandes d'état (open, float, select, opts, freeze…) et **gestes injectés** — pointeur
+### Carte de chaleur : harnais `--heat-at N CMD`
+
+`gui/HeatMapHarness.cpp`, grammaire en tête du fichier. Commandes d'état (open, float, select, opts, freeze…) et **gestes injectés** — pointeur
 sur une adresse, une position, un élément ImGui par son libellé (`item`, `gui/ImGuiProbe` :
 crochets « test engine » d'ImGui, `IMGUI_ENABLE_TEST_ENGINE` sur la seule cible `neost`,
 appelés seulement pendant un run piloté), un onglet d'ancrage (`tab`), une fenêtre
@@ -985,46 +1225,34 @@ trames émulées : après une pause du débogueur, enchaîner les étapes à la 
 La commande `noise` appelle les rappels installés comme l'OS : rien ne bouge
 (`NEOST_HEAT_PHYSICAL=1` les laisse en place : le pointeur saute, une touche part au ST,
 C efface la carte). `tools/run_heatmap_gestures.py` joue 118 vérifications (hors palier :
-vraie fenêtre, plein écran un instant, temps réel ~45 s) — trois runs de suite verts le
-2026-11-30, même suite d'ancrages.
+vraie fenêtre, plein écran un instant, temps réel ~45 s).
 
-**Coûts mesurés** (Apple M1, 2026-11-29, `NEOST_HEATVIEW_BENCH=1
-NEOST_HEATVIEW_ROM=roms/etos256us.img ./build/neost-selftest`) :
-- carte attachée, bureau EmuTOS STE : ×1,54 (1 Mo) et ×1,55 (4 Mo) sur le temps
-  d'émulation ; fermée : ×1,00 ;
-- composition par trame sur machine réelle : incrémentale 0,12 à 0,30 ms, complète 0,9
-  à 2,9 ms (1 et 4 Mo) ;
-- banc synthétique 14 Mo tout chaud au cadrage complet : 16,4 ms la composition
-  complète, d'où l'incrémentale ;
-- inspecteur : 0,2 ms par pas de 32 pages (comptes aléatoires), 3,0 ms au pire ;
-- fenêtre de 1 180 × 760 sur Retina, STE : 1,75 ms par trame au cadrage en pixels
-  logiques, 2,45 ms au framebuffer (×2) ; zoomé à 2 px par cellule, 1,2 ms dans les
-  deux cas (commande `stats` du harnais, `hidpi 0|1`) ;
-- mémoire résidente, TT avec 16 Mo de TT-RAM, TOS 3.06 UK, 1 500 trames (le TOS teste
-  toute la TT-RAM : 5 252 pages de 4 Ko touchées), `/usr/bin/time -l` le 2026-11-30 :
-  55 Mo sans carte, 325 Mo avec la carte seule (`--heatmap`), 658 Mo avec la couche
-  détail (`--heatmap-top`, mode *Cumulative* ou inspecteur ouvert).
+### Carte de chaleur : invariants à ne pas casser
 
-**Pièges rencontrés.** Le bouton central accrochait la souris au ST même au-dessus d'une
-fenêtre du débogueur, donc à chaque panoramique de la carte : il ne bascule plus la
-capture qu'au-dessus de la fenêtre de l'écran ST — marges et ligne d'aide comprises
-(`App::stWindowHovered`), pas seulement l'image — ou hors des fenêtres. La lueur se
-fermait par `DrawCallback_ResetRenderState`, qui dans le moteur OpenGL2 d'ImGui rappelle
-`SetupRenderState` et EMPILE projection et vue à chaque trame : piles pleines
-(GL_STACK_OVERFLOW), plein écran et borne noirs pour la session. Elle se ferme par un
-rappel qui ne rétablit que le mélange, et `GlScreen::blitTexFullscreen` pose lui-même les
-matrices identité qu'il suppose (copie, sans les piles) ; le harnais vérifie les piles
-(`gl`) et le plein écran (`lit`). Carte détachée de son nœud
-« bas » (seule fenêtre ouverte du nœud) : ImGui fusionne le nœud vide, et le débogueur
-qui y était promis s'ouvrait EN GRAND en onglet par-dessus l'écran ST (« Show in
-disassembly ») ; `keepOffStScreen` (DockLayout.cpp) recrée le nœud sous l'écran.
-L'écran ST caché en onglet gardait le rectangle de son onglet comme rectangle d'image
-(`stRectValid`). Le moteur GLFW d'ImGui relit
-les modificateurs sur le clavier physique à chaque bouton ou touche : un harnais qui
-appelle ses rappels perd Maj et Ctrl. Le dernier PC d'une cellule touchée avant
-l'allocation de la couche détail est inconnu (pas `$000000`). La copie figée et la carte
-vivante partagent leur époque : la liste des plus sollicitées se remet à zéro au gel et
-au dégel. Ce qui reste ouvert : `TODO.md`, items « Carte de chaleur ».
+- **Bouton central** : il ne bascule la capture de la souris par le ST qu'au-dessus de la
+  fenêtre de l'écran ST — marges et ligne d'aide comprises (`App::stWindowHovered`), pas
+  seulement l'image — ou hors des fenêtres ; jamais au-dessus d'une fenêtre du débogueur
+  (un panoramique de la carte accrocherait la souris).
+- **Pas de `DrawCallback_ResetRenderState` avec le moteur OpenGL2 d'ImGui** : il rappelle
+  `SetupRenderState` et EMPILE projection et vue à chaque trame — piles pleines
+  (GL_STACK_OVERFLOW), plein écran et borne noirs pour la session. La lueur se ferme par un
+  rappel qui ne rétablit que le mélange, et `GlScreen::blitTexFullscreen` pose lui-même les
+  matrices identité qu'il suppose (copie, sans les piles) ; le harnais vérifie les piles
+  (`gl`) et le plein écran (`lit`).
+- **Nœud d'ancrage « bas »** : carte détachée de ce nœud (seule fenêtre ouverte du nœud),
+  ImGui fusionne le nœud vide ; `keepOffStScreen` (DockLayout.cpp) recrée le nœud sous
+  l'écran, sinon le débogueur qui y était promis s'ouvre en grand en onglet par-dessus
+  l'écran ST (« Show in disassembly »).
+- **Écran ST caché en onglet** : son rectangle d'image n'est plus valide (`stRectValid`),
+  ne pas prendre celui de l'onglet.
+- **Le moteur GLFW d'ImGui relit les modificateurs sur le clavier physique** à chaque
+  bouton ou touche : un harnais qui appelle ses rappels perd Maj et Ctrl.
+- **Dernier PC** d'une cellule touchée avant l'allocation de la couche détail : inconnu
+  (pas `$000000`).
+- **Copie figée et carte vivante partagent leur époque** : la liste des plus sollicitées se
+  remet à zéro au gel et au dégel.
+
+Ce qui reste ouvert : `TODO.md`, items « Carte de chaleur ».
 
 ## Éditeur de dessin (`core/PaintModel`, `gui/PaintEditor`)
 
@@ -1136,33 +1364,15 @@ python3 tools/run_gui_windows.py build/neost --only paint-spectrum
 
 `extern/hatari/src` = une référence comparative (lue, pas compilée). Le
 comportement du vrai Atari prime ; un défaut confirmé d’Hatari ne doit pas
-être porté dans NeoST (cf. `CLAUDE.md`). EmuTOS
+être porté dans NeoST (grades : [CLAUDE.md § Grades](CLAUDE.md#grades)). EmuTOS
 ([github.com/emutos/emutos](https://github.com/emutos/emutos)) documente ce que le firmware
 attend du matériel.
 
-| NeoST                    | Hatari `src/`                                  |
-|--------------------------|------------------------------------------------|
-| `Bus` / MMIO bus errors  | `ioMem.c`, `ioMemTabST.c`, `ioMemTabSTE.c`     |
-| `Bus` régions hors-IO    | `cpu/memory.c` (init_mem_banks, BusErrMem_bank)|
-| `Bus::mmuTranslate`      | `stMemory.c` (STMemory_MMU_Translate_*)        |
-| `Cpu68k`                 | `m68000.c`, `cycInt.c`, `cycles.c`             |
-| 8/16 MHz + cache MegaSTE | `m68000.c` (`MegaSTE_CPU_Cache_Update`, `MegaSTE_Cache_*`, `mem_access_delay_*_megaste_16`) |
-| `Fpu` (68881 optionnel)  | (Hatari n'émule pas le socket — réf. MC68881 UM §7 + AN-947, glue SFP004 MiNTLib ; émulation fonctionnelle, test : `tools/make_fpu_testrom.py`) |
-| `Mfp`                    | `mfp.c` (timers A-D, modes, GPIP)              |
-| `Ikbd` / `MidiAcia`      | `ikbd.c`, `acia.c`, `midi.c`, `sdl/keymap.c`   |
-| `Shifter` / `Machine`    | `video.c` (HBL/VBL/Timer B, bordures), `spec512.c`, `conv_st.c` |
-| `Scheduler`              | `cycInt.c`, `cycles.c` |
-| `Cpu68k` (adaptateur)    | `cpu/hatari-glue.c` (`customreset`), `cpu/newcpu.c`, `cpu/memory.c` |
-| `StxImage`               | `floppies/stx.c` ; `.msa`/`.dim` → `floppies/msa.c`, `floppies/dim.c` |
-| `IpfImage`               | `floppies/ipf.c` (libcapsimage, NON utilisée) ; décodeur adapté de MAME `ipf_dsk.cpp` |
-| `Fdc`                    | `fdc.c`, `floppy.c`                            |
-| `Acsi` (disque dur ACSI) | `hdc.c` (routage DMA via `Fdc`)                |
-| `Scc` (série Z85C30 Mega STE) | `scc.c` (IRQ niv5 via `Scu`)              |
-| `YM2149` / `DmaSound`    | `psg.c`, `sound.c`, `dmaSnd.c`                 |
-| `Blitter` / `Rtc`        | `blitter.c`, `rtc.c`                           |
-| `GemdosHd` (disque dur GEMDOS) | `gemdos.c`, `cpu/hatari-glue.c` (`OpCode_GemDos/Pexec/SysInit`), `cart.c`/`cart_asm.s`/`cartData.c` |
+Correspondance fichier par fichier, par sous-système :
+[Correspondance Hatari ↔ NeoST — où vit quoi](docs/HATARI_MAPPING.md). État porté,
+voulu ou ouvert de chaque écart : [HATARI_DIVERGENCES](docs/HATARI_DIVERGENCES.md).
 
-### Disque dur GEMDOS (`GemdosHd`)
+## Disque dur GEMDOS (`GemdosHd`)
 
 Redirection des appels GEMDOS d'un lecteur virtuel (C:…) vers un dossier hôte, au
 lieu d'émuler un contrôleur ACSI/IDE. Activé par `--gemdos DIR` (headless) ou, côté
@@ -1201,40 +1411,62 @@ Debug : `NEOST_GEMDOS_TRACE=1` journalise hook, traductions de chemin et appels
 fichier — pour chacun le nom (`Fclose`…), le handle s'il en prend un, puis **qui l'a
 traité** (`-> host d0=-37 (EIHNDL)` ou `-> TOS`, D0 inconnu avant le retour de TOS) : c'est
 la ligne qui distingue « le lecteur hôte a refusé » de « le handle n'était pas à lui et TOS a
-répondu ». Simplifications vs Hatari : `bUseTos` toujours vrai, pas d'images
-ACSI/IDE (lecteurs dès C:), pas d'autostart INF ni de conversion de charset.
+répondu ». Simplification vs Hatari : `bUseTos` toujours vrai. Le lecteur prend la première
+lettre après les partitions ACSI, SCSI et IDE (Falcon), comptées par
+`setPartitionCountProvider` (`Machine::installSchedulerCallbacks`). Les noms sont toujours
+convertis entre le jeu de l'Atari et l'UTF-8 de l'hôte (`atariFormOf`, `GemdosHd.cpp` ;
+facultatif chez Hatari). Lettre sans image ou après une partition ACSI, démarrage automatique
+`--auto` :
+[Disque dur GEMDOS (émulation HD façon Hatari)](docs/IMPLEMENTED.md#disque-dur-gemdos-émulation-hd-façon-hatari).
 
 ## Pièges matériels (vérifiés en debug)
 
 - **Big-endian** : assembler les mots octet par octet (`read16` etc.).
-- **Bus error = WHITELIST, pas blacklist** : règle word/long → l'accès ne faute que si TOUS
-  ses octets fautent (`busFaultN`). C'est pourquoi `move.w $FF8204` marche mais
-  `move.b $FF8204` faute. Les octets PAIRS du MFP (`$FFFAxx`) fautent (registres aux adresses
-  **impaires** uniquement : `$FFFA01`, `$FFFA03`…).
-- **Protection superviseur (GLUE)** : en mode utilisateur (bit S=0), `$0-$7FF` et TOUT
-  l'espace IO `$FF8000-$FFFFFF` fautent AVANT la whitelist (`busFaultN(addr, n, write)`).
-  Les écritures ROM TOS / cartouche / `$0-$7` fautent même en superviseur. Le CPU seul est
-  concerné — blitter et DMA passent par `read8/write8` sans test (BusMode Hatari).
+- **Bus error = WHITELIST, pas blacklist** (règle et protection superviseur :
+  [Le Bus](#le-bus)) : `move.w $FF8204` marche mais `move.b $FF8204` faute. Les octets PAIRS
+  du MFP (`$FFFAxx`) fautent (registres aux adresses **impaires** uniquement : `$FFFA01`,
+  `$FFFA03`…). [D] Hatari `ioMemTabST.c:117-119` et `ioMem.c:284` @ 36a8acf0.
 - **MegaSTE 16 MHz** : l'ordonnanceur reste en cycles BUS 8 MHz ; seul `Cpu68k` convertit
-  (×2 sous `$FF8E21` bit1). Une boucle en RAM SANS cache ne va PAS plus vite à 16 MHz
-  (accès cadencés bus) ; ROM et cache 16 Ko si (cf. `willAccessBus`/`readMste16Mhz`). L'alignement est effectué au début
-  du cycle, le hit est choisi avant les cycles et sa valeur reste stable si une
-  DMA invalide le cache pendant l'accès. La prise du bus blitter invalide le
-  cache avant l'arbitrage, comme Hatari.
-- **VBL/HBL autovecteurs LATCHÉS** (comme Hatari, « cleared only when processed ») :
+  (×2 sous `$FF8E21` bit1). Un accès bus SANS hit du cache ne va PAS plus vite à 16 MHz :
+  RAM ST cadencée par les créneaux du bus, ROM, cartouche et E/S au cycle de bus de 8 MHz
+  aussi (cf. `willAccessBus`/`readMste16Mhz`, `Cpu68k.cpp`) ; seul un hit du cache de 16 Ko l'écourte.
+  [A] rapporté : exxos, GEMBench 6.08, `SETS/MSTEB16.GB6`, `MSTEB8.GB6` et `MSTEB16C.GB6` de `GB608B31.zip`
+  (sha256 a1c75dd2…, local, cf. `tools/run_gembench.py`) : « ROM Access » en 74,575 s à 16 MHz sans cache,
+  74,590 s à 8 MHz, 37,495 s à 16 MHz avec le cache. [B] Atari MegaSTe Service Manual § 2.2.5 (techpubs
+  `PGSTREAM/MEGASTE/MEGASERV.TXT`, sha256 255b1a59…) : hit « at zero wait states and without taking a cycle on the
+  system bus ».
+  Alignement, choix du hit, invalidation par DMA et par le blitter, qualification et écart voulu
+  avec Hatari : [Blitter et IRQ MegaSTE](docs/HATARI_MEGASTE_AUDIT.md) et
+  [CPU et cache MegaSTE à 16 MHz](docs/HATARI_AUTOMATION.md#cpu-et-cache-megaste-à-16-mhz).
+- **VBL/HBL autovecteurs LATCHÉS** (comme Hatari, « cleared only when processed » ; [D] Hatari
+  `cpu/newcpu.c:3010` @ 36a8acf0, `M68000_ClearIRQ ( nr - 24 )` pendant l'IACK ; la citation entre guillemets
+  ne figure pas dans l'arbre à cette révision) :
   `CpuState::vblPending` reste armé tant que le CPU n'a pas servi l'IRQ (mask ≥ niveau). Si le SR
   ré-autorise le niveau 4 après une longue période masquée, la VBL en attente part AUSSITÔT
   vers `$70` → crash si le handler n'y est plus.
 - **Vecteurs MFP** : canal = n° de source (Timer A=13, B=8, C=5, D=4, ACIA=6, FDC=7) ;
   vecteur présenté = `(VR & 0xF0) | canal`. En software-EOI (VR bit3), le handler DOIT
-  effacer l'ISR sinon le canal reste bloqué.
+  effacer l'ISR sinon le canal reste bloqué. [B] MC68901 Advance Information (Motorola, janv. 1984,
+  `extern/datasheets/MC68901_Jan84.pdf`, sha256 5441a092), Table 3-1 p. 3-1, Fig. 3-1 et 3-2 p. 3-2, § 3.4.3 (bit en service) ;
+  ACIA sur I4 et FDC sur I5 : [B] Spéc. ST 1986 § 10, PDF p. 33 (relevé dans `io/Mfp.hpp`).
 - **Bits d'entrée GPIP** (moniteur bit7, ACIA bit4, FDC bit5) forcés en lecture — ne PAS les
   laisser écraser par une écriture CPU sur `$FFFA01`.
 - **bit7 GPIP = 1 → moniteur couleur** (basse rés) ; 0 → mono (haute rés). Haute rés =
-  **monochrome** (blanc/noir), ignorer la palette couleur.
+  **monochrome** (blanc/noir) : la palette couleur est ignorée, sauf le bit 0 de son
+  registre 0, qui donne la polarité (nul = blanc sur noir ; `Shifter.cpp`, source et écart
+  avec Hatari dans [HATARI_DIVERGENCES](docs/HATARI_DIVERGENCES.md) § 2).
 - **Différences de modèle** (`IoMem_FixVoidAccess*`) : le ST (Ricoh) faute là où le Mega ST
   (IMP) est « void » (`$FF8002-$FF800D`) — un des signaux qu'EmuTOS lit pour distinguer les
   machines. Le STE expose le son DMA (`$FF8900`) et le joypad (`$FF9200`) ; le ST non.
+  [D] Hatari `ioMem.c:151-185` @ 36a8acf0. Le commentaire d'Hatari précise que des ST portent le jeu IMP et des
+  Mega ST le jeu Ricoh : l'attribution par modèle est un choix d'émulateur.
+- **EmuTOS : amorçage et type de FAT d'un disque dur.** Trois règles apprises en construisant le banc
+  `usatan_netusbee` (`tools/make_usatan_hd.py`, `tools/make_usatan_test.py` ; sources EmuTOS `bios/blkdev.c`,
+  `bios/disk.c`) :
+  - dès qu'un disque dur existe, la **disquette n'est plus amorcée** ;
+  - un **secteur racine exécutable n'est lancé que sur un disque SANS partition reconnue** (`disk_try_dmaboot`) ;
+  - le type de FAT suit la **règle Microsoft** (≤ 4084 clusters = FAT12 — une partition de 2 Mo y était lue en
+    FAT12, d'où la carte de 16 Mo du banc), là où Atari TOS suppose un FAT16 sur tout disque dur.
 
 ## Tester sans interrompre le bureau
 
@@ -1281,10 +1513,10 @@ Même un accord parfait peut montrer le bureau GEM. Le rapport reconnaît deux
 images exactes de ce bureau avec les TOS du banc, sans couvrir les autres dispositions. Le code de sortie signale une
 comparaison incomplète, un arrêt CPU de NeoST ou une régression possible par rapport à
 `--baseline` (cas disparu, autre ROM, trames différentes ou alerte nouvelle).
-Le palier `game-boots` rejoue séparément les huit cas de `tests/replays/boots.json`
+L'étape `game-boots` rejoue séparément les huit cas de `tests/replays/boots.json`
 avec accord Hatari exact aux quatre dates et empreintes NeoST sur deux images inspectées.
 
-Le palier `video-sequences` compare le tampon RGB complet aux empreintes de
+L'étape `video-sequences` compare le tampon RGB complet aux empreintes de
 `tests/video_sequences.json`. Les empreintes de palette, de bordures et l'indicateur
 d'écran sombre aident à diagnostiquer une différence. Un changement de plan ou un
 décalage peut changer le RGB sans changer la palette. Ces contrôles détectent une

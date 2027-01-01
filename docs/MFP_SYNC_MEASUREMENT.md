@@ -1,31 +1,38 @@
 # Réception synchrone du 68901 sur ST et STE
 
-**État du 29 décembre 2026**. Sonde vérifiée sous EmuTOS dans NeoST.
-Aucune mesure sur carte pour le moment.
+Sonde vérifiée sous EmuTOS dans NeoST. Aucune mesure sur carte pour le moment :
+reste à faire dans l’item « USART synchrone du 68901 : relevé sur carte » du
+[TODO § 3.2 MFP 68901](../TODO.md#32-mfp-68901).
 
 ## Ce que les manuels permettent de décider
 
 - [B] Motorola MC68901, janvier 1984, § 6.1.2 et fig. 6-2, p. 6-2 et 6-3
-  (`MC68901_Jan84.pdf`, SHA-256 `5441a092562cc5b55bb167298030647622132e0061c0be8d976e25fb60ba959c`).
+  (`extern/datasheets/MC68901_Jan84.pdf`, SHA-256 `5441a092562cc5b55bb167298030647622132e0061c0be8d976e25fb60ba959c`).
   UCR=$80 sélectionne huit bits synchrones, sans parité, horloge divisée par 16.
   La fig. 6-4 p. 6-7 décrit le bouclage H=L=1 de l’horloge et des données.
 - [B] SGS-Thomson MK68901, décembre 1988, p. 15-16
-  (`MK68901.pdf`, SHA-256 `8a032fa12da2d0e15fb9f4ca8747d96fffb3d07321d55099464f8a00086a8c9b`).
+  (`extern/datasheets/MK68901.pdf`, SHA-256 `8a032fa12da2d0e15fb9f4ca8747d96fffb3d07321d55099464f8a00086a8c9b`).
   La première correspondance en recherche pose F/S et déclenche Sync Found sans
   remplir UDR. Le bit M désigne une correspondance dans le tampon de réception.
 - [B] Mostek MK68901, décembre 1982, p. 12-13, la fiche du concepteur
-  (`Mostek_MK68901_1982-12.pdf`, SHA-256 `3598c321d8530bcbbac26843dadeb308711463ce63e5130d576b226439b9ab15`).
+  (`extern/datasheets/Mostek_MK68901_1982-12.pdf`, SHA-256 `3598c321d8530bcbbac26843dadeb308711463ce63e5130d576b226439b9ab15`).
 
-Cette dernière fiche a réglé le 30 décembre 2026 les deux questions laissées au grade [F].
+Cette dernière fiche tranche deux points :
 
 1. **Quel niveau de SS élimine les répétitions ?** Un. « If this bit is set to a one,
    data words that match the sync character will not be loaded into the receive
-   buffer » (p. 13). SGS-Thomson dit de même dans ses deux fiches. La fig. 6-3
+   buffer » (p. 13). SGS-Thomson dit de même dans ses deux fiches : [B] MK68901,
+   décembre 1988, p. 15, déjà citée, et [B] TS68HC901, septembre 1992, p. 26/42
+   (`extern/datasheets/TS68HC901_SGS-Thomson.pdf`, SHA-256
+   `a093254c4c850aa05462bd8195244b76c4739d117813c487bbacb4da221b4d62`). La fig. 6-3
    p. 6-5 de Motorola, qui indique zéro, reste seule.
 2. **Une donnée différente remet-elle le récepteur en recherche ?** Non. F/S ne retombe
    que par écriture ou par RE=0. M est remis à zéro « each time the word transferred to
    the receive buffer does not match the sync character » (p. 12), ce qui suppose que
-   ces mots continuent d’arriver alignés.
+   ces mots continuent d’arriver alignés. Écart entre fiches : [B] Motorola, fig. 6-3
+   p. 6-5, et [B] TS68HC901, p. 26/42, rangent « Incoming word does not match
+   synchronous character » parmi les causes de remise à zéro de F/S. Seul le relevé
+   sur carte départagera.
 
 Le relevé ci-dessous reste utile pour passer de [B] à [A]. NeoST suit déjà ces deux règles.
 

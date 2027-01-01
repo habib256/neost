@@ -1,11 +1,9 @@
-// =============================================================================
 //  Audio.cpp — Implémentation miniaudio (l'unité qui DÉFINIT miniaudio).
 //
 //  Un seul .cpp doit poser MINIAUDIO_IMPLEMENTATION dans tout le projet ; il
 //  fournit l'API ma_device utilisée par DriveSound.cpp sur une sortie hôte distincte.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #define MINIAUDIO_IMPLEMENTATION
 #include "miniaudio.h"
 #include "util/Log.hpp"
@@ -91,14 +89,10 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle, int speed) 
     if (!started_) {                                  // pas de périphérique : on draine juste les événements
         psg_.clearEvents();
         if (dma_) dma_->clearEvents();
-        // Le MT-32 était OUBLIÉ ici : Mt32Synth::byteAt empile dès que le synthé est
-        // ouvert, mais sa file n'est vidée que par render(), qui est justement ce
-        // qu'on saute. Sans périphérique audio, elle grossissait donc sans fin — et
-        // au retour du son (cf. la reprise automatique ci-dessous) tout le retard
-        // partait d'un coup dans une seule trame. Devenu atteignable par tous depuis
-        // que le MT-32 est actif par défaut.
+        // MT-32 et GM : leur file n'est vidée que par render(), sauté ici. Sans ce vidage
+        // elle grossit sans fin et, au retour du son, tout le retard part dans une trame.
         if (mt32_) mt32_->clearEvents();
-        if (gm_) gm_->clearEvents();               // même file, même dérive sinon
+        if (gm_) gm_->clearEvents();
         return;
     }
     // Périphérique hôte PERDU (débranché, suspend/resume, backend brut) : le thread audio
@@ -144,9 +138,7 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle, int speed) 
     }
 
     // Chaîne YM horodaté + DMA STE + LMC1992 : PARTAGÉE avec le headless et le
-    // frontend web (core/AudioMix.cpp). Elle vivait ici en clair, recopiée dans les
-    // deux autres — et la copie web avait dérivé sur l'ancienne API mono non
-    // horodatée (samples inaudibles dans le navigateur).
+    // frontend web (core/AudioMix.cpp).
     // Branche DMA gatée par le MODÈLE COURANT (cf. setDmaGate) : sur ST/Mega ST le
     // gain de rattrapage LMC ×2 (compensation du ½-YM STE, outScale_ 0.5) doublerait
     // un YM à pleine échelle (outScale_ 1.0) → clipping ; et l'état microwire d'une
@@ -167,9 +159,8 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle, int speed) 
         gm_->render(st, n, frameEndCycle >= 0 ? frameEndCycle - frameCycles : 0, frameCycles);
     }
     if (tap_) tap_(st, n);
-    // Volume maître utilisateur (menu), appliqué en RAMPE linéaire sur le bloc depuis la
-    // valeur effective du bloc précédent : un saut instantané (mute 1→0 en plein signal,
-    // drag du slider) posait une marche d'amplitude par bloc de ~20 ms (clic / zipper).
+    // Volume maître utilisateur, en RAMPE linéaire depuis la valeur du bloc précédent :
+    // un saut instantané pose une marche d'amplitude par bloc de ~20 ms (clic / zipper).
     pacer_.applyMasterVolume(st, n, masterVol_);
     neost::pacing::AudioPacer::clampStereo(st, n);         // garde-fou anti-saturation
 
@@ -191,27 +182,21 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle, int speed) 
     }
     falconOutputGap_ = adaptive && queued < size_t(2 * n);
 
-    // Diagnostic : un underrun isolé peut arriver (chargement, déplacement de fenêtre) ;
-    // RÉPÉTÉ, c'est que la boucle d'émulation ne tient pas la cadence des trames (son
-    // haché + temps émulé ralenti). On signale avec la CADENCE OBSERVÉE de la boucle
-    // (appels produceFrame/s réels) pour rendre le déficit lisible — limité ~1 msg/5 s.
+    // Diagnostic : un underrun RÉPÉTÉ = la boucle d'émulation ne tient pas la cadence des
+    // trames. Signalé avec la cadence observée (appels produceFrame/s), ~1 msg/5 s au plus.
     using dclock = std::chrono::steady_clock;
     static dclock::time_point t0 = dclock::now();
     static long calls = 0;
     ++calls;
     if (underrunMuteFrames_ > 0) --underrunMuteFrames_;
     const uint32_t u = underruns_.load(std::memory_order_relaxed);
-    // Terminal sobre (GUI) : un décrochage ISOLÉ — bascule borne/bureau, Apply, chargement
-    // d'une disquette, l'émulation s'est arrêtée un instant — n'est pas un défaut. On ne
-    // prévient que s'il se RÉPÈTE (3 depuis le dernier message), signe que l'hôte ne tient
-    // pas la cadence. En --verbose, chaque décrochage est signalé comme avant.
+    // Un décrochage ISOLÉ (bascule borne/bureau, Apply, chargement d'une disquette) n'est
+    // pas un défaut : message au 3e depuis le dernier ; en --verbose, à chacun.
     const bool report = neost::log::verbose() ? (u != underrunsSeen_) : (u >= underrunsSeen_ + 3);
     if (report && underrunMuteFrames_ <= 0) {
         const double secs = std::chrono::duration<double>(dclock::now() - t0).count();
-        // ⚠ « 50/60 » était FAUX en haute résolution : le mode mono tourne à 71,2 Hz,
-        // et l'on y lisait « 71.4 real frames/s (expected ~50/60) » comme un emballement
-        // alors que la boucle était À L'HEURE. Les trois cadences nominales sont donc
-        // citées ; ce qui signale un vrai problème, c'est l'underrun lui-même.
+        // Les trois cadences nominales sont citées : le mode mono tourne à 71,2 Hz, et
+        // « 50/60 » seul y ferait lire un emballement. Le vrai signal, c'est l'underrun.
         std::fprintf(stderr, "[Audio] ring underrun (total %u) — emulation loop: %.1f real frames/s "
                              "(nominal 50 PAL / 60 NTSC / 71 mono), ring %zu\n",
                      u, secs > 0 ? calls / secs : 0.0, ring_.available());

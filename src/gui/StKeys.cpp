@@ -1,13 +1,9 @@
-// =============================================================================
-//  StKeys.cpp — implémentation. Voir StKeys.hpp pour la raison d'être (A21).
-//  Tables déplacées TELLES QUELLES depuis src/main.cpp (2026-08-27) — le
-//  contenu vient du port de Hatari sdl/keymap.c, ne pas « corriger » une
-//  entrée sans confronter à la source Hatari.
-//  Ici : l'étage POSITIONNEL et l'aiguillage scancodeFor (dépendent de GLFW).
+//  StKeys.cpp — étage POSITIONNEL et aiguillage scancodeFor (dépendent de GLFW).
+//  Tables portées de Hatari sdl/keymap.c : ne pas « corriger » une entrée sans
+//  confronter à la source Hatari.
 //  L'étage SYMBOLIQUE (tables par pays) vit dans StKeysSymbolic.cpp, sans GLFW,
 //  pour que neost-selftest le verrouille.
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/StKeys.hpp"
 
 #include <GLFW/glfw3.h>
@@ -86,9 +82,8 @@ uint8_t positionalScancode(int key) {
 // POSITIONNEL (fonctions, flèches, pavé, modificateurs — et touches sans nom,
 // dont les hôtes où glfwGetKeyName ne répond pas).
 // ⚠ Emscripten : glfwGetKeyName n'y renvoie PAS nullptr, c'est un stub
-// abort("glfwGetKeyName not implemented.") — la 1re lettre tapée tuait le runtime
-// (écran figé sur le démarrage EmuTOS). Le port GLFW web dérive la touche de
-// KeyboardEvent.keyCode, qui pour les LETTRES suit déjà la disposition hôte
+// abort("glfwGetKeyName not implemented.") qui tue le runtime. Le port GLFW web dérive
+// la touche de KeyboardEvent.keyCode, qui pour les LETTRES suit déjà la disposition hôte
 // (A d'un AZERTY = 65) : on en tire le caractère ; le reste passe en positionnel.
 namespace {
 KeyNameHook g_keyNameHook = nullptr;

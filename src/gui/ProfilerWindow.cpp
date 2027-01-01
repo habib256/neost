@@ -1,4 +1,3 @@
-// =============================================================================
 //  ProfilerWindow.cpp — Tools › Profiler : temps (cycles du CPU) et exécutions par
 //  adresse, puis par routine (symbole chargé, sinon bloc de 256 octets).
 //
@@ -8,7 +7,6 @@
 //  entière. Un clic sur une ligne montre son code dans le débogueur.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include <algorithm>
 #include <cstdio>
 #include <string>

@@ -43,7 +43,7 @@ public:
     const Acsi& disks() const { return disks_; }
     std::size_t overlayBytes() const { return disks_.overlayBytes(); }
 
-    // --- Lecteur de CD-ROM SCSI (une cible de type 5, cf. io/CdRom.hpp) ---------------------
+    // Lecteur de CD-ROM SCSI (une cible de type 5, cf. io/CdRom.hpp).
     // Branche le lecteur sur l'ID `id` (0-6), à la place d'un disque, et le met sous tension
     // (unit attention) ; `iso` vide : lecteur sans disque. Faux : ID invalide, ISO refusée.
     bool mountCdRom(int id, const std::string& iso);
@@ -81,7 +81,7 @@ public:
                          endOfDma_, offset_, cdb_};
     }
 
-    // --- Côté DMA (DRQ/DACK) --------------------------------------------------------
+    // Côté DMA (DRQ/DACK).
     // Vrai quand la puce demande un transfert DMA : mode DMA d'initiateur, départ DMA
     // écrit (registre 5 ou 7), phase de données conforme au TCR. `send` = DATA OUT.
     bool dmaRequest(bool& send) const;
@@ -94,7 +94,7 @@ public:
     void endOfProcess();
     bool inDataPhase() const { return phase_ == Phase::DataIn || phase_ == Phase::DataOut; }
 
-    // --- États ------------------------------------------------------------------------
+    // États.
     // Libellés des contrôles (message d'erreur visible) : « TT SCSI » ou « Falcon SCSI ».
     struct Labels {
         const char *writeMode, *media, *access, *size, *changed, *protocol, *bounds;

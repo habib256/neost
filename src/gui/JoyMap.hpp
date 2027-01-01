@@ -1,11 +1,9 @@
-// =============================================================================
 //  JoyMap.hpp — affectation des manettes hôte aux ports ST, par GUID.
 //
 //  Le jid GLFW change au rebranchement ; le GUID, non. La table est éditée dans
 //  le menu borne « Joysticks » et persistée dans neost.cfg (joymap=).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <GLFW/glfw3.h>

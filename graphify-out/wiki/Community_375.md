@@ -5,14 +5,14 @@
 ## Key Concepts
 
 - **`hd/` — disques durs** (4 connections) — `hd/README.md`
-- **hd/README.md** (1 connections) — `hd/README.md`
+- **hd/README.md** (3 connections) — `hd/README.md`
 - **En ligne de commande** (1 connections) — `hd/README.md`
 - **Trois choses à savoir** (1 connections) — `hd/README.md`
-- **UltraSatan (case de la fenêtre Hard Disks)** (1 connections) — `hd/README.md`
+- **UltraSatan (case de la page Hard disks)** (1 connections) — `hd/README.md`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [Community 232](Community_232.md) (2 shared connections)
 
 ## Source Files
 
@@ -20,7 +20,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

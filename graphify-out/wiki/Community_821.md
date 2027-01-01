@@ -1,29 +1,29 @@
 # Community 821
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Réenregistrements des reprises d’états, du 2026-12-26 au 2027-01-01** (6 connections) — `docs/archive/PREVIOUS_STATES_REENREGISTREMENTS_2026-12.md`
+- **Réenregistrements des reprises d’états, du 2026-12-26 au 2027-01-01 (archive)** (2 connections) — `docs/archive/PREVIOUS_STATES_REENREGISTREMENTS_2026-12.md`
+- **Corrections du 2026-12-28 : ST-RAM du Falcon, recouvrement du 68030, format 103** (1 connections) — `docs/archive/PREVIOUS_STATES_REENREGISTREMENTS_2026-12.md`
+- **Corrections du 2026-12-29 et du 2026-12-30 : attente du MFP, mot relu par le MMU, COMBEL** (1 connections) — `docs/archive/PREVIOUS_STATES_REENREGISTREMENTS_2026-12.md`
+- **Corrections matérielles du 2026-12-26 et du 2026-12-27** (1 connections) — `docs/archive/PREVIOUS_STATES_REENREGISTREMENTS_2026-12.md`
+- **Formats 104 à 113** (1 connections) — `docs/archive/PREVIOUS_STATES_REENREGISTREMENTS_2026-12.md`
+- **Formats 114 à 116 (2026-12-31 et 2027-01-01)** (1 connections) — `docs/archive/PREVIOUS_STATES_REENREGISTREMENTS_2026-12.md`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `docs/archive/PREVIOUS_STATES_REENREGISTREMENTS_2026-12.md`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

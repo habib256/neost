@@ -1,35 +1,41 @@
 # Community 657
 
-> 7 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **FalconRam.hpp** (11 connections) — `src/core/FalconRam.hpp`
-- **Occupation** (5 connections) — `src/core/FalconRam.hpp`
-- **refreshAt()** (4 connections) — `src/core/FalconRam.hpp`
-- **stall()** (3 connections) — `src/core/FalconRam.hpp`
-- **wait()** (3 connections) — `src/core/FalconRam.hpp`
-- **d** (1 connections) — `src/core/FalconRam.hpp`
-- **x** (1 connections) — `src/core/FalconRam.hpp`
+- **Rig** (16 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.edge()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.deadline()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.selectStart()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.arm()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.count()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.cycle()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Geometry** (1 connections)
+- **Machine** (1 connections)
+- **frameStart** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **geometry** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **live** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **machine** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 
 ## Relationships
 
-- [Community 353](Community_353.md) (2 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 822](Community_822.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/FalconRam.hpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 16 (76%)
+- INFERRED: 5 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

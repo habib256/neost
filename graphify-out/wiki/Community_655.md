@@ -5,16 +5,16 @@
 ## Key Concepts
 
 - **.traceClockNow()** (2 connections) — `src/core/Cpu68k.hpp`
-- **Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)** (2 connections) — `CHANGELOG.md`
+- **Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
 
 ## Relationships
 
 - [Community 27](Community_27.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `docs/archive/CHANGELOG_0.6.md`
 - `src/core/Cpu68k.hpp`
 
 ## Audit Trail

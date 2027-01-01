@@ -1,4 +1,3 @@
-// =============================================================================
 //  MidiInHost.hpp — Entrée MIDI hôte : PLUSIEURS appareils branchés sur la machine
 //  (claviers maîtres, groovebox, séquenceur matériel) entrent dans le MIDI IN du ST.
 //
@@ -30,16 +29,13 @@
 //  Appliqué APRÈS le forçage de canal, AVANT la fusion. Règles : MidiZones.hpp.
 //
 //  ── Running status ───────────────────────────────────────────────────────────
-//  Le statut n'est ré-émis dans le flux fusionné que s'il a CHANGÉ : une source
-//  seule garde donc son running status (le flux ne grossit pas), et deux sources
-//  qui alternent le voient correctement réinséré (sans quoi les données de l'une
-//  seraient lues sous le statut de l'autre).
+//  Le statut n'est ré-émis dans le flux fusionné que s'il a CHANGÉ (cf. enqueue).
 //
 //  ── Cadence ──────────────────────────────────────────────────────────────────
 //  ⚠ C'est l'ACIA qui fixe le débit, pas nous (MidiAcia::setRxSource → échéance
-//  Scheduler::MIDI_RX, un octet toutes les 2560 cycles = 31250 bauds). La toute
-//  première version poussait les octets une fois par TRAME, ce qui plafonnait
-//  l'entrée à ~143 o/s contre 3125 o/s sur un câble. Le tampon reste BORNÉ
+//  Scheduler::MIDI_RX, un octet toutes les 2560 cycles = 31250 bauds). Pousser les
+//  octets une fois par TRAME plafonnerait l'entrée à ~143 o/s contre 3125 o/s sur
+//  un câble. Le tampon reste BORNÉ
 //  (kMaxJitter) pour absorber une rafale livrée plus vite que le câble ; au-delà
 //  c'est le MESSAGE neuf entier qui tombe — jamais un fragment, qui laisserait des
 //  octets orphelins dans le flux.
@@ -49,7 +45,6 @@
 //    machine.midi.setRxSource([&](uint8_t& b) { return midiIn.tryPop(b); });
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <atomic>
 #include <condition_variable>

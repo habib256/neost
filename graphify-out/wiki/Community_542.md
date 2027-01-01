@@ -1,47 +1,47 @@
 # Community 542
 
-> 30 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **9. BadMooD 2.01 dans Hangar, NeoST face à Hatari (2026-12-10)** (15 connections) — `docs/PERFORMANCE.md`
-- **Performance du cœur NeoST — profil, optimisations, recette de build** (14 connections) — `docs/PERFORMANCE.md`
-- **3. Les optimisations, et ce qu'elles paient** (7 connections) — `docs/PERFORMANCE.md`
+- **Performance du cœur NeoST — profil, optimisations, recette de build** (15 connections) — `docs/PERFORMANCE.md`
+- **3. Les optimisations, et ce qu'elles paient** (13 connections) — `docs/PERFORMANCE.md`
+- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (4 connections) — `docs/PERFORMANCE.md`
+- **5. La recette de build : PGO + LTO** (4 connections) — `docs/PERFORMANCE.md`
+- **9. BadMooD 2.01 dans Hangar, NeoST face à Hatari (2026-12-10)** (4 connections) — `docs/PERFORMANCE.md`
+- **CoreMark du TT030 en ST-RAM** (3 connections) — `docs/PERFORMANCE.md`
 - **3.5 `busDiag` — un diagnostic éteint qui coûtait à chaque accès bus** (2 connections) — `docs/PERFORMANCE.md`
-- **3.6 Shifter — la ligne ordinaire, par segments** (2 connections) — `docs/PERFORMANCE.md`
-- **5. La recette de build : PGO + LTO** (2 connections) — `docs/PERFORMANCE.md`
-- **6. Ce qui reste sur la table** (2 connections) — `docs/PERFORMANCE.md`
-- **CoreMark du TT030 en ST-RAM** (2 connections) — `docs/PERFORMANCE.md`
+- **PGO et LTO du module libretro** (2 connections) — `docs/PERFORMANCE.md`
+- **11. Carte de chaleur : coûts mesurés (2026-11-29)** (1 connections) — `docs/PERFORMANCE.md`
 - **1. Refaire le profil** (1 connections) — `docs/PERFORMANCE.md`
+- **2. Le profil de départ (boot TOS 1.62, 300 trames)** (1 connections) — `docs/PERFORMANCE.md`
 - **3.3 `busFaultN` — sortie anticipée pour la RAM ordinaire** (1 connections) — `docs/PERFORMANCE.md`
 - **3.4 Shifter — deux tables au lieu de deux boucles** (1 connections) — `docs/PERFORMANCE.md`
-- **4. Résultat des optimisations de code** (1 connections) — `docs/PERFORMANCE.md`
-- **Attribution de l'écart de cadence de Hangar** (1 connections) — `docs/PERFORMANCE.md`
+- **3.6 Shifter — la ligne ordinaire, par segments** (1 connections) — `docs/PERFORMANCE.md`
+- **4. Gain cumulé du § 3 (ST, avant la 0.7.0)** (1 connections) — `docs/PERFORMANCE.md`
+- **6. Ce qui reste sur la table** (1 connections) — `docs/PERFORMANCE.md`
 - **BadMooD 2.01 sur DFB1 à 50 MHz** (1 connections) — `docs/PERFORMANCE.md`
-- **Cadence produite par le Falcon invité** (1 connections) — `docs/PERFORMANCE.md`
-- **Contre-épreuve sans MMU dans les deux émulateurs (2026-12-10)** (1 connections) — `docs/PERFORMANCE.md`
-- **Correction de la lecture DSP → ST-RAM sur Falcon030 à 16 MHz** (1 connections) — `docs/PERFORMANCE.md`
-- **Correction des écritures vers le DSP du Falcon de série** (1 connections) — `docs/PERFORMANCE.md`
-- **Coût d’une écriture DSP selon la source du mot** (1 connections) — `docs/PERFORMANCE.md`
-- **DSPBench 3.0b sans traduction de pages** (1 connections) — `docs/PERFORMANCE.md`
-- **DSPBench sur le port hôte et accélérateurs 68030** (1 connections) — `docs/PERFORMANCE.md`
-- **Débit sur le Mac** (1 connections) — `docs/PERFORMANCE.md`
-- **Flux séquentiel de mots vers le DSP** (1 connections) — `docs/PERFORMANCE.md`
-- **Influence de la pile et des données** (1 connections) — `docs/PERFORMANCE.md`
-- **⚠ Le piège du PGO, qui coûte le gain sans rien dire** (1 connections) — `docs/PERFORMANCE.md`
-- *... and 5 more nodes in this community*
+- **BadMooD Hangar : débit hôte de NeoST et de Hatari sur Mac M1** (1 connections) — `docs/PERFORMANCE.md`
+- **BadMooD Hangar et port hôte du DSP : temps invité** (1 connections) — `docs/PERFORMANCE.md`
+- **CoreMark et NemBench : valeurs non datées retirées de REFERENCE_LADDER** (1 connections) — `docs/PERFORMANCE.md`
+- **CoreMark TT : influence de la pile et des données** (1 connections) — `docs/PERFORMANCE.md`
+- **Correction des écritures vers le DSP du Falcon de série : relevés du modèle précédent à cinq horloges par octet** (1 connections) — `docs/PERFORMANCE.md`
+- **PGO et LTO des paquets de bureau** (1 connections) — `docs/PERFORMANCE.md`
+- **Piège du PGO : profil GCC introuvable hors du dossier de build** (1 connections) — `docs/PERFORMANCE.md`
+- **Recouvrement des instructions du 68030** (1 connections) — `docs/PERFORMANCE.md`
 
 ## Relationships
 
-- [Community 587](Community_587.md) (2 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
 - [Community 114](Community_114.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 30 (75%)
+- INFERRED: 10 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,4 +1,3 @@
-// =============================================================================
 //  FalconIde.hpp — Port IDE du Falcon030 ($F00000-$F0003F) et ses deux unités ATA.
 //
 //  Le Falcon n'a pas de contrôleur IDE : le COMBEL décode deux chip selects et les
@@ -42,7 +41,6 @@
 //  [B] ATA/ATAPI-4 (T13/1153D rév. 18) et SFF-8020i rév. 2.6, commandes MMC dans io/CdRom.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <array>
 #include <cstdint>
@@ -72,7 +70,7 @@ public:
     // cours (Bus::ioAccessWidth). Sans largeur, tout accès est un accès octet.
     void connect(Scheduler* sched, std::function<void(bool)> intrq, std::function<uint8_t()> width);
 
-    // --- Supports (unité 0 = maître, 1 = esclave) ---------------------------------
+    // --- Supports (unité 0 = maître, 1 = esclave) ---
     // Monter ou démonter remet l'unité dans l'état d'une mise sous tension.
     bool mount(int unit, const std::string& path);
     bool unmount(int unit);
@@ -90,7 +88,7 @@ public:
         return unit >= 0 && unit < kUnits && (disks_.sectorCount(unit) != 0 || atapi_[size_t(unit)]);
     }
 
-    // --- Lecteur de CD-ROM ATAPI (unité 0 ou 1) -------------------------------------
+    // --- Lecteur de CD-ROM ATAPI (unité 0 ou 1) ---
     // Branche un lecteur à la place du disque de l'unité (démonté), comme à la mise sous
     // tension ; `iso` vide : lecteur sans disque. Faux si l'unité est invalide ou l'ISO refusée.
     bool mountCdRom(int unit, const std::string& iso);
@@ -110,7 +108,7 @@ public:
     Acsi& disks() { return disks_; }
     const Acsi& disks() const { return disks_; }
 
-    // --- Signaux ------------------------------------------------------------------
+    // --- Signaux ---
     // Mise sous tension des unités (Machine::hardReset, reconfigure) : registres et modes
     // aux valeurs d'usine, RESET- tenu comme les lignes du PSG au reset (cf. setResetLine).
     void powerOn();
@@ -127,7 +125,7 @@ public:
         return false;
     }
 
-    // --- Port vu du Bus -----------------------------------------------------------
+    // --- Port vu du Bus ---
     uint8_t ideRead8(uint32_t addr) override;
     void ideWrite8(uint32_t addr, uint8_t v) override;
     // Un cycle IDE 16 bits : CS1 (A5), registre DA (A4-A2). Les registres 8 bits sont

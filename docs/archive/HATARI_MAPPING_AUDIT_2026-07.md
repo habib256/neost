@@ -8,6 +8,56 @@
 > l'état des docs et du code ce jour-là. « Appliqué » = corrigé ce jour dans le document visé ;
 > « Déjà appliqué / clos » = vrai avant ; « Sans objet » = la phrase visée n'existe plus ; « Non
 > appliqué » = le `CHANGELOG.md` est un registre daté, on n'y réécrit pas une entrée.
+>
+> **Contenu** : l'en-tête d'origine de l'audit (but, méthode, légende ⚠/✗, sondage, bilan chiffré), puis les
+> tables « Docs à corriger » (par fichier, plus les commentaires de code), « Prochains travaux de précision »
+> (36 candidats uniques, P1 à P4) et « Candidats réfutés » (8).
+
+## Méthode, sondage et bilan chiffré de l'audit (en-tête d'origine)
+
+En-tête d'origine de [`../HATARI_MAPPING.md`](../HATARI_MAPPING.md), tel qu'il ouvrait l'audit, déplacé ici après
+l'extraction des tables ; les « § » qu'il cite sont les sections numérotées de `HATARI_MAPPING.md`, pas celles de
+cette archive.
+
+**But** : inventaire maître de la correspondance code-à-code entre `extern/hatari/src`
+(référence comparative) et NeoST, pour **préparer les travaux de précision** :
+chaque mécanisme Hatari est classé porté / partiel / absent / divergent-volontaire, avec
+références `fichier:ligne` des deux côtés. Complète [`HATARI_DIVERGENCES.md`](../HATARI_DIVERGENCES.md)
+(inventaire des écarts) par la vue « où vit quoi ».
+
+**État au 2026-07-08**, sur l'**arbre de travail** (refactor dmaSnd + tranchage WS3
+**non commités** — plusieurs références de lignes diffèrent de HEAD, notamment
+`DmaSound.cpp`, `Shifter.cpp:102-149`, `Machine.cpp:49-63`). **Références NeoST resynchronisées le 2026-10-20** (§1-4 au moins) : vidéo éclatée en `VideoGlue.cpp`/`VideoGlue.hpp`/`VideoCounter.cpp`/`ShifterInternal.hpp`, dispatch MMIO par table dans `Bus.cpp` ; les références du sondage ci-dessous restent celles du 2026-07-08. Les numéros de ligne de NeoST ont bougé depuis : se fier au nom de la fonction.
+
+**Méthode** : 10 agents de cartographie (un par sous-système) + **vérification
+adversariale** de chaque écart et candidat (relecture indépendante des deux sources).
+Exception : le sous-système 10 (GEMDOS/cartouche/RTC/SCU/joysticks) a perdu son agent
+deux fois (erreur API puis plafond de dépense) et a été **cartographié manuellement**
+le 2026-07-08 par relecture directe des deux côtés, **sans contre-vérification**.
+Légende des marqueurs :
+
+- **⚠** = écart **CONFIRMÉ** par la vérification adversariale (les deux côtés relus).
+- **✗** = affirmation **RÉFUTÉE** (avec la raison — précieux contre les faux positifs récurrents).
+- Sans marqueur = cartographié mais non soumis à contre-vérification.
+
+**Sondage préalable** (références tirées au hasard, toutes confirmées) : `Bus.cpp:297`
+(buildIoFault), `Mfp.cpp:268` (×31333/9600), `fdc.c:2370` (−PendingCyclesOver),
+`Blitter.cpp:86` (read8 vif), `Shifter.cpp:102` (WS3 tranché), `Machine.cpp:266`
+(VC_RESTART). **Non confirmé** : le verdict sur `FDC_DiskControllerStatus_ReadWord`
+(fdc.c:4760) n'a pas été rendu (agent de vérification perdu) — l'entrée reste « partiel »
+sans ⚠. Nota : de nombreuses références NeoST dérivent de ±5-40 lignes après éditions
+(signalé au cas par cas par la vérification) ; les mécanismes désignés restent exacts.
+
+**Bilan chiffré** : 254 correspondances par agents — **165 portées, 48 partielles,
+14 absentes, 27 divergences volontaires** — plus **15 manuelles** (§10). 51 candidats
+précision proposés, **43 confirmés** (36 uniques après déduplication), **8 réfutés**.
+
+Note d'origine du § 10 (GEMDOS HD / cartouche / RTC / SCU / joysticks) :
+
+**Cartographié manuellement le 2026-07-08** (agent perdu deux fois : erreur API puis
+plafond de dépense) — relecture directe des deux côtés, **sans vérification adversariale**.
+
+---
 
 ## Docs à corriger
 

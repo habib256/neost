@@ -41,11 +41,10 @@
 //      aussitôt. Tranché par : une capture de Tx Data sur un vrai 6850 pendant un caractère.
 //  Sa libération reprend au prochain front du diviseur choisi, sans modéliser la ligne physique.
 //
-//  ⚠ Le câble est DÉBRANCHÉ par défaut (2026-08-21) : Cubase Lite (MROS) avec son
-//  MIDI Thru ré-émet tout ce qu'il reçoit — bouclé, chaque octet sorti revenait et
-//  repartait, larsen MIDI infini, « gel » au chargement d'un morceau. Sur un vrai ST
-//  rien n'est branché par défaut ; la fiche de bouclage se pose comme celle du
-//  RS-232 : setLoopback(true) (--loopback en headless, menu Machine dans le GUI).
+//  ⚠ Le câble est DÉBRANCHÉ par défaut, comme sur un vrai ST : un logiciel à MIDI Thru
+//  (Cubase Lite, MROS) ré-émet tout ce qu'il reçoit et, bouclé, produit un larsen MIDI infini
+//  (« gel » au chargement d'un morceau). La fiche se pose
+//  comme celle du RS-232 : setLoopback(true) (--loopback en headless, menu Machine dans le GUI).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -85,9 +84,7 @@ public:
     // --- Source hôte CADENCÉE (appareil MIDI branché sur la machine) --------------
     // `fn(b)` rend true et remplit b s'il y a un octet à faire entrer. L'ACIA
     // l'interroge sur l'horloge SÉRIE ([D] Hatari midi.c:44-48 @ f0736b24 : 2560 cycles =
-    // 10 bits à 31250 bauds), pas une
-    // fois par trame : c'est la différence entre 3125 o/s (un vrai câble) et
-    // 2 octets/trame (~143 o/s en mono), plafond mesuré de l'ancienne injection.
+    // 10 bits à 31250 bauds), pas une fois par trame : 3125 o/s, le débit d'un vrai câble.
     // [B] Câble MIDI physique, 31250 bauds 8N1, 320 µs par octet : MIDI 1.0 Detailed Specification 4.2 (96-1-3),
     // § Hardware, PDF p. 33 (p. 1), sha256 e08bc18b ; Spéc. ST 1986 § 5.5, PDF p. 19 (p. 17). Les formats
     // TX ne changent ni sa phase ni son débit. [B] MC6850 p. 8 : CR0–4 régissent
@@ -169,14 +166,12 @@ public:
                  && txCompleteDue_ <= INT64_MAX - 11264, "MIDI TX deadlines");
         ar.check(tsrBusy_ == (txCompleteDue_ >= 0), "MIDI TSR busy");
         ar.check(!tsrBusy_ || txLoadDue_ == -1, "MIDI TX phase");
-        // L'horloge de réception est un ÉTAT DU CÂBLAGE, pas de la machine : la
-        // source hôte (rxSource_) survit au chargement, mais le Scheduler vient de
-        // restaurer SES échéances — celles de l'état sauvé. Un état sauvé SANS
-        // appareil MIDI IN, rechargé pendant qu'un clavier est branché, laissait donc
-        // MIDI_RX éteint pour toujours : plus rien ne tirait, entrée morte en silence
-        // (et la reconnexion à 1 Hz ne la ranimait pas — l'appareil est toujours
-        // « ouvert » côté hôte). On réarme si la source existe et que l'échéance ne
-        // s'est pas restaurée ; si elle s'est restaurée, on lui laisse sa phase.
+        // L'horloge de réception est un ÉTAT DU CÂBLAGE, pas de la machine : rxSource_
+        // survit au chargement, mais le Scheduler vient de restaurer les échéances de
+        // l'état sauvé. Un état sauvé SANS appareil MIDI IN, rechargé appareil branché,
+        // laisserait MIDI_RX éteint pour toujours (la reconnexion à 1 Hz ne le ranime pas :
+        // l'appareil est toujours « ouvert » côté hôte). On réarme si la source existe et que
+        // l'échéance ne s'est pas restaurée ; sinon on lui laisse sa phase.
         if (ar.loading() && rxSource_ && sched_
             && sched_->cyclesUntil(Scheduler::MIDI_RX) < 0)
             armRxPace();

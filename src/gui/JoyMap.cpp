@@ -1,21 +1,14 @@
-// =============================================================================
 //  JoyMap.cpp — cf. JoyMap.hpp.
-//
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/JoyMap.hpp"
 
 #include "gui/App.hpp"
 #include "io/JoystickInput.hpp"
 
-// GUID d'une manette présente ("" sinon) — clé de persistance de son rôle.
 std::string joyGuid(int jid) {
     const char* g = glfwJoystickPresent(jid) ? glfwGetJoystickGUID(jid) : nullptr;
     return g ? g : "";
 }
-// Rôles EFFECTIFS par jid pour cette trame (consommés par stjoy::compose/composeAux
-// et le menu kiosk) : table GUID→rôle appliquée aux manettes présentes.
 void joyResolveRoles(const App& A, int8_t roles[GLFW_JOYSTICK_LAST + 1]) {
     for (int jid = GLFW_JOYSTICK_1; jid <= GLFW_JOYSTICK_LAST; ++jid) {
         roles[jid] = stjoy::ROLE_AUTO;
@@ -24,7 +17,6 @@ void joyResolveRoles(const App& A, int8_t roles[GLFW_JOYSTICK_LAST + 1]) {
         if (it != A.joyRoleByGuid.end()) roles[jid] = it->second;
     }
 }
-// joymap= "guid:rôle,guid:rôle" avec rôle ∈ {0, 1, x} — cf. Config::joymap.
 void joymapParse(App& A, const std::string& s) {
     A.joyRoleByGuid.clear();
     std::size_t p = 0;

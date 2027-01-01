@@ -24,7 +24,8 @@ Les originaux sous `extern/datasheets/` sont hors Git. Pour les chercher, utilis
 5. **Langues.** Français : commentaires, documentation, commits. Anglais : interface, journaux, `README.md`, notes de
    version.
 6. **Monter une copie.** L’émulateur écrit dans l’image montée : jamais un original de `disks/` ou `hd/` dans un essai.
-7. **Git.** Indexer par chemins : l’arbre contient souvent des fichiers de l’utilisateur. Commit, fusion et push sur demande.
+7. **Git.** Indexer par chemins : l’arbre contient souvent des fichiers de l’utilisateur. Commit, fusion et push sur demande,
+   sauf pour suivre Moira amont une fois ses vérifications vertes.
 
 ## Router
 
@@ -34,7 +35,7 @@ Avant d’instrumenter : le cas est-il déjà tranché ([études de cas](docs/CA
 ([Hatari](docs/HATARI_DIVERGENCES.md), [Steem](docs/STEEM_DIVERGENCES.md), [MAME](docs/MAME_DIVERGENCES.md)) ou ouvert
 ([TODO](TODO.md)) ?
 
-| Sujet | Code | Document | Banc (`tools/`) |
+| Sujet | Code | Document | Banc (`tools/` ou étape de `run_all`) |
 | --- | --- | --- | --- |
 | Bordures, synchro, lignes truquées | `core/VideoGlue`, `VideoCounter` | [précision cycle](docs/CYCLE_ACCURACY.md), [GLUE](docs/GLUE_SWEEP.md) | `run_glue_sweep`, `run_wsdetect`, `run_ossc_overscan` |
 | Pixels, palette, Spectrum 512 | `core/Shifter*` | [CPU et GSTMCU](docs/STCPU_BENCH.md) | `run_spec512_truth`, `run_stcpu_raster`, `run_etalons` |
@@ -110,7 +111,7 @@ Entre deux sources D, le RTL épinglé (fx68k, MiSTery) passe avant Hatari pour 
 cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j3
 ./build/neost <rom> <disquette>                        # sans argument : neost.cfg, sinon EmuTOS UK
 ./build/neost-selftest                                 # logique pure, secondes
-python3 tools/run_all.py --tier fast                   # environ 3 min : avant de pousser
+python3 tools/run_all.py --tier fast                   # environ 12 min : avant de pousser
 python3 tools/run_all.py --tier full                   # environ 45 min : avant de conclure sur le rendu
 python3 tools/run_all.py --tier full --step stcpu-raster   # une étape, avec ses prérequis
 
@@ -127,7 +128,7 @@ Après un changement de timing : parcours de jeu, et `--arch-hash-every` avant e
 
 | Changement | À faire aussi |
 | --- | --- |
-| Code C++ ou Python | `graphify update . && graphify export wiki`, dans un commit séparé |
+| Code C++ ou Python | `graphify update . && graphify export wiki` depuis un worktree propre, dans un commit séparé |
 | Champ d’un état sauvegardé | monter `kStateVersion` et lire le champ sous condition de `version` ; relire un état de la version publiée |
 | Variable `NEOST_*` lue par le cœur | la classer dans `tools/env_locks.json` |
 | Étape du palier rapide | l’inscrire dans `tools/fast_guards.json` |

@@ -50,9 +50,7 @@ MidiOutHost::~MidiOutHost() {
     closeSynth(); closeDestinations(); closeVirtualPort();
 }
 
-// -----------------------------------------------------------------------------
-//  Livraison horodatée
-// -----------------------------------------------------------------------------
+// --- Livraison horodatée ---
 void MidiOutHost::anchor(int64_t cycle, std::chrono::steady_clock::time_point hostTime, int speed) {
     {
         std::lock_guard<std::mutex> lk(mtx_);
@@ -102,10 +100,8 @@ void MidiOutHost::byteAt(uint8_t b, int64_t cycle) {
             const double dt = double(cycle - anchorCycle_) / neost::pacing::cpuHz();
             when = anchorHost_ + std::chrono::microseconds(int64_t(dt * 1e6))
                  + std::chrono::milliseconds(leadMs_.load(std::memory_order_relaxed));
-            // Déjà passé : l'avance n'a pas suffi à absorber le retard de la boucle,
-            // l'octet partira sans ordre temporel — c'est la gigue qui revient. On le
-            // COMPTE plutôt que de l'ignorer : c'est le témoin qui dit à
-            // l'utilisateur qu'il a trop baissé.
+            // Déjà passé : l'avance n'a pas absorbé le retard de la boucle, la gigue
+            // revient. Compté : c'est le témoin (lateBytes) d'une avance trop courte.
             if (when < std::chrono::steady_clock::now())
                 lateBytes_.fetch_add(1, std::memory_order_relaxed);
         }
@@ -202,18 +198,12 @@ bool MidiOutHost::available() {
     return synthAvailable() || portAvailable() || destinationsAvailable();
 }
 
-// -----------------------------------------------------------------------------
-//  Résolution du minuteur système (Windows)
-// -----------------------------------------------------------------------------
-// Par défaut Windows réveille un thread endormi par tranches de ~15,6 ms. Le
-// cadencement de la livraison horodatée (anchor + cycle/CPU_HZ + lead) serait alors
-// arrondi à cette tranche : la gigue que tout le mécanisme ci-dessus existe pour
-// tuer reviendrait par la fenêtre, à un niveau AUDIBLE (±8 ms sur une note). On
-// demande donc 1 ms — mesuré possible ici (timeGetDevCaps : wPeriodMin = 1).
-//
-// Seulement TANT QU'UNE SORTIE EST OUVERTE : depuis Windows 10 2004 la demande est
-// par processus, mais elle coûte quand même de la consommation, et un NeoST qui ne
-// fait pas de MIDI n'a aucune raison de la payer.
+// --- Résolution du minuteur système (Windows) ---
+// Par défaut Windows réveille un thread endormi par tranches de ~15,6 ms : la
+// livraison horodatée (anchor + cycle/CPU_HZ + lead) serait arrondie à cette tranche,
+// gigue AUDIBLE (±8 ms sur une note). On demande 1 ms — mesuré possible ici
+// (timeGetDevCaps : wPeriodMin = 1) — seulement TANT QU'UNE SORTIE EST OUVERTE : la
+// demande (par processus depuis Windows 10 2004) coûte de la consommation.
 void MidiOutHost::updateTimerRes_() {
 #if defined(NEOST_MIDI_WINMM)
     const bool want = synth_ != nullptr || src_ != 0 || !dests_.empty();
@@ -223,9 +213,7 @@ void MidiOutHost::updateTimerRes_() {
 #endif
 }
 
-// -----------------------------------------------------------------------------
-//  Synthé GM intégré : DLSMusicDevice → DefaultOutput, via un AUGraph.
-// -----------------------------------------------------------------------------
+// --- Synthé GM intégré : DLSMusicDevice → DefaultOutput, via un AUGraph ---
 bool MidiOutHost::openSynth() {
 #ifdef __APPLE__
     if (synth_) return true;
@@ -274,9 +262,7 @@ void MidiOutHost::closeSynth() {
 #endif
 }
 
-// -----------------------------------------------------------------------------
-//  Ressources partagées entre le port virtuel (b) et la destination matérielle (c)
-//
+// --- Ressources partagées entre le port virtuel (b) et la destination matérielle (c) ---
 //  macOS : un MIDIClientRef sert les deux (source virtuelle ET port de sortie).
 //  ALSA  : les deux passent par UN port séquenceur — la destination matérielle est
 //  un ABONNEMENT de ce port (snd_seq_connect_to), exactement ce que fait aconnect.
@@ -287,7 +273,6 @@ void MidiOutHost::closeSynth() {
 //  ⚠ Les fonctions publiques prennent outMtx_ et les helpers le supposent DÉJÀ pris
 //  (pas de verrou récursif en C++ sans std::recursive_mutex). panic() passe par
 //  emit(), qui verrouille : ne jamais l'appeler le verrou en main.
-// -----------------------------------------------------------------------------
 bool MidiOutHost::ensurePort_() {
 #if defined(NEOST_MIDI_ALSA)
     if (seq_) return true;
@@ -310,8 +295,8 @@ bool MidiOutHost::ensurePort_() {
         return false;
     }
     // L'encodeur convertit le FLUX d'octets en événements du séquenceur — il gère
-    // running status et SysEx, qu'on n'a donc pas à réimplémenter ici. 4 Ko : de quoi
-    // contenir un dump de patch (les SysEx du parseur sont bornés plus haut).
+    // running status et SysEx, qu'on n'a donc pas à réimplémenter ici. Son tampon de
+    // 64 Ko est la borne des SysEx du parseur : le plus long message qu'il laisse passer y tient.
     snd_midi_event_t* enc = nullptr;
     if (snd_midi_event_new(65536, &enc) < 0) {   // = Parser::kMaxSysex
         snd_seq_delete_simple_port(seq, port); snd_seq_close(seq);
@@ -325,7 +310,7 @@ bool MidiOutHost::ensurePort_() {
     if (client_) return true;
     MIDIClientRef client = 0;
     if (const OSStatus st = MIDIClientCreate(CFSTR("NeoST"), nullptr, nullptr, &client); st != noErr) {
-        // Muet jusqu'ici : le port « tombait » à 0 dans neost.cfg sans un mot. Cas vu :
+        // Jamais en silence : sinon le port retombe à 0 dans neost.cfg sans un mot. Cas vu :
         // process sandboxé sans accès au serveur CoreMIDI (MIDIServer) → -10844/… .
         std::fprintf(stderr, "[midi-out] MIDIClientCreate failed (OSStatus %d): no CoreMIDI "
                      "access from this process?\n", int(st));
@@ -359,9 +344,7 @@ void MidiOutHost::releasePort_() {
 #endif
 }
 
-// -----------------------------------------------------------------------------
-//  Port MIDI virtuel : les autres applications le voient comme une SOURCE.
-// -----------------------------------------------------------------------------
+// --- Port MIDI virtuel : les autres applications le voient comme une SOURCE ---
 bool MidiOutHost::openVirtualPort() {
 #if defined(NEOST_MIDI_ALSA)
     std::lock_guard<std::mutex> lk(outMtx_);
@@ -400,9 +383,7 @@ void MidiOutHost::closeVirtualPort() {
     releasePort_();
 }
 
-// -----------------------------------------------------------------------------
-//  Destination MATÉRIELLE : le MIDI OUT du ST entre dans l'appareil branché.
-// -----------------------------------------------------------------------------
+// --- Destination MATÉRIELLE : le MIDI OUT du ST entre dans l'appareil branché ---
 #if defined(__APPLE__) && !defined(NEOST_MIDI_ALSA)
 namespace {
 // Nom AFFICHÉ (celui d'Audio MIDI Setup, « Circuit Tracks MIDI ») plutôt que le nom
@@ -661,9 +642,7 @@ std::vector<MidiOutHost::Dest> MidiOutHost::openDestinations() const {
     return out;
 }
 
-// -----------------------------------------------------------------------------
-//  Octets → messages (décodeur partagé, cf. MidiMessageParser.hpp)
-// -----------------------------------------------------------------------------
+// --- Octets → messages (décodeur partagé, cf. MidiMessageParser.hpp) ---
 void MidiOutHost::byte(uint8_t b) { parse(b); }
 
 void MidiOutHost::parse(uint8_t b) {
@@ -678,9 +657,7 @@ void MidiOutHost::parse(uint8_t b) {
     parser_.byte(b, [this](const uint8_t* msg, int len) { emit(msg, len); });
 }
 
-// -----------------------------------------------------------------------------
-//  Panique MIDI
-// -----------------------------------------------------------------------------
+// --- Panique MIDI ---
 // Un synthé ne relâche JAMAIS une note de lui-même : si l'on coupe la sortie, qu'on
 // remet la machine à zéro ou que le programme ST plante pendant un accord, les notes
 // tiennent indéfiniment. On envoie donc la séquence standard sur les 16 canaux.
@@ -693,18 +670,15 @@ void MidiOutHost::panic() {
             const uint8_t msg[3] = {uint8_t(0xB0 | ch), cc, 0};
             emit(msg, 3);
         }
-    // Le décodeur du flux ST n'est PAS repris à zéro (jusqu'au 2026-12-03, il l'était, de
-    // crainte qu'un SysEx interrompu ne laisse l'analyse au milieu d'un message). La
-    // panique n'interrompt rien : chaque message passe par emit(), complet, sous outMtx_,
-    // et le décodeur n'émet lui aussi que des messages complets sous ce même verrou. Un
-    // SysEx en cours de réception n'a encore RIEN envoyé, il partira entier à son $F7. La
-    // remise à zéro, elle, perdait ce SysEx et le running status du programme : jusqu'à
-    // cinq messages de voix avalés à chaque panique, donc au besoin leurs Note Off.
+    // Le décodeur du flux ST n'est PAS repris à zéro. La panique n'interrompt rien :
+    // chaque message passe par emit(), complet, sous outMtx_, et le décodeur n'émet lui
+    // aussi que des messages complets sous ce même verrou. Un SysEx en cours de réception
+    // n'a encore RIEN envoyé, il partira entier à son $F7. Une remise à zéro perdrait ce
+    // SysEx et le running status du programme : jusqu'à cinq messages de voix avalés à
+    // chaque panique, donc au besoin leurs Note Off.
 }
 
-// -----------------------------------------------------------------------------
-//  SysEx sous winmm : confié au pilote, récolté plus tard
-// -----------------------------------------------------------------------------
+// --- SysEx sous winmm : confié au pilote, récolté plus tard ---
 void MidiOutHost::sendSysEx_(uintptr_t handle, const uint8_t* msg, int len) {
 #if defined(NEOST_MIDI_WINMM)
     if (!sysex_) sysex_ = new SysExJobs();

@@ -1,11 +1,7 @@
-// =============================================================================
 //  CrtUi.hpp — presets et panneau de réglage des effets CRT.
-//
 //  La passe elle-même vit dans gui/CrtEffectStack ; ici, seulement de quoi la
 //  nommer (presets) et la régler (fenêtre flottante + fragment de page).
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <string>

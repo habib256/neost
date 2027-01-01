@@ -1,20 +1,12 @@
-// =============================================================================
-//  Acsi.hpp — Contrôleur de disque dur ACSI (port de Hatari hdc.c).
+// Acsi.hpp — Contrôleur de disque dur ACSI (port de Hatari hdc.c).
 //
-//  L'ACSI (Atari Computer System Interface) est la variante Atari du SCSI : des
-//  paquets de commande de 6 octets (classe 0) ou 10 octets (classe 1) envoyés
-//  octet par octet via le contrôleur DMA ($FF8604/06), adressant jusqu'à 8 cibles
-//  (LUN 0). On émule un disque par cible, sauvegardé dans une image hôte (dump de
-//  secteurs brut). Les commandes SCSI utiles au boot (TEST UNIT READY, INQUIRY,
-//  REQUEST SENSE, MODE SENSE, READ/WRITE(6/10), READ CAPACITY…) sont portées 1:1.
-//
-//  Le DMA proprement dit (transfert RAM↔image) reste piloté par `Fdc` qui possède
-//  l'adresse/le mode DMA et le plan mémoire (Bus) : cette classe ne fait que la
-//  logique « disque » (réception de commande, accès image, tampon de réponse),
-//  comme hdc.c est séparé de fdc.c chez Hatari.
+// ACSI = variante Atari du SCSI : paquets de commande de 6 octets (classe 0) ou 10 (classe 1),
+// envoyés octet par octet par le contrôleur DMA ($FF8604/06), jusqu'à 8 cibles (LUN 0). Un
+// disque par cible, dans une image hôte (secteurs bruts).
+// Le transfert DMA RAM↔image reste piloté par `Fdc` (adresse et mode DMA, Bus) : cette classe
+// ne fait que la logique « disque » (commande, image, tampon de réponse), comme hdc.c/fdc.c.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <algorithm>
 #include <array>
@@ -44,25 +36,20 @@ public:
     bool unmountAll();
 
     // --- Calque d'écriture (frontends à états fréquents : cœur libretro) ----------
-    // Sans lui, un WRITE va droit au fichier hôte : un état repris ensuite (retour
-    // arrière, trame d'anticipation, invité du netplay) ne défait pas l'écriture, et deux
-    // joueurs divergent dès qu'un programme écrit sur C:. Avec lui, les secteurs écrits
-    // restent en mémoire, par-dessus l'image : les lectures les voient, l'état autonome
-    // les porte (writeOverlays/readOverlays, Machine::saveStateWithMedia v3), et le
-    // fichier n'est réécrit qu'au DÉMONTAGE (unmountAll, destruction de la Machine).
-    // L'état désigne le disque ENTIER, par rapport à l'original dont le fichier est la copie
-    // (setOverlayOrigin) : une BASE, ce qui distinguait la copie de l'original au montage
-    // (sessions précédentes), et le calque, ce que cette session a écrit depuis. Un état pris
-    // hier ou chez un autre joueur se reprend alors entier, quoi que la copie ait reçu
-    // depuis ; avec le calque seul, il posait ses secteurs sur une base déjà réécrite (FAT
-    // en RAM d'avant, secteurs d'après), et le démontage rendait ce mélange définitif.
-    // La base est un bloc immuable, nommé par son empreinte : l'état la porte à sa toute fin
-    // (une copie mémoire) ou n'en donne que le nom (StateBases::Reference, états qui ne
-    // quittent pas la session) ; une reprise sur la même base ne la lit pas.
-    // L'empreinte d'en-tête (imageFingerprint) hache alors le NOM du fichier et non son
-    // chemin : chaque joueur monte SA copie privée, sous un dossier qui lui est propre.
-    // À poser avant le premier montage ; désactivé par défaut (GUI, headless : écriture
-    // directe, empreinte au chemin, états inchangés).
+    // Sans lui, un WRITE va droit au fichier hôte : un état repris ensuite (retour arrière,
+    // anticipation, netplay) ne défait pas l'écriture. Avec lui, les secteurs écrits restent en
+    // mémoire par-dessus l'image : les lectures les voient, l'état autonome les porte
+    // (writeOverlays/readOverlays, Machine::saveStateWithMedia v3), et le fichier n'est réécrit
+    // qu'au DÉMONTAGE (unmountAll, destruction de la Machine).
+    // L'état désigne le disque ENTIER par rapport à l'original (setOverlayOrigin) : une BASE (ce
+    // qui distinguait la copie de l'original au montage) et le calque (écrit depuis). Le calque
+    // seul se poserait sur une base déjà réécrite, mélange rendu définitif au démontage.
+    // La base est un bloc immuable, nommé par son empreinte : l'état la porte à sa toute fin ou
+    // n'en donne que le nom (StateBases::Reference, états qui ne quittent pas la session) ; une
+    // reprise sur la même base ne la lit pas.
+    // imageFingerprint hache alors le NOM du fichier, non son chemin (chaque joueur monte SA copie).
+    // À poser avant le premier montage ; désactivé par défaut (GUI, headless : écriture directe,
+    // empreinte au chemin).
     void setWriteOverlay(bool on, bool writeBack = true) {
         overlayMode_ = on;
         overlayWriteBack_ = writeBack;
@@ -146,7 +133,7 @@ public:
     void reset();
     // Toggle du bit 8 de $FF8606 (reset DMA) : Hatari HDC_ResetCommandStatus purge
     // le STATUT seul ([D] hdc.c:1023-1027 @ f0736b24) — le paquet de commande en vol CONTINUE
-    // (byteCount intact). L'ancien code faisait l'inverse exact.
+    // (byteCount intact).
     void resetCommand() { status_ = 0; }
 
     bool anyEnabled() const;
@@ -190,9 +177,9 @@ public:
     bool     isWrite() const { return dmaWrite_; }     // true = RAM→disque, false = disque→RAM
     const uint8_t* readBuffer() const { return buf_.data(); }   // données disque→RAM
     uint8_t* writeBuffer() { return buf_.data(); }                 // collecte SCSI RAM→disque
-    // Abandon de la phase de données : le secteur attendu par un paquet 'USWr…'
-    // ne viendra plus, donc on désarme aussi. Sans cela le drapeau survivait à
-    // l'abandon et détournait la prochaine écriture (cf. Acsi::emulateCommand).
+    // Abandon de la phase de données : le secteur attendu par un paquet 'USWr…' ne viendra
+    // plus, donc désarmer aussi, sinon le drapeau détournerait la prochaine écriture
+    // (cf. Acsi::emulateCommand).
     void     clearData() { dataLen_ = 0; dmaWrite_ = false; usatanPending_ = false; }
     // Écrit vers la cible/position engagées par la commande, indépendamment
     // d'une nouvelle sélection ACSI pendant la phase DMA différée.
@@ -220,10 +207,9 @@ public:
     void serialize(StateArchive& ar) {
         ar(target_); ar(byteCount_); ar.arr(command_);
         ar(opcode_); ar(status_); ar(dmaError_);
-        // buf_ n'est sérialisé qu'à hauteur de dataLen_ : il ne fait que GROSSIR
-        // (prepRespBuf), et un READ(10) dont le `count` vient du programme émulé peut le
-        // porter à 32 Mo DÉFINITIVEMENT — tous les save-states suivants auraient alors
-        // pesé 32 Mo. Hatari a la même croissance mais ne le snapshotte pas du tout.
+        // buf_ n'est sérialisé qu'à hauteur de dataLen_ : il ne fait que GROSSIR (prepRespBuf),
+        // jusqu'à 32 Mo DÉFINITIVEMENT sur un READ(10) dont le `count` vient du programme émulé.
+        // Hatari a la même croissance mais ne le snapshotte pas du tout.
         if (ar.loading()) {
             ar.vec(buf_);
         } else {
@@ -252,8 +238,8 @@ public:
         // buf_ par le DMA, target_ indexe devs_ — des valeurs restaurées hors bornes
         // (négatives comprises) liraient/écriraient hors du tas.
         // byteCount_ COMPTE les octets reçus et peut dépasser 16 (feedByte n'écrit dans
-        // command_ que sous la borne) : un secteur de boot qui en envoie 40 donnait un
-        // état que sa propre garde « <= 16 » refusait au chargement.
+        // command_ que sous la borne) : ne pas le borner à 16 ici, sinon l'état d'un secteur de
+        // boot qui en envoie 40 serait refusé au chargement.
         ar.check(byteCount_ >= 0);
         ar.check(dataLen_ >= 0 && static_cast<std::size_t>(dataLen_) <= buf_.size());
         ar.check(target_ >= 0 && target_ < MAX_DEVS);

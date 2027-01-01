@@ -1,7 +1,5 @@
-// =============================================================================
 //  InfoWindows — accueil, messages, ROMs, niveaux d'émulation, raccourcis, à propos, remerciements, palette de commandes.
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <functional>
 #include <string>

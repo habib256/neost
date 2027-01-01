@@ -13,10 +13,8 @@
 namespace {
 
 // NEOST_SLIRP_TRACE=1 (nom historique) : journal des échanges DNS et des
-// ouvertures/refus TCP vus au fil, côté invité. Ajouté le 2026-11-12 pour
-// l'item « STinG, premier run en échec DNS » : la variable ne traçait que la
-// trame de --nat-selftest, rien du trafic d'un vrai STinG. Lecture seule des
-// trames ; hors déterminisme comme tout le trafic réel.
+// ouvertures/refus TCP vus au fil, côté invité. Lecture seule des trames ; hors
+// déterminisme comme tout le trafic réel.
 struct WireTrace {
     bool on = std::getenv("NEOST_SLIRP_TRACE") != nullptr;
     std::map<unsigned, std::chrono::steady_clock::time_point> asked;   // id DNS → date

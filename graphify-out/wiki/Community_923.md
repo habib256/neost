@@ -1,12 +1,13 @@
 # Community 923
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **root()** (5 connections) — `tests/TestTemp.hpp`
-- **error_code** (1 connections)
-- **path** (1 connections)
+- **Checks** (4 connections) — `tests/blitter_rmw_logic.cpp`
+- **.equal()** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **count** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **failures** (1 connections) — `tests/blitter_rmw_logic.cpp`
 
 ## Relationships
 
@@ -14,7 +15,7 @@
 
 ## Source Files
 
-- `tests/TestTemp.hpp`
+- `tests/blitter_rmw_logic.cpp`
 
 ## Audit Trail
 

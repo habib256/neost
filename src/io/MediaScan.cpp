@@ -1,6 +1,5 @@
 // =============================================================================
-//  MediaScan.cpp — cf. MediaScan.hpp. Déplacé depuis main.cpp (kioskScanDisks)
-//  SANS changement de comportement : mêmes bornes, même ordre de tri.
+//  MediaScan.cpp — cf. MediaScan.hpp.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================

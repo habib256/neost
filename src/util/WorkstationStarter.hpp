@@ -1,4 +1,3 @@
-// =============================================================================
 //  WorkstationStarter.hpp — installer un bureau NeoST Workstation sans terminal.
 //
 //  Les paquets de bureau livrent `workstation/starter.ini` et `starter.lzma`, fabriqués
@@ -14,7 +13,6 @@
 //
 //  Logique pure (sans ImGui), testée par neost-selftest.
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstdint>
 #include <string>

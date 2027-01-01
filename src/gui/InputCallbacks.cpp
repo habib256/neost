@@ -1,9 +1,5 @@
-// =============================================================================
 //  InputCallbacks.cpp — cf. InputCallbacks.hpp.
-//
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/InputCallbacks.hpp"
 
 #include <cstdio>
@@ -76,10 +72,9 @@ void onMouseButton(GLFWwindow* w, int button, int action, int /*mods*/) {
     // sans envoyer de clic à l'Atari. La borne conserve son invariant de capture.
     // Hors capture, seulement au-dessus de l'écran ST ou hors de toute fenêtre
     // d'interface : le bouton central sert aussi à faire glisser la carte de chaleur,
-    // et un glisser au milieu d'une fenêtre du débogueur capturait la souris dans le
-    // ST (trouvé par le harnais --heat-at, 2026-11-29). « Au-dessus de l'écran ST » =
-    // toute la fenêtre de l'écran, marges et ligne d'aide comprises (stWindowHovered),
-    // pas seulement l'image : les bandes autour de l'image ne capturaient plus.
+    // et un glisser dans une fenêtre du débogueur ne doit pas capturer la souris.
+    // « Au-dessus de l'écran ST » = toute la fenêtre de l'écran, marges et ligne
+    // d'aide comprises (stWindowHovered), pas seulement l'image.
     if (action == GLFW_PRESS) A.ws.userInput = true;   // démarrage accéléré : la main revient au rythme réel
     if (button == GLFW_MOUSE_BUTTON_MIDDLE) {
         const bool overUi = ImGui::GetIO().WantCaptureMouse && !A.desktopPointer.hovered && !A.stWindowHovered;
@@ -109,9 +104,8 @@ void onMouseButton(GLFWwindow* w, int button, int action, int /*mods*/) {
     A.machine->mouseEvent(0, 0, l, r);
 }
 
-// Clavier : touche GLFW → scancode ST. Tables et keymap international extraits
-// vers gui/StKeys (A21, 2026-08-27) — module PARTAGÉ avec le frontend web, qui
-// vivait sur une copie amputée (pavé numérique, Undo, Help et pays TOS absents).
+// Clavier : touche GLFW → scancode ST. Tables et keymap international : gui/StKeys,
+// module PARTAGÉ avec le frontend web.
 
 // Callback clavier GLFW → IKBD. Les touches Atari, dont Suppr et Échap, sont
 // transmises au ST (beaucoup de jeux/applications s'en servent).
@@ -135,7 +129,7 @@ void onKey(GLFWwindow* window, int key, int scancode, int action, int mods) {
     }
     // Alt+Entrée : le plein écran de CETTE fenêtre, avant toute autre lecture de la touche
     // (carte de chaleur, fenêtres de l'interface, Atari). Une demande, jamais une bascule de
-    // la demande : deux appuis entre deux trames ne s'annulent plus.
+    // la demande : deux appuis entre deux trames ne s'annulent pas.
     // Accepter aussi l’état physique des deux touches Alt (Option sur Mac)
     // si le rappel Entrée ne porte pas le masque des modificateurs.
     if ((key == GLFW_KEY_ENTER || key == GLFW_KEY_KP_ENTER) &&

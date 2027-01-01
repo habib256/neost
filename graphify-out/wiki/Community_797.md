@@ -1,26 +1,35 @@
 # Community 797
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **CENTEK, GemBench et les notes de crossbar.c** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **CoreMark de Christian Zietz, le plus facile à lancer** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **NemBench 2.1, le plus riche** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **drawTosInstall()** (6 connections) — `src/gui/TosInstall.cpp`
+- **installDroppedTos()** (5 connections) — `src/gui/TosInstall.cpp`
+- **userRomsDir()** (5 connections) — `src/gui/TosInstall.cpp`
+- **userRomsDirPath()** (5 connections) — `src/gui/TosInstall.cpp`
+- **string** (4 connections)
+- **App** (4 connections)
+- **modelLabel()** (3 connections) — `src/gui/TosInstall.cpp`
+- **ConfigUi** (1 connections)
 
 ## Relationships
 
-- [Community 400](Community_400.md) (1 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/rapport.md`
+- `src/gui/TosInstall.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (82%)
+- INFERRED: 4 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

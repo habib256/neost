@@ -3,9 +3,10 @@
 #  private_assets.sh — Emballe / restaure les données NON REDISTRIBUABLES
 #  (TOS Atari, jeux, cartouches, Spectrum 512) d'une machine à l'autre, SANS
 #  passer par git. Cubase Lite est un freeware (disks/cubase_lite.st, dans les
-#  paquets) ; l'arbre GEMDOS disks/midi/CUBLITE reste local, c'est lui que
-#  l'étalon séquenceur monte. Notator (disks/midi/NOTATOR, disks/notator.st)
-#  est la copie locale du disque dur : commercial, hors paquets.
+#  paquets) : l'étalon séquenceur en extrait ses fichiers ; l'arbre GEMDOS
+#  disks/midi/CUBLITE n'est qu'une copie locale de confort. Notator
+#  (disks/midi/NOTATOR, disks/notator.st) est la copie locale du disque dur :
+#  commercial, hors paquets.
 #
 #  POURQUOI (purge copyright 2026-08-30). Ces fichiers sont purgés de
 #  l'historique public et gitignorés : chaque machine les garde LOCALEMENT.

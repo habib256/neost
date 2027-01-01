@@ -108,7 +108,7 @@ void drawBeamInspector(App& A, Machine& m) {
     const bool mapped = pm.valid && !nfShown && screen.w == pm.width && screen.h == pm.height;
     const neost::VideoWriteLog& log = A.beamLog;
 
-    // --- Commandes ---------------------------------------------------------------------
+    // Commandes
     if (ImGui::Button(A.dbgPaused ? ICON_FA_PLAY " Continue" : ICON_FA_PAUSE " Pause")) {
         A.beamRun.reset();
         if (A.dbgPaused) { m.cpu.clearBreakpointHit(); if (m.bus.dsp) m.dsp.resumeFromBreak(); }
@@ -157,7 +157,7 @@ void drawBeamInspector(App& A, Machine& m) {
     if (followBeam && beam.valid && (A.dbgPaused || selLine < 0)) selLine = beam.line;
     if (!A.dbgPaused && followBeam && beam.valid) selLine = beam.line;
 
-    // --- Image -------------------------------------------------------------------------
+    // Image
     const float listW = pm.valid ? std::max(ImGui::GetFontSize() * 24.f, ImGui::GetContentRegionAvail().x * 0.36f) : 0.f;
     const ImVec2 avail = ImGui::GetContentRegionAvail();
     ImGui::BeginChild("##beamimage", ImVec2(pm.valid ? avail.x - listW - 8.f : 0.f, 0.f), ImGuiChildFlags_None,
@@ -244,7 +244,7 @@ void drawBeamInspector(App& A, Machine& m) {
     ImGui::EndChild();
     if (!pm.valid) { ImGui::End(); return; }
 
-    // --- Lignes ------------------------------------------------------------------------
+    // Lignes
     ImGui::SameLine();
     ImGui::BeginChild("##beamlines", ImVec2(0, 0));
     const std::vector<neost::VideoWrite> sorted = bi::sortedByCycle(log.writes);
@@ -306,7 +306,7 @@ void drawBeamInspector(App& A, Machine& m) {
     if (log.dropped) ImGui::TextDisabled("%zu writes not kept (more than %zu in the frame)", log.dropped,
                                          neost::VideoWriteLog::kMaxWrites);
 
-    // --- Ligne choisie ---------------------------------------------------------------
+    // Ligne choisie
     if (selLine >= 0 && selLine < lpf) {
         bi::LineState ls;
         const bool known = m.shifter.inspectLine(selLine, ls);

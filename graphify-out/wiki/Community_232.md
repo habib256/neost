@@ -1,50 +1,50 @@
 # Community 232
 
-> 64 nodes
+> 76 nodes
 
 ## Key Concepts
 
-- **TODO.md** (51 connections) — `TODO.md`
-- **CHANGELOG.md** (48 connections) — `CHANGELOG.md`
-- **CLAUDE.md** (47 connections) — `CLAUDE.md`
-- **FALCON_BRINGUP.md** (27 connections) — `docs/FALCON_BRINGUP.md`
-- **IMPLEMENTED.md** (26 connections) — `docs/IMPLEMENTED.md`
+- **TODO.md** (82 connections) — `TODO.md`
+- **CLAUDE.md** (48 connections) — `CLAUDE.md`
+- **IMPLEMENTED.md** (46 connections) — `docs/IMPLEMENTED.md`
+- **CHANGELOG_0.7.md** (43 connections) — `docs/archive/CHANGELOG_0.7.md`
+- **HATARI_DIVERGENCES.md** (40 connections) — `docs/HATARI_DIVERGENCES.md`
+- **FALCON_BRINGUP.md** (33 connections) — `docs/FALCON_BRINGUP.md`
+- **DEV.md** (32 connections) — `DEV.md`
+- **REFERENCE_LADDER.md** (30 connections) — `docs/REFERENCE_LADDER.md`
+- **CASE_STUDIES.md** (29 connections) — `docs/CASE_STUDIES.md`
+- **HARDWARE_SOURCES.md** (29 connections) — `docs/HARDWARE_SOURCES.md`
+- **CHANGELOG.md** (28 connections) — `CHANGELOG.md`
+- **TEST_SOFTWARE.md** (26 connections) — `docs/TEST_SOFTWARE.md`
+- **ATARI_FORUM_MESURES.md** (23 connections) — `docs/ATARI_FORUM_MESURES.md`
+- **PERFORMANCE.md** (23 connections) — `docs/PERFORMANCE.md`
 - **README.md** (23 connections) — `README.md`
-- **REFERENCE_LADDER.md** (22 connections) — `docs/REFERENCE_LADDER.md`
-- **HATARI_DIVERGENCES.md** (21 connections) — `docs/HATARI_DIVERGENCES.md`
-- **TEST_SOFTWARE.md** (19 connections) — `docs/TEST_SOFTWARE.md`
-- **ATARI_FORUM_MESURES.md** (18 connections) — `docs/ATARI_FORUM_MESURES.md`
-- **TT_BRINGUP.md** (18 connections) — `docs/TT_BRINGUP.md`
-- **HARDWARE_SOURCES.md** (16 connections) — `docs/HARDWARE_SOURCES.md`
+- **TT_BRINGUP.md** (22 connections) — `docs/TT_BRINGUP.md`
+- **CHANGELOG_0.6.md** (19 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **LIBRETRO.md** (19 connections) — `docs/LIBRETRO.md`
+- **HATARI_MAPPING.md** (18 connections) — `docs/HATARI_MAPPING.md`
+- **BUS_FALCON_MESURES.md** (17 connections) — `docs/BUS_FALCON_MESURES.md`
+- **EXTENSIONS.md** (17 connections) — `docs/EXTENSIONS.md`
+- **HATARI_AUTOMATION.md** (17 connections) — `docs/HATARI_AUTOMATION.md`
+- **CYCLE_ACCURACY.md** (15 connections) — `docs/CYCLE_ACCURACY.md`
 - **WORKSTATION.md** (15 connections) — `docs/WORKSTATION.md`
-- **DEV.md** (14 connections) — `DEV.md`
-- **CASE_STUDIES.md** (14 connections) — `docs/CASE_STUDIES.md`
-- **LLE_HLE.md** (14 connections) — `docs/LLE_HLE.md`
-- **BUS_FALCON_MESURES.md** (13 connections) — `docs/BUS_FALCON_MESURES.md`
-- **EXTENSIONS.md** (13 connections) — `docs/EXTENSIONS.md`
-- **PERFORMANCE.md** (12 connections) — `docs/PERFORMANCE.md`
-- **SILICIUM_MESURES.md** (12 connections) — `docs/SILICIUM_MESURES.md`
-- **STEEM_DIVERGENCES.md** (12 connections) — `docs/STEEM_DIVERGENCES.md`
-- **CYCLE_ACCURACY.md** (11 connections) — `docs/CYCLE_ACCURACY.md`
-- **FX68K_BENCH.md** (11 connections) — `docs/FX68K_BENCH.md`
-- **COMBEL_NETLIST.md** (10 connections) — `docs/COMBEL_NETLIST.md`
-- **DSP56001_HI.md** (10 connections) — `docs/DSP56001_HI.md`
-- *... and 39 more nodes in this community*
+- **CPU_SWAP_GATE.md** (14 connections) — `docs/CPU_SWAP_GATE.md`
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 870](Community_870.md) (9 shared connections)
-- [Community 37](Community_37.md) (4 shared connections)
+- [Community 486](Community_486.md) (6 shared connections)
+- [Community 611](Community_611.md) (5 shared connections)
+- [Community 800](Community_800.md) (3 shared connections)
+- [Community 790](Community_790.md) (3 shared connections)
+- [Community 37](Community_37.md) (3 shared connections)
 - [Community 788](Community_788.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 790](Community_790.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 642](Community_642.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 755](Community_755.md) (1 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 842](Community_842.md) (3 shared connections)
+- [Community 642](Community_642.md) (3 shared connections)
+- [Community 796](Community_796.md) (3 shared connections)
+- [Community 939](Community_939.md) (2 shared connections)
+- [Community 817](Community_817.md) (2 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 399 (100%)
+- EXTRACTED: 620 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

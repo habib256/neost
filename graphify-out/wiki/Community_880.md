@@ -1,25 +1,28 @@
 # Community 880
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **KeyName** (5 connections) — `src/gui/HeatMapHarness.cpp`
+- **keyByName()** (4 connections) — `src/gui/HeatMapHarness.cpp`
+- **ImGuiKey** (3 connections)
+- **glfw** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **imgui** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **name** (1 connections) — `src/gui/HeatMapHarness.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 216](Community_216.md) (3 shared connections)
+- [Community 588](Community_588.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `src/gui/HeatMapHarness.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

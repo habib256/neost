@@ -1,11 +1,10 @@
 # Community 608
 
-> 23 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **.updateSerial()** (19 connections) — `src/io/Scc.hpp`
-- **.queueSdlcFrame()** (18 connections) — `src/io/Scc.hpp`
 - **.onSerialEvent()** (15 connections) — `src/io/Scc.hpp`
 - **.sdlcMode()** (15 connections) — `src/io/Scc.hpp`
 - **.charSync()** (14 connections) — `src/io/Scc.hpp`
@@ -17,7 +16,6 @@
 - **.receiveLine()** (7 connections) — `src/io/Scc.hpp`
 - **.startRxFrame()** (6 connections) — `src/io/Scc.hpp`
 - **.syncInhibited()** (6 connections) — `src/io/Scc.hpp`
-- **.sdlcRxPending()** (6 connections) — `src/io/Scc.hpp`
 - **.localLoopbackOnly()** (5 connections) — `src/io/Scc.hpp`
 - **.syncMatch()** (5 connections) — `src/io/Scc.hpp`
 - **.bisync()** (5 connections) — `src/io/Scc.hpp`
@@ -25,25 +23,23 @@
 - **dmaRequestSink_** (4 connections) — `src/io/Scc.hpp`
 - **.advanceSdlcRx()** (3 connections) — `src/io/Scc.hpp`
 - **.fillUnfinished()** (3 connections) — `src/io/Scc.hpp`
-- **charCrc()** (3 connections) — `src/io/Scc.cpp`
-- **Scc::endSdlcFrameAtPin()** (2 connections) — `src/io/Scc.cpp`
 
 ## Relationships
 
-- [Community 452](Community_452.md) (32 shared connections)
-- [Community 424](Community_424.md) (27 shared connections)
-- [Community 818](Community_818.md) (24 shared connections)
-- [Community 641](Community_641.md) (8 shared connections)
+- [Community 452](Community_452.md) (48 shared connections)
+- [Community 818](Community_818.md) (22 shared connections)
+- [Community 424](Community_424.md) (7 shared connections)
+- [Community 641](Community_641.md) (5 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.cpp`
 - `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (35%)
-- INFERRED: 92 (65%)
+- EXTRACTED: 40 (33%)
+- INFERRED: 83 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,18 +1,18 @@
 # Arbitrage du Falcon et mesures de bus
 
-Le 27 décembre 2026, trois résultats donnent des cibles de test à NeoST sur le Falcon030
-de redpixel. Les rafales vidéo coupées par un second RAS durent trois horloges de plus
-entre les deux CAS extrêmes. Le rafraîchissement revient en moyenne toutes les **192 horloges à 16 MHz**.
-Dans la copie continue sans cache, les concessions de 63 accès au blitter suivent
-généralement un 65ᵉ accès hors concession. Ces trois observations permettent de
-tester séparément la vidéo, le rafraîchissement et la reprise du blitter.
+Relevés du bus d’un Falcon030 de série (treize acquisitions Saleae de redpixel, Atari-Forum) et contrôles
+tirés du forum Exxos : acquittement du VIDEL, rafales vidéo, rafraîchissement, loi du retard en ST-RAM, blitter, DSP.
+À ouvrir avant de toucher à `src/core/FalconRam.hpp`, `Videl::ramOccupation` ou `Blitter::noteCpuBusAccess`.
+Recompter : [contrôle court et relecture complète](#refaire-les-comptages).
 
-Les treize acquisitions Saleae proviennent d’Atari-Forum. Le dossier local
-`extern/datasheets/exxos/mesures/` contient leur relecture, sans recopier les originaux.
-La recherche sur Exxos a indexé 3 147 messages distincts dans 151 fils. La sélection
-locale, `extern/datasheets/exxos/discussions.tsv`, annote **77 messages de 29 fils**
-et renvoie à leurs originaux. Ouvrir `extern/datasheets/exxos/index.html` pour retrouver
-les relevés, les schémas et les photographies associés.
+- Une rafale vidéo coupée par un second RAS dure trois horloges de plus entre ses deux CAS extrêmes.
+- Le rafraîchissement revient en moyenne toutes les **192 horloges à 16 MHz**.
+- Dans la copie continue sans cache, les concessions de 63 accès au blitter suivent généralement un 65ᵉ accès hors concession.
+
+Relectures dans `extern/datasheets/exxos/mesures/`, sans copie des originaux. Catalogue des fils Exxos :
+`extern/datasheets/exxos/discussions.tsv`, qui annote **77 messages de 29 fils** et renvoie à leurs originaux, sur
+3 147 messages distincts indexés dans 151 fils (recherche du 27 décembre 2026). Relevés, schémas et photographies
+associés : `extern/datasheets/exxos/index.html`. Le reste : [sources du fer](HARDWARE_SOURCES.md#retrouver-une-preuve).
 Les traces de la [CT60](CT60_SOURCES.md) concernent un autre maître du bus.
 
 ## Deux mécanismes d’attente
@@ -76,6 +76,8 @@ la palette avec des MOVEM.L de longueurs différentes. Le choix de la palette ap
 au banc. Les relevés ne permettent ni de reconnaître le registre ni de généraliser
 à toutes les E/S.
 
+Reste à faire : [TODO](../TODO.md) § 10, « Cycles de bus du 68030 sur le Falcon et le TT ».
+
 ## Rafales vidéo en ST-RAM
 
 [A] redpixel, [acquisitions du 4 août 2025](https://www.atari-forum.com/viewtopic.php?p=483849#p483849),
@@ -113,12 +115,12 @@ et leur position sans produire de faux positif. Les 900 autres frontières tombe
 entre deux chargements. Voir `video-ram.tsv`, `coupures.tsv` et `histogrammes.tsv`.
 
 [F] Une frontière de page tous les **4 Kio** expliquerait cette périodicité. La phase
-64 est relative au premier transfert observé. Pour trancher, décaler la base vidéo
-de quatre octets à largeur constante et rechercher une avance d’un long, en sondant
+64 est relative au premier transfert observé. Pour trancher :
+[essai discriminant sur la base vidéo](#essai-discriminant-sur-la-base-vidéo), en sondant
 également l’adresse. Les 16 et 19 horloges ci-dessus excluent l’entrée et la sortie de
 la rafale. La pénalité pour le maître du bus se lit ailleurs, dans la [loi du retard](#loi-du-retard).
-Depuis le 28 décembre 2026, NeoST coupe une rafale à chaque multiple de 4 Kio et lui
-ajoute trois horloges (`src/core/FalconRam.hpp`).
+NeoST coupe une rafale à chaque multiple de 4 Kio et lui ajoute trois horloges
+(`kPageBytes` et `kPageBreak`, `src/core/FalconRam.hpp`).
 
 ### Essai discriminant sur la base vidéo
 
@@ -167,7 +169,7 @@ Le signal de demande seul conduirait à compter une rafale en trop par ligne.
 Les histogrammes bruts et `demandes.tsv` permettent de vérifier le filtrage.
 Sans HSYNC ou DE sur les mêmes voies, la phase absolue par rapport à HDB reste à mesurer.
 
-### Dates des demandes
+### Dates de VREQ par rapport à RAS0 et à DE
 
 [A] Dans les ID 1 et 2, prendre le premier RAS0↓ sous chaque VLD et compter
 les CPUCLK↓ sur des intervalles fermés à gauche, ouverts à droite. Les deux prises
@@ -198,19 +200,28 @@ ou moins. La première précède DE↑ de 1 625, 1 626 ou 1 627 échantillons
 (1 467, 24 789 et 2 347 lignes), soit **6,500 à 6,508 µs**. La prise ne donne
 ni HDB ni RAS. [B] Le mode ST haute à 32 MHz est décrit dans *VIDEL.A05*, p. 3.
 
-Dans `Videl::ramOccupation`, l’avance en ST haute monochrome passe de 97 à
+Dans `Videl::ramOccupation` (`src/core/Videl.cpp`), l’avance en ST haute monochrome vaut
 104 horloges de 16 MHz. Le test `testRamSharing` couvre les deux demandes
 qui tombent sur la ligne précédente du modèle. En RGB et VGA, les premières
 demandes précèdent DE de 4,23 µs en 320 RGB, 3,11 µs en 640 RGB et 3,29 µs
-en 640 VGA sur les prises étudiées. [F] Le lien avec HDB, l’extrapolation aux
+en 640 VGA sur les prises étudiées. [A] redpixel, même Falcon030, prises à 250 Méch/s.
+RGB : [relevé des quatre prises du 12 octobre 2025](ATARI_FORUM_MESURES.md#fronts-du-videl-en-rgb),
+`extern/datasheets/atari-forum/27-VIDEL-RGB/synthese.tsv`, colonne `VREQ_1_moins_DE`, soit
+une médiane de 1 058 échantillons de 4 ns en 320 pixels et de 777 en 640, sur 10 000 lignes
+par mode, en 256 couleurs comme en couleurs directes (`lignes.tsv` : 1 057 ou 1 058, et
+776 à 778). VGA : [prise du démarrage](https://www.atari-forum.com/viewtopic.php?p=486145#p486145),
+`extern/datasheets/atari-forum/10-Falcon-VIDEL-Combel/p486145/Falcon VIDEL signals VGA.sal`, `7455dd00…`, relue le
+1er janvier 2027 avec le lecteur de `tools/check_videl_captures.py` : l’avant-dernière
+montée de VREQ précède DE↑ de 821, 822 ou 823 échantillons sur les 28 800 lignes
+(1 277, 23 561 et 3 962). La demande vue environ 7,48 µs avant DE sur 28 740 de ces
+lignes est la dernière de la ligne précédente. [F] Le lien avec HDB, l’extrapolation aux
 autres réglages et le service fixe quatre horloges après chaque demande restent
 des approximations. Pour mesurer la phase du service par rapport à DE sur une
 même ligne, sonder ensemble DE, VREQ, VLD, RAS et CPUCLK.
 
-Depuis la racine du dépôt avec les originaux locaux, `python3 tools/check_videl_captures.py`
-vérifie les SHA-256, les intervalles AS, les fenêtres RAS/VLD et l’avance monochrome.
-Les catalogues sont `exxos/mesures/sources.tsv` et `atari-forum/15-Falcon-bus/captures.tsv`
-sous `extern/datasheets/`.
+Recompter ces fronts : [contrôle court des fronts du VIDEL](#contrôle-court-des-fronts-du-videl).
+
+Reste à faire : [TODO](../TODO.md) § 10, « Partage de la ST-RAM du Falcon : restes ».
 
 ## Rafraîchissement en ST-RAM
 
@@ -254,13 +265,15 @@ de trois horloges le dernier VLD↓. Cela place le rafraîchissement 12, 22 ou 2
 horloges après le premier RAS0↓ du chargement, selon que celui-ci dure 9, 19 ou
 22 horloges. On retrouve indépendamment le `D + 2` de la [loi du retard](#loi-du-retard)
 pour la vidéo. La réciproque ne tient pas, des rafraîchissements proches de la grille
-tombent aussi à cette distance. Le contrôle `tools/check_videl_captures.py` recompte
-ces fronts. [F] Il manque le signal interne de demande de rafraîchissement pour
+tombent aussi à cette distance. Le [contrôle court](#contrôle-court-des-fronts-du-videl)
+recompte ces fronts. [F] Il manque le signal interne de demande de rafraîchissement pour
 isoler le délai propre au COMBEL dans les trois premières horloges.
 
 ### Délai jusqu’à DTACK
 
-Sur les cinq premières acquisitions du tableau, sélectionner chaque intervalle AS bas
+[A] redpixel, Falcon030, mêmes acquisitions ID 7 à 11 que le [tableau des périodes](#rafraîchissement-en-st-ram),
+relues dans `extern/datasheets/exxos/mesures/filtre.tsv` (effectifs après chaque filtre) et
+`acquittement.tsv` (distances). Sur ces cinq acquisitions, sélectionner chaque intervalle AS bas
 complet contenant exactement un CBR, un front descendant DTACK et un seul front
 descendant de RDAT ou WDAT au total. Les bornes sont inclusives à gauche, exclusives
 à droite. Des 417 776 événements CBR, cette sélection en retient 146 868.
@@ -278,8 +291,9 @@ précéder. Cette statistique conditionnelle donne une distance entre signaux. E
 mesure ni le surcoût isolé du rafraîchissement, ni la provenance de chaque accès.
 Les adresses et les demandes vidéo ne sont pas toutes présentes sur ces voies.
 
-Jusqu’à la 0.7.9, NeoST comptait 8 horloges toutes les 250 [F]. Il suit maintenant la
-période relevée et la loi ci-dessous.
+NeoST suit la période relevée et la loi ci-dessous (`falcon_ram::refreshAt`, `src/core/FalconRam.hpp`).
+
+Reste à faire : [TODO](../TODO.md) § 10, « Partage de la ST-RAM du Falcon : restes ».
 
 ## Loi du retard
 
@@ -311,23 +325,21 @@ blitter montrent ces sommes :
 Après un accès plus avancé, le suivant attend `D + 1` dans 81 % des 212 314 rafales
 isolées et 80 % des 38 963 rafraîchissements isolés. Le code est dans `src/core/FalconRam.hpp`.
 
-**Contrôles**
+### NeoST face au Falcon : blitter en HOG et NemBench
 
-| Banc | Falcon réel [A] | NeoST avant | NeoST |
-|---|---:|---:|---:|
-| Blitter en HOG, VGA 256 couleurs, horloges par accès | 8,220 | — | 8,166 |
-| NemBench, lecture, écart en 2 couleurs | 0 | — | −0,9 % |
-| NemBench, écriture, écart en 2 couleurs | 0 | — | +0,2 % |
-| NemBench, lecture, écart en True Color | 0 | +11,0 % | +1,2 % |
-| NemBench, écriture, écart en True Color | 0 | +6,4 % | +1,3 % |
-| NemBench, copie, écart en 2 couleurs et en True Color | 0 | — | 0,0 % et +1,0 % |
+| Banc | Falcon réel [A] | NeoST |
+|---|---:|---:|
+| Blitter en HOG, VGA 256 couleurs, horloges par accès | 8,220 | 8,166 |
 
+[A] redpixel, Falcon030, capture ID 15 du [blitter continu](#blitter-continu-avec-et-sans-cache) :
+8 619 164 fronts CPUCLK↓ pour 1 048 576 AS↓ sous BGACK, `extern/datasheets/exxos/mesures/blitter.tsv`.
 La ligne du blitter n’est pas indépendante : la loi vient en partie de la même capture ID 15.
-En lecture et en écriture, NemBench l’est : aucun de ces temps n’a servi au réglage. La copie, elle, a choisi le
-recouvrement de `MOVE.L (An)+,(An)+` : une horloge, celle du manuel sans attente ([B] MC68030 UM § 11.3.4), entre 0
-(−5,3 %) et 2 (+5,4 %). La même horloge vaut pour les deux modes, et le TT ne bouge pas.
+En lecture et en écriture, NemBench l’est : aucun de ses temps n’a servi au réglage.
+Débits du Falcon : [NemBench 2.1 : débits ST-RAM du Falcon et du TT](HARDWARE_SOURCES.md#nembench-21--débits-st-ram-du-falcon-et-du-tt).
+Écarts de NeoST : [Cycles de bus du 68030](FALCON_BRINGUP.md#cycles-de-bus-du-68030).
+Réglage de la copie : [Recouvrement des instructions du 68030](PERFORMANCE.md#recouvrement-des-instructions-du-68030).
 
-### Processeur à 8 MHz
+### Loi du retard à 8 MHz
 
 [A] Même relecture sur les ID 8 et 11. Chaque capture isole environ 5 300 rafales de 17 longs, 2 700 de 7
 et 10 400 rafraîchissements. Les dates restent en horloges de 16 MHz.
@@ -340,13 +352,14 @@ et 10 400 rafraîchissements. Les dates restent en horloges de 16 MHz.
 
 L’arrondi vient de l’horloge du processeur, qui vaut deux horloges de 16 MHz. Une demande arrivée pendant
 l’attente coûte encore `D + 2`. Aucun des 1,4 million d’accès de chaque capture ne dure moins de
-**quatre horloges de 8 MHz** entre deux AS↓ ; NeoST en comptait trois jusqu’à la 0.7.9.
+**quatre horloges de 8 MHz** entre deux AS↓, et NeoST compte ces quatre horloges (`src/core/Cpu68k.cpp`).
 
-Le score CoreMark publié à 8 MHz (3,17 en 16 couleurs, [A] rapporté) est à −5 % en RGB 640 × 200, comme les quatre
-modes à plans à 16 MHz. Le relevé ne nomme pas le moniteur. RGB est déduit de cet accord [F] : en VGA 640 × 480,
-l’écart serait de −13 %. [Détail](PERFORMANCE.md#recouvrement-des-instructions-du-68030). Tranché par le même essai avec le mode vidéo noté.
+Contrôle par le score CoreMark publié à 8 MHz et hypothèse sur son mode vidéo :
+[Recouvrement des instructions du 68030](PERFORMANCE.md#recouvrement-des-instructions-du-68030).
 
 [F] Les deux lois viennent d’un seul Falcon, en VGA 256 couleurs.
+
+Reste à faire : [TODO](../TODO.md) § 10, « Partage de la ST-RAM du Falcon : restes » et « CoreMark du Falcon ».
 
 ## Blitter continu avec et sans cache
 
@@ -405,7 +418,14 @@ accès quand BR tombe, et le blitter le compte. NeoST applique ces délais au Fa
 prise du bus ne repose que sur une occurrence (ID 15). [F] À 8 MHz, les valeurs du ST
 restent en place, faute de capture.
 
-## Contrôles tirés du forum Exxos
+Reste à faire : [TODO](../TODO.md) § 3.3, « Blitter du Falcon : départ et 8 MHz ».
+
+## Falcon : DSP, erreur du bus et horloges (relevés Exxos)
+
+Les relevés Exxos du ST et du Mega ST4 sont dans les mesures sur le bus et diagnostics Atari :
+[DMA et blitter du ST](SILICIUM_MESURES.md#dma-et-blitter-du-st--relevés-exxos) et
+[accès sans acquittement sur Mega ST4](SILICIUM_MESURES.md#accès-sans-acquittement-sur-mega-st4), où se trouve aussi
+le délai de BERR (`kBerrTimeoutWait`).
 
 ### Chemin du DSP et horloges
 
@@ -424,7 +444,16 @@ contrôle séparément les coûts cumulés de Nimbench.
 
 La photo en DFB1 et les captures de l’ancienne révision instrumentent des configurations
 différentes. Le signal DSACK relevé sur le connecteur ne se confond pas avec le
-DSACK0 du processeur. Voir aussi les [deux chemins dans U68](SILICIUM_MESURES.md#deux-chemins-dans-u68).
+DSACK0 du processeur. [A] David, Falcon030 avec DFB1r3 puis carte rév. 2, même
+[page du wiki](https://github.com/dh219/DFB/wiki/DSP) (`wiki_resources/DSACK0_DFB_timing.jpeg`, `6b6f3280…`)
+et [page de la rév. 2](https://github.com/dh219/DFB/wiki/DSP-not-working-(rev2))
+(`DSP_access_native.png`, `55fc3307…`, `DSP_access_board_problem.png`, `be5076fc…`), copies dans
+`extern/datasheets/exxos/Falcon-DFB/`. L’auteur y écrit que le DSACK0 fabriqué par les GAL
+arrive sur la ligne DTACK du port d’extension, que sa carte le retraduit en DSACK0 pour son
+propre 68030, et que le DSACK de la carte mère n’apparaît pas dans la capture sans accélérateur
+de la rév. 2. Voir aussi les [deux chemins dans U68](SILICIUM_MESURES.md#deux-chemins-dans-u68).
+
+Reste à faire : [TODO](../TODO.md) § 10, « Cycles de bus du 68030 sur le Falcon et le TT ».
 
 [A] Sur un [Falcon en panne](https://www.exxosforum.co.uk/forum/viewtopic.php?p=85023#p85023),
 foft documente l’absence d’acquittement autour de `$FF8940`. L’exemple aide à reconnaître
@@ -464,7 +493,9 @@ de gauche à droite. Une bordure qui vire au rouge indique une erreur.
 Les deux membres du [miroir de MiKRO](https://mikrosk.github.io/clockpatch/f030test.zip)
 coïncident octet par octet avec `silicium/01-Falcon/f030test.zip`. Les ZIP diffèrent.
 Le PRG fait 1 692 octets (`4b8fb44eecfb…`) et le LOD 897 (`0099a1820ba8…`).
-Les tailles concordent avec la feuille 2. Il manque une empreinte Atari pour certifier
+Les tailles concordent avec la feuille 2 : [B] ECO 1643, f. 2, « ADD FILES », `DMA2DSP.PRG` 1692
+et `DMA2DSP.LOD` 897. La comparaison au miroir est consignée dans `extern/datasheets/exxos/sources.tsv`
+(ligne de `f030test.zip`, `1bddebcc…`). Il manque une empreinte Atari pour certifier
 l’identité avec la disquette de production.
 
 [C] Lecture statique de la section TEXT du PRG, adresses relatives à son début,
@@ -476,82 +507,18 @@ il établit un tampon de 65 536 octets. Il lance le DMA en écrivant 3 à `$FF89
 Comparer le flux reçu et l’écriture palette lors d’un futur essai. Aucun résultat
 d’exécution dans NeoST n’est déduit de cette inspection.
 
-### DMA et blitter du ST
-
-[A] [Oscilloscope deux voies d’exxos](https://www.exxosforum.co.uk/forum/viewtopic.php?p=100496#p100496),
-mai 2023. Sur les courbes ACK/DRQ, DRQ est pris **en sortie d’inverseur**. Les
-[comparaisons de supports](https://www.exxosforum.co.uk/forum/viewtopic.php?p=100499#p100499)
-placent la demande du disque mécanique plutôt près du front montant de CLK8,
-celle de l’UltraSatan sur le plateau haut et celle du Pico plutôt au front descendant.
-Le seuil de panne proposé dans le fil reste une hypothèse [F] liée au montage.
-Comparer chaque polarité, le modèle de carte et le sens du transfert avant de modifier
-les temporisations DMA. Les photos sont rangées par numéro de publication dans `ST-DMA/`.
-
-Dans [sa note sur les FIFO](https://www.exxosforum.co.uk/forum/viewtopic.php?p=124798#p124798),
-Jorge Cwik décrit la logique interne du DMA ST. Le PDF joint est identique à
-`Cwik_ST_DMA_FIFO_2025.pdf` (`b4c4727e…`). [L’auteur précise](https://www.exxosforum.co.uk/forum/viewtopic.php?p=125093#p125093)
-qu’il a relevé les connexions sur le silicium. Les délais de propagation des portes
-sont estimés. Éviter de déduire une durée en nanosecondes de ses simulations.
-
-[F] Pour l’arbitrage à trois fils du ST, [ijor propose](https://www.exxosforum.co.uk/forum/viewtopic.php?p=16651#p16651)
-un intervalle d’une horloge entre réception de BG et activation de BGACK, puis une
-horloge et demie jusqu’au relâchement de BR. Tester avec trois sondes simultanées
-sur ST. Ce témoignage ne décrit pas l’arbitrage interne du COMBEL du Falcon.
-
-[C] Le [BLITTST d’ijor sur Exxos](https://www.exxosforum.co.uk/forum/viewtopic.php?p=91864#p91864)
-est identique au ZIP d’Atari-Forum (`67801123…`). Dans le TEXT de `BLITTST.TOS`, le test
-charge X à 72 et Y à 1 (`+$2C–$32`), lance le blitter par `$FF8A3C` à `+$40`, puis
-arrête et relit X à `$FF8A36`. Le résultat à `+$52` est **72 moins X restant**.
-Ce nombre mesure le travail réalisé avant l’arrêt. Il ne provient pas d’un registre de version.
-
-[A] [Sur un STE de série, exxos](https://www.exxosforum.co.uk/forum/viewtopic.php?p=91912#p91912)
-rapporte `$003F` puis `$0040` après échange du CPU avec le même blitter.
-[Autres combinaisons essayées](https://www.exxosforum.co.uk/forum/viewtopic.php?p=91930#p91930).
-[F] [Explication d’ijor](https://www.exxosforum.co.uk/forum/viewtopic.php?p=91953#p91953) à vérifier
-en capturant la fin de l’écriture de BUSY, BR, BG et AS ensemble. Une demande assez
-tardive laisserait au CPU un accès compté dans les 64. Distinguer ce retard au
-démarrage de l’effet du [rappel de BGACK en fin de cycle](https://www.exxosforum.co.uk/forum/viewtopic.php?p=95670#p95670).
-Les [photos de la H5](https://www.exxosforum.co.uk/forum/viewtopic.php?p=120928#p120928)
-comparent un blitter réel et une implémentation FPGA sur cette plateforme.
-
-### Accès sans acquittement sur Mega ST4
-
-[A] [asapreta, Exxos p121075](https://www.exxosforum.co.uk/forum/viewtopic.php?p=121075#p121075),
-`Mega-ST4/p121075/INICIO-FIM.csv`, SHA-256 `1dcd2ce0940e…`, **machine en panne**.
-Les 194 327 lignes de données suivent une grille de 1/24 µs déduite des horodatages.
-On dispose de AS, DTACK, HALT, A1–A3, UDS et LDS. CLK, R/W, BERR, les données et le
-reste de l’adresse manquent.
-
-[L’auteur rapporte ensuite](https://www.exxosforum.co.uk/forum/viewtopic.php?p=121108#p121108)
-un redémarrage du TOS après intervention sur la DRAM. La capture précède la réparation.
-
-Sur 34 863 intervalles AS bas complets, 1 639 gardent DTACK haut du début à la fin.
-UDS et LDS s’activent dans chacun de ces intervalles. Chercher seulement un front
-descendant de DTACK ajouterait quatre faux cas où DTACK est déjà actif au début.
-
-| Durée sur la grille du CSV | Nombre de cas |
-|---|---:|
-| AS bas 199 pas, soit 8,292 µs | 1 446 |
-| AS bas 200 pas, soit 8,333 µs | 193 |
-| AS↓ du cycle sans réponse → prochain AS↓, 233 ou 234 pas | 475 et 1 163 |
-
-Les deux derniers cycles sont sans acquittement. HALT↓ survient 20 pas après le
-dernier AS↑. Pour refaire le comptage, lancer `python3 lecture.txt` dans le dossier
-du CSV et comparer la sortie à `sans-dtack.tsv`.
-
-[B] Atari, [MegaST Bus](https://mikrosk.github.io/doitarchive/doit_st/030b.htm),
-9 mai 1991, section BERR. Le délai de 64 horloges concerne le déclenchement de BERR.
-La largeur d’AS inclut aussi la réaction du processeur.
-
-Depuis le 28 décembre 2026, `kBerrTimeoutWait` (`src/core/Cpu68k.cpp`) vaut 64 horloges
-d’attente au lieu de 60, ce qui porte l’accès à 68. Cette capture n’en est pas la seule
-raison. [A] Les [801 erreurs de bus chronométrées par Dio](ATARI_FORUM_MESURES.md#résultats-de-neost-sur-les-tables-de-dio)
-sur STE tombent alors au même décalage constant que ses 856 erreurs d’adresse, qui ne
-comptent aucun délai de bus. Avec 60, les deux familles s’écartaient de quatre cycles.
-Il reste à sonder BERR et CLK sur une carte saine avec un accès connu. Ne pas
-généraliser cette mesure au Mega STE ou au Falcon.
+Reste à faire : [TODO](../TODO.md) § 10, « Essai DMA2DSP de f030test dans NeoST ».
 
 ## Refaire les comptages
+
+### Contrôle court des fronts du VIDEL
+
+Depuis la racine du dépôt avec les originaux locaux, `python3 tools/check_videl_captures.py`
+vérifie les SHA-256, les intervalles AS, les fenêtres RAS/VLD et l’avance monochrome.
+Les catalogues sont `exxos/mesures/sources.tsv` et `atari-forum/15-Falcon-bus/captures.tsv`
+sous `extern/datasheets/`.
+
+### Relecture complète des treize acquisitions
 
 Depuis la racine du dépôt, avec Python 3, NumPy et les fichiers locaux. Le répertoire
 de sortie doit être neuf ou vide. La lecture prend quelques minutes.

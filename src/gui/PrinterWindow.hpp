@@ -1,4 +1,3 @@
-// =============================================================================
 //  PrinterWindow.hpp — fenêtre « Printer » : l'imprimante FX-80 et sa feuille.
 //
 //  Branche ou débranche l'imprimante (io/EscpPrinter, par Machine::setPrinterPages),
@@ -6,7 +5,6 @@
 //  éjectées sont des PNG dans le dossier « printouts » voisin de neost.cfg.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <string>
 

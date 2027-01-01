@@ -1,5 +1,4 @@
 #pragma once
-// =============================================================================
 //  Server.hpp — mode serveur du headless (--server) : une boucle de commandes
 //  texte sur stdin/stdout, pour qu'un programme tiers conduise la machine sans
 //  relancer un processus ni passer par le disque à chaque itération.
@@ -7,7 +6,6 @@
 //  Cf. Server.cpp pour le protocole et docs/SERVER.md pour l'usage.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "core/Machine.hpp"
 #include "core/Symbols.hpp"
 #include "headless/Observe.hpp"

@@ -1,7 +1,5 @@
-// =============================================================================
-//  TosLanguage.cpp — cf. TosLanguage.hpp.
-//  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
+// TosLanguage.cpp — cf. TosLanguage.hpp.
+// (c) 2026 VERHILLE Arnaud — projet NeoST.
 #include "core/TosLanguage.hpp"
 
 #include <algorithm>

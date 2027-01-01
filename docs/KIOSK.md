@@ -6,8 +6,8 @@ in-game** manette/clavier pour changer de jeu, envoyer des touches ou redémarre
 jamais quitter le plein écran.
 
 ```sh
-./build/neost --kiosk roms/tos102uk.img "disks/Jeu.stx"     # plein écran EXCLUSIF
-./build/neost --kiosk --kiosk-monitor 1 roms/tos162uk.img   # sur le 2ᵉ écran
+./build/neost --kiosk roms/etos192uk.img "disks/Jeu.stx"    # plein écran EXCLUSIF
+./build/neost --kiosk --kiosk-monitor 1 roms/etos256uk.img  # sur le 2ᵉ écran
 ```
 
 **Ctrl+Alt+F** fait l'aller-retour bureau ⇄ borne à chaud : la machine traverse la bascule par
@@ -140,11 +140,7 @@ et la borne se figerait plusieurs minutes à chaque ouverture du menu.
 ## Démarrage direct sur un jeu (attract)
 
 Monter un dossier GEMDOS (`NEOST_GEMDOS_DIR=…`) dont le `DESKTOP.INF` (TOS 1.x) ou
-`NEWDESK.INF` (TOS 2.x) contient une ligne d'autostart :
-
-```
-#Z 01 C:\JEU.TOS@
-```
+`NEWDESK.INF` (TOS 2.x) contient une ligne d'autostart : `#Z 01 C:\JEU.TOS@`
 
 ## Borne Raspberry Pi
 

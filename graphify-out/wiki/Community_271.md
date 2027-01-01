@@ -5,8 +5,8 @@
 ## Key Concepts
 
 - **Mesurer l'IACK sur un MegaSTE** (5 connections) — `docs/MFP_IACK_MEASUREMENT.md`
-- **Ce qui est exécuté** (1 connections) — `docs/MFP_IACK_MEASUREMENT.md`
 - **Confronter sans forcer l'égalité** (1 connections) — `docs/MFP_IACK_MEASUREMENT.md`
+- **Déroulé de la sonde IACKTEST : trois régimes CPU/cache** (1 connections) — `docs/MFP_IACK_MEASUREMENT.md`
 - **Préparer la sonde** (1 connections) — `docs/MFP_IACK_MEASUREMENT.md`
 - **Signaux à enregistrer** (1 connections) — `docs/MFP_IACK_MEASUREMENT.md`
 

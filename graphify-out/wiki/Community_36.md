@@ -1,64 +1,59 @@
 # Community 36
 
-> 65 nodes
+> 229 nodes
 
 ## Key Concepts
 
-- **main()** (102 connections) — `src/headless/main_headless.cpp`
-- **Rewind** (45 connections) — `src/core/Rewind.hpp`
-- **.onFrame()** (18 connections) — `src/core/Rewind.hpp`
-- **.blocker()** (17 connections) — `src/core/Rewind.hpp`
-- **Rewind.cpp** (15 connections) — `src/core/Rewind.cpp`
-- **.restore()** (14 connections) — `src/core/Rewind.hpp`
-- **.stepBack()** (12 connections) — `src/core/Rewind.hpp`
-- **drawRewindWindow()** (12 connections) — `src/gui/RewindWindow.cpp`
-- **Snap** (9 connections) — `src/core/Rewind.hpp`
-- **.stepTo()** (9 connections) — `src/core/Rewind.hpp`
-- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
-- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
-- **Machine** (6 connections)
-- **.dropIrreversible()** (5 connections) — `src/core/Rewind.hpp`
-- **.enabled()** (5 connections) — `src/core/Rewind.hpp`
-- **.secondsAgo()** (5 connections) — `src/core/Rewind.hpp`
-- **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **.stxWrites()** (4 connections) — `src/io/Fdc.hpp`
-- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
-- **.picture()** (4 connections) — `src/core/Rewind.hpp`
-- **pictureTexture()** (4 connections) — `src/gui/RewindWindow.cpp`
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
-- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
-- *... and 40 more nodes in this community*
+- **Changelog archivé — NeoST 0.6 à 0.6.5** (294 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **A16b — le segfault du chantier V3 : un invariant rompu par `replayGlue`, pas un défaut du selftest (2026-08-28)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Bug hunt 11ᵉ passe : 24 correctifs sur six sous-systèmes, save-state v51 (2026-10-20)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Headless : disquette A montée d'office, smoke des paquets (2026-11-12)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Images IPF (SPS/CAPS) dans les lecteurs A et B, sans libcapsimage (2026-10-22)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Inventaire des hypothèses ST dans le code (2026-11-10)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Le poll de timer MFP passe à 0 px de l'oracle — et la divergence qu'on croyait tenir n'existait plus (2026-09-02)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Le PSG grésillait dans Super Hang-On : un digidrum à 45 kHz décimé de 61 % (2026-09-02)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Porte d'échange élargie : parcours, collection, Mega STE à 16 MHz (2026-11-10)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Reset à chaud : la trame reste sur la grille du bus (2026-11-13)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **Sondes `blankline_*` : pose et revalidation (2026-10-19 et 2026-10-20)** (2 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **0.6.1 — vos réglages restent en place (2026-09-02)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **0.6.2 — plus près du silicium (2026-10-20)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **0.6.3 — USB du NetUSBee et réseau intégré (2026-11-10)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **0.6.4 — un filet avant le nouveau cœur (2026-11-11)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **0.6.5 — la dernière sur le Moira de NeoST (2026-11-13)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **0.6 — le MegaSTE au banc, le studio MIDI, un paquet 100 % libre (2026-09-01)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **68000 : STOP et ordre des accès alignés sur fx68k (2026-11-03)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **A10 — la couverture Spectrum 512 est RENDUE, sans une ligne de ROM Atari (2026-08-28)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **A11 — les deux écarts oracle « inexpliqués » sont tranchés : un n'existait pas (2026-08-29)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **A15 clos : glisser-déposer à la souris, Chessmaster joué (2026-11-10)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **A29 — le blitter, le son DMA et le FDC ont enfin une table de vérité (2026-08-28)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **A33 — deux CPU peuvent enfin vivre dans le même processus (2026-08-28)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **A37 — la discipline de release s'écrit, et une machine la garde (2026-08-28)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **A39 — l'IKBD passe son audit : le protocole est pincé, une étiquette était fausse (2026-08-29)** (1 connections) — `docs/archive/CHANGELOG_0.6.md`
+- *... and 204 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (15 shared connections)
-- [Community 10](Community_10.md) (15 shared connections)
-- [Community 541](Community_541.md) (14 shared connections)
-- [Community 436](Community_436.md) (10 shared connections)
-- [Community 290](Community_290.md) (7 shared connections)
-- [Community 428](Community_428.md) (6 shared connections)
-- [Community 41](Community_41.md) (6 shared connections)
-- [Community 676](Community_676.md) (6 shared connections)
-- [Community 906](Community_906.md) (6 shared connections)
-- [Community 177](Community_177.md) (6 shared connections)
-- [Community 956](Community_956.md) (6 shared connections)
-- [Community 40](Community_40.md) (5 shared connections)
+- [Community 244](Community_244.md) (4 shared connections)
+- [Community 154](Community_154.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 350](Community_350.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 683](Community_683.md) (3 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 531](Community_531.md) (2 shared connections)
+- [Community 434](Community_434.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/Rewind.cpp`
-- `src/core/Rewind.hpp`
-- `src/gui/RewindWindow.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Fdc.hpp`
+- `docs/archive/CHANGELOG_0.6.md`
 
 ## Audit Trail
 
-- EXTRACTED: 144 (51%)
-- INFERRED: 136 (49%)
+- EXTRACTED: 294 (97%)
+- INFERRED: 10 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,7 +1,6 @@
-// =============================================================================
 //  Scc.hpp — Contrôleur série SCC Z85C30 du Mega STE (port de Hatari scc.c).
 //
-//  Références citées ici et dans Scc.cpp (grades : CLAUDE.md, « Les grades de preuve ») :
+//  Références citées ici et dans Scc.cpp (grades : CLAUDE.md § Grades) :
 //   UM0109 = Zilog, SCC/ESCC User Manual, édition UM010902-0609 ; pages IMPRIMÉES
 //            (page du PDF = imprimée + 7). extern/datasheets/Zilog_SCC_ESCC_UM.pdf,
 //            sha256 2a13683ee0e423ee3cdf2781a4ce6b4df65c1e069a269e4234fa6964b4a3bea0.
@@ -38,7 +37,6 @@
 //  détection de framing au récepteur.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstdint>
 #include <functional>
@@ -206,9 +204,8 @@ public:
             ar(period);
             // [B] UM0109 p.72-73 : un chargement de plus, d'où l'intervalle ZC de TC+2.
             // La borne « au moins deux cycles, au plus une seconde » est une garde de NeoST.
-            // Sur le TT elle refusait un état légitime : TCCLK (Timer C du MFP-TT en /200,
-            // donnée 0) porte la période du BRG à 2 × 65 537 × 102 400 / 2 457 600 s, environ
-            // 5 462 s, et toute sauvegarde échouait. Borne du TT : 8 192 s.
+            // TT : TCCLK (Timer C du MFP-TT en /200, donnée 0) porte la période du BRG à
+            // 2 × 65 537 × 102 400 / 2 457 600 s, environ 5 462 s, d'où la borne de 8 192 s.
             ar.check((period == 0 || period >= 2)
                          && period <= (ttClock_ ? 8192 : 1) * neost::pacing::cpuHzInt(),
                      "Scc::BRG period out of range");

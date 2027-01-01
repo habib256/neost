@@ -1,63 +1,60 @@
 # Community 424
 
-> 34 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **Scc.cpp** (88 connections) — `src/io/Scc.cpp`
-- **.readControl()** (10 connections) — `src/io/Scc.hpp`
+- **.readControl()** (11 connections) — `src/io/Scc.hpp`
+- **.updateBrg()** (10 connections) — `src/io/Scc.hpp`
+- **.onBrgEvent()** (9 connections) — `src/io/Scc.hpp`
 - **.resetChannel()** (8 connections) — `src/io/Scc.hpp`
 - **.doIACK()** (7 connections) — `src/io/Scc.hpp`
 - **.readDataReg()** (7 connections) — `src/io/Scc.hpp`
 - **serialSource()** (7 connections) — `src/io/Scc.cpp`
-- **SCC — générateur de débit (actualisé le 2026-10-18)** (7 connections) — `docs/HATARI_MAPPING.md`
+- **SCC et SCU — écarts voulus (ne pas réaligner)** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **SCC : correspondance du manuel Zilog UM0109 et de MAME avec le code** (7 connections) — `docs/IMPLEMENTED.md`
+- **SCC Z85C30 (Mega STE)** (7 connections) — `docs/MAME_DIVERGENCES.md`
 - **.resetFull()** (6 connections) — `src/io/Scc.hpp`
 - **.specialMask()** (6 connections) — `src/io/Scc.hpp`
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.handleRead()** (5 connections) — `src/io/Scc.hpp`
-- **.handleWrite()** (5 connections) — `src/io/Scc.hpp`
+- **.nextBrgPeriod()** (5 connections) — `src/io/Scc.hpp`
 - **brgSource()** (5 connections) — `src/io/Scc.cpp`
-- **.popRx()** (4 connections) — `src/io/Scc.hpp`
+- **.getVectorStatus()** (4 connections) — `src/io/Scc.hpp`
 - **.read8()** (4 connections) — `src/io/Scc.hpp`
-- **.receiveSdlcFrame()** (4 connections) — `src/io/Scc.hpp`
 - **.updateRR2()** (4 connections) — `src/io/Scc.hpp`
 - **.setLineIRQ()** (4 connections) — `src/io/Scc.hpp`
-- **vector** (4 connections)
-- **SCC Z85C30 (Mega STE)** (4 connections) — `docs/MAME_DIVERGENCES.md`
-- **.enterHunt()** (3 connections) — `src/io/Scc.hpp`
-- **.sdlcDpllCommand()** (3 connections) — `src/io/Scc.hpp`
-- **.write8()** (3 connections) — `src/io/Scc.hpp`
-- **Scc::sendSdlcByte()** (3 connections) — `src/io/Scc.cpp`
-- **appendWireByte()** (3 connections) — `src/io/Scc.cpp`
-- *... and 9 more nodes in this community*
+- **.updateTtClock()** (3 connections) — `src/io/Scc.hpp`
+- **Scc::getVectorStatus()** (2 connections) — `src/io/Scc.cpp`
+- **Scc::processIack()** (2 connections) — `src/io/Scc.cpp`
+- **Scc::reset()** (2 connections) — `src/io/Scc.cpp`
+- **Scc::updateIRQ()** (2 connections) — `src/io/Scc.cpp`
+- **Scc::updateRR2()** (2 connections) — `src/io/Scc.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (40 shared connections)
-- [Community 608](Community_608.md) (27 shared connections)
-- [Community 818](Community_818.md) (26 shared connections)
-- [Community 641](Community_641.md) (12 shared connections)
-- [Community 757](Community_757.md) (4 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
-- [Community 814](Community_814.md) (1 shared connections)
-- [Community 752](Community_752.md) (1 shared connections)
+- [Community 452](Community_452.md) (32 shared connections)
+- [Community 818](Community_818.md) (16 shared connections)
+- [Community 608](Community_608.md) (7 shared connections)
+- [Community 641](Community_641.md) (5 shared connections)
+- [Community 666](Community_666.md) (2 shared connections)
+- [Community 752](Community_752.md) (2 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
 - [Community 59](Community_59.md) (1 shared connections)
 
 ## Source Files
 
+- `TODO.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
+- `docs/IMPLEMENTED.md`
 - `docs/MAME_DIVERGENCES.md`
 - `src/io/Scc.cpp`
 - `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 126 (72%)
-- INFERRED: 48 (28%)
+- EXTRACTED: 49 (48%)
+- INFERRED: 54 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

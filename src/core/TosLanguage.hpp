@@ -1,5 +1,4 @@
-// =============================================================================
-//  TosLanguage.hpp — langue du TOS chargé et clavier qui va avec.
+// TosLanguage.hpp — langue du TOS chargé et clavier qui va avec.
 //
 //  Trois sources, toutes dans la machine émulée :
 //   · le pays de l'en-tête (os_conf >> 1), pour un TOS d'une seule langue ;
@@ -7,7 +6,6 @@
 //   · les tables de clavier de la ROM : le caractère de chaque touche, tel que ce TOS le tape.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 
 #include <array>

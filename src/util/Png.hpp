@@ -1,10 +1,8 @@
-// =============================================================================
 //  Png.hpp — Écrire une image PNG, sans bibliothèque externe.
 //
 //  Sert l'export de la carte de chaleur (fenêtre du débogueur et `neost-headless
-//  --heatmap FICHIER.png`). Le dépôt embarque des DÉCODEURS (stb_image pour le PNG
-//  et le deflate des .zip/.gz, le SDK LZMA pour le 7z) mais aucun encodeur : ce
-//  module en est un, petit et autonome.
+//  --heatmap FICHIER.png`). Le dépôt n'embarque que des décodeurs (stb_image, SDK
+//  LZMA) : ce module est son seul encodeur.
 //
 //  Format : [B] PNG Specification, 2e éd. (W3C Recommendation, 10 novembre 2003,
 //  ISO/IEC 15948:2003) — signature § 5.2, IHDR § 11.2.2 (RVB 8 bits, type de
@@ -20,7 +18,6 @@
 //  décodeur stb_image du dépôt, pixels exacts, structure et sommes de contrôle).
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstddef>
 #include <cstdint>

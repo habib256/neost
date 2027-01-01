@@ -1,6 +1,6 @@
 # Community 504
 
-> 62 nodes
+> 60 nodes
 
 ## Key Concepts
 
@@ -16,10 +16,11 @@
 - **string** (6 connections)
 - **readString()** (5 connections) — `src/core/NatFeats.cpp`
 - **NfArgs** (5 connections)
-- **Clip** (4 connections) — `src/core/NatFeats.hpp`
 - **.expectedNote()** (4 connections) — `src/core/NatFeats.hpp`
 - **.transfer()** (4 connections) — `src/core/NatFeats.hpp`
 - **.reset()** (4 connections) — `src/core/NfHostFs.hpp`
+- **.reset()** (4 connections) — `src/core/NfVdi.hpp`
+- **.nicReset()** (4 connections) — `src/net/NetBackend.hpp`
 - **.enableVdi()** (3 connections) — `src/core/NatFeats.hpp`
 - **.invoke()** (3 connections) — `src/core/NatFeats.hpp`
 - **toGuest()** (3 connections) — `src/core/NatFeats.cpp`
@@ -28,23 +29,22 @@
 - **Bus** (2 connections) — `src/core/NatFeats.hpp`
 - **Cpu68k** (2 connections) — `src/core/NatFeats.hpp`
 - **NfHostFs** (2 connections) — `src/core/NatFeats.hpp`
-- **.irq()** (2 connections) — `src/core/NatFeats.hpp`
-- *... and 37 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 899](Community_899.md) (19 shared connections)
-- [Community 497](Community_497.md) (5 shared connections)
+- [Community 899](Community_899.md) (14 shared connections)
+- [Community 88](Community_88.md) (5 shared connections)
+- [Community 497](Community_497.md) (4 shared connections)
 - [Community 58](Community_58.md) (4 shared connections)
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
+- [Community 556](Community_556.md) (4 shared connections)
+- [Community 291](Community_291.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 756](Community_756.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
 - [Community 676](Community_676.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 919](Community_919.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 576](Community_576.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,11 +52,13 @@
 - `src/core/NatFeats.hpp`
 - `src/core/NfArgs.hpp`
 - `src/core/NfHostFs.hpp`
+- `src/core/NfVdi.hpp`
+- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 96 (73%)
-- INFERRED: 35 (27%)
+- EXTRACTED: 96 (72%)
+- INFERRED: 37 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,4 +1,3 @@
-// =============================================================================
 //  Scu.hpp — SCU (System Control Unit) du MegaSTE : gate d'interruptions.
 //
 //  Sur MegaSTE (et TT), TOUTES les IRQ matérielles transitent par le SCU avant
@@ -34,7 +33,6 @@
 //  un latch séparé : NeoST n'a pas de file d'IRQ, ses sources sont déjà « niveau ».
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstdint>
 
@@ -67,12 +65,12 @@ public:
     // elle ne rend HSYNC et VSYNC qu'à leur cycle IACK. syncState relit de toute façon les sources.
     bool write8(uint32_t addr, uint8_t v) {
         switch (addr & 0x0F) {
-            case 0x01: sysIntMask = v; sysIntState = 0; return true;  // reset pending (cf. Hatari)
+            case 0x01: sysIntMask = v; sysIntState = 0; return true;
             case 0x05: sysInterrupter = v; return true;       // bit0 → soft IRQ1 (niveau 1)
             case 0x07: vmeInterrupter = v; return true;       // bit0 → IRQ3 VME
             case 0x09: gpr1 = v; return false;
             case 0x0B: gpr2 = v; return false;
-            case 0x0D: vmeIntMask = v; vmeIntState = 0; return true;  // reset pending (cf. Hatari)
+            case 0x0D: vmeIntMask = v; vmeIntState = 0; return true;
             // $FF8E03 / $FF8E0F (états) sont en LECTURE SEULE ; void ignoré.
             default:   return false;
         }

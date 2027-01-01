@@ -1,18 +1,8 @@
-// =============================================================================
-//  TosChoice.hpp — Choisir le TOS qui va avec une machine.
-//
-//  Demande de l'auteur (2026-11-13) : quand on choisit STE (ou une autre machine)
-//  dans la configuration, NeoST doit prendre lui-même le TOS ou l'EmuTOS approprié
-//  s'il existe dans roms/. Sans cela, `machine=ste` + `tos102uk` démarrait en ST
-//  (adjustMachineForTos rétrograde un TOS ≤ 1.04) : Systematic Error, démo STE,
-//  plantait alors en deux bombes sur le blitter absent ($FF8A28) — et l'utilisateur
-//  croyait être en STE.
-//
-//  Logique pure (pas de GUI, pas d'E/S hors lecture d'en-tête) : testée par
-//  neost-selftest.
-//
-//  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
+// TosChoice.hpp — Choisir le TOS qui va avec une machine : à machine choisie, prendre dans roms/ le TOS ou l'EmuTOS
+// approprié. Sinon `machine=ste` + `tos102uk` démarre en ST (adjustMachineForTos rétrograde un TOS ≤ 1.04) et un
+// logiciel STE plante en deux bombes sur le blitter absent ($FF8A28) ; témoin : la démo Systematic Error.
+// Logique pure (pas de GUI, pas d'E/S hors lecture d'en-tête) : testée par neost-selftest.
+// (c) 2026 VERHILLE Arnaud — projet NeoST.
 #pragma once
 
 #include <cstddef>
@@ -59,8 +49,6 @@ int pickTosForMachine(MachineType m, const TosInfo* cur, const std::vector<TosIn
 // que `cur` est en attente. `cur` s'il convient ; sinon le plus proche qui convient —
 // ST ↔ Mega ST, STE ↔ Mega STE d'abord, puis l'autre famille. Sans modèle possible
 // (par exemple le TOS 2.07 du Sparrow), `cur` reste (Bus::loadTos refusera la ROM, et le dira).
-// Sans cela, choisir tos102uk alors que STE était coché faisait rétrograder la
-// machine à l'Apply (« TOS 1.02 only runs in ST mode — switching ste -> ST »).
 MachineType pickMachineForTos(MachineType cur, const TosInfo& t);
 
 }  // namespace neost

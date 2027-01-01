@@ -1,21 +1,21 @@
 # Community 916
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **LLE ou HLE : à quel niveau NeoST émule chaque partie** (4 connections) — `docs/LLE_HLE.md`
-- **Classer une partie** (1 connections) — `docs/LLE_HLE.md`
-- **L'échelle** (1 connections) — `docs/LLE_HLE.md`
+- **Vidéo du TT : modes, palette et balayage** (4 connections) — `docs/TT_BRINGUP.md`
+- **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
+- **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
+- **TT-high (ECL), duochrome, fréquences de balayage et quartz** (1 connections) — `docs/TT_BRINGUP.md`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LLE_HLE.md`
+- `docs/TT_BRINGUP.md`
 
 ## Audit Trail
 

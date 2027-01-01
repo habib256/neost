@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **Rig** (17 connections) — `tests/ikbd_held_logic.cpp`
-- **.load()** (5 connections) — `tests/ikbd_held_logic.cpp`
+- **.advance()** (4 connections) — `tests/ikbd_held_logic.cpp`
 - **.save()** (4 connections) — `tests/ikbd_held_logic.cpp`
 - **vector** (3 connections)
 - **.has()** (1 connections) — `tests/ikbd_held_logic.cpp`
@@ -21,11 +21,12 @@
 
 ## Relationships
 
-- [Community 7](Community_7.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
 - [Community 505](Community_505.md) (2 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 
 ## Source Files
 

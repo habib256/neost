@@ -107,9 +107,8 @@ constexpr uint8_t kSoundHoldFrames = 50;
 // Classes de caractères ASCII, sans la locale du processus. RetroArch (comme Python)
 // peut poser une locale UTF-8 : std::isalnum et std::tolower y classent alors chaque
 // OCTET d'un nom UTF-8 comme un caractère Latin-1 (0xC3 → « Ã »), coupant une séquence
-// en deux. Un nom d'archive non ASCII donnait ainsi un dossier au nom invalide que macOS
-// refuse de créer, et l'ordre des disquettes d'un dossier dépendait de la locale
-// (netplay). Les octets non ASCII restent tels quels, comme dans la locale « C ».
+// en deux : nom de dossier invalide (macOS refuse de le créer), ordre des disquettes
+// dépendant de la locale (netplay). Les octets non ASCII restent tels quels, comme en « C ».
 bool asciiAlnum(char ch) {
     const auto c = static_cast<unsigned char>(ch);
     return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
@@ -164,9 +163,7 @@ std::string extOf(const std::string& path) {
     return lower(fs::path(path).extension().string());
 }
 
-// =============================================================================
-//  Options du cœur (RETRO_ENVIRONMENT_SET_CORE_OPTIONS_V2)
-// =============================================================================
+// === Options du cœur (RETRO_ENVIRONMENT_SET_CORE_OPTIONS_V2) ===
 // Les fichiers TOS du dossier système `neost/`, relevés une fois : l'option « TOS »
 // les propose par leur nom. Chaînes à durée de vie du processus (l'API garde les
 // pointeurs).
@@ -824,9 +821,7 @@ void readRuntimeOptions() {
                            unsignedOption("neost_osk_repeat_period", "4"));
 }
 
-// =============================================================================
-//  La session
-// =============================================================================
+// === La session ===
 struct Disk {
     std::string path, label;
     std::string mountedPath{};   // chemin effectivement ouvert, copie privée comprise
@@ -1009,9 +1004,7 @@ struct Session {
 } g_s;
 constexpr int kTimingGraceFrames = 120;
 
-// =============================================================================
-//  Vrai processeur du clavier (HD6301)
-// =============================================================================
+// === Vrai processeur du clavier (HD6301) ===
 // La ROM du clavier appartient à Atari : le paquet ne la livre jamais (garde de
 // package_libretro.sh). Le joueur pose SON image dans system/neost/ikbd.rom ; elle est
 // reconnue comme au bureau, au headless et sur la page web : 4 096 octets et le CRC-32 de
@@ -1119,15 +1112,15 @@ bool convertKeyboardForState(const uint8_t* data, std::size_t size) {
 }
 
 // Copie privée d'une disquette dans le dossier des sauvegardes : l'original n'est
-// jamais écrit (docs/LIBRETRO.md, « Le reste du métier »). Les écritures STX/IPF vont
+// jamais écrit (docs/LIBRETRO.md, « Fonctions annexes »). Les écritures STX/IPF vont
 // dans le `.wd1772` voisin de la copie. Sans dossier de sauvegardes, l'original est
 // monté et la recopie vers le fichier hôte coupée.
 // Le dossier de NeoST dans les sauvegardes de RetroArch (vide sans dossier de sauvegardes).
 // Forme normale : resolveForeignDisk rend lexically_normal, et le FDC compare ce
 // chemin au montage en cours CHAÎNE contre chaîne. Un dossier tel que le frontend
 // le donne (« D:/x/saves » sous Windows, mêlé ensuite de « \ » ; « …/saves/. »)
-// faisait de chaque reprise d'état un remontage du disque, sous un autre nom que
-// celui de la liste — index du disque et état suivant changés (CI libretro-windows,
+// ferait de chaque reprise d'état un remontage du disque sous un autre nom que celui de
+// la liste : index du disque et état suivant changés (CI libretro-windows,
 // state_audio_phase et disk_control_state).
 fs::path neostSaveDir() {
     return g_saveDir.empty() ? fs::path() : (fs::path(g_saveDir) / "neost").lexically_normal();
@@ -1149,8 +1142,7 @@ using neost::imageNameHash;
 using neost::kImageHashSeed;
 
 // Dossier de travail « <key>.tmp-N », publié ensuite par un renommage. Ceux qu'une copie
-// interrompue (processus tué, panne) a laissés depuis plus d'une heure sont effacés : sans
-// cela, chaque échec en laissait un de plus dans les sauvegardes, pour toujours.
+// interrompue (processus tué, panne) a laissés depuis plus d'une heure sont effacés.
 fs::path makeStage(const fs::path& parent, const std::string& key, std::error_code& ec) {
     const std::string prefix = key + ".tmp-";
     const auto now = fs::file_time_type::clock::now();
@@ -1487,9 +1479,9 @@ std::string privateFolder(const fs::path& original, std::string& why) {
     // empreinte, nouvelle copie, et les sauvegardes du jeu restent dans l'ancienne. Le dire,
     // avec la plus récente du même original, plutôt que de les laisser derrière en silence.
     // « La plus récente » se lit d'abord dans un rang écrit à la création (`.neost-gen`), puis
-    // dans la date du dossier pour les copies d'avant la 0.7.9 : la date seule a désigné
-    // l'avant-dernière copie sur un runner Windows (CI du 2026-12-18, cas
-    // content_folder_updated), et les sauvegardes les plus récentes restaient en arrière.
+    // dans la date du dossier pour les copies d'avant la 0.7.9 : la date seule peut désigner
+    // l'avant-dernière copie (runner Windows, CI du 2026-12-18, cas content_folder_updated),
+    // et les sauvegardes les plus récentes resteraient en arrière.
     fs::path previous;
     fs::file_time_type newest{};
     unsigned long long rank = 0, top = 0;
@@ -2088,11 +2080,11 @@ bool chooseTos(const std::string& contentPath, bool wantsSte, const std::vector<
         if (neost::readTosInfo(p, t)) found.push_back({p, t});
     }
     // À égalité, pickTosForMachine garde le premier : le TOS britannique (PAL, QWERTY), EmuTOS
-    // ou Atari, passe devant les autres pays, comme l'EmuTOS intégré. (Atari : depuis le
-    // 2027-01-01 ; un dossier complet donnait le TOS allemand.) L'ordre alphabétique donnait
-    // le français, donc un clavier AZERTY, au paquet complet. Partition STABLE : les
+    // ou Atari, passe devant les autres pays, comme l'EmuTOS intégré (Atari : depuis le
+    // 2027-01-01). L'ordre alphabétique donnerait le TOS Atari allemand d'un dossier complet,
+    // et l'EmuTOS français, donc un clavier AZERTY, au paquet complet. Partition STABLE : les
     // britanniques gardent entre eux l'ordre des noms. Les insérer chacun en tête
-    // l'inversait, et un STE prenait etos512uk avant etos256uk (même version 2.06).
+    // l'inverserait, et un STE prendrait etos512uk avant etos256uk (même version 2.06).
     std::stable_partition(found.begin(), found.end(),
                           [](const auto& f) { return f.second.country == 3; });
     std::vector<std::string> files;
@@ -2216,9 +2208,7 @@ std::string tosLabel(const std::string& path, MachineType machine) {
     return s;
 }
 
-// =============================================================================
-//  Image : cadre, géométrie, aspect
-// =============================================================================
+// === Image : cadre, géométrie, aspect ===
 using Rect = neost::ContentRegion;
 
 // Cadre de la trame selon l'option « Framing » (docs/LIBRETRO.md, « Zoom adaptatif »).
@@ -2461,9 +2451,7 @@ void presentPaused() {
     else sendFrame(r, shown);
 }
 
-// =============================================================================
-//  Son
-// =============================================================================
+// === Son ===
 void drainAudio() {
     Machine& m = *g_s.machine;
     neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, m.frameCycles(), g_s.mix,
@@ -2531,9 +2519,7 @@ void presentAudio(bool heard) {
     }
 }
 
-// =============================================================================
-//  Entrées
-// =============================================================================
+// === Entrées ===
 // RETROK (positions d'un clavier US, comme les rend RetroArch) → scancode ST. Même
 // table que le GUI (src/gui/StKeys.cpp) ; les touches propres au ST suivent Hatari
 // (sdl/keymap.c) : Help, Undo et les parenthèses du pavé.
@@ -2764,8 +2750,8 @@ void presentMidi(bool heard) {
 // la machine se trahit (faute sur une puce absente, plantage après une écriture hors de
 // la RAM, bureau GEM au lieu du jeu) : sous anticipation ou retour en arrière du netplay,
 // cette trame peut être une trame anticipée, que le frontend défait aussitôt par une
-// reprise d'un état de la machine D'AVANT. Refusé (autre machine, autre RAM), il arrêtait
-// l'anticipation et désynchronisait le netplay (campagne du 2026-12-03 : Stardust, qui
+// reprise d'un état de la machine D'AVANT. Refusé (autre machine, autre RAM), il arrêterait
+// l'anticipation et désynchroniserait le netplay (campagne du 2026-12-03 : Stardust, qui
 // redémarre en STE). La reprise reconstruit alors la machine d'avant (mêmes réglages,
 // même contenu) et y charge l'état ; la trame réelle redémarre à son tour, à la même date.
 Session::RestartUndo restartSnapshot() {
@@ -3097,9 +3083,7 @@ void applyInput() {
 
 void setInputDescriptors() { lrinput::publishDescriptors(g_env); }
 
-// =============================================================================
-//  Disquettes : interface de changement (RETRO_ENVIRONMENT_SET_DISK_CONTROL_EXT)
-// =============================================================================
+// === Disquettes : interface de changement (RETRO_ENVIRONMENT_SET_DISK_CONTROL_EXT) ===
 // Disques compacts dans la même liste que les disquettes (Disk::cd), après elles. Un seul
 // tiroir pour le frontend, deux lecteurs dans la machine. Ouvrir retire le support du
 // lecteur sélectionné. Un lecteur de CD-ROM verrouillé par l'invité refuse l'ouverture.
@@ -3215,7 +3199,7 @@ bool RETRO_CALLCONV diskGetLabel(unsigned i, char* out, size_t len) {
 
 void registerDiskControl() {
     // set_initial_image absent (« Optional, may be NULL ») : un ST démarre sur sa première
-    // disquette, pas sur la dernière montée. Présent et refusant, il faisait afficher une
+    // disquette, pas sur la dernière montée. Présent et refusant, il ferait afficher une
     // erreur à RetroArch au démarrage de tout contenu sans disquette.
     static retro_disk_control_ext_callback ext{diskSetEject, diskGetEject, diskGetIndex, diskSetIndex, diskCount,
                                                diskReplace, diskAdd, nullptr, diskGetPath, diskGetLabel};
@@ -3301,12 +3285,8 @@ void mediaMenuAction(neost::lr::MediaAction action) {
     }
 }
 
-// =============================================================================
-//  Chargement d'un contenu
-// =============================================================================
-// =============================================================================
-//  Archives (.zip, .7z, .gz) : décompressées dans saves/neost/archives/<empreinte>/<nom>/
-// =============================================================================
+// === Chargement d'un contenu ===
+// === Archives (.zip, .7z, .gz) : décompressées dans saves/neost/archives/<empreinte>/<nom>/ ===
 // Ce qu'on charge d'une archive (util/Archive) :
 //  · sa propre liste .m3u ;
 //  · sinon ses disquettes : une seule → elle ; plusieurs → une liste écrite à côté ;
@@ -3328,8 +3308,8 @@ bool writeNew(const fs::path& path, const std::vector<uint8_t>& data) {
     std::error_code ec;
     if (fs::exists(path, ec)) return true;          // déjà là : on n'écrase jamais
     fs::create_directories(path.parent_path(), ec);
-    // Publié par un renommage : une extraction interrompue (disque plein, processus tué)
-    // laissait un fichier tronqué, que « déjà là » gardait ensuite pour toujours.
+    // Publié par un renommage : sinon une extraction interrompue (disque plein, processus
+    // tué) laisserait un fichier tronqué que « déjà là » garderait.
     // Nom de travail exclusif : deux instances peuvent extraire la même archive.
     fs::path stage;
     std::FILE* f = nullptr;
@@ -3351,7 +3331,7 @@ bool writeNew(const fs::path& path, const std::vector<uint8_t>& data) {
 
 // Fichiers de travail « <nom>.part-N » qu'une extraction interrompue (processus tué, panne)
 // a laissés : writeNew ne les revoit plus une fois le fichier publié sous un autre N, et ils
-// restaient pour toujours dans le dossier extrait, visibles en C:. Effacés s'ils ont plus
+// resteraient visibles en C:. Effacés s'ils ont plus
 // d'une heure (une autre instance peut être en train d'écrire les siens).
 void sweepStaleParts(const fs::path& root) {
     std::error_code ec;
@@ -3951,7 +3931,7 @@ bool loadContent(const char* path) {
     if (machineHasWakeState(machine) && g_s.stWake > 0) m.shifter.setWakeState(g_s.stWake);
     // Trame d'un seul tenant, sans coroutine (comme Android, le web et les builds ASan) :
     // un blit HOG à cheval sur la fin de trame finit son instruction avant que runFrame
-    // rende la main. Garée, l'instruction rendait l'état impossible à prendre : RetroArch
+    // rende la main. Garée, l'instruction rendrait l'état impossible à prendre : RetroArch
     // arrête alors l'anticipation, et le netplay perd ses points de reprise (EmuTOS
     // 256 Ko efface l'écran au blitter au démarrage d'un STE ; campagne du 2026-12-03).
     // Même émulation (bd21ddba : empreintes identiques) ; seul un blit de plusieurs
@@ -4430,9 +4410,7 @@ bool loadContentOrDrop(const char* path) {
     return false;
 }
 
-// =============================================================================
-//  Triches, démarrage accéléré, témoins (lot « joueur »)
-// =============================================================================
+// === Triches, démarrage accéléré, témoins (lot « joueur ») ===
 neost::lr::Cheats g_cheats;
 
 std::vector<neost::lr::CheatBank> cheatBanks() {
@@ -4462,9 +4440,8 @@ bool bootPhase(Machine& m) {
     if (!m.fdc.driveEnabled(0)) return false;  // _nflops peut rester nul sans lecteur A
     if (m.bus.ram[0x4A6] | m.bus.ram[0x4A7]) return false;
     const uint32_t pc = m.cpu.pc() & 0xFFFFFFu;
-    // _nflops suffit : le bureau vient après. (Machine::desktopMousePosition, écarté le
-    // 2026-12-02 parce que son cache faisait diverger deux reprises du même état, ne
-    // dépend plus que de la RAM depuis le 2026-12-03, mais coûte une recherche par trame.)
+    // _nflops suffit : le bureau vient après (Machine::desktopMousePosition coûterait une
+    // recherche par trame).
     return pc >= m.bus.romBase && pc < m.bus.romBase + m.bus.rom.size();
 }
 
@@ -4534,9 +4511,7 @@ void updateDriveLeds(Machine& m) {
 
 }  // namespace
 
-// =============================================================================
-//  API libretro
-// =============================================================================
+// === API libretro ===
 RETRO_API unsigned retro_api_version(void) { return RETRO_API_VERSION; }
 
 RETRO_API void retro_set_environment(retro_environment_t cb) {
@@ -4730,7 +4705,7 @@ RETRO_API bool retro_load_game(const retro_game_info* game) {
     // ne fait que croître (elle n'est remise à zéro qu'ici, au chargement d'un contenu),
     // mais le contrat (libretro.h, retro_serialize_size) veut une taille jamais dépassée
     // dans la session : on le dit, pour que le frontend la relise au lieu de garder un
-    // tampon trop court (run-ahead, rewind et netplay s'arrêtaient sans rien dire).
+    // tampon trop court (run-ahead, rewind et netplay s'arrêteraient sans rien dire).
     uint64_t quirks = RETRO_SERIALIZATION_QUIRK_CORE_VARIABLE_SIZE;
     g_env(RETRO_ENVIRONMENT_SET_SERIALIZATION_QUIRKS, &quirks);
     g_s.stateBound = 0;
@@ -4918,11 +4893,11 @@ constexpr std::size_t kOskBytes = neost::lr::kOskStateBytes;
 // d'actions, appui en cours, dernière position) et compteurs du repli de TOS. Les
 // entrées ne passent à la Machine que par leurs FRONTS, et le pointeur décide des
 // trames accélérées (g_s.inputHeld) : sans ce bloc, une reprise d'état (retour en
-// arrière du netplay, anticipation) rejouait la trame avec ce qu'avait laissé la
+// arrière du netplay, anticipation) rejouerait la trame avec ce qu'a laissé la
 // DERNIÈRE trame jouée — un appui perdu ou doublé, un nombre de trames accélérées
-// différent, et les deux joueurs divergeaient (tools/libretro_fuzz.py, étape rollback).
+// différent — et les deux joueurs divergeraient (tools/libretro_fuzz.py, étape rollback).
 // Il porte aussi le relevé de la mémoire automatique ($380-$3CF, cf. checkMissingMemory) :
-// hors état, une reprise le vidait, et le plantage rejoué n'était plus vu (pas de
+// hors état, une reprise le viderait, et le plantage rejoué ne serait plus vu (pas de
 // redémarrage à 2 Mo sous anticipation).
 // « LRHOST1 » de taille fixe, avant le bloc d'InputMap ; un ancien état sans lui repart
 // de rien de tenu.

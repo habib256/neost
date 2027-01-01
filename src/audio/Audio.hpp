@@ -1,11 +1,9 @@
-// =============================================================================
 //  Audio.hpp — Backend de sortie du signal audio de la machine (miniaudio).
 //
 //  miniaudio ouvre UN périphérique de lecture et appelle, depuis un thread
 //  dédié, un callback qui lit le flux stéréo mixé par le thread d'émulation.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include "core/Pacing.hpp"
 #include <atomic>
@@ -45,8 +43,8 @@ public:
     }
 
     // Consommateur (thread audio miniaudio) : lit l'anneau dans `out`, silence si
-    // underrun. Ne synthétise plus rien — toute la génération est faite en amont par
-    // produceFrame sur le thread d'émulation (modèle « push » de la Phase C).
+    // underrun. Ne synthétise rien : toute la génération est faite en amont par
+    // produceFrame sur le thread d'émulation (modèle « push »).
     void render(float* out, uint32_t frames, uint32_t sampleRate);
 
     // Producteur (thread d'émulation) : génère le son d'UNE trame (PSG horodaté + son DMA
@@ -75,12 +73,12 @@ public:
 
     // Prédicat « la machine courante a le son DMA » (évalué à CHAQUE trame — suit les
     // reconfigure à chaud) : gate la branche DMA/LMC1992 de produceFrame. Sans gate,
-    // le gain de rattrapage LMC (×2) s'appliquait au YM des machines ST. Nul = legacy
-    // (branche DMA active dès que dma_ existe).
+    // le gain de rattrapage LMC (×2) s'appliquerait au YM des machines ST. Nul = branche
+    // DMA active dès que dma_ existe.
     void setDmaGate(std::function<bool()> f) { dmaGate_ = std::move(f); }
-    // Falcon030 : fenêtre audio du Crossbar de la trame (Machine::falconAudio), nul ailleurs.
     // Prise d'enregistrement (gui/VideoRecorder) : le mix de chaque trame, AVANT le volume maître de l'utilisateur.
     void setTap(std::function<void(const float* stereo, int frames)> f) { tap_ = std::move(f); }
+    // Falcon030 : fenêtre audio du Crossbar de la trame (Machine::falconAudio), nul ailleurs.
     void setFalconSource(std::function<const neost::FalconAudio*()> f) { falconSource_ = std::move(f); }
 
 private:
@@ -92,7 +90,7 @@ private:
     bool        started_ = false;
     void*       device_  = nullptr;   // ma_device opaque (évite d'inclure miniaudio ici)
 
-    // --- Modèle « push » (Phase C) : anneau émulation → audio --------------------
+    // Modèle « push » : anneau émulation → audio.
     // L'anneau stocke des échantillons ENTRELACÉS L/R (2 floats par frame). `primeSamples_`,
     // `n` et le report du pacer sont comptés en FRAMES (par canal) ; ring_.available()/space()
     // comptent en floats → toujours convertir (×2 / ÷2) au passage de frontière.
@@ -104,8 +102,8 @@ private:
     neost::FrameMixBuffers mixBuf_;      // tampons de la chaîne partagée (YM mono + sortie L/R)
     uint32_t           rate_ = 48000;    // fréquence de sortie réelle du périphérique (frames/s)
     float              masterVol_ = 1.0f; // volume maître utilisateur (cf. setMasterVolume)
-    // A28 : report fractionnaire + servo + rampe anti-clic vivent désormais dans
-    // neost::pacing::AudioPacer (core/Pacing.hpp), partagé avec le web et l'Android.
+    // Report fractionnaire, servo et rampe anti-clic : neost::pacing::AudioPacer
+    // (core/Pacing.hpp), partagé avec le web et l'Android.
     neost::pacing::AudioPacer pacer_;
     std::function<bool()> dmaGate_;      // cf. setDmaGate (nul = branche DMA dès que dma_ existe)
     std::function<void(const float*, int)> tap_; // cf. setTap

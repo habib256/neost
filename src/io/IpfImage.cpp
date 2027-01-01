@@ -78,9 +78,7 @@ inline uint32_t be32(const uint8_t* p) {
     return (uint32_t(p[0]) << 24) | (uint32_t(p[1]) << 16) | (uint32_t(p[2]) << 8) | p[3];
 }
 
-// =============================================================================
 //  Étage 1 — conteneur IPF → flux de cellules (adapté de MAME ipf_dsk.cpp @ ce391499d37d).
-// =============================================================================
 struct TrackInfo {
     uint32_t cylinder = 0, head = 0, type = 0, sigtype = 0, process = 0;
     uint32_t sizeCells = 0, indexCells = 0, blockCount = 0;
@@ -734,9 +732,7 @@ const char* decodeCtRawTrack(const TrackInfo& track, CellTrack& out) {
     return nullptr;
 }
 
-// =============================================================================
 //  Étage 2 — lecteur WD1772 sur le flux de cellules → piste STX.
-// =============================================================================
 struct Stream {
     const CellTrack& t;
     const CellTrack& base;

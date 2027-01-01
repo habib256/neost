@@ -4,13 +4,7 @@
 //  La NE2000 (io/Ne2000) émet et reçoit des TRAMES Ethernet complètes (avec MAC
 //  src/dst, sans CRC) ; le backend les fait transiter vers le monde réel. Cette
 //  interface vit HORS du cœur : le cœur ne connaît que `send(frame)` et pompe
-//  `recv(frame)`.
-//
-//  Backends :
-//    · NetBackendNull  — aucun réseau (les trames émises sont perdues) ;
-//    · NetBackendLoop  — boucle locale (une trame émise revient : utile aux
-//      auto-tests du chemin ring buffer) ;
-//    · (NAT intégré : à brancher quand la lib est présente — cf. CMake).
+//  `recv(frame)`. Backends : Null et Loop ci-dessous ; NAT (net/NatBackend) si la lib est présente — cf. CMake.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================

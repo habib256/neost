@@ -1,44 +1,47 @@
 # Community 478
 
-> 14 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **testList()** (12 connections) — `tests/breaklist_logic.cpp`
-- **runUntilStop()** (8 connections) — `tests/breaklist_logic.cpp`
-- **testBeamRun()** (8 connections) — `tests/breaklist_logic.cpp`
-- **testBreakList()** (7 connections) — `tests/breaklist_logic.cpp`
-- **.setWatchRange()** (6 connections) — `src/core/Cpu68k.hpp`
-- **boot()** (5 connections) — `tests/breaklist_logic.cpp`
-- **check()** (5 connections) — `tests/breaklist_logic.cpp`
-- **.setWatchpoint()** (4 connections) — `src/core/Cpu68k.hpp`
-- **testOperands()** (3 connections) — `tests/breaklist_logic.cpp`
-- **testWatchList()** (3 connections) — `tests/breaklist_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
-- **List** (1 connections)
-- **Stop** (1 connections)
+- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.data()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.finish()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (8 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 158](Community_158.md) (4 shared connections)
+- [Community 505](Community_505.md) (3 shared connections)
+- [Community 302](Community_302.md) (2 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 531](Community_531.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `tests/breaklist_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (62%)
-- INFERRED: 18 (38%)
+- EXTRACTED: 31 (78%)
+- INFERRED: 9 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

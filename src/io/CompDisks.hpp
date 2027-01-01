@@ -1,14 +1,10 @@
-// =============================================================================
 //  CompDisks.hpp — Nommer une disquette de compilation de la scène (menus).
 //
-//  POURQUOI. La ludothèque et la borne listent des noms de fichiers : « fuzcd077.msa »
-//  ne dit pas qu'il s'agit du disque 77 de Fuzion, avec Darkman et Puzzmania. Le
-//  catalogue CompDisks (data/compdisks/CompDisks.json, MIT, 4 515 disquettes) donne
-//  pour chacune l'équipe, le nom et les jeux ; ce module le lit et retrouve une image.
-//
-//  COMMENT. Le JSON est un objet de disquettes, chacune un objet de chaînes (Games,
-//  File, Team…) : un lecteur limité à cette forme suffit, sans dépendance. La
-//  correspondance se fait en deux temps :
+//  Le catalogue CompDisks (data/compdisks/CompDisks.json, MIT, 4 515 disquettes) donne
+//  l'équipe, le nom et les jeux d'une image que la ludothèque et la borne ne connaissent
+//  que par son nom de fichier (« fuzcd077.msa »). Le JSON est un objet de disquettes,
+//  chacune un objet de chaînes (Games, File, Team…) : un lecteur limité à cette forme
+//  suffit, sans dépendance. Correspondance, dans l'ordre :
 //    1. le nom de fichier exact du catalogue, sans casse ni extension (PP_001) ;
 //    2. le même nom avec séparateurs et zéros de début de numéro normalisés ;
 //    3. pour CompDisks, le même NUMÉRO de disque, avec un préfixe compatible
@@ -16,7 +12,6 @@
 //  Plusieurs candidats → aucun : mieux vaut ne rien afficher qu'une étiquette fausse.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstdint>
 #include <filesystem>

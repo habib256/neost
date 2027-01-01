@@ -1,9 +1,5 @@
-// =============================================================================
 //  CrtUi.cpp — cf. CrtUi.hpp.
-//
-//
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #include "gui/CrtUi.hpp"
 
 #include <cstdio>
@@ -14,10 +10,8 @@
 #include "gui/Theme.hpp"
 #include "gui/UiCommon.hpp"
 
-// Presets CRT nommés (kiosk / --crt-preset / neost.cfg). Renseigne `p` et `on`.
 // Un preset n'est qu'un point de départ : le panneau de réglage peut ensuite
 // tout ajuster, et les valeurs numériques figées écrasent le nom au save.
-// Renvoie false si le nom est inconnu (params laissés intacts).
 bool applyCrtPreset(const std::string& name, neost::CrtParams& p, bool& on) {
     using SM = neost::CrtParams::ShadowMask;
     if (name == "off") { on = false; return true; }
@@ -40,13 +34,10 @@ bool applyCrtPreset(const std::string& name, neost::CrtParams& p, bool& on) {
     return true;
 }
 
-// Fenêtre de réglages des effets CRT (façade moniteur). Modifie A.crtOn /
-// A.crtParams ; pose `changed`=true si l'utilisateur a touché quelque chose
-// (l'appelant recopie alors dans neost.cfg et resauve). Les presets écrivent
-// les mêmes champs numériques → une fois figés ils survivent au save.
-// Contrôles CRT SANS fenêtre : partagés par la fenêtre flottante « Effets CRT »
-// et par la page Écran de la fenêtre Configuration (proposition B) — une seule
-// définition des réglages, deux endroits où les afficher.
+// Contrôles CRT SANS fenêtre, partagés par la fenêtre flottante « Effets CRT » et la page
+// Écran de la fenêtre Configuration. Modifie A.crtOn / A.crtParams ; pose `changed`=true si
+// l'utilisateur a touché quelque chose (l'appelant recopie alors dans neost.cfg et resauve).
+// Les presets écrivent les mêmes champs numériques → une fois figés ils survivent au save.
 void drawCrtControls(App& A, bool& changed) {
     if (ImGui::Checkbox("Enable CRT effects", &A.crtOn)) {
         changed = true;

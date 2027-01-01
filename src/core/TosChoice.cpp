@@ -1,8 +1,5 @@
-// =============================================================================
-//  TosChoice.cpp — cf. TosChoice.hpp.
-//
-//  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
+// TosChoice.cpp — cf. TosChoice.hpp.
+// (c) 2026 VERHILLE Arnaud — projet NeoST.
 #include "core/TosChoice.hpp"
 #include "util/Utf8Io.hpp"
 

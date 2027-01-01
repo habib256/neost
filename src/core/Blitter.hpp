@@ -54,7 +54,7 @@ public:
     // Écritures MOT/LONG ATOMIQUES : le matériel ne démarre le blitter qu'une fois la
     // case bus terminée. Un « move.w …,$FF8A3C » pose le contrôle (BUSY, octet haut)
     // ET le skew ($FF8A3D, octet bas) ; il faut écrire les DEUX octets AVANT de tester
-    // BUSY, sinon run() partirait avec un skew périmé (icônes GEM aux plans désalignés).
+    // BUSY, sinon start() partirait avec un skew périmé (icônes GEM aux plans désalignés).
     void    write16(uint32_t addr, uint16_t v);
     void    write32(uint32_t addr, uint32_t v);
 

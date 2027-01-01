@@ -1,29 +1,31 @@
 # Community 617
 
-> 8 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
-- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
-- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
-- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
-- **CBuf** (3 connections)
-- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
-- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
-- **EXTERN_C_BEGIN** (1 connections)
+- **Port hôte du DSP du Falcon et cadence de BadMooD Hangar : relevés de décembre 2026 (dossier clos)** (14 connections) — `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
+- **Attribution de l'écart de cadence de Hangar** (1 connections) — `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
+- **BadMooD Hangar : changements de tampon VIDEL par seconde invitée** (1 connections) — `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
+- **Contre-épreuve sans MMU dans les deux émulateurs (2026-12-10)** (1 connections) — `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
+- **Correction de la lecture DSP → ST-RAM sur Falcon030 à 16 MHz** (1 connections) — `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
+- **Correction des écritures vers le DSP du Falcon de série** (1 connections) — `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
+- **Coût d’une écriture DSP selon la source du mot** (1 connections) — `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
+- **DSPBench 3.0b sans traduction de pages** (1 connections) — `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
+- **DSPBench sur le port hôte et accélérateurs 68030** (1 connections) — `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
+- **Flux séquentiel de mots vers le DSP** (1 connections) — `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
+- **Port DSP depuis registre selon la largeur du MOVE** (1 connections) — `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
+- **Warum, intervalles entre deux écritures du 68030** (1 connections) — `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
+- **Warum, mot par mot du 68030 au DSP** (1 connections) — `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
+- **Écriture ST-RAM → DSP sur Falcon030 à 16 MHz** (1 connections) — `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
 
 ## Relationships
 
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 285](Community_285.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zBuf.c`
-- `extern/lzma/7zBuf.h`
+- `docs/archive/PERFORMANCE_PORT_DSP_2026-12.md`
 
 ## Audit Trail
 

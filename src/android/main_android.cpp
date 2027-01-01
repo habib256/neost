@@ -1,21 +1,15 @@
-// =============================================================================
-//  main_android.cpp — Frontend Android de NeoST (SDL2 + OpenGL ES 2).
+// main_android.cpp — Frontend Android de NeoST (SDL2 + OpenGL ES 2).
 //
-//  C'est le TROISIÈME frontend, et il est calqué sur le WEB (main_web.cpp), pas
-//  sur le GUI de bureau : même sortie GLES2 (le mode immédiat de main.cpp n'existe
-//  pas ici), même modèle audio « push » (le son est produit PAR TRAME ÉMULÉE via
-//  core/AudioMix.cpp), même cadence sur le TEMPS ÉMULÉ. La coque d'interface est
-//  faite par la plateforme — HTML côté web, Android côté ici.
+// Calqué sur le WEB (main_web.cpp), pas sur le GUI de bureau : même sortie GLES2 (le mode
+// immédiat de main.cpp n'existe pas ici), même modèle audio « push » (le son est produit
+// PAR TRAME ÉMULÉE via core/AudioMix.cpp), même cadence sur le TEMPS ÉMULÉ. SDL2 fournit
+// ce que GLFW ne sait pas faire sur Android : fenêtre, contexte GLES, cycle de vie (mise
+// en veille), tactile, manettes et sortie audio.
 //
-//  SDL2 fournit ce que GLFW ne sait pas faire sur Android : fenêtre, contexte
-//  GLES, cycle de vie (mise en veille), tactile, manettes et sortie audio.
+// Données : le paquet embarque EmuTOS + une disquette dans ses `assets`, déballés au
+// PREMIER lancement dans le stockage interne. Le cœur ne voit que des fichiers ordinaires.
 //
-//  Données : le paquet embarque EmuTOS + une disquette dans ses `assets`, qu'on
-//  déballe au PREMIER lancement dans le stockage interne de l'application. Le
-//  cœur ne voit ensuite que des chemins de fichiers ordinaires.
-//
-//  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
+// (c) 2026 VERHILLE Arnaud — projet NeoST.
 #include "core/Pacing.hpp"
 #include <SDL.h>
 #include <SDL_opengles2.h>
@@ -162,10 +156,7 @@ void uploadFrame(const uint32_t* px, int w, int h) {
 // ≤ 480 px de large = pixels doublés en largeur, ≤ 300 lignes = doublés en hauteur.
 // 320×200, 640×200 et 640×400 couvrent donc la même surface ; le 320×480 du VIDEL
 // et du TT-low s'affiche en 4:3, comme le 640×480 et le 1280×960 du TT.
-// Avant le 2026-12-04 l'aspect était celui du tampon brut : la moyenne résolution
-// (640×200) sortait deux fois trop large, et un 320×480 l'aurait été deux fois trop peu.
-// Depuis le 2026-12-09 : facteurs de neost::displayScale (core/Framing), qui suit aussi
-// les lignes doublées du VIDEL.
+// Facteurs : neost::displayScale (core/Framing), qui suit aussi les lignes doublées du VIDEL.
 void displaySize(int w, int h, int& dw, int& dh) {
     int sx = 1, sy = 1;
     if (g_machine) neost::displayScale(g_machine->shifter, sx, sy);
@@ -215,7 +206,7 @@ neost::FrameMixBuffers g_mixBuf;
 SampleRing             g_ring{32768};        // entrelacé L/R : ~340 ms à 48 kHz
 SDL_AudioDeviceID      g_audioDev  = 0;
 uint32_t               g_audioRate = 0;
-neost::pacing::AudioPacer g_pacer;      // A28 : report + servo + rampe, partagés
+neost::pacing::AudioPacer g_pacer;      // report + servo + rampe, partagés (core/Pacing.hpp)
 uint32_t               g_cushionFrames = 0;
 bool                   g_primed = false;          // appartient au THREAD AUDIO
 std::atomic<uint32_t>  g_underruns{0};            // écrit thread audio, lu principal
@@ -243,8 +234,7 @@ void produceAudioFrame() {
         neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, fc, g_mixBuf, 1.0f, 1.0f, m.falconAudio());
         return;
     }
-    // A28 : report fractionnaire + asservissement proportionnel PARTAGÉS
-    // (core/Pacing.hpp) — c'était la troisième copie du même calcul.
+    // Report fractionnaire + asservissement proportionnel PARTAGÉS (core/Pacing.hpp).
     // g_ring.available() est en FLOATS (entrelacé) → ÷2 pour comparer aux FRAMES.
     const int n = g_pacer.samplesForFrame(fc, g_audioRate,
                                           int(g_cushionFrames), int(g_ring.available() / 2));
@@ -292,13 +282,9 @@ bool openAudio() {
 
 // --- Données : déballage des assets au premier lancement ---------------------
 // SDL_RWops sait lire dans l'APK ; le cœur, lui, veut des fichiers ordinaires.
-// ⚠ CHAQUE lecture et CHAQUE écriture est vérifiée, et l'échec DÉTRUIT la destination.
-// Auparavant : ouvrir en "wb" crée le fichier à 0 octet, `SDL_RWwrite` n'était pas
-// contrôlé, et la fonction rendait `true` inconditionnellement. Un stockage plein ou
-// un processus tué au mauvais moment laissait donc un TOS tronqué que `fileExists()`
-// — qui ne teste que l'ouverture — déclarait « déjà déballé » POUR TOUJOURS : plus
-// aucun lancement ne le recopiait, et l'application démarrait sans TOS à chaque fois.
-// Un fichier partiel est pire que pas de fichier : celui-ci se répare tout seul.
+// ⚠ CHAQUE lecture et CHAQUE écriture est vérifiée, et l'échec DÉTRUIT la destination :
+// un fichier tronqué (stockage plein, processus tué) passerait pour « déjà déballé » POUR
+// TOUJOURS, et l'application démarrerait sans TOS à chaque lancement.
 
 // Lit un asset de l'APK en entier ; false (et `out` vide) s'il est absent, vide ou
 // lu partiellement.
@@ -323,10 +309,9 @@ bool readAsset(const std::string& name, std::vector<uint8_t>& out) {
 }
 
 // Écrit `buf` dans `dest` de façon ATOMIQUE : fichier temporaire puis rename(), qui
-// remplace la destination d'un coup sous POSIX. Un processus tué en pleine copie ne
-// laisse donc plus jamais un fichier tronqué SOUS LE NOM FINAL — seulement un .tmp
-// orphelin, réécrit au lancement suivant. C'est ce qui permet de tester la seule
-// EXISTENCE de diskA.st (cf. prepareData) sans la prendre pour un fichier abîmé.
+// remplace la destination d'un coup sous POSIX. Un processus tué en pleine copie ne laisse
+// qu'un .tmp orphelin, réécrit au lancement suivant, jamais un fichier tronqué SOUS LE NOM
+// FINAL : prepareData peut donc tester la seule EXISTENCE de diskA.st.
 bool writeFileAtomic(const std::string& dest, const std::vector<uint8_t>& buf) {
     const std::string tmp = dest + ".tmp";
     SDL_RWops* out = SDL_RWFromFile(tmp.c_str(), "wb");
@@ -390,11 +375,8 @@ std::string prepareData() {
     // ⚠ SOUS-DOSSIER, et c'est la clé du contrôle de taille ci-dessous. Sous Android,
     // `SDL_RWFromFile` avec un nom RELATIF cherche D'ABORD dans le stockage interne et
     // ne retombe sur l'AssetManager de l'APK qu'en cas d'échec (SDL 2.30.9,
-    // src/file/SDL_rwops.c). En déballant à la RACINE du stockage interne, « lire
-    // l'asset » revenait donc à relire le fichier DÉJÀ DÉBALLÉ : la garde comparait le
-    // fichier à lui-même et valait toujours vrai — le contrôle de taille était un
-    // no-op, et un fichier de 0 octet faisait même sauter la branche en silence.
-    // Déballer AILLEURS rend au nom relatif son sens : celui de l'asset.
+    // src/file/SDL_rwops.c). Déballé à la RACINE, « lire l'asset » relirait le fichier
+    // DÉJÀ DÉBALLÉ : la garde le comparerait à lui-même.
     const std::string dir = root + "/data";
     ::mkdir(dir.c_str(), 0700);        // déjà là = EEXIST, sans conséquence
     // Deux familles, traitées différemment (cf. plus bas) :
@@ -410,26 +392,18 @@ std::string prepareData() {
     static const char* kUserAssets[] = { "diskA.st" };
     std::vector<const char*> kAssets(kRomAssets);   // tous, pour la purge des reliques
     for (const char* a : kUserAssets) kAssets.push_back(a);
-    // ⚠ PURGER LES RELIQUES DE LA RACINE, et pas seulement déballer ailleurs. Le
-    // sous-dossier déplace la DESTINATION, mais c'est le nom SOURCE qui est relatif :
-    // tant qu'un fichier du même nom traîne à la racine du stockage interne — déballé
-    // là par une version antérieure —, SDL le trouve AVANT l'AssetManager et
-    // « l'asset » reste ce fichier périmé. Une relique de 0 octet suffit alors à
-    // rendre l'application définitivement sans TOS, en silence : `want` vaut 0, la
-    // condition `want > 0` est fausse, et la branche entière est sautée sans même le
-    // message d'erreur. Les supprimer rend au nom relatif son sens, DÉFINITIVEMENT —
-    // c'est un fichier que nous avons écrit nous-mêmes, jamais un fichier utilisateur.
+    // ⚠ PURGER LES RELIQUES DE LA RACINE, et pas seulement déballer ailleurs : c'est le
+    // nom SOURCE qui est relatif. Un fichier du même nom resté à la racine du stockage
+    // interne (déballé là par une version antérieure) est trouvé par SDL AVANT
+    // l'AssetManager ; une relique de 0 octet rendrait l'application sans TOS, en silence.
+    // Ce sont des fichiers que nous avons écrits nous-mêmes, jamais ceux de l'utilisateur.
     for (const char* a : kAssets) std::remove((root + "/" + a).c_str());
 
-    // ROM : TÉMOIN DE VERSION. Comparer la seule taille (version précédente) ne
-    // voyait jamais une mise à jour : un EmuTOS corrigé a la MÊME taille (192 ou
-    // 256 Ko), et l'APK neuf gardait donc l'ancienne ROM déballée pour toujours.
-    // Le témoin porte une EMPREINTE DU CONTENU embarqué (noms, tailles, octets) —
-    // et non l'identité de build (src/BuildInfo.hpp) : neost_build_info n'est pas
-    // lié à la bibliothèque Android (CMakeLists.txt, branche if(ANDROID)), et
-    // l'empreinte change exactement quand les octets changent, ni plus ni moins.
-    // Coût : relire ~1,9 Mo d'assets à chaque lancement (six EmuTOS depuis le
-    // 2026-12-04), quelques millisecondes.
+    // ROM : TÉMOIN DE VERSION. La taille seule ne voit pas une mise à jour : un EmuTOS
+    // corrigé a la MÊME taille (192 ou 256 Ko). Le témoin porte une EMPREINTE DU CONTENU
+    // embarqué (noms, tailles, octets), et non l'identité de build (src/BuildInfo.hpp) :
+    // neost_build_info n'est pas lié à la bibliothèque Android (CMakeLists.txt, branche
+    // if(ANDROID)). Coût : relire ~1,9 Mo d'assets à chaque lancement, quelques millisecondes.
     const std::string stampPath = dir + "/.assets-stamp";
     std::vector<std::vector<uint8_t>> roms(kRomAssets.size());
     uint64_t h = 0xCBF29CE484222325ull;
@@ -493,27 +467,17 @@ std::string importDir() {
 }
 
 // --- Entrées tactiles --------------------------------------------------------
-// Modèle v1, volontairement simple et testable :
 //   · un doigt qui GLISSE  → souris relative (le bureau GEM se pilote ainsi) ;
 //   · un appui BREF sans déplacement → clic gauche ;
 //   · deux doigts, appui bref → clic droit ;
 //   · manette physique (SDL_GameController) → joystick ST du port 1.
-// Le stick virtuel viendra avec la couche d'interface — pas avant d'avoir mesuré
-// ce que donne la souris relative sur un vrai appareil.
-// ÉTAT PAR DOIGT, et non un état global. La v1 gardait UN seul couple lastX/lastY
-// pour tout le geste ; trois défauts distincts en sont sortis, corrigés un par un
-// avant d'admettre que le modèle lui-même était faux :
-//   · le compteur de doigts lu APRÈS décrément rendait le clic droit inatteignable ;
-//   · le mouvement d'un SECOND doigt se diffait contre la position du PREMIER, donc
-//     calculait l'écart ENTRE LES DOIGTS (mesuré : 20× le seuil de tap, 360 px de
-//     souris parasites) — et une paume posée tuait aussi le clic gauche ;
-//   · filtrer sur un doigt « primaire » sans jamais réarmer son id figeait la souris
-//     dès que ce doigt se levait le premier, et Android recyclant le plus petit id
-//     libre, l'écart entre doigts revenait par la bande.
-// Chaque doigt porte donc SA position. Un mouvement se diffe contre la position du
-// MÊME doigt : l'écart entre deux doigts n'est plus représentable. Quand le doigt
-// qui pilote se lève, un autre prend le relais AVEC SA PROPRE position, donc sans
-// saut. Un id recyclé arrive par FINGERDOWN et sème sa position : rien ne survit.
+// ÉTAT PAR DOIGT, et non un état global : un mouvement se diffe contre la position du
+// MÊME doigt. Contre celle d'un autre, il calculerait l'écart ENTRE LES DOIGTS (mesuré :
+// 20× le seuil de tap, 360 px de souris parasites), et une paume posée tuerait le clic
+// gauche. Le compteur de doigts se lit AVANT décrément (sinon pas de clic droit). Quand
+// le doigt qui pilote se lève, un autre prend le relais AVEC SA PROPRE position, donc
+// sans saut. Android recycle le plus petit id libre : un id recyclé arrive par FINGERDOWN
+// et sème sa position, rien ne survit.
 struct Touch {
     static constexpr int kMax = 8;               // au-delà, le doigt est ignoré
     struct Finger { SDL_FingerID id; float x, y; bool used; };
@@ -552,14 +516,12 @@ float              g_uiScale = 1.0f;
 // g_kioskInjectHold) : MAKE (ou appui souris) MAINTENU 4 trames puis BREAK, et
 // AUCUNE nouvelle injection tant que le maintien court — sinon un 2ᵉ tap < 4
 // trames écrase le relâchement en attente et la touche reste « collée » côté ST.
-// Le premier jet faisait le clic down+up DANS LA MÊME TRAME : un jeu qui scrute
-// l'état du bouton chaque VBL pouvait ne jamais le voir.
+// Un clic down+up DANS LA MÊME TRAME échapperait à un jeu qui scrute le bouton chaque VBL.
 int                g_injectHold     = 0;      // trames de maintien restantes
 bool               g_injectClick    = false;  // le maintien est un clic souris
 // Boutons TENUS par l'injection en cours. Un glissé pendant le maintien doit les
 // transmettre : Ikbd::mouseEvent écrase l'état des boutons à chaque appel, et un
-// mouvement envoyé avec (false, false) relâchait le clic avant la 4ᵉ trame — un
-// double-tap d'un doigt qui tremble ne donnait plus qu'un clic.
+// mouvement envoyé avec (false, false) relâcherait le clic avant la 4ᵉ trame.
 bool               g_injectL        = false;
 bool               g_injectR        = false;
 
@@ -572,12 +534,11 @@ void injectClick(Machine& m, bool right) {
     g_injectHold     = 4;
 }
 
-// ─── Clavier PHYSIQUE (USB/Bluetooth) ────────────────────────────────────────
-// Jusqu'au 2026-11-12, SDL_KEYDOWN ne servait qu'au bouton RETOUR : un clavier
-// branché sur la tablette était ignoré. Même recette que le bureau (gui/StKeys) et
-// qu'Hatari : SYMBOLIQUE d'abord — le keycode SDL d'une touche imprimable EST le
-// caractère de la disposition hôte, exactement ce que mangent les tables par pays
-// (StKeysSymbolic, sans GLFW) — puis POSITIONNEL par le scancode SDL.
+// --- Clavier PHYSIQUE (USB/Bluetooth) ---
+// Même recette que le bureau (gui/StKeys) et qu'Hatari : SYMBOLIQUE d'abord — le keycode
+// SDL d'une touche imprimable EST le caractère de la disposition hôte, exactement ce que
+// mangent les tables par pays (StKeysSymbolic, sans GLFW) — puis POSITIONNEL par le
+// scancode SDL.
 // [D] Hatari src/sdl/keymap.c:424-560 (Keymap_PcToStScanCode) @ f0736b24, avec les
 //     choix du bureau NeoST là où ils diffèrent (Fin = Undo, Impr = Help, AltGr = Alt).
 uint8_t positionalForSdl(SDL_Scancode s) {
@@ -697,9 +658,9 @@ int breakDelay(uint8_t sc) {
 }
 
 // L'état de la machine vient d'être REMPLACÉ (RESTART, retour arrière) : la relâche
-// différée d'une frappe injectée n'a plus de sens. Envoyée quand même, elle livrait
-// un BREAK orphelin au TOS fraîchement redémarré (ou à l'instant restauré, où la
-// touche n'était pas enfoncée). Idem pour les touches physiques tenues.
+// différée d'une frappe injectée livrerait un BREAK orphelin au TOS fraîchement redémarré
+// (ou à l'instant restauré, où la touche n'était pas enfoncée). Idem pour les touches
+// physiques tenues.
 void cancelPendingInput() {
     g_injectHold     = 0;
     g_injectClick    = false;
@@ -1157,7 +1118,7 @@ int main(int argc, char* argv[]) {
     // (50, 60 ou 71 Hz). Un tour de boucle exécute 0, 1 ou 2 trames selon ce que
     // le temps réel réclame ; plafond à 4 pour ne pas spiraler au retour d'une
     // mise en veille.
-    // A28 : la boucle de rattrapage est PARTAGÉE avec le frontend web (Pacing.hpp).
+    // La boucle de rattrapage est PARTAGÉE avec le frontend web (Pacing.hpp).
     neost::pacing::FramePacer framePacer;
     framePacer.resync(double(SDL_GetTicks64()));
     // Retour arrière éteint par défaut, comme sur le bureau ; la bascule est au menu.
@@ -1185,7 +1146,7 @@ int main(int argc, char* argv[]) {
                 //    trames après le DOWN : ImGui a eu le temps de déclarer
                 //    qu'il tient le pointeur) ;
                 //  · uiHasInput — un FINGERUP avalé par l'interface laissait
-                //    g_touch.fingers désynchronisé, et le tap suivant passait
+                //    g_touch.count désynchronisé, et le tap suivant passait
                 //    pour un appui à deux doigts (clic droit fantôme).
                 if (!uiHasInput && !ImGui::GetIO().WantCaptureMouse) handleTouch(e);
                 break;

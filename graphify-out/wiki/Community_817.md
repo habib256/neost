@@ -1,29 +1,29 @@
 # Community 817
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Recherches Atari-Forum : pistes sans résultat, versions et hypothèses écartées (archive)** (6 connections) — `docs/archive/ATARI_FORUM_RECHERCHES.md`
+- **ATARI_FORUM_RECHERCHES.md** (3 connections) — `docs/archive/ATARI_FORUM_RECHERCHES.md`
+- **Collecte Atari-Forum de décembre 2026 : pistes suivies sans résultat** (1 connections) — `docs/archive/ATARI_FORUM_RECHERCHES.md`
+- **HWTST : versions du PRG** (1 connections) — `docs/archive/ATARI_FORUM_RECHERCHES.md`
+- **Netlist du VIDEL : recherche d’octobre 2025 à décembre 2026** (1 connections) — `docs/archive/ATARI_FORUM_RECHERCHES.md`
+- **Timer B : ce que le fil d’ijor ne contient pas** (1 connections) — `docs/archive/ATARI_FORUM_RECHERCHES.md`
+- **YM du STE : hypothèse d’un rapport SCLK/bus, écartée** (1 connections) — `docs/archive/ATARI_FORUM_RECHERCHES.md`
 
 ## Relationships
 
-- [Community 416](Community_416.md) (1 shared connections)
-- [Community 666](Community_666.md) (1 shared connections)
+- [Community 232](Community_232.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `docs/archive/ATARI_FORUM_RECHERCHES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

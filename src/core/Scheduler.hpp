@@ -1,17 +1,10 @@
 // =============================================================================
 //  Scheduler.hpp — Ordonnanceur d'événements datés (horloge en cycles).
 //
-//  Calqué sur l'idée d'Hatari (`cycInt.c`) : plutôt que de tester chaque source
-//  d'interruption à chaque ligne/trame, on garde, par source, le CYCLE auquel son
-//  prochain événement est dû. La boucle d'horloge exécute le CPU jusqu'au plus
-//  proche événement, puis déclenche les callbacks échus (qui peuvent se
-//  replanifier). Voir docs/CYCLE_ACCURACY.md.
-//
-//  Les phases annoncées à la création de ce fichier sont FAITES : l'énumération
-//  `Source` compte une vingtaine de sources (vidéo, timers MFP A-D, FDC, son DMA,
-//  IKBD/MIDI/série, Microwire, blitter, VC_RESTART, HBL, VBL) et le quantum n'est
-//  plus la ligne mais l'ÉVÉNEMENT — le bloc CPU est borné par `nextDue()` et
-//  préempté (`beginRun`/`endSlice`) dès qu'un événement est planifié plus tôt.
+//  Par source, on garde le CYCLE de son prochain événement (idée d'Hatari, `cycInt.c`).
+//  Le quantum est l'ÉVÉNEMENT : le bloc CPU est borné par `nextDue()` et préempté
+//  (`beginRun`/`endSlice`) dès qu'un événement est planifié plus tôt ; les callbacks
+//  échus peuvent se replanifier. Voir docs/CYCLE_ACCURACY.md.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -42,10 +35,9 @@ public:
     // MICROWIRE = shift série du registre Microwire ($FF8922) du son STE : 16
     // décalages (8 cycles chacun, cf. Hatari) avant que la commande LMC1992 soit
     // décodée et que $FF8922 retombe à 0. Des diagnostics POLLENT $FF8922 jusqu'à 0.
-    // TIMER_B = tic event-count de Timer B (une fois/ligne affichée, piloté par Machine).
     // TIMER_B_DELAY = Timer B en mode DÉLAI (prescaler/données comme A/C/D), daté par le
-    // MFP. Les deux modes de Timer B sont exclusifs (TBCR = 8 → event-count, 1-7 → délai),
-    // d'où deux sources distinctes sans conflit.
+    // MFP. Exclusif de TIMER_B (TBCR = 8 → event-count, une fois par ligne affichée ;
+    // 1-7 → délai), d'où deux sources distinctes sans conflit.
     // MFP_IRQ = instant où le signal IRQ du MFP devient VISIBLE du CPU : le 68901 met
     // 4 cycles à propager IRQ vers le 68000 (port MFP_IRQ_DELAY_TO_CPU, [D] mfp.c:374 @ f0736b24).
     // Le MFP l'arme à irqTime+4 quand son IRQ monte ; le callback recalcule l'IPL.
@@ -61,9 +53,7 @@ public:
     // l'horloge de réception tourne en permanence à 31250 bauds (10 bits = 2560
     // cycles) tant qu'une source hôte est branchée, et fait entrer AU PLUS un octet
     // par période — comme le registre à décalage d'un 6850 sur un vrai câble.
-    // Auparavant l'injection se faisait une fois par TRAME, ce qui plafonnait
-    // l'entrée à 2 octets/trame (~143 o/s en mono) contre 3125 o/s sur un câble :
-    // un accord un peu dense entrait au ralenti. Symétrique de MIDI_TX.
+    // Symétrique de MIDI_TX.
     // BLITTER = tranche non-hog suivante du blitter : 64 accès bus blitter (256
     // cycles, CPU arrêté) alternés avec 64 accès CPU (cf. Blitter::onSlice).
     // VC_RESTART = rechargement du compteur vidéo en fin de trame (port
@@ -105,29 +95,24 @@ public:
     void setCallback(Source s, Callback cb) { cb_[s] = std::move(cb); }
 
     // Horloge « live » = cycle CPU absolu EXACT, même au milieu d'une instruction
-    // (now_ + cycles déjà consommés dans le quantum run() en cours). Indispensable
-    // pour dater un timer programmé en plein milieu d'un bloc CPU : sans ça il
-    // serait calé sur le DÉBUT du quantum (jusqu'à ~380 cycles trop tôt). C'est le
-    // `Cycles_GetClockCounterImmediate()` d'Hatari (cf. cycInt.c). Sous Moira
-    // (cœur cycle-exact) cette horloge est précise à la SOUS-instruction.
+    // (now_ + cycles déjà consommés dans le quantum run() en cours) : sans elle, un timer
+    // programmé en plein bloc CPU serait calé sur le DÉBUT du quantum (jusqu'à ~380 cycles
+    // trop tôt). Équivalent de `Cycles_GetClockCounterImmediate()` d'Hatari (cycInt.c).
     void setLiveClock(std::function<int64_t()> fn) { liveClock_ = std::move(fn); }
     int64_t liveNow() const { return liveClock_ ? liveClock_() : now_; }
 
-    // Préemption du timeslice CPU : quand un événement est posé AVANT la cible du
-    // bloc CPU en cours, on coupe le bloc (le CPU finit son instruction puis rend
-    // la main) pour que la boucle d'horloge re-planifie et s'arrête PRÈS de cet
-    // instant → latence IRQ ~1 instruction, comme Hatari (qui re-teste
-    // PendingInterruptCount à chaque instruction). Sans ça, un timer court armé en
-    // plein bloc ne se déclenche qu'à la fin du bloc (jusqu'à ~380 cycles de retard).
+    // Préemption du timeslice CPU : un événement posé AVANT la cible du bloc en cours
+    // coupe le bloc (le CPU finit son instruction puis rend la main) → latence IRQ
+    // ~1 instruction, comme Hatari (PendingInterruptCount testé à chaque instruction).
+    // Sans elle, un timer court armé en plein bloc tire jusqu'à ~380 cycles en retard.
     void setEndSlice(std::function<void()> fn) { endSlice_ = std::move(fn); }
 
-    // Bornes d'un LOT DE DISPATCH (A42) : appelées au début et à la fin de runTo, une
-    // seule fois même en ré-entrance (compteur de profondeur). Machine s'en sert pour
-    // que l'élection de l'IRQ MFP voie TOUTES les entrées du lot avant de trancher —
-    // c'est l'ordre d'Hatari : CycInt_Process sert tous les événements échus, PUIS la
-    // boucle CPU fait `if (MFP_UpdateNeeded) MFP_UpdateIRQ_All(0)`, PUIS l'IPL est lu.
-    // Sans ça, chaque callback élisait pour son compte et la règle « la plus ancienne
-    // l'emporte » ne voyait jamais plus d'un candidat.
+    // Bornes d'un LOT DE DISPATCH : appelées au début et à la fin de runTo, une seule
+    // fois même en ré-entrance (compteur de profondeur). Machine s'en sert pour que
+    // l'élection de l'IRQ MFP voie TOUTES les entrées du lot avant de trancher (ordre
+    // d'Hatari : CycInt_Process sert tous les échus, PUIS `if (MFP_UpdateNeeded)
+    // MFP_UpdateIRQ_All(0)`, PUIS l'IPL est lu) ; sinon la règle « la plus ancienne
+    // l'emporte » ne voit jamais plus d'un candidat.
     void setDispatchHooks(std::function<void()> begin, std::function<void()> end) {
         dispatchBegin_ = std::move(begin); dispatchEnd_ = std::move(end);
     }
@@ -147,34 +132,29 @@ public:
     void schedule(Source s, int64_t atCycle) {
         const int64_t old = due_[s];
         due_[s] = atCycle;
-        // Miroir binaire (cf. armed_). Le test explicite contre kInactive garde
-        // l'invariant vrai même si un appelant planifie « à l'inactif » — l'ancien
-        // code, qui relisait due_ à chaque balayage, y était insensible.
+        // Miroir binaire (cf. armed_). Le test contre kInactive garde l'invariant vrai
+        // même si un appelant planifie « à l'inactif ».
         if (atCycle != kInactive) armed_ |= uint64_t{1} << s; else armed_ &= ~(uint64_t{1} << s);
-        // Cache du plus proche événement dû (cf. nextDue_). Il est tenu EXACT, et pas
-        // seulement minorant : un événement plus tôt l'avance ; un événement REPOUSSÉ
-        // alors qu'il PORTAIT le minimum le fait reculer, et il faut alors rebalayer.
-        // Ce dernier cas est rare — une source périodique qui se replanifie depuis son
-        // propre callback a déjà été remise à kInactive par runTo, donc `old` y vaut
-        // kInactive et aucun balayage n'a lieu. L'exactitude est ce qui permet à
-        // nextDue() de répondre en O(1) : c'est lui que Machine::runFrame appelle pour
-        // borner chaque bloc CPU, et il pesait à lui seul ~5 % des instructions.
+        // Cache du plus proche événement dû (cf. nextDue_), tenu EXACT et pas seulement
+        // minorant, pour que nextDue() réponde en O(1) (Machine::runFrame l'appelle pour
+        // borner chaque bloc CPU ; il pesait ~5 % des instructions) : un événement plus
+        // tôt l'avance ; un événement REPOUSSÉ alors qu'il PORTAIT le minimum impose de
+        // rebalayer. Rare : une source qui se replanifie depuis son callback a déjà été
+        // remise à kInactive par runTo (`old` == kInactive, aucun balayage).
         //
         // ⚠ « Planifier à l'inactif » (atCycle == kInactive) équivaut à un cancel :
         // sans ce cas particulier, `atCycle < nextDue_` serait VRAI (-1 < tout) et
         // poserait nextDue_ = kInactive alors que d'autres sources restent armées —
         // cache faussé, assert de nextDue() en debug, dispatch gelé en mode sync.
-        // Aucun appelant actuel ne le fait, mais on ne laisse pas l'invariant fragile.
         if (atCycle == kInactive) {
             if (old != kInactive && old == nextDue_) nextDue_ = scanNextDue();
         }
         else if (nextDue_ == kInactive || atCycle < nextDue_) nextDue_ = atCycle;
         else if (old != kInactive && old == nextDue_)          nextDue_ = scanNextDue();
-        // Si on est en plein bloc CPU (runTarget_ armé) et que cet événement tombe
-        // AVANT la cible du bloc, on préempte : le CPU rend la main à la prochaine
-        // frontière d'instruction et la boucle d'horloge ré-évaluera nextDue().
-        // (A34 : il n'y a plus qu'un modèle d'exécution — le BLOC — donc beginRun est
-        //  TOUJOURS armé et cette préemption est toujours active.)
+        // En plein bloc CPU (runTarget_ armé), un événement AVANT la cible du bloc
+        // préempte : le CPU rend la main à la prochaine frontière d'instruction et la
+        // boucle d'horloge ré-évalue nextDue(). beginRun est TOUJOURS armé (un seul
+        // modèle d'exécution, le BLOC).
         if (atCycle != kInactive && runTarget_ != kInactive && atCycle < runTarget_ && endSlice_) {
             runTarget_ = atCycle;   // nouvelle cible effective (évite des coupes redondantes)
             ++preemptions;
@@ -209,24 +189,21 @@ public:
     // CHAQUE accès registre du MFP « to ensure MFP timers are updated in chronological
     // order ».
     //
-    // POURQUOI C'EST NÉCESSAIRE, et le cas est nommé par Hatari lui-même ([D] mfp.c:135 @ f0736b24,
-    // entrée du 2022/01/27) : « fix the game Super Hang On, where 'bclr #0,$fffffa0f'
-    // to clear Timer B ISR sometimes happens at the same time that Timer C expires,
-    // which used the wrong ISR value and gave FLICKERING RASTER COLORS ». Sans ce
-    // dispatch, l'écriture qui acquitte l'ISR de Timer B travaille sur un ISR qui
-    // n'inclut pas encore l'expiration de Timer C : l'acquittement porte alors sur la
-    // mauvaise valeur, une interruption raster est perdue ou rejouée, et la ligne sort
-    // avec la palette de sa voisine — des bandes de couleur pleine largeur, à hauteur
-    // arbitraire, par intermittence.
+    // POURQUOI ([D] mfp.c:135 @ f0736b24, entrée du 2022/01/27) : « fix the game Super
+    // Hang On, where 'bclr #0,$fffffa0f' to clear Timer B ISR sometimes happens at the
+    // same time that Timer C expires, which used the wrong ISR value and gave FLICKERING
+    // RASTER COLORS ». Sans ce dispatch, l'acquittement de l'ISR de Timer B porte sur un
+    // ISR qui n'inclut pas encore l'expiration de Timer C : une interruption raster est
+    // perdue ou rejouée, et la ligne sort avec la palette de sa voisine (bandes de couleur
+    // pleine largeur, à hauteur arbitraire, par intermittence).
     //
-    // ⚠ POURQUOI « CIBLÉ », ET NON LE `syncTo` NU QUE LA LETTRE D'HATARI SUGGÈRE.
-    // Hatari appelle `CycInt_Process_Clock`, qui sert TOUTES les sources échues. Le
-    // porter tel quel réactiverait le modèle SYNC-DRIVEN RÉFUTÉ par NeoST (deadlock
-    // Enchanted Land, ~1590 dispatches mid-instruction par trame — cf.
-    // `docs/HATARI_DIVERGENCES.md`) : servir HBL/VBL/RENDER au milieu d'une instruction
-    // déplace le faisceau vidéo sous les pieds du rendu. Les quatre timers DÉLAI du MFP,
-    // eux, ne touchent QUE l'état du MFP (compteur rechargé, IRQ antidatée à l'échéance
-    // via `firingDue()`), donc les anticiper ne peut réordonner aucune autre puce.
+    // ⚠ « CIBLÉ », ET NON LE `syncTo` NU : Hatari appelle `CycInt_Process_Clock`, qui sert
+    // TOUTES les sources échues. Le porter tel quel réactiverait le modèle SYNC-DRIVEN
+    // RÉFUTÉ par NeoST (deadlock Enchanted Land, ~1590 dispatches mid-instruction par
+    // trame — cf. `docs/HATARI_DIVERGENCES.md`) : servir HBL/VBL/RENDER au milieu d'une
+    // instruction déplace le faisceau vidéo sous les pieds du rendu. Les quatre timers
+    // DÉLAI du MFP ne touchent QUE l'état du MFP (compteur rechargé, IRQ antidatée à
+    // l'échéance via `firingDue()`), donc les anticiper ne réordonne aucune autre puce.
     // [B] MC68901, janvier 1984, § 5.1.3 p. 5-3 (MC68901_Jan84.pdf, sha256 5441a092) :
     // le compteur événementiel suit TBI indépendamment du CPU.
     // TIMER_B doit donc aussi consommer un front DE déjà passé avant un accès MFP.
@@ -284,44 +261,38 @@ public:
     // Cycles de bus VOLÉS au CPU par un AUTRE maître de bus (le blitter) — port de
     // `Blitter_AddCycles` ([D] blitter.c:342-354 @ f0736b24, symbole `all_cycles`).
     //
-    // Chez Hatari il n'y a qu'UNE base de temps : le blitter fait
+    // Hatari n'a qu'UNE base de temps : le blitter fait
     //     nCyclesMainCounter       += all_cycles;      // [D] blitter.c:351 @ f0736b24
     //     CyclesGlobalClockCounter += all_cycles;      // [D] blitter.c:352 @ f0736b24
-    // c'est-à-dire EXACTEMENT les deux compteurs que le CPU incrémente lui aussi
-    // (m68000.h, M68000_AddCycles*) et que CycInt lit pour dater ET servir ses
-    // échéances (cycInt.h, `CycInt_Process` boucle sur CyclesGlobalClockCounter). Un
-    // cycle volé par le blitter avance donc la base de temps des timers.
+    // soit les deux compteurs que le CPU incrémente aussi (m68000.h, M68000_AddCycles*)
+    // et que CycInt lit pour dater ET servir ses échéances (cycInt.h, `CycInt_Process`
+    // boucle sur CyclesGlobalClockCounter). Un cycle volé par le blitter avance donc la
+    // base de temps des timers.
     //
-    // NeoST avait DEUX bases de temps dès que la facturation avait lieu hors quantum
-    // CPU : `Cpu68k::addBusWaitCycles` n'avance que l'horloge du cœur Moira, et `ran`
-    // (retour de `Cpu68k::run`, mesuré depuis un `quantumStartBus_` RÉANCRÉ sur
-    // l'horloge CPU à CHAQUE entrée) ne peut pas rattraper ce qui s'est passé AVANT
-    // l'entrée du quantum. Ces cycles n'étaient donc dans NI `ran` NI `now_` : perdus
-    // pour l'ordonnanceur, qui prenait un retard cumulé blit après blit, puis rattrapé
-    // D'UN SEUL COUP par le `syncTo` du hook d'IACK (`Cpu68k::rebaseQuantumAndSync`).
-    // Ce saut mangeait des tics de prescaler MFP — cf. `Mfp::readTimerData`, qui
-    // reconstruit TADR depuis `due_ - liveNow()`.
+    // ⚠ Côté NeoST, `Cpu68k::addBusWaitCycles` n'avance que l'horloge du cœur Moira, et
+    // `ran` (retour de `Cpu68k::run`, mesuré depuis un `quantumStartBus_` RÉANCRÉ sur
+    // l'horloge CPU à CHAQUE entrée) ne rattrape pas ce qui précède l'entrée du quantum.
+    // Sans cet appel, ces cycles ne seraient dans NI `ran` NI `now_` : retard cumulé blit
+    // après blit, rattrapé D'UN SEUL COUP par le `syncTo` du hook d'IACK
+    // (`Cpu68k::rebaseQuantumAndSync`), saut qui mange des tics de prescaler MFP — cf.
+    // `Mfp::readTimerData`, qui reconstruit TADR depuis `due_ - liveNow()`.
     //
-    // DISPATCH IMMÉDIAT (port de `Blitter_FlushCycles`, [D] blitter.c:356-375 @ f0736b24) — chantier
-    // BL4. Hatari ne se contente pas d'avancer ses compteurs : il appelle
-    // `CycInt_Process()` après CHAQUE accès de 4 cycles, depuis le handler CycInt du
-    // blitter lui-même (`INTERRUPT_BLITTER`). Sa boucle de dispatch est donc
-    // RÉ-ENTRANTE par construction — `while (ActiveInt <= now) CycInt_CallActiveHandler()`
-    // ([D] cycInt.h:85-88 @ f0736b24), sans masque anti-relance. On porte ce comportement tel quel :
-    // `syncTo` sert ICI MÊME les échéances franchies par les cycles volés, au cycle où
-    // elles tombent, au lieu d'attendre la fin de la tranche.
+    // DISPATCH IMMÉDIAT (port de `Blitter_FlushCycles`, [D] blitter.c:356-375 @ f0736b24) :
+    // Hatari appelle `CycInt_Process()` après CHAQUE accès de 4 cycles, depuis le handler
+    // CycInt du blitter lui-même (`INTERRUPT_BLITTER`). Sa boucle de dispatch est donc
+    // RÉ-ENTRANTE — `while (ActiveInt <= now) CycInt_CallActiveHandler()`
+    // ([D] cycInt.h:85-88 @ f0736b24), sans masque anti-relance. `syncTo` sert donc ICI
+    // MÊME les échéances franchies par les cycles volés, au cycle où elles tombent, au
+    // lieu d'attendre la fin de la tranche.
     //
-    // La ré-entrance de `runTo` est assurée par son `DispatchGuard` : `fired` et
-    // `minAll` sont déjà des LOCALES (chaque trame a les siennes), `firingDue_` est
-    // sauvegardé/restauré, et `nextDue_` est recalculé par un balayage complet à la
-    // sortie de chaque trame. Le seul appelant réel (`Blitter::billCycles` depuis
-    // `Blitter::readWord`/`writeWord`) ne peut pas rentrer dans `Blitter::onSlice` :
-    // la source BLITTER a été consommée avant l'appel du callback et n'est replanifiée
-    // que par `noteCpuBusAccess` (accès bus CPU, impossible pendant la tranche), et
-    // `onSlice` porte de toute façon la garde `inSlice_`.
+    // Ré-entrance de `runTo` : cf. son `FiringGuard` et son `DispatchGuard`. Le seul
+    // appelant réel (`Blitter::billCycles` depuis `Blitter::readWord`/`writeWord`) ne peut
+    // pas rentrer dans `Blitter::onSlice` : la source BLITTER a été consommée avant l'appel
+    // du callback et n'est replanifiée que par `noteCpuBusAccess` (accès bus CPU, impossible
+    // pendant la tranche), et `onSlice` porte de toute façon la garde `inSlice_`.
     //
-    // AUCUN ÉTAT PERSISTANT n'est introduit : la dette n'est jamais différée, elle est
-    // consommée dans l'appel, et `now_` est déjà sérialisé.
+    // AUCUN ÉTAT PERSISTANT : la dette est consommée dans l'appel, et `now_` est déjà
+    // sérialisé.
     void addStolenCycles(int64_t cycles) {
         if (cycles <= 0) return;
         syncTo(now_ + cycles);   // O(1) tant que rien n'est dû (cache nextDue_)
@@ -387,23 +358,20 @@ public:
     // Avance l'horloge jusqu'à `cycle` puis déclenche les événements échus (due <=
     // cycle) DANS L'ORDRE CHRONOLOGIQUE de leurs échéances (comme la liste triée
     // cycInt d'Hatari) — l'ordre de l'énum ne sert que de tie-break à cycle égal.
-    // (L'ancien scan par index déclenchait TIMER_A avant un HBL dû 200 cycles plus
-    // tôt quand l'overshoot d'un quantum franchissait plusieurs échéances.)
     // Chaque source tire AU PLUS une fois par runTo (garde anti-livelock) ; un
     // callback peut replanifier (échéance > now : re-déclenchée au tour suivant).
     void runTo(int64_t cycle) {
         now_ = cycle;
         assert(armedInvariant() && "armed_ désynchronisé de due_");
-        // RÉ-ENTRANCE (chantier BL4) — `runTo` peut être appelé DEPUIS un callback, via
-        // Scheduler::addStolenCycles (accès bus du blitter) ou via un syncTo. C'est le
-        // modèle d'Hatari, dont `CycInt_Process` est ré-entré depuis le handler du
-        // blitter ([D] cycInt.h:85-88 @ f0736b24 + [D] blitter.c:366 @ f0736b24). `fired` et `minAll` sont des
-        // LOCALES, donc propres à chaque trame ; `nextDue_` est recalculé par un
-        // balayage complet à la sortie de chaque trame. Restait `firingDue_`, ancre
-        // anti-dérive de l'événement EN COURS (cf. firingDue()) : une trame imbriquée
-        // l'écrasait puis le remettait à kInactive, faisant perdre son ancre au
-        // callback extérieur — d'où cette sauvegarde/restauration RAII, qui tient aussi
-        // si un callback sort par exception (bus error).
+        // RÉ-ENTRANCE — `runTo` peut être appelé DEPUIS un callback, via
+        // Scheduler::addStolenCycles (accès bus du blitter) ou via un syncTo, comme le
+        // `CycInt_Process` d'Hatari, ré-entré depuis le handler du blitter
+        // ([D] cycInt.h:85-88 @ f0736b24 + [D] blitter.c:366 @ f0736b24). `fired` et `minAll` sont des
+        // LOCALES, propres à chaque trame ; `nextDue_` est recalculé à la sortie de chaque
+        // trame. `firingDue_`, ancre anti-dérive de l'événement EN COURS (cf. firingDue()),
+        // est sauvegardé/restauré en RAII : sinon une trame imbriquée l'écraserait et le
+        // callback extérieur perdrait son ancre. Tient aussi si un callback sort par
+        // exception (bus error).
         struct FiringGuard {
             int64_t& f; int64_t prev;
             explicit FiringGuard(int64_t& b) : f(b), prev(b) {}
@@ -424,18 +392,16 @@ public:
         } dispatchGuard{*this};
         // Minimum de TOUTES les échéances armées, tenu à jour par la passe ci-dessous.
         // À la passe qui ne trouve plus rien à déclencher — donc après que tous les
-        // callbacks ont replanifié — il vaut exactement ce que rendrait scanNextDue().
-        // On économise ainsi un balayage complet par appel à runTo (1,8 M par 300
-        // trames au profil), qui pesait à lui seul ~7 % des instructions du programme.
+        // callbacks ont replanifié — il vaut exactement ce que rendrait scanNextDue() :
+        // un balayage complet économisé par appel (1,8 M par 300 trames, ~7 % des
+        // instructions au profil).
         int64_t minAll = kNever;
         for (;;) {
             int best = -1;
             minAll = kNever;
-            // Balayage des seules sources ARMÉES (cf. armed_) : le profil callgrind
-            // montrait ce triple test répété sur les 19 sources — dont plusieurs
-            // inactives — à chaque dispatch. L'ordre de visite reste croissant en `s`
-            // (ctz sur le bit de poids faible) : le tie-break à échéance ÉGALE
-            // (comparaison STRICTE ci-dessous) désigne donc la même source qu'avant.
+            // Balayage des seules sources ARMÉES (cf. armed_), en `s` croissant (ctz sur
+            // le bit de poids faible) : le tie-break à échéance ÉGALE (comparaison STRICTE
+            // ci-dessous) suit l'ordre de l'énum.
             // ⚠ Le minimum se calcule sur armed_ ENTIER, pas sur `armed_ & ~fired` :
             // une source déjà tirée que son callback a replanifiée est bien la
             // prochaine échéance, même si elle ne peut plus tirer dans ce runTo.
@@ -459,10 +425,9 @@ public:
             armed_ &= ~(uint64_t{1} << best);
             if (cb_[best]) cb_[best]();           // …le callback peut replanifier
         }
-        // (firingDue_ est restauré par firingGuard à la sortie : kInactive pour une
-        //  trame de premier niveau, l'ancre de l'appelant pour une trame imbriquée.)
-        // Les callbacks ont pu (re)planifier : minAll, calculé par la DERNIÈRE passe,
-        // porte déjà le résultat du balayage complet (cf. sa déclaration).
+        // firingDue_ est restauré par firingGuard à la sortie (kInactive au premier niveau,
+        // l'ancre de l'appelant pour une trame imbriquée). minAll, calculé par la DERNIÈRE
+        // passe, porte déjà le résultat du balayage complet (cf. sa déclaration).
         nextDue_ = (minAll == kNever) ? kInactive : minAll;
         assert(nextDue_ == scanNextDue() && "minAll incohérent avec scanNextDue");
     }
@@ -473,8 +438,8 @@ public:
     // latence d'IRQ — port de PendingCyclesOver d'Hatari (cf. Mfp::onTimerExpire).
     int64_t firingDue() const { return firingDue_; }
 
-    // Diagnostics (chantier précision cycle) : pire retard d'un timer MFP daté, et
-    // nombre de préemptions du timeslice CPU déclenchées. Lus par le headless.
+    // Diagnostics : pire retard d'un timer MFP daté, et nombre de préemptions du
+    // timeslice CPU déclenchées. Lus par le headless.
     int64_t timerMaxLate = 0;
     long    preemptions  = 0;
 
@@ -498,27 +463,24 @@ public:
             armed_ = 0;
             for (int s = 0; s < SRC_COUNT; ++s)
                 if (due_[s] != kInactive) armed_ |= uint64_t{1} << s;
-            // nextDue_ est lui aussi PUREMENT DÉRIVÉ de due_ : on le recalcule au lieu
-            // de faire confiance à la valeur sérialisée. Le nouveau code (cache tenu
-            // EXACT, cf. schedule) l'exige — un état sauvé par un build plus ancien, ou
-            // forgé, pouvait porter un nextDue_ minorant/faux qui faisait avorter
-            // nextDue() en debug et retardait/gelait le dispatch en release.
+            // nextDue_ est lui aussi PUREMENT DÉRIVÉ de due_ : recalculé, jamais repris de
+            // l'état (le cache doit être EXACT, cf. schedule ; un état ancien ou forgé
+            // ferait avorter nextDue() en debug et retarderait ou gèlerait le dispatch).
             nextDue_ = scanNextDue();
         }
         // ⚠ L'horloge du scheduler pilote des boucles de rattrapage (syncTo, et côté FDC
-        // le rattrapage d'impulsion index) : forgée absurde, elle les rend non bornées —
-        // gel définitif reproduit. Une échéance doit être soit inactive, soit dans une
-        // fenêtre plausible autour de `now_` (le passé récent existe : une échéance déjà
-        // due mais pas encore servie).
+        // le rattrapage d'impulsion index) : forgée absurde, elle les rend non bornées
+        // (gel définitif reproduit).
+        // Une échéance doit être soit inactive, soit dans une fenêtre plausible autour de
+        // `now_` (le passé récent existe : une échéance déjà due mais pas encore servie).
         ar.check(now_ >= 0 && now_ <= (1LL << 62));
         // ar.check n'interrompt pas l'évaluation : borner `now_` avant d'en dériver la
-        // fenêtre, sinon un now_ forgé déjà rejeté fait déborder `now_ ± 2³²` (UBSan,
-        // fuzz du 2026-11-16).
+        // fenêtre, sinon un now_ forgé déjà rejeté fait déborder `now_ ± 2³²` (UBSan, fuzz).
         const int64_t now = now_ < 0 ? 0 : (now_ > (1LL << 62) ? (1LL << 62) : now_);
         // Et jamais négative hors kInactive : scanNextDue (comme runTo) lit tout négatif
-        // comme « rien d'armé » ; −2 passait la fenêtre dans les 2³² premiers cycles et
-        // désynchronisait nextDue_ (assert en debug, dates fausses en release ; fuzz
-        // des états du 2026-11-27).
+        // comme « rien d'armé » ; −2 passerait la fenêtre dans les 2³² premiers cycles et
+        // désynchroniserait nextDue_ (assert en debug, dates fausses en release ;
+        // fuzz des états).
         for (int64_t d : due_)
             ar.check(d == kInactive || (d >= 0 && d >= now - (1LL << 32) && d <= now + (1LL << 40)));
         ar.check(nextDue_   == kInactive || (nextDue_ >= 0 && nextDue_ >= now - (1LL << 32)
@@ -537,9 +499,8 @@ private:
         | (uint64_t{1} << TIMER_C) | (uint64_t{1} << TIMER_D)
         | (uint64_t{1} << TT_TIMER_A) | (uint64_t{1} << TT_TIMER_B)
         | (uint64_t{1} << TT_TIMER_C) | (uint64_t{1} << TT_TIMER_D);
-    // Scan complet du plus proche événement dû (-1 si aucun). N'est plus sur le chemin
-    // chaud : runTo calcule désormais ce minimum au passage (cf. minAll). Il ne reste
-    // appelé que par cancel() de l'échéance minimale et par le nextDue() public.
+    // Scan complet du plus proche événement dû (-1 si aucun). Hors chemin chaud : runTo
+    // calcule ce minimum au passage (cf. minAll).
     int64_t scanNextDue() const {
         int64_t best = kInactive;
         for (uint64_t m = armed_; m; m &= m - 1) {
@@ -569,9 +530,8 @@ private:
     static constexpr int64_t kNever = INT64_MAX;
     std::array<int64_t, SRC_COUNT>  due_{};      // (rempli à kInactive au ctor)
     // Miroir binaire de « due_[s] != kInactive », maintenu par schedule/cancel/runTo/
-    // reset/serialize. Raison d'être : le dispatch et le recalcul du plus proche dû
-    // pesaient ~18 % des instructions du cœur (callgrind, boot TOS comme en jeu) en
-    // balayant les 19 sources ; ici on ne visite que celles réellement armées (~6).
+    // reset/serialize, pour ne visiter que les sources armées (~6) : balayer toutes les
+    // sources pesait ~18 % des instructions du cœur (callgrind, boot TOS comme en jeu).
     // INVARIANT : (armed_ >> s) & 1  ⟺  due_[s] != kInactive. Vérifié en debug par
     // armedInvariant().
     uint64_t armed_ = 0;

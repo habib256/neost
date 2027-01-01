@@ -1,4 +1,3 @@
-// =============================================================================
 //  PaintEditor — fenêtre Tools › Paint editor : dessiner dans la RAM de l'Atari.
 //
 //  Le modèle (plans, outils, annuler) vit dans core/PaintModel ; ici, la fenêtre,
@@ -6,7 +5,6 @@
 //  Fenêtre fermée : aucun calcul. Sans dessin : la machine n'est jamais touchée.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
-// =============================================================================
 #pragma once
 #include <cstdint>
 #include <string>

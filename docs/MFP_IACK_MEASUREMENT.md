@@ -1,8 +1,8 @@
 # Mesurer l'IACK sur un MegaSTE
 
-État du 2026-10-19 : programme et protocole contrôlés dans NeoST ; **aucune
-capture matérielle n'a encore été faite**. Le programme ne choisit aucune
-valeur « correcte » à partir d'Hatari.
+Protocole de l'item du [TODO](../TODO.md) « Latence IACK MFP » ; **aucune capture
+matérielle à ce jour**. Programme et protocole contrôlés dans NeoST le 2026-10-19.
+Le programme ne choisit aucune valeur « correcte » à partir d'Hatari.
 
 ## Préparer la sonde
 
@@ -25,7 +25,7 @@ MegaSTE, il prend la main, masque les autres sources, remplace le vecteur
 Timer A et utilise sa propre pile. **Reset pour quitter**, même à la fin.
 Il ne restaure pas les services TOS et ne touche à aucun fichier invité.
 
-## Ce qui est exécuté
+## Déroulé de la sonde IACKTEST : trois régimes CPU/cache
 
 Trois phases successives, même code et même pile en RAM :
 
@@ -82,14 +82,22 @@ exclus servent notamment à ne pas mélanger cache froid et régime établi.
 ## Confronter sans forcer l'égalité
 
 Les figures 23–24 de la [fiche SGS-Thomson MK68901 de décembre 1988](https://www.tvsat.com.pl/pdf/m/mk68901_stm.pdf)
-décrivent IACK/IEI et DTACK par rapport à **CLK du MFP**. Le manuel de
+décrivent IACK/IEI et DTACK par rapport à **CLK du MFP** ([B] SGS-Thomson
+MK68901, décembre 1988, fig. 23-24 p. 25/33 et tableau des caractéristiques
+AC p. 21/33, lignes 4, 14 à 18 et 26 ; copie locale `extern/datasheets/MK68901.pdf`, SHA-256
+`8a032fa12da2d0e15fb9f4ca8747d96fffb3d07321d55099464f8a00086a8c9b`). Le manuel de
 service MegaSTE, §2.2.8.3, décrit la synchronisation des signaux DTACK et
-BERR par les PAL. Ces sources justifient de séparer les deux horloges et
+BERR par les PAL ([B] Atari MegaSTe Service Manual § 2.2.8.3 « Signal and Bus
+Arbitration », `extern/datasheets/techpubs/PGSTREAM/MEGASTE/MEGASERV.TXT`, SHA-256
+`255b1a599df7ac1898a74e0922d8f65137a8990ea0e43fb2d912c77ffca217a8` : « PAL U6
+synchronizes the bus error and data transfer acknowledge signals to the
+processor »). Ces sources justifient de séparer les deux horloges et
 les deux réponses DTACK ; elles ne fournissent pas à elles seules une
 latence globale mesurée de la carte.
 
-L'[audit logiciel](HATARI_MEGASTE_AUDIT.md) conserve les hypothèses testées.
-La conversion expérimentale de l'attente IACK d'Hatari en cycles bus
-réduit le résidu à 3/4 cycles à 16 MHz, mais ne prouve ni sa constante 12,
-ni la calibration 16 de NeoST. Seule la capture ci-dessus permettra de
-choisir ou de remplacer cette calibration.
+L'[audit logiciel](HATARI_MEGASTE_AUDIT.md#résidu-iack--handler) conserve les
+hypothèses testées et le résidu : +3 et +4 cycles bus à 16 MHz une fois l'attente
+IACK d'Hatari convertie en cycles bus, relevés quand NeoST comptait 16 cycles et
+non remesurés avec 12. Rien n'y prouve la constante 12, reprise d'Hatari et
+employée par NeoST (`g_iackMfp`, `src/core/Cpu68k.cpp`). Seule la capture
+ci-dessus permettra de la confirmer ou de la remplacer.

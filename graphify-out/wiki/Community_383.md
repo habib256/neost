@@ -1,17 +1,15 @@
 # Community 383
 
-> 32 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **busLevel()** (17 connections) — `tests/fastram_fastpath_logic.cpp`
-- **fastram_fastpath_logic.cpp** (17 connections) — `tests/fastram_fastpath_logic.cpp`
 - **ArchState** (15 connections) — `src/core/Cpu68k.hpp`
 - **Trace** (10 connections) — `tests/fastram_fastpath_logic.cpp`
 - **runCpu()** (8 connections) — `tests/fastram_fastpath_logic.cpp`
+- **testFastRamFastPath()** (7 connections) — `tests/fastram_fastpath_logic.cpp`
 - **cpuLevel()** (6 connections) — `tests/fastram_fastpath_logic.cpp`
 - **expect()** (5 connections) — `tests/fastram_fastpath_logic.cpp`
-- **testFastRamFastPath()** (5 connections) — `tests/fastram_fastpath_logic.cpp`
 - **vector** (5 connections)
 - **fillPattern()** (4 connections) — `tests/fastram_fastpath_logic.cpp`
 - **probeAddrs()** (3 connections) — `tests/fastram_fastpath_logic.cpp`
@@ -29,18 +27,17 @@
 - **sr** (1 connections) — `src/core/Cpu68k.hpp`
 - **ssp** (1 connections) — `src/core/Cpu68k.hpp`
 - **stopped** (1 connections) — `src/core/Cpu68k.hpp`
-- *... and 7 more nodes in this community*
+- **usp** (1 connections) — `src/core/Cpu68k.hpp`
+- **arch** (1 connections) — `tests/fastram_fastpath_logic.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 906](Community_906.md) (2 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 556](Community_556.md) (10 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
-- [Community 757](Community_757.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 60 (83%)
-- INFERRED: 12 (17%)
+- EXTRACTED: 52 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

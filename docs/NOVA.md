@@ -1,6 +1,9 @@
 # Nova VME et ET4000AX
 
-Ce modèle couvre le volet ET4000 de « Cartes graphiques VME : Nova, ET4000, Mach32 ». Il associe un adaptateur Nova, un ET4000AX avec 1 Mio de VRAM et un RAMDAC de type Sierra SC11485. La carte est optionnelle sur TT030 et Mega STE. Au démarrage, le Shifter reste la source d’image jusqu’à ce que le logiciel invité programme un mode pris en charge.
+Ce modèle couvre le volet ET4000 de l’item du TODO « Cartes graphiques VME : Nova, ET4000, Mach32 ». Il associe un adaptateur Nova, un ET4000AX avec 1 Mio de VRAM et un RAMDAC de type Sierra SC11485. La carte est optionnelle sur TT030 et Mega STE. Au démarrage, le Shifter reste la source d’image jusqu’à ce que le logiciel invité programme un mode pris en charge.
+
+Ouvrir ce document pour le décodage VME, les registres ET4000 et RAMDAC modélisés, leurs limites et les recettes des bancs.
+Bancs : `testNova` (`neost-selftest`), `tools/run_nova.py`, `tools/run_nova_xaaes.py`. Reste à faire : [TODO](../TODO.md#réseau-stockage-ports) § 6, items « Cartes graphiques VME : Nova, ET4000, Mach32 » et « Nova : KEY devant 3CD ».
 
 ## Décodage
 
@@ -15,10 +18,10 @@ Ce modèle couvre le volet ET4000 de « Cartes graphiques VME : Nova, ET4000, Ma
 
 ## Image et limites
 
-- Le cœur produit une image monochrome compatible avec l’initialisation EmuTOS, des graphismes VGA planaires en 16 couleurs, une image indexée à 256 couleurs et du RGB555/565. Les dimensions, le départ et le pas de ligne viennent du CRTC. Le masque et la palette RAMDAC s’appliquent aux modes indexés. [Tseng Labs, § 4](https://www.bitsavers.org/components/tsengLabs/Tseng_Labs_ET4000_Graphics_Controller_1990.pdf#page=100), [Sierra SC11487, p. 3-68–69](https://www.dosdays.co.uk/media/sierra_semi/SC11485_11487_11489.pdf#page=6)
+- Le cœur produit une image monochrome compatible avec l’initialisation EmuTOS, des graphismes VGA planaires en 16 couleurs, une image indexée à 256 couleurs et du RGB555/565. [B] Les dimensions, le départ et le pas de ligne viennent du CRTC : registres `$01` (p. 114), `$0C`/`$0D` (p. 120), `$12` (p. 122), `$13` (p. 123) et `$33` (p. 130) de Tseng Labs ET4000 Data Book, 1990, § 4 (pages imprimées ; `extern/datasheets/Tseng_ET4000_Graphics_Controller_1990.pdf`, sha256 `db23f00a…`). [B] En 256 couleurs, l’octet lu en mémoire vidéo adresse l’un des 256 registres de la palette externe (même livre, § 3.1.2, mode 13, p. 82–83). [E] Le masque PEL (`$3C6`, listé p. 99 sans description) filtre cet indice : la fiche Sierra citée ici n’est pas dans `extern/datasheets` et n’a pas été rouverte, à confirmer par sa description du « Pixel Mask Register ». [Tseng Labs, § 4](https://www.bitsavers.org/components/tsengLabs/Tseng_Labs_ET4000_Graphics_Controller_1990.pdf#page=100), [Sierra SC11487, p. 3-68–69](https://www.dosdays.co.uk/media/sierra_semi/SC11485_11487_11489.pdf#page=6)
 - [B] Le pas SVGA prend huit octets par unité de CRTC `$13` (déduit de Tseng Labs ET4000, 1990, table 3.2.4-3, p. 95) ; [D] DOSBox-X fait de même. [DOSBox-X, VGA_CheckScanLength](https://github.com/joncampbell123/dosbox-x/blob/master/src/hardware/vga_draw.cpp)
-- [B] KEY protège l'écriture des CRTC au-delà de 18h (sauf 33h et 35h) et de l'ATC 16h, pas leur lecture. [F] Le port `$3CD` s'écrit ici sans KEY, contre la fiche (p. 144) : à trancher avec le pilote Joebar.
-- [F] Le statut de retrace utilise une cadence fixe d’environ 60 Hz. Les horloges VGA, les attentes du VME et l’entrelacement demandent des mesures sur carte. Les latches VGA sont lus et réutilisés par les modes planaires. Le texte VGA, les modes VGA à adressage pair/impair, les effets de balayage, la ROM ISA, les autres RAMDAC, Mach32 et Mach64 restent hors de ce modèle.
+- [B] KEY protège l'écriture des CRTC au-delà de 18h (sauf 33h et 35h) et de l'ATC 16h, pas leur lecture. [F] Le port `$3CD` s'écrit ici sans KEY, contre la fiche (p. 144) : à trancher avec le pilote Joebar — item du TODO « [Nova : KEY devant 3CD](../TODO.md#réseau-stockage-ports) ».
+- [F] Le statut de retrace utilise une cadence fixe d’environ 60 Hz. Les horloges VGA, les attentes du VME et l’entrelacement demandent des mesures sur carte. Les latches VGA sont lus et réutilisés par les modes planaires. Le texte VGA, les modes VGA à adressage pair/impair, les effets de balayage, la ROM ISA, les autres RAMDAC, Mach32 et Mach64 restent hors de ce modèle. Reste à faire : item du TODO « [Cartes graphiques VME : Nova, ET4000, Mach32](../TODO.md#réseau-stockage-ports) ».
 
 Le banc `testNova` du self-test vérifie le décodage, l’ordre des octets, les banques, le DAC, les trois formats d’image, les resets et la restauration des registres et de la VRAM. C’est une sonde synthétique de régression.
 
@@ -82,8 +85,7 @@ les pilotes Joebar avant le chargeur MiNT dans AUTO. Le journal de XaAES confirm
 l’ouverture de la station en 1024 × 768 sur quatre plans avec T0 et en 640 × 480 sur
 16 bits avec T4. Le pilote expose RGB555 et RGB565 sur des mots de même taille.
 Le banc contrôle aussi le processus TeraDesk dans /proc, le gris du menu et le vert
-du bureau. Une lecture incorrecte du registre de commande donnait un menu bleuté
-en RGB565 malgré la bonne résolution.
+du bureau.
 
 ```sh
 mint=build/os-media/freemint-1-19-428c9f2f-tt_falcon_clones.zip
@@ -93,5 +95,6 @@ python3 tools/run_nova_xaaes.py /chemin/TT_ET4000T4_V300.zip "$mint" --mode rgb5
 ```
 
 Le paramètre `--keep` conserve les journaux et la capture. Ces essais couvrent
-l’ouverture du bureau. Les changements de mode en session et le redessin sous charge
-restent à tester. Pour le bureau 32 bits via fVDI, voir [Station de travail](WORKSTATION.md).
+l’ouverture du bureau. Les changements de mode en session et le redessin sous charge restent à tester :
+axe 2 « Station de travail » du [TODO](../TODO.md), qui renvoie à l’item
+« [Cartes graphiques VME : Nova, ET4000, Mach32](../TODO.md#réseau-stockage-ports) ». Pour le bureau 32 bits via fVDI, voir [Station de travail](WORKSTATION.md).
