@@ -20,6 +20,7 @@ on:
     paths:
       - '.github/workflows/libretro-linux.yml'
       - 'tools/retroarch_try.sh'
+      - 'tools/libretro_bench.py'
 
 permissions:
   contents: read
