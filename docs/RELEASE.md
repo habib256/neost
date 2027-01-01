@@ -26,7 +26,8 @@ peut déjà écrire un format plus récent.
 2. **Synchroniser les versions** : `project(NeoST VERSION x.y.z)` dans
    `CMakeLists.txt` et « Version courante : **x.y.z** » en tête du `CHANGELOG.md`.
    Mettre aussi à jour `versionName` et `versionCode` dans `packaging/android/app/build.gradle`.
-   Le code vaut majeur × 10 000 + mineur × 100 + correctif.
+   Le code vaut majeur × 10 000 + mineur × 100 + correctif. Reporter la version dans
+   `display_version` de `src/libretro/neost_libretro.info` et lancer `python3 tools/check_libretro_info.py`.
    `check_release.py` exige que les numéros de CMake et du CHANGELOG soient égaux **et** égaux à la dernière en-tête
    `## x.y.z — …`.
 3. ⚠ **Reconfigurer, puis contrôler `--version`.** `NEOST_VERSION_STR` est une variable de
@@ -41,10 +42,10 @@ peut déjà écrire un format plus récent.
    pas la liste des commits.
    `CHANGELOG.md` ne garde que « Après la x.y.z » et la version courante, rangées par domaine (sous-titres `###`).
    Les versions closes sont archivées telles quelles, une série par fichier, sous `docs/archive/CHANGELOG_*.md`
-   (0.7, 0.6, 0.5 et avant, depuis le 2027-01-01). En ouvrant une nouvelle version : renommer « Après la x.y.z »
+   (0.8, 0.7, 0.6, 0.5 et avant, depuis le 2027-01-01). En ouvrant une nouvelle version : renommer « Après la x.y.z »
    en son en-tête `## x.y.z — … (date)`, rouvrir une section « Après la x.y.z » au-dessus, déplacer sans la récrire
-   la version précédente à la tête de l'archive de sa série (fichier à créer quand la série commence : il n'y a
-   pas encore de `CHANGELOG_0.8.md` ; liens recalés : `docs/X.md` devient `../X.md`, le reste `../../…`) et ajouter sa ligne au tableau « Versions archivées » du `CHANGELOG.md`.
+   la version précédente à la tête de l'archive de sa série (fichier à créer quand la série commence,
+   liens recalés : `docs/X.md` devient `../X.md`, le reste `../../…`) et ajouter sa ligne au tableau « Versions archivées » du `CHANGELOG.md`.
    Écrire aussi `docs/release-notes/x.y.z.md` (anglais, le texte de la Release GitHub) et
    mettre à jour le bandeau du `README.md` (« Latest release **x.y.z** (date) », lien vers
    ces notes, ligne « x.y.z writes **vNNN save states** »). `check_release.py` échoue tant

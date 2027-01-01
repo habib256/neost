@@ -96,7 +96,7 @@ sont dans [Contrôle différentiel](DSP56001_HI.md#contrôle-différentiel). Pro
 du 29 décembre, antérieur aux changements du port hôte, relève 2 703 instructions divergentes
 sur 37 749 (`--seeds 150 --insns 5000`). Il est identique à celui du cœur NeoST `5dc51117b`
 compilé avec le même script de liaison
-([CHANGELOG](../CHANGELOG.md#falcon-port-hôte-du-dsp--sonde-hiprobe-contrôle-différentiel-et-banc-dsp_lockstep-2026-12-29)).
+([CHANGELOG](archive/CHANGELOG_0.8.md#falcon-port-hôte-du-dsp--sonde-hiprobe-contrôle-différentiel-et-banc-dsp_lockstep-2026-12-29)).
 Son premier écart concerne le bit 13 du masque des interruptions mémorisées.
 [D] Hatari `36a8acf0`, `src/falcon/dsp_core.h:176` et `dsp_core.c:619`
 initialisent le masque à $8004C00E. NeoST retient $8004E00E pour mémoriser
