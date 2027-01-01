@@ -82,6 +82,7 @@
 #include "gui/AppConfig.hpp"
 #include "util/MouseScale.hpp"
 #include "util/RomProbe.hpp"
+#include "io/KryoFlux.hpp"
 #include "gui/StKeys.hpp"   // neost.cfg : structure, analyse, écriture, profils
 
 namespace fs = std::filesystem;
@@ -3344,12 +3345,16 @@ static void handleDrops(App& A, Frame& F) {
             for (auto& ch : ext) ch = (char)std::tolower((unsigned char)ch);
             if (paintFileExtension(ext)) {
                 requestPaintFile(A, d);
-            } else if (neost::romprobe::isFloppyImageExtension(ext)) {
+            } else if (neost::romprobe::isFloppyImageName(d)) {
                 addFloppy(d);
             } else if (neost::archive::isArchiveName(d)) {
                 // Les disquettes passent en A/B. Un ZIP de programmes fournit
                 // le même dossier GEMDOS qu'un dépôt direct de ce dossier.
                 for (const std::string& f : archiveDisks(A, d, &reqMountGemdos)) addFloppy(f);
+            } else if (ext == ".raw" && !kryoflux::firstTrack(d).empty()
+                       && fs::is_regular_file(kryoflux::firstTrack(d), ec)) {
+                // Une piste supplémentaire déposée avec la première ne doit jamais devenir un disque dur.
+                ignored.push_back(fs::path(d).filename().string());
             } else if (ext == ".hd" || ext == ".acsi" || ext == ".vhd" || ext == ".raw") {
                 (ext == ".acsi" && !falcon ? F.reqMountAcsi : defaultDisk) = d;
             } else if (ext == ".scsi" && (tt || falcon)) {

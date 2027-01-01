@@ -323,7 +323,7 @@ std::vector<LibraryEntry> scanLibrary(const LibraryDirs& dirs, const std::string
             const auto ext = floppySearchKey(e.path().extension().string());
             const auto path = e.path().string();
             const auto rel = e.path().lexically_relative(base).generic_string();
-            if (neost::romprobe::isFloppyImageExtension(ext)) {
+            if (neost::romprobe::isFloppyImageName(path)) {
                 add(path, rel, Media::Floppy, catalog ? catalog->find(path) : nullptr);
             } else if (cdImageExtension(ext)) {
                 add(path, rel, Media::Cd);

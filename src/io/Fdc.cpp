@@ -52,6 +52,7 @@
 #include "io/WrittenTrack.hpp"
 #include "io/IpfImage.hpp"
 #include "io/ScpImage.hpp"
+#include "io/KryoFlux.hpp"
 #include "io/DiskImageCodec.hpp"
 #include "core/Cpu68k.hpp"
 #include "core/Bus.hpp"
@@ -760,6 +761,7 @@ std::string Fdc::imageCompanionPath(const std::string& path) {
     uint8_t header[16];
     file.read(reinterpret_cast<char*>(header), sizeof header);
     const auto size = static_cast<std::size_t>(file.gcount());
+    if (kryoflux::isFirstTrack(path)) return wd1772Companion(path);
     if (hasStxSignature(header, size) || ipf::hasCapsHeader(header, size) || scp::hasHeader(header, size))
         return wd1772Companion(path);
     return {};
@@ -817,6 +819,19 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         return false;
     }
 
+    const bool stream = kryoflux::isFirstTrack(path);
+    if (!stream && !kryoflux::firstTrack(path).empty()) {
+        neost::log::err("[FDC] select the first KryoFlux track (00.0.raw): %s\n", path.c_str());
+        return false;
+    }
+    if (stream) {
+        if (probe) return false;
+        std::string badTrack;
+        if (!kryoflux::load(path, raw, badTrack)) {
+            neost::log::err("[FDC] unreadable KryoFlux track: %s — not mounted.\n", badTrack.c_str());
+            return false;
+        }
+    }
     const bool isCaps = ipf::hasCapsHeader(raw.data(), raw.size());
     const bool isScp = scp::hasHeader(raw.data(), raw.size());
     const bool isStx = hasStxSignature(raw.data(), raw.size());
@@ -876,12 +891,12 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
     };
     if (isScp) {
         // SCP garde le flux : le séparateur du WD1772 en tire les cellules, puis le même lecteur.
-        fmt = "SCP";
+        fmt = stream ? "KryoFlux" : "SCP";
         std::vector<scp::Turn> turns;
         ipf::StxStats st;
         std::string err, warning;
         if (!scp::toTurns(raw, turns, &st, &err, &warning)) {
-            neost::log::err("[FDC] unreadable SCP image (%s): %s — not mounted.\n", err.c_str(), path.c_str());
+            neost::log::err("[FDC] unreadable %s image (%s): %s — not mounted.\n", fmt, err.c_str(), path.c_str());
             return false;
         }
         if (!warning.empty()) neost::log::err("[FDC] SCP image: %s: %s\n", warning.c_str(), path.c_str());

@@ -57,6 +57,7 @@ struct CellTrack {
     std::vector<uint16_t> timeNs;       // durée de chaque cellule (2000 ns nominal en DD)
     std::vector<std::vector<uint8_t>> otherTurns; // tours CTR suivants, cellules compactées
     std::vector<uint32_t> sampleDensity;         // carte commune des durées CTR
+    bool singleFluxTurn = false;                 // SCP ou STREAM sans second tour pour comparer
     bool ctRaw = false;                          // capture CTR : convention CAPSImg des trous courts
     // Capture de flux : cellules lues après l'index, pour un secteur à cheval. Vide : la piste reboucle sur elle-même.
     std::vector<uint8_t>  tail;

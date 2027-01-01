@@ -9,7 +9,14 @@
 // (c) 2026 VERHILLE Arnaud — projet NeoST (GPL 3).
 #include "io/ScpImage.hpp"
 
+#include "util/Crc32.hpp"
+
 #include <algorithm>
+#ifndef __EMSCRIPTEN__
+#include <atomic>
+#include <future>
+#include <thread>
+#endif
 #include <cstring>
 
 namespace scp {
@@ -162,6 +169,7 @@ void convertTrack(const std::vector<Revolution>& revs, unsigned resolution, unsi
         track.cylinder = cylinder;
         track.head = head;
         track.capturedDensity = density;
+        track.singleFluxTurn = count == 1;
         track.noise = perTurn[turn].empty();
         const std::size_t from = first[turn], to = first[turn + 1], end = to + kTailCells;
         track.cells.assign(cells.begin() + std::ptrdiff_t(from), cells.begin() + std::ptrdiff_t(to));
@@ -184,7 +192,7 @@ std::vector<uint8_t> fingerprint(const std::vector<uint8_t>& raw) {
     uint64_t hash = 0xCBF29CE484222325u;           // FNV-1a
     for (uint8_t b : raw) hash = (hash ^ b) * 0x100000001B3u;
     std::vector<uint8_t> out = {'S', 'C', 'P'};
-    for (uint64_t v : {hash, uint64_t(raw.size()), uint64_t(ipf::crc32(raw.data(), raw.size()))})
+    for (uint64_t v : {hash, uint64_t(raw.size()), uint64_t(neost::crc32(raw.data(), raw.size()))})
         for (int shift = 0; shift < 64; shift += 8) out.push_back(uint8_t(v >> shift));
     return out;
 }
@@ -235,14 +243,49 @@ bool toTurns(const std::vector<uint8_t>& raw, std::vector<Turn>& out, ipf::StxSt
     for (const auto& track : tracks) high += looksHighDensity(track.revs, resolution);
     const unsigned density = 2 * high > tracks.size() ? 2 : 1;
 
-    for (const auto& track : tracks) {
+    // Chaque piste garde sa place, même quand les décodages finissent dans le désordre.
+    // Ne garder que le résultat compact, jamais les cellules des 168 pistes.
+    struct Result { std::vector<Turn> turns; ipf::StxStats stats{}; };
+    std::vector<Result> results(tracks.size());
+    auto decode = [&](std::size_t i) {
+        const auto& track = tracks[i];
+        auto& result = results[i];
         std::vector<ipf::CellTrack> turns;
         convertTrack(track.revs, resolution, density, int(track.index / 2), int(track.index & 1), turns);
-        for (std::size_t turn = 0; turn < turns.size(); ++turn) {
-            std::vector<uint8_t> one;
-            std::vector<ipf::TrackRev> revs;
-            ipf::StxStats st;
-            if (!ipf::toStx({std::move(turns[turn])}, one, &revs, &st)) return fail("unreadable track");
+        std::vector<ipf::CellTrack> single(1);
+        for (auto& cells : turns) {
+            single.front() = std::move(cells);
+            auto& turn = result.turns.emplace_back();
+            if (!ipf::toStx(single, turn.stx, &turn.revs, result.turns.size() == 1 ? &result.stats : nullptr))
+                return false;
+        }
+        return true;
+    };
+#ifndef __EMSCRIPTEN__
+    // Borner les tampons simultanés sur téléphone. Le fil appelant participe aussi.
+    std::atomic<std::size_t> next{0};
+    auto worker = [&] {
+        for (;;) {
+            const auto i = next.fetch_add(1, std::memory_order_relaxed);
+            if (i >= tracks.size()) return true;
+            if (!decode(i)) return false;
+        }
+    };
+    const auto workers = std::min({4u, std::thread::hardware_concurrency(), unsigned(tracks.size() / 4)});
+    std::vector<std::future<bool>> jobs;
+    for (unsigned i = 1; i < workers; ++i) jobs.push_back(std::async(worker));
+    bool ok = worker();
+    for (auto& job : jobs) if (!job.get()) ok = false;
+    if (!ok) return fail("unreadable track");
+#else
+    for (std::size_t i = 0; i < tracks.size(); ++i)
+        if (!decode(i)) return fail("unreadable track");
+#endif
+    for (auto& result : results) {
+        const auto& st = result.stats;
+        for (std::size_t turn = 0; turn < result.turns.size(); ++turn) {
+            auto& one = result.turns[turn].stx;
+            auto& revs = result.turns[turn].revs;
             if (turn == out.size()) out.push_back({std::vector<uint8_t>(one.begin(), one.begin() + 16), {}});
             else ++out[turn].stx[10];
             out[turn].stx.insert(out[turn].stx.end(), one.begin() + 16, one.end());

@@ -337,6 +337,11 @@ too: its images are unpacked once into `archives/` next to `neost.cfg`, the firs
 a second in B. Disks named as a set, *(Disk 1 of 2)* or *_a* and *_b*, follow each other
 with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd> or the status bar. IPF uses NeoST's own decoder, no libcapsimage.
 
+**KryoFlux STREAM.** On desktop, open the first track (for example, `track00.0.raw`).
+Keep all tracks together in the same folder or ZIP, with a common filename prefix.
+NeoST reads up to five complete revolutions per track and saves writes to
+`track00.0.raw.wd1772`. Other `.raw` hard disk images such as `disk.raw` retain their usual handling.
+
 **Code wheels.** Open **Cheats → Code wheel** to try the example or load a local
 UTF-8 TSV file. Enter an outer label, an inner label, and an answer on each row.
 Each combination can appear once. The rings follow the order in which the labels

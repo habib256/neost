@@ -4,6 +4,8 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "util/ArchiveDisks.hpp"
+#include "io/KryoFlux.hpp"
+#include <unordered_set>
 #include "util/Utf8Io.hpp"
 
 #include "util/Archive.hpp"
@@ -342,6 +344,34 @@ bool unpackArchive(const std::string& archive, const std::string& cacheRoot, Arc
     }
     if (found.empty()) return fail(allowGemdos && !hasFloppy
         ? "no floppy image or PRG/TOS program in the archive" : "no floppy image in the archive");
+    // Une capture STREAM forme une seule disquette. Extraire ses pistes annexes
+    // avant de publier la première dans le cache, sans y ajouter les .raw de disques durs.
+    std::unordered_set<std::string> streams;
+    for (const auto& f : found)
+        if (kryoflux::isFirstTrack(f.rel)) streams.insert(f.rel);
+    if (!streams.empty()) {
+        uint64_t total = 0;
+        for (const auto& f : found) total += reader.members()[f.index].size;
+        std::vector<Found> siblings;
+        for (std::size_t i = 0; i < reader.members().size(); ++i) {
+            const auto& member = reader.members()[i];
+            if (member.directory) continue;
+            const auto rel = safeMemberPath(member.name);
+            const auto first = kryoflux::firstTrack(rel);
+            if (first == rel || !streams.count(first)) continue;
+            total += member.size;
+            if (member.size > (2u << 20) || total > Reader::kMaxUnpacked)
+                return fail("KryoFlux archive too large");
+            siblings.push_back({{}, rel, i});
+        }
+        for (const auto& f : siblings) {
+            std::error_code ec;
+            if (fs::is_regular_file(root / f.rel, ec)) continue;
+            std::vector<uint8_t> data;
+            if (!reader.extract(f.index, data, &e)) return fail(f.rel + ": " + e);
+            if (!writeIfAbsent(root / f.rel, data)) return fail("cannot write " + f.rel);
+        }
+    }
     std::sort(found.begin(), found.end(), [](const Found& a, const Found& b) { return a.key < b.key; });
     std::string lastErr;
     for (const Found& f : found) {

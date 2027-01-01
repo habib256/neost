@@ -6,6 +6,7 @@
 #include "io/Fdc.hpp"
 #include "io/Mfp.hpp"
 #include "io/ScpImage.hpp"
+#include "io/KryoFlux.hpp"
 #include "io/StxImage.hpp"
 
 #include <algorithm>
@@ -158,6 +159,22 @@ int testScpImage() {
     for (std::size_t i = 0; i < 3; ++i) t.equal("nine sectors on track 3 side 1", goodSectors(turns, i, 3, 1), 9);
     t.equal("stats count the first turn", stats.sectors, 9);
 
+    // Retirer quelques transitions dans les données du premier secteur.
+    auto weak = plain;
+    std::fill_n(weak.begin() + 140 * 16, 9, 0);
+    t.equal("short gap", read(buildScp({{7, {weak}}})), 1);
+    t.equal("one weak sector", stats.fuzzySectors, 1);
+    t.equal("eight intact sectors", goodSectors(turns, 0, 3, 1), 8);
+    if (!turns.empty() && !turns.front().revs.empty()) {
+        const auto& rev = turns.front().revs.front();
+        t.equal("sector mask", long(rev.weakFields.size()), 1);
+        t.equal("track mask", std::any_of(rev.readTrackStable.begin(), rev.readTrackStable.end(),
+                                           [](uint8_t b) { return b != 255; }), 1);
+    }
+    t.equal("captured variation", read(buildScp({{7, {weak, plain}}})), 1);
+    t.equal("no inferred mask on multiple turns", stats.fuzzySectors, 0);
+    t.equal("intact second turn", goodSectors(turns, 1, 3, 1), 9);
+
     // La vitesse et la résolution de la capture ne changent pas le disque.
     for (const Shape& shape : {Shape{6'666'667, 1, 0x05}, Shape{8'000'000, 2}, Shape{7'760'000, 1}, Shape{8'240'000, 1}}) {
         t.equal("capture speed or resolution", read(buildScp({{0, {makeTrack(0, 0, 9, 6250)}}}, shape)), 1);
@@ -248,6 +265,48 @@ int testScpImage() {
     t.equal("mounted", fdc.loadImage(path, 0), 1);
     t.equal("companion file", Fdc::imageCompanionPath(path) == (dir / "Disk.wd1772").string(), 1);
     t.equal("plain file named .scp", fdc.loadImage(write("Fake.scp", std::vector<uint8_t>(737280, 0)), 1), 0);
+    // Deux impulsions hors bande après les données. Le deuxième index tombe
+    // entre la dernière transition et la fin du tour. Inclure les trois NOP.
+    auto stream = [](const Cells& cells) {
+        Cells data{8, 9, 0, 10, 0, 0};
+        unsigned last = 0;
+        for (unsigned i = 0; i < cells.size(); ++i) {
+            if (!cells[i]) continue;
+            const unsigned now = i * 48 + 24, gap = now - last;
+            if (gap > 255) data.push_back(uint8_t(gap >> 8));
+            data.push_back(uint8_t(gap));
+            last = now;
+        }
+        const unsigned pos = unsigned(data.size());
+        for (unsigned i : {0u, 1u}) {
+            data.insert(data.end(), {13, 2, 12, 0});
+            const auto off = data.size();
+            data.resize(off + 12);
+            put(data, off, i ? pos : 6);
+            put(data, off + 4, i ? 4800000 - last : 0);
+        }
+        data.insert(data.end(), {13, 3, 8, 0});
+        data.resize(data.size() + 8);
+        put(data, data.size() - 8, pos);
+        data.insert(data.end(), {13, 13, 13, 13});
+        return data;
+    };
+    auto bytes = stream(makeTrack(0, 0, 9, 6250));
+    const auto first = write("track00.0.raw", bytes);
+    write("track00.1.raw", stream(makeTrack(0, 1, 9, 6250)));
+    Cells converted;
+    t.equal("raw hard disk is distinct", kryoflux::isFirstTrack("disk.raw"), 0);
+    t.equal("one entry per set", kryoflux::isFirstTrack("track00.1.raw"), 0);
+    t.equal("STREAM conversion", kryoflux::load(first, converted, err) && read(converted), 1);
+    for (int side : {0, 1}) t.equal("STREAM sectors", goodSectors(turns, 0, 0, side), 9);
+    t.equal("STREAM side alone refused", fdc.loadImage((dir / "track00.1.raw").string(), 1), 0);
+    t.equal("STREAM mount", fdc.loadImage(first, 1), 1);
+    t.equal("STREAM companion", Fdc::imageCompanionPath(first) == first + ".wd1772", 1);
+    bytes[bytes.size() - 8] = 1;
+    write("track00.1.raw", bytes);
+    t.equal("transfer failure", kryoflux::load(first, converted, err), 0);
+    write("track00.1.raw", {13, 2, 12, 0, 0});
+    t.equal("short index block", kryoflux::load(first, converted, err), 0);
     std::filesystem::remove_all(dir, ec);
 
     std::printf("[scp] %d checks, %d FAIL\n", t.count, t.failures);

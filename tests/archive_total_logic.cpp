@@ -84,6 +84,10 @@ int testArchiveTotal() {
     for (int i = 0; i < 300; ++i) docs.push_back("doc" + std::to_string(i) + ".bin");
     eq("documents ignorés", unpack(docs, 1u << 20, 1u << 20, disks), true);
     eq("une disquette", int64_t(disks.size()), 1);
+    eq("STREAM : une entrée par disque", unpack({"raw/t00.0.raw", "raw/t01.1.raw", "hd.raw", "u00.1.raw"},
+        512, 512, disks) && disks.size() == 1 && fs::path(disks.front()).filename() == "t00.0.raw"
+        && fs::exists(fs::path(disks.front()).parent_path() / "t01.1.raw")
+        && !fs::exists(fs::path(disks.front()).parent_path().parent_path() / "hd.raw"), true);
     // Plus gros qu'une image montable (Fdc::loadImage, 8 Mo) : pas extrait.
     eq("membre de 9 Mo", unpack({"big.st"}, 9u << 20, 9u << 20, disks), false);
 

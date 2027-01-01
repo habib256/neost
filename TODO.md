@@ -1060,8 +1060,8 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
   directement avec une offre d'aide ; le paquet publié passe `--only hdui,statedisk,gemdos`.
 - **Vérifier un état sauvegardé juste après l'écriture** · P3 ⭘ — le relire et contrôler son CRC
   (déjà vérifié au chargement) ; un état raté est supprimé et le menu le dit, comme BMAtariST 0.1.1.
-- **Format KryoFlux STREAM (`.raw`, flux magnétique)** · P3 ⭘ — un fichier par piste, toujours absent. `ScpImage` lit déjà
-  le flux des `.scp` : il reste le conteneur. Jouer aussi en SCP un titre à bits faibles, sur une capture de plusieurs tours.
+- **Validation des captures de flux** · P3 ⭘ — comparer une capture KryoFlux STREAM native au disque de référence.
+  Jouer en SCP un titre à bits faibles, puis comparer le masque estimé sur un tour aux variations relevées sur plusieurs tours.
 - **Page web : lien vers les licences** · P3 ⭘ — la page web ne **renvoie** vers aucune licence
   (`web/shell.html` ne cite ni GPL ni licence, revérifié le 2027-01-01). UX, pas conformité : les trois
   fichiers sont livrés dans `wasm/licenses/` depuis le 2026-09-01, ce qui satisfait la GPL ; un lien en

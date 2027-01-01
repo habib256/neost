@@ -215,8 +215,7 @@ std::vector<std::string> scanDiskImages(const std::vector<std::string>& dirs,
             const fs::directory_entry& e = *it;
             std::error_code e3;
             if (e.is_regular_file(e3)) {
-                const std::string ext = lowerOf(e.path().extension().string());
-                if (neost::romprobe::isFloppyImageExtension(ext)) {
+                if (neost::romprobe::isFloppyImageName(e.path().string())) {
                     add(e.path().string());
                 } else if (!archiveCache.empty() && archive::isFloppyArchiveName(e.path().string())) {
                     // Archive : ses disquettes si elles sont déjà extraites, sinon
