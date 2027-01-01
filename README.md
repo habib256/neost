@@ -359,6 +359,15 @@ square PNGs with transparent corners, up to 1024 × 1024 pixels. Put
 each ring's first position at twelve o'clock and space its other positions evenly
 clockwise. Use the arrows or selectors to align the rings and copy the answer.
 
+**Local library.** In **Cheats → Code wheel → Library**, NeoST lists local TSV files
+and reference cards from the `wheels/` folder next to `neost.cfg`. For scans that
+share the same canvas, use `dial.scan.tsv`, `dial.scan.outer.png` and
+`dial.scan.inner.png`. Both discs rotate at full size. An optional
+`dial.scan.background.png` stays fixed. If the answers are printed on the disc,
+use just the `outer` and `inner` columns to list each selector's positions.
+For a card or booklet, use `guide.card.png`, `guide.card.2.png`, and so on
+(up to 256 pages, 2048 pixels per side). Hover over a scan or card to magnify it.
+
 **Hard disks.** Drop a *folder* on the window and it becomes **C:** through GEMDOS
 redirection. A ZIP with a `.prg` or `.tos` and no floppy image is unpacked and
 mounted the same way, with its companion files. Open the program from the Atari desktop.
