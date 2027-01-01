@@ -1650,8 +1650,8 @@ void Fdc::setIntrqLine(bool on) {
 // [B] Atari, « Atari Computer System Interface (ACSI) », notes d'application, 27 sept. 1985
 //     (Atari_ACSI_AppNotes_1985.pdf, sha256 a027f606), p. 2 : IRQ active basse, rappel de 1 kΩ côté initiateur ; p. 4-5 : la cible relâche IRQ au
 //     front descendant de /CS suivant (octet de commande ou lecture du statut).
-// [D] Hatari mfp.c MFP_Main_Compute_GPIP5_FDC_HDC @ 36a8acf0 (deux lignes, b83e3cc7) ; Hatari ne
-//     relâche pas l'IRQ ACSI à la lecture du statut, NeoST suit la note d'application.
+// [D] Hatari mfp.c MFP_Main_Compute_GPIP5_FDC_HDC @ 36a8acf0 (deux lignes, b83e3cc7) ; depuis 893432a4
+//     (23 décembre 2026), Hatari relâche aussi l'IRQ ACSI à la lecture du statut.
 void Fdc::fdcSetIrq(uint8_t source) {
     const bool was = irqSignal_ != 0;
     if (source == IRQ_HDC)        irqSignal_ |= IRQ_HDC;

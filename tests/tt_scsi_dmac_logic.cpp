@@ -2,6 +2,9 @@
 // [B] Atari, TT030 Hardware Reference Manual, juin 1990, § II.6.1 (p. 10-11 du PDF) et
 //     § V (p. 25) : b et z en lecture seule, effacés par la lecture ; DMA coupé sur erreur
 //     de bus et à la fin du compte ; GPIP5 du MFP2 actif bas tant que b ou z est posé.
+// [B] Atari, « Design Specification for the TT DMAC » (TTDMA.TXT, sha256 ca6389ff…) : b et z « cleared by read »,
+//     le dépassement seul « cleared by read or write ».
+// [A] rapporté : essais de N. Pomarède et C. Zietz sur un TT, Hatari ad468db6 (21 décembre 2026).
 #include "core/Machine.hpp"
 #include "TestTemp.hpp"   // dossiers temporaires par processus
 #include "core/Rewind.hpp"
@@ -78,5 +81,48 @@ int testTtScsiDmac() {
     const unsigned after = ctrl();
     check(after == 0x00, "z cleared by the first read", after);
     check(gpip5() == 1, "GPIP5 released after the read", gpip5());
+
+    // Une écriture du registre garde b et z, et l'interruption avec eux.
+    auto selectRead = [&] {
+        m->reset();
+        reg(0, 0x81); reg(1, 0x05); reg(1, 0x01);
+        for (uint8_t b : {0x08, 0x00, 0x00, 0x01, 0x01, 0x00}) { reg(0, b); reg(1, 0x11); reg(1, 0x01); }
+        reg(1, 0); reg(3, 1);
+    };
+    selectRead();
+    dmaw(0x15, 0); pointer(0x00C00000u); count(512);
+    reg(2, 0x0A); reg(7, 0);
+    dmaw(0x15, 0x02);
+    dmaw(0x15, 0xC0);                                      // ni coupé ni posé par l'écriture
+    check(gpip5() == 0, "a control write keeps the interrupt", gpip5());
+    pointer(0x10000u);
+    dmaw(0x15, 0x02);                                      // b encore posé : le DMA repart quand même
+    check(m->bus.read8(0x101FFu) == 0x5A, "a stale status bit does not block the next DMA", 0);
+    const unsigned both = ctrl();
+    check(both == 0xC0, "b kept by writes, z added at terminal count", both);
+    check(ctrl() == 0 && gpip5() == 1, "one read clears both", 0);
+    dmaw(0x15, 0xC0);
+    check(ctrl() == 0, "b and z are read only", 0);
+
+    // Le compte mis à zéro par le CPU pose z si le DMA est armé, pas sinon. Même puce côté SCC ($FF8C00).
+    for (const uint32_t base : {0xFF8700u, 0xFF8C00u}) {
+        const unsigned line = base == 0xFF8700u ? 5 : 2;
+        m->reset();
+        auto w = [&](unsigned off, uint8_t v) { m->bus.write8(base + off, v); };
+        auto status = [&] { return unsigned(m->bus.read8(base + 0x15)); };
+        auto pin = [&] { return (m->bus.read8(0xFFFA81u) >> line) & 1u; };
+        w(0x0D, 0x20); w(0x0D, 0x00);
+        check(status() == 0 && pin() == 1, "count zeroed with DMA off: no z", base & 0xFF);
+        w(0x0D, 0x20); w(0x15, 0x02);
+        w(0x0D, 0x00); w(0x0F, 0x60);                      // $2000 → $0000 → $0060 : z reste posé
+        check(pin() == 0, "count zeroed with DMA on: interrupt", pin());
+        const unsigned got = status();
+        check(got == 0x42, "count zeroed with DMA on: z set, DMA still armed", got);
+        check(pin() == 1, "interrupt released by the read", pin());
+        w(0x0F, 0x00); w(0x0F, 0x00);
+        check(status() == 0x42, "z set again on the next zero", 0);
+        w(0x0F, 0x00);
+        check(status() == 0x02, "zero written over zero: no z", 0);
+    }
     return failures;
 }

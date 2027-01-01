@@ -1141,7 +1141,7 @@ pas d'écart ouvert.
 - **Interruptions NCR et DMAC au second MFP** · voulu [B] · 2026-11-28 — la
   cartouche Atari vérifie deux interruptions séparées après un DMA. Hatari
   `ncr5380.c:1178-1223 @ 36a8acf0` expose la ligne NCR mais ne lève pas celle
-  du DMAC pour le compte zéro. NeoST `TtScsi::syncIrq` pilote les deux lignes.
+  du DMAC pour le compte zéro ; il le fait depuis `2e709630` et `ad468db6` (décembre 2026), d'accord avec NeoST. NeoST `TtScsi::syncIrq` pilote les deux lignes.
   Source [B] *Atari TT030 Computer Field Service Manual*, C302483-001 rév. B,
   §3 « SCSI TEST (I) ». Garde fonctionnelle : `tools/run_tt_scsi.py` vérifie
   les deux bits IPR et l'acquittement du NCR.

@@ -28,7 +28,9 @@ void TtScsi::syncIrq(Bus& bus) const {
 
 void TtScsi::runDma(Bus& bus) {
     bool send = false;
-    if (!(dmaControl_ & kDmaEnable) || (dmaControl_ & (kDmaComplete | kDmaBusError)) || !count_ ||
+    // [F] Un b ou un z resté posé ne bloque pas un nouveau DMA : aucune pièce ne le dit. Tranché par un transfert
+    //     lancé sur un TT sans relire $FF8715 après le précédent.
+    if (!(dmaControl_ & kDmaEnable) || !count_ ||
         !dmaRequest(send) || send != bool(dmaControl_ & kDmaWrite)) return;
     const bool receive = !send;
 
@@ -117,9 +119,18 @@ void TtScsi::write(Bus& bus, uint32_t addr, uint8_t value) {
         if (reg < 16 && (reg & 1)) {
             uint32_t& dst = reg < 8 ? pointer_ : count_;
             const unsigned shift = 24 - ((reg & 7) / 2) * 8;
+            const uint32_t before = dst;
             dst = (dst & ~(0xFFu << shift)) | (uint32_t(value) << shift);
+            // [A] rapporté : essais de N. Pomarède et C. Zietz sur un TT, Hatari ad468db6 (21 décembre 2026) : DMA
+            //     armé, un compte mis à zéro par le CPU pose z, même entre deux octets d'une nouvelle valeur.
+            if (reg >= 8 && (dmaControl_ & kDmaEnable) && before && !count_) {
+                dmaControl_ |= kDmaComplete;
+                syncIrq(bus);
+            }
         } else if (reg == 21) {
-            dmaControl_ = value & (kDmaWrite | kDmaEnable);
+            // [B] TTDMA.TXT (sha256 ca6389ff…), carte des registres : b et z « cleared by read », le dépassement seul
+            //     « cleared by read or write ». [A] rapporté : même essai sur TT, l'écriture garde les bits 6 et 7.
+            dmaControl_ = uint8_t((dmaControl_ & (kDmaComplete | kDmaBusError)) | (value & (kDmaWrite | kDmaEnable)));
             if (dmaControl_ & kDmaEnable) runDma(bus);
             syncIrq(bus);
         }
