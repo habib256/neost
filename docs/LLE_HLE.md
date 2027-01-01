@@ -18,7 +18,11 @@ La question n'est pas « est-ce bien fait ? » mais « **à qui parle le logicie
 Le [SCC Z85C30](IMPLEMENTED.md#mega-st--mega-ste--rtc-scu-cache-scc) relève de L1. Il cherche les motifs de
 synchronisation bit par bit et calcule les CRC. Sur la voie A du TT, le [SDLC](TT_BRINGUP.md#trames-sdlc-sur-le-port-lan)
 gère la FIFO de statut et cadence les caractères au débit nominal de la DPLL. La phase du signal reste à mesurer.
-La [Nova ET4000](NOVA.md) relève de L1, avec un retour vertical approximatif. Les [NatFeats](WORKSTATION.md)
+[F] Débit nominal sans asservissement à un front (`src/io/Scc.cpp`, `Scc::serialPeriod`) : une capture de l'horloge au fil
+sur le SCC d'un TT trancherait, item du TODO « SCC, restes ».
+La [Nova ET4000](NOVA.md) relève de L1, avec un retour vertical approximatif. [F] Horloge fixe d'environ 60 Hz pour le
+statut de retrace (`src/io/Nova.cpp`, port `$3DA`) : un relevé des quatre fronts VGA et du quartz par mode lèverait
+l'approximation. Les [NatFeats](WORKSTATION.md)
 relèvent de H2, y compris le pilote fVDI virtuel, le presse-papiers, HostFS et Ethernet.
 
 L0 à L2 forment le bas niveau (LLE), H1 et H2 le haut niveau (HLE). **Un H1 n'est pas une faute** : sans la ROM du clavier,
@@ -32,8 +36,24 @@ logiciel voit la différence.
 | Clavier | L0, `roms/ikbd.rom` (page web, libretro, Android : le fichier de l'utilisateur) | H1, par défaut | les programmes envoyés au 6301 tournent ; vraies latences | il faut la ROM ; environ 0,1 ms par trame |
 | Lecteur de disquette | L1, par défaut | H1, « Fast FDC » | protections et chargeurs qui chronomètrent le disque | l'attente d'un vrai lecteur |
 
-**Où se bascule le clavier.** Bureau : **Emulation levels** et `real_keyboard=` de `neost.cfg` (ROM dans `roms/`).
-Headless : `--ikbd-rom FICHIER`. Page web (2026-12-19) : bloc **Keyboard processor** de « More settings » — liste
+**Où se bascule le clavier.** Nulle part la ROM n'est livrée : elle vient de l'utilisateur, et le cœur la reconnaît
+partout de la même façon (4 096 octets et CRC-32, `Ikbd::isMcuRom`) ou la refuse, le clavier simulé restant alors en place.
+
+| Frontend | Bascule | ROM | Banc | Détail |
+| --- | --- | --- | --- | --- |
+| Bureau | fenêtre **Emulation levels**, `real_keyboard=` de `neost.cfg` | `roms/ikbd.rom` | | |
+| Headless | `--ikbd-rom FICHIER` | le fichier nommé | `tools/run_ikbd_menus.py` | |
+| Page web | bloc **Keyboard processor** de « More settings » | sélecteur **Keyboard ROM…** ou dépôt sur l'écran | `check_web_jspi.mjs --only ikbdrom` | [ci-dessous](#page-web--la-rom-vient-de-lutilisateur) |
+| Libretro | option **Keyboard processor** (`neost_ikbd`) | `system/neost/ikbd.rom` (ou `IKBD.ROM`) | cas `ikbd_*` de `tools/run_libretro.py` | [Entrées et clavier virtuel](LIBRETRO.md#entrées-et-clavier-virtuel) |
+| Android | page ROM du menu, section **KEYBOARD** | *LOAD KEYBOARD ROM...*, gardée sous `files/data/ikbd.rom` | recette jouée sur l'émulateur Android | [Vrai processeur du clavier](../packaging/android/README.md#vrai-processeur-du-clavier) |
+
+L'état du 6301 fait partie de l'état sauvegardé depuis le format v96 (`Ikbd::serializeMcu`) : brancher la bascule dans
+un frontend ne change pas `kStateVersion`. Le cœur refuse un état pris avec l'autre clavier (« keyboard processor: same
+ROM setting required », rendu par `Machine::lastStateError`).
+
+### Page web : la ROM vient de l'utilisateur
+
+Page web (2026-12-19) : bloc **Keyboard processor** de « More settings » — liste
 *simulated* / *real HD6301*, sélecteur **Keyboard ROM…**, ou dépôt sur l'écran d'un fichier de 4 096 octets. La page ne
 livre jamais la ROM : l'utilisateur fournit la sienne, le cœur la reconnaît comme ailleurs (taille et CRC-32,
 `Ikbd::isMcuRom`) ou la refuse, et le clavier simulé reste alors en place, avec le motif dans la page. Gardée dans
@@ -42,26 +62,6 @@ illisible ou absente au retour : clavier simulé, et la page le dit. Changer de 
 (ses états portent l'autre réglage). `tools/stage_web_data.py` écarte de `wasm/data/` tout fichier qui est cette ROM,
 même posé à la racine de `roms/` d'un build local. Banc `check_web_jspi.mjs --only ikbdrom` (refus d'un faux fichier de
 4 Ko, ROM locale acceptée, pointeur GEM déplacé par la souris à travers le HD6301, ROM gardée puis oubliée).
-
-Libretro (2026-12-19) : option **Keyboard processor** (*Simulated*, *Real (needs ikbd.rom)*), ROM du joueur dans
-`system/neost/ikbd.rom` (ou `IKBD.ROM`), relue à chaque contenu et à chaque changement de l'option. Absente ou refusée :
-message à l'écran, clavier simulé. L'option s'applique à chaud (le clavier redémarre). L'état du 6301 est déjà dans
-l'état sauvegardé (`Ikbd::serializeMcu`, format v96) : aucun changement de `kStateVersion`. Un état pris avec l'autre
-clavier, refusé par le cœur (« keyboard processor: same ROM setting required », que `Machine::lastStateError` dit
-désormais), se reprend en passant la machine dans le mode de l'état ; le mode de l'état reste jusqu'au prochain
-changement de l'option, si bien qu'un retour arrière qui traverse le changement le défait. Sans ROM, un état du vrai
-processeur est refusé, avec un message, et la session reste intacte. Cas `ikbd_*` de `tools/run_libretro.py`, sautés
-sans ROM locale (`roms/ikbd.rom` ou `LIBRETRO_BENCH_IKBD_ROM`). `package_libretro.sh` refuse un paquet qui contiendrait
-la ROM.
-
-Android (2026-12-19) : page ROM du menu, section **KEYBOARD** (*KEYBOARD PROCESSOR* simulé ou réel, *LOAD KEYBOARD
-ROM...*). Le sélecteur de fichiers du système (`ACTION_OPEN_DOCUMENT`, sans permission) rend le fichier choisi, copié par
-`NeoSTActivity` dans `files/data/ikbd.rom.new` ; la boucle le reconnaît (`Ikbd::isMcuRom`), le garde sous
-`files/data/ikbd.rom` ou le refuse et l'efface. Mode gardé dans `keyboard.cfg`. Changer de clavier vide l'anneau du
-retour arrière, comme un changement de ROM système. `stage_assets.sh` (liste blanche) et `build_apk.sh` empêchent la ROM
-d'entrer dans l'APK. Joué sur l'émulateur Android (refus d'un faux fichier, ROM acceptée, souris et frappe à travers le
-HD6301, mode repris au lancement) ; recette et limite d'un accord simultané dans
-[packaging/android/README.md](../packaging/android/README.md#vrai-processeur-du-clavier).
 
 ## Classer une partie
 

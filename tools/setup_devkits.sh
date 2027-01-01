@@ -5,7 +5,8 @@
 #
 #  POURQUOI (purge copyright 2026-08-30). `dev/reservoir-gods` et `dev/agt`
 #  étaient vendorisés dans le dépôt — sans licence explicite ni droit de
-#  redistribution établi (cf. TODO § BLOQUANT RELEASE). La purge les retire de
+#  redistribution établi (ancien § BLOQUANT RELEASE du TODO, soldé : cf.
+#  docs/archive/CHANGELOG_0.6.md « La purge »). La purge les retire de
 #  l'historique public ; ce script les remet en place sur une machine fraîche,
 #  exactement comme `setup_hatari.sh` le fait pour l'oracle. Même contrat :
 #  gitignoré, épinglé au commit, idempotent.

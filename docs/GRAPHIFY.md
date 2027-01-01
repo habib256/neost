@@ -3,7 +3,10 @@
 Graphify indexe localement les fonctions, classes et relations du code avec un
 parseur syntaxique (AST). Aucun modèle ni appel API n'a servi à cette génération.
 Le graphe aide à explorer les dépendances et préparer une modification ; il ne
-valide ni l'émulation ni l'exhaustivité des appels résolus.
+valide ni l'émulation ni l'exhaustivité des appels résolus. Une relation
+inférée se vérifie dans les sources avant toute décision technique, et les
+fichiers générés ne sont pas une source de vérité matérielle : les références
+et méthodes de `CLAUDE.md` et `DEV.md` restent applicables.
 
 ## Consulter
 
@@ -18,12 +21,12 @@ Depuis la racine du dépôt :
 graphify query "Machine Bus Mfp" --budget 1500
 graphify explain "src/core/Bus.hpp::Bus"
 graphify path src_core_machine_machine src_core_bus_bus
-graphify update .
-graphify export wiki
+graphify update .        # après une modification du code : AST local
+graphify export wiki     # puis rafraîchir le wiki
 ```
 
 Si la commande n'est pas dans le PATH, elle est installée dans
-`/Users/gistair/.local/bin/graphify`.
+`~/.local/bin/graphify`.
 
 ## Périmètre et limites
 
@@ -38,12 +41,7 @@ les sauvegardes datées et les métadonnées locales d'exécution sont ignorés
 par `graphify-out/.gitignore`.
 
 Les documents et images n'ont pas fait l'objet d'une extraction sémantique.
-Le parseur a signalé 29 fichiers avec erreurs de syntaxe, notamment dans
-les sources LZMA et certains en-têtes Moira : leurs symboles ou relations peuvent être incomplets. Certains
-fichiers de données ou déclarations ne produisent aucun symbole. Les relations
-inférées doivent être vérifiées dans les sources avant une décision technique.
-
-Après une modification du code, lancer `graphify update .` (AST local), puis
-`graphify export wiki` pour rafraîchir le wiki. Les fichiers générés ne sont pas
-une nouvelle source de vérité matérielle : les références et méthodes de
-`CLAUDE.md` et `DEV.md` restent applicables.
+Le parseur a signalé 29 fichiers avec erreurs de syntaxe, notamment dans les
+sources LZMA et certains en-têtes Moira : leurs symboles ou relations peuvent
+être incomplets. Certains
+fichiers de données ou déclarations ne produisent aucun symbole.

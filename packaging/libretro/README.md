@@ -1,5 +1,10 @@
 # NeoST for RetroArch
 
+This file is the RetroArch user guide shipped in the core zip: installation and
+build, TOS images, the keyboard processor ROM, drive sounds, content formats and
+playlist directives, core options, controls and shaders. For the code of the libretro adapter, open `docs/LIBRETRO.md` in the
+NeoST repository.
+
 NeoST emulates the Atari ST, STE, Mega ST and Mega STE with a cycle-exact 68000,
 and the TT030 and Falcon030 with a 68030. NeoST's CI builds and tests the core.
 
@@ -25,9 +30,9 @@ cmake --build build-libretro --target neost_libretro -j
 `NEOST_LIBRETRO_ONLY` configures the core alone (no SDL2, GLFW or network code); the
 libretro buildbot uses the same option through `.gitlab-ci.yml`.
 
-Copy `neost_libretro.dylib` (macOS), `.so` (Linux or Android) or `.dll` (Windows) into
-RetroArch's **Cores** directory and `neost_libretro.info` into **Core Info**
-(**Settings → Directory** lists both).
+Copy the built `neost_libretro.dylib` (macOS), `.so` (Linux or Android) or `.dll`
+(Windows) and `neost_libretro.info` into the **Cores** and **Core Info**
+directories, as under [Install](#install).
 
 ## TOS
 
@@ -38,13 +43,12 @@ under `neost/`. EmuTOS is free: `etos192uk.img` or `etos192us.img` for
 an ST, `etos256uk.img` for an STE, `etos512us.img` or `etos512uk.img` for a
 TT030 or a Falcon030. Any Atari TOS image you own works too. With
 **Core Options → System → TOS** on *Automatic*, NeoST runs games with an Atari TOS in
-English when you have one for the machine (the UK version on an ST or STE: a US one
-runs at 60 Hz), otherwise with EmuTOS in English. Without content, it starts EmuTOS.
+English when you have one for the machine (the UK version on an ST or STE: on the
+colour ST models a US TOS starts at 60 Hz and a European one at 50 Hz, and most ST
+games were written for 50 Hz), otherwise with EmuTOS in English. Without content,
+it starts EmuTOS.
 For an AZERTY keyboard, choose `etos192fr.img` or `etos256fr.img` there. A real TOS
 runs more games than EmuTOS: Stunt Car Racer, for one, needs it.
-
-On the colour ST models, a US TOS starts at 60 Hz and a European one at
-50 Hz. Most ST games were written for 50 Hz.
 
 NeoST also accepts an existing `tos.img` at the root of **System/BIOS**.
 **System → Restart action** selects a cold boot or a warm reset that retains RAM.
@@ -92,15 +96,21 @@ empty, and with run-ahead each step is heard once.
 
 | File | What happens |
 |---|---|
-| `.st`, `.msa`, `.dim`, `.stx` (Pasti), `.ipf`, `.ctr` (CT Raw) | Inserted in drive A. Other disks of the same game in the same folder (`Disk 1 of 3`, `_a`/`_b`) join a playlist. |
+| `.st`, `.msa`, `.dim`, `.stt`, `.stx` (Pasti), `.ipf`, `.ctr` (CT Raw) | Inserted in drive A. Other disks of the same game in the same folder (`Disk 1 of 3`, `_a`/`_b`) join a playlist. |
 | `.m3u`, `.m3u8` | A playlist, one media entry per line. Use `disk.st | Label` to name a floppy or CD in Disc Control. Hard disks mount on successive targets of their bus. |
 | `.prg`, `.tos`, `.app`, `.gtp`, `.ttp` | Its folder becomes drive C:, and the program starts by itself. NeoST copies the folder once to `saves/neost/programs/` and mounts the copy, so your folder is never written; **Media → Program folder writes** can use the original folder instead. A folder over 256 MiB or 4096 files is not copied and C: is read-only. |
-| `.hd`, `.vhd`, `.raw`, `.acsi`, `.scsi`, `.ide` | A raw sector image. TT and Falcon use SCSI by default, and the ST models use ACSI. The extensions `.acsi`, `.scsi` and `.ide` select the bus explicitly. Automatic machine selection chooses a TT for `.scsi` and a Falcon for `.ide`. Writes stay in save states and reach the private copy in `saves/neost/harddisks/` when you close the content. |
+| `.hd`, `.vhd`, `.raw`, `.acsi`, `.ahd`, `.scsi`, `.shd`, `.ide` | A raw sector image. TT and Falcon use SCSI by default, and the ST models use ACSI. The extensions `.acsi` or `.ahd` (ACSI images), `.scsi` or `.shd` (SCSI images) and `.ide` select the bus explicitly. Automatic machine selection chooses a TT for `.scsi` and a Falcon for `.ide`. Writes stay in save states and reach the private copy in `saves/neost/harddisks/` when you close the content. |
 | `.iso`, `.cue` | A CD on SCSI ID 6 of the TT or Falcon. **System → Falcon030 CD-ROM drive** can use ATAPI instead. A standalone CD selects the Falcon automatically. Disc Control ejects and inserts CDs unless the Atari has locked the drive. |
 | `.stc`, `.cart` | A cartridge. |
 | `.gem` | An empty marker file next to a folder of the same name. The folder becomes an Atari GEMDOS drive, copied like a program folder (see above). |
 | `.gemdos` | A folder named `<drive name>.gemdos`, as in Batocera, becomes drive C: and is copied like a program folder. A ZIP or 7z of a hard disk renamed to `.gemdos` works too: all its files go on C:, even when it contains floppy images. The desktop opens; use `#AUTO` in a playlist to start a program. RetroArch's file browser enters folders instead of loading them, so name the folder in an `.m3u`. |
 | `.zip`, `.zst`, `.7z`, `.gz` | Unpacked into `saves/neost/archives/`. ZST is the Atari convention for a renamed ZIP. ZIP and 7z can contain a playlist, disk images, a cartridge or a GEMDOS game. With a CUE, include its track files in the archive and use a playlist to list any additional ISO discs. Already unpacked files keep their game saves. The archive reader accepts up to 256 MiB of unpacked disk media. |
+
+NeoST decodes IPF and CT Raw without an external library. CT Raw cycles through
+up to five captured revolutions per track and preserves the timing and recorded
+bit variations. Save states retain the rotation phase and pending reads.
+
+### Playlist directives
 
 An existing hatariB playlist can use `#BOOTA:2` and `#BOOTB:1` to select
 the second and first floppy images, or `0` to leave a drive empty.
@@ -124,6 +134,11 @@ a list containing `diagnostic.stc` and `tests.st` boots with both devices
 connected. Only the floppy appears in Disc Control. A cartridge also takes
 the port used by host-directory GEMDOS, `#AUTO`, and `#RES`.
 
+The floppy directives `#NEOST-READONLY` and `#NEOST-DRIVE-A` are described
+under [Drives A/B and Disc Control](#drives-ab-and-disc-control).
+
+### Drives A/B and Disc Control
+
 Put `#NEOST-READONLY` immediately before a floppy entry to protect that disk
 in either drive. For example, put the directive before `Original.st` and leave
 `Scores.st` unmarked to let the game write only to the score disk.
@@ -137,11 +152,22 @@ the floppy inserted in A, such as `game_a` → `game_b` or `Disk 1` → `Disk 2`
 among the loaded images. B must be empty and have no pending selection.
 An explicit `#BOOTB` or the **Second disk of the list** option takes priority
 at startup.
-NeoST also accepts `.ahd` for ACSI images and `.shd` for SCSI images.
 **Media → Disc Control drive** selects A or B for the Quick Menu and the
 next/previous disk buttons. Bind **Select drive A/B** to a controller button
 to toggle that target during play. A also gives access to CDs. Save states
 retain both drive selections and the target chosen with the controller.
+
+**Drive B, write protection.** **Media → Drive B** leaves it empty, puts the
+second disk of the list in it (a two-disk game then reads both without a
+swap) or disconnects it. **Write-protect floppies** slides the tab of every
+disk; **Disk writes → Discarded** lets a program write and forgets it at the
+end. Your original files are never written either way
+([Private copies](#private-copies)).
+
+**Heads and write protection per drive.** Choose single-sided or double-sided
+under **Drive A/B heads**, then reload. Use **Write-protect drive A/B** to
+protect whichever disk is in that drive. This applies immediately and combines
+with the global option and with any protection declared in the playlist.
 
 To change media with the controller, hold **L3** for help and press **X**.
 The emulation pauses on the media page. Use **Y** to choose a drive,
@@ -149,17 +175,7 @@ The emulation pauses on the media page. Use **Y** to choose a drive,
 empty tray while it is open. **X** returns to help. **B** resumes the game.
 The page uses playlist labels and lists CD images only on drive A.
 
-**Video → Floppy indicators** shows A and B in the top-right corner.
-*Activity only* shows motor (`M`), read (`R`) and write (`W`).
-*Drive status* also shows a mounted disk (`+`), an empty drive (`-`) or a
-disconnected drive (`X`). The indicators are off by default and can be
-enabled while playing.
-
-**Video → Performance counters** measures host time. Hold **L3** and press
-**Y** from help to view separate averages and peaks for displayed and hidden
-calls, plus the latest reset, state save and state restore times. Choose
-**Overlay and help** to see the displayed-call average during play. The
-counters are off by default.
+### Installed hard disks
 
 For storage that follows you between games, place hard disk images or a
 GEMDOS folder in `system/neost/harddisks/`. Restart RetroArch to scan the
@@ -171,14 +187,7 @@ copies in `saves/neost/harddisks/` and protecting the GEMDOS folder. Choose
 **Write protected** to block guest writes to both, or **Writable** to allow guest
 writes directly to the host GEMDOS folder as well.
 
-**CD audio.** Under **System → CD audio**, choose the CD drive's line out,
-the Falcon's microphone jack, or the Falcon's **Audio In**. Audio In mixes
-the CD's two channels to mono and feeds the codec's PSG selection. The
-microphone jack follows the codec's microphone selection.
-
-NeoST decodes IPF and CT Raw without an external library. CT Raw cycles through
-up to five captured revolutions per track and preserves the timing and recorded
-bit variations. Save states retain the rotation phase and pending reads.
+### Private copies
 
 **Your disks are never written.** Each floppy is copied once to
 `saves/neost/disks/` in RetroArch's save directory, and the game saves there.
@@ -187,7 +196,31 @@ images named `Disk 1.st` keep their own saves. To resume a modified copy from
 an earlier version, open that copy directly in RetroArch. Delete a private
 copy to start afresh from its original.
 
-## What NeoST does for you
+## Core options and automatic behaviour
+
+### System
+
+- **The right machine.** With **System → Machine** on *Automatic*, content
+  whose name says STE (`(STE)`, `_ste_`) starts on an STE. A program that touches STE or Mega STE
+  hardware on an ST without expecting it to be missing restarts on the machine
+  it needs, and a notification says so. A program that needs the blitter
+  restarts on an STE (a Mega ST if you have no TOS for the STE). TT and Falcon
+  software is not detected: set **Machine** to *TT030* or *Falcon030* yourself.
+- **Enough memory.** With **System → Memory** on *Automatic*, the ST has 1 MB
+  (the TT and the Falcon, 4 MB), and a program that crashes after writing beyond it
+  restarts with 2 or 4 MB (New Zealand Story needs 4 MB).
+- **Machine options.** **System → Memory** includes 256 KiB and mixed-bank
+  2 MiB + 128 KiB and 2.5 MiB ST configurations. **Mega STE coprocessor** fits
+  a Motorola MC68881 in the optional socket.
+- **PAL or NTSC.** **System → Video standard** forces 50 or 60 Hz on an ST, STE
+  or Mega machine whatever the TOS says (after a restart; a state only loads
+  under the standard it was made with).
+- **CD audio.** Under **System → CD audio**, choose the CD drive's line out,
+  the Falcon's microphone jack, or the Falcon's **Audio In**. Audio In mixes
+  the CD's two channels to mono and feeds the codec's PSG selection. The
+  microphone jack follows the codec's microphone selection.
+
+### Video
 
 - **Adaptive framing.** The picture shows the active screen, without the
   borders a game never draws in, and opens to the borders as soon as a demo
@@ -199,15 +232,27 @@ copy to start afresh from its original.
   resolution's scanlines or also double both axes in low resolution. The low
   and medium active pictures then both use 640 × 400. This is a presentation
   setting and is off by default.
-- **The right machine.** With **System → Machine** on *Automatic*, content
-  whose name says STE (`(STE)`, `_ste_`) starts on an STE. A program that touches STE or Mega STE
-  hardware on an ST without expecting it to be missing restarts on the machine
-  it needs, and a notification says so. A program that needs the blitter
-  restarts on an STE (a Mega ST if you have no TOS for the STE). TT and Falcon
-  software is not detected: set **Machine** to *TT030* or *Falcon030* yourself.
-- **Enough memory.** With **System → Memory** on *Automatic*, the ST has 1 MB
-  (the TT and the Falcon, 4 MB), and a program that crashes after writing beyond it
-  restarts with 2 or 4 MB (New Zealand Story needs 4 MB).
+- **A TV or a monitor.** In **Video → Aspect ratio**, *Monitor* shows the active
+  ST image like Atari's own screens: 1.40 for the color SC1224, 1.60 for the monochrome SM124 ([B] Atari, "Atari Monitor Summary Specifications", May 14, 1986, PDF p. 2, sha256 b543f7c7…: display area 210 × 150 mm and 210 × 131 mm). *Television (automatic)* follows the emulated refresh rate.
+  *PAL television* and *NTSC television* select a display shape independently of
+  that rate. **CRT width** fine-tunes the monitor or television modes from
+  80% to 120% while playing, including with adaptive framing.
+  *Square pixels* follow the dimensions supplied by the core. *Fixed 4:3*
+  keeps the same aspect through all resolutions.
+- **Floppy indicators.** **Video → Floppy indicators** shows A and B in the top-right corner.
+  *Activity only* shows motor (`M`), read (`R`) and write (`W`).
+  *Drive status* also shows a mounted disk (`+`), an empty drive (`-`) or a
+  disconnected drive (`X`). The indicators are off by default and can be
+  enabled while playing.
+- **Drive lights.** RetroArch's LED interface gets the lights of drives A and B.
+- **Performance counters.** **Video → Performance counters** measures host time. Hold **L3** and press
+  **Y** from help to view separate averages and peaks for displayed and hidden
+  calls, plus the latest reset, state save and state restore times. Choose
+  **Overlay and help** to see the displayed-call average during play. The
+  counters are off by default.
+
+### Media
+
 - **MIDI.** Pick a device in RetroArch (**Settings → Audio → MIDI**). In **Media**,
   you can mute MIDI OUT at any time. Set **MIDI IN** to **Frontend (live)** for
   live input, or **Internal loopback** to connect MIDI OUT to MIDI IN inside the
@@ -227,21 +272,6 @@ copy to start afresh from its original.
 - **Fast boot.** From power-on until the TOS first looks at the floppy drives
   (the memory test of TOS 2.06), NeoST also runs up to eight Atari frames per
   host frame (**Media → Fast boot**).
-- **Cheats and memory tools** see the ST-RAM at address 0, big-endian as on the
-  68000, even after an automatic restart on another machine. Cheat codes write
-  memory before every emulated frame: `AAAAAA:VV` (byte), `AAAAAA:VVVV` (word),
-  `AAAAAA:VVVVVVVV` (long), `AAAAAA?CC:VV` (only while the byte there is `CC`),
-  several codes joined by `+`, `;`, `,` or a new line. A refused code is named
-  in a notification.
-- **Drive B, write protection.** **Media → Drive B** leaves it empty, puts the
-  second disk of the list in it (a two-disk game then reads both without a
-  swap) or disconnects it. **Write-protect floppies** slides the tab of every
-  disk; **Disk writes → Discarded** lets a program write and forgets it at the
-  end. Your original files are never written either way.
-- **Heads and write protection per drive.** Choose single-sided or double-sided
-  under **Drive A/B heads**, then reload. Use **Write-protect drive A/B** to
-  protect whichever disk is in that drive. This applies immediately and combines
-  with the global option and with any protection declared in the playlist.
 - **Personal save floppy.** Enable it under **Media** and reload your floppy
   game. Select **Save floppy** under **Disc Control** when the game requests a
   save disk. NeoST creates a formatted 720 KiB disk and stores it in
@@ -249,26 +279,18 @@ copy to start afresh from its original.
 - **Installed cartridge.** Put the ROM in `system/neost/cartridges/`, choose it
   under **Media**, then reload. A cartridge supplied by the content takes
   precedence over your installed selection.
-- **Machine options.** **System → Memory** includes 256 KiB and mixed-bank
-  2 MiB + 128 KiB and 2.5 MiB ST configurations. **Mega STE coprocessor** fits
-  a Motorola MC68881 in the optional socket.
-- **PAL or NTSC.** **System → Video standard** forces 50 or 60 Hz on an ST, STE
-  or Mega machine whatever the TOS says (after a restart; a state only loads
-  under the standard it was made with).
-- **A TV or a monitor.** In **Video → Aspect ratio**, *Monitor* shows the active
-  ST image like Atari's own screens: 1.40 for the color SC1224, 1.60 for the monochrome SM124. *Television (automatic)* follows the emulated refresh rate.
-  *PAL television* and *NTSC television* select a display shape independently of
-  that rate. **CRT width** fine-tunes the monitor or television modes from
-  80% to 120% while playing, including with adaptive framing.
-  *Square pixels* follow the dimensions supplied by the core. *Fixed 4:3*
-  keeps the same aspect through all resolutions.
+
+### Sound
+
 - **Sound.** **Sound** sets the volume of the YM2149 and of the STE's DMA sound
   separately, and the stereo separation of the STE (lower it for headphones).
   **Audio sample rate** offers 11.025, 16, 22.05, 32, 44.1, 48 and 96 kHz.
   Reload the content to apply it. The default is 48 kHz.
   **Output low-pass filter** and **Output high-pass filter** each have three
   cutoff frequencies and can be changed while playing.
-- **Drive lights.** RetroArch's LED interface gets the lights of drives A and B.
+
+### States and cheats
+
 - **Exact states.** A save state weighs 2 to 4 MB with its floppies, takes
   under a millisecond on a recent computer, and replays exactly: run-ahead,
   rewind and netplay work. It also carries what a game wrote on a protected
@@ -276,6 +298,12 @@ copy to start afresh from its original.
   Files a program wrote on C: are outside the state: loading a state of the
   same session takes them back to that moment, and what it removes is first
   copied to `saves/neost/undone/` (a message says so).
+- **Cheats and memory tools** see the ST-RAM at address 0, big-endian as on the
+  68000, even after an automatic restart on another machine. Cheat codes write
+  memory before every emulated frame: `AAAAAA:VV` (byte), `AAAAAA:VVVV` (word),
+  `AAAAAA:VVVVVVVV` (long), `AAAAAA?CC:VV` (only while the byte there is `CC`),
+  several codes joined by `+`, `;`, `,` or a new line. A refused code is named
+  in a notification.
 
 ## Controls
 
@@ -293,8 +321,8 @@ copy to start afresh from its original.
 | R3 | Next disk of the playlist |
 | L3 | On-screen keyboard (hold: help) |
 
-**Every button can be changed** in the core options (**Player 1** and **Player
-2**): fire, autofire (**Input → Autofire rate**), joystick up, any useful ST
+**Every button can be changed** in the core options (**Player 1 buttons** and
+**Player 2 buttons**): fire, autofire (**Input → Autofire rate**), joystick up, any useful ST
 key, a mouse button, the on-screen keyboard, the help screen, next or previous
 disk, swapping the joystick ports, or fast-forward while held. A button left on
 *Automatic* takes the game's profile if there is one, else the table above.
@@ -405,7 +433,10 @@ and colour share one signal, so medium resolution goes soft, thin lines grow
 colour fringes and colour is averaged over two lines by the PAL delay line. Use
 it with **Aspect ratio: Television (automatic)**. Settings: `NeoST RF luma bandwidth`
 (5 MHz, PAL B/G), `NeoST PAL chroma bandwidth` (1.3 MHz), `NeoST PAL delay
-line`. It needs a GPU with full-precision fragment shaders.
+line`. It needs a GPU with full-precision fragment shaders. ([E] The two
+bandwidths are the shader's defaults; its header cites Rec. ITU-R BT.470-6,
+tables 1 and 2, which was not reread for this guide: checking them against that
+text would settle it.)
 
 **The "gl" driver (GLES on a Raspberry Pi or Android)** reads GLSL only: the
 same presets come as `shaders_glsl/neost/*.glslp`, with the core preset
@@ -420,5 +451,7 @@ and keep its default **Vulkan** video driver: with the **Metal** driver, RetroAr
 1.22.2 runs very slowly unless the trackpad button is held, whatever the core.
 The persistence counts presented frames: for a 50 Hz game on a 60 Hz screen,
 turn on **Sync to Exact Content Framerate** or use a variable refresh display.
+
+## Licence
 
 The module uses the MIT-licensed `libretro.h` from libretro-common.

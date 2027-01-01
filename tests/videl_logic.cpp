@@ -382,7 +382,7 @@ void testCounter() {
     check("bus libre avant la lecture vidéo", v.ramWait16(0), 0);
     beam += t.lineStartCycle;
     // 16 couleurs : 40 longs par ligne, donc trois rafales. La troisième part à 17 longs affichés, plus
-    // quatre horloges de 16 MHz jusqu'au RAS (docs/BUS_FALCON_MESURES.md, § « Dates des demandes »).
+    // quatre horloges de 16 MHz jusqu'au RAS (docs/BUS_FALCON_MESURES.md, § « Dates de VREQ par rapport à RAS0 et à DE »).
     const int64_t third = 2 * int64_t(t.lineEndCycle - t.lineStartCycle) * 17 / 40 + 4;
     beam += (third + 2) / 2;
     check("rafale vidéo en cours", v.ramWait16(0) > 0, 1);
@@ -451,7 +451,7 @@ void testRamSharing() {
     check("rafraîchissement : libre quatre horloges après", stall(4, kRefreshClocks, 4), 0);
 
     // Processeur à 8 MHz : [A] table relevée sur les captures ID 8 et 11 (date de l'AS↓ comptée depuis le RAS↓, attente en
-    // horloges de 16 MHz), docs/BUS_FALCON_MESURES.md § « Processeur à 8 MHz ».
+    // horloges de 16 MHz), docs/BUS_FALCON_MESURES.md § « Loi du retard à 8 MHz ».
     const struct { int x, d, wait; } slow[] = {
         {-3, 4, 6}, {-2, 4, 6}, {-1, 4, 4}, {0, 4, 4}, {1, 4, 2}, {2, 4, 2}, {3, 4, 0}, {-8, 4, 0},
         {-1, 10, 10}, {1, 10, 8}, {3, 10, 6}, {9, 10, 0},

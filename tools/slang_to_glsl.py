@@ -191,7 +191,7 @@ def translate_pass(p, alias, feedback_alias, aliases, rel_src):
     # 1.10 ; 1.40 et plus en profil core ; 1.00 ou 3.00 ES). Un « #version 130 » écrit ici
     # était refusé par le contexte GL 2.1 de macOS (« version '130' is not supported », repli
     # sur le shader de base ; RetroArch 1.22.2, 2026-12-05). Le texte compile sous 1.10, 1.20,
-    # 1.30, 1.40, 1.50, 3.30, ES 1.00 et ES 3.00 (glslangValidator, recette au CHANGELOG).
+    # 1.30, 1.40, 1.50, 3.30, ES 1.00 et ES 3.00 (glslangValidator ; recette : docs/archive/CHANGELOG_0.7.md, entrée du 2026-12-05).
     out = [f"// GÉNÉRÉ par {TOOL} depuis shaders_slang/{rel_src} : ne pas éditer à la main.",
            "// Format GLSL de libretro (pilote gl/GLES de RetroArch) ; la source est la passe slang."]
     # En-tête commun : commentaires et réglages, au niveau du fichier.

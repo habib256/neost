@@ -4,8 +4,11 @@
 sous-système : ce qui diffère aujourd'hui, pourquoi, et ce qui le tranche. Le comportement
 du vrai Atari prime : un écart peut venir d'un défaut d'Hatari, et l'égalité avec Hatari ne
 prouve pas la fidélité (`CLAUDE.md`, `docs/REFERENCE_LADDER.md`). Le récit des audits qui ont
-produit ces entrées (onze passes, de juin à août 2026) est au `CHANGELOG.md`, à leur date ;
-ici ne vit que l'état.
+produit ces entrées (onze passes, de juin à août 2026) est aux archives du CHANGELOG ([0.5 et avant](archive/CHANGELOG_0.5_et_avant.md),
+[0.6](archive/CHANGELOG_0.6.md)), à leur date ;
+ici ne vit que l'état. Dix-sept sections : §§ 1 à 15 pour ST, Mega ST, STE et Mega STE (avec le SCSI du TT au
+§ 4 et les patchs TOS d'Hatari au § 14), § 16 pour les extensions, § 17 pour le Falcon030, où sont aussi
+rangés deux relevés comparés avec Hatari, NemBench 2.1 et DSPBench 3.0b.
 
 ## Mode d'emploi
 
@@ -31,7 +34,12 @@ Chaque sous-système a la même charpente, pour qu'un ajout soit évident :
    ne les redécouvre pas ;
 5. **Faux positifs** : écarts annoncés puis réfutés — ne pas rouvrir.
 
-Une rubrique vide se garde avec « — ».
+Une rubrique vide ne s'écrit pas : une ligne sous « Concordant » dit lesquelles sont vides
+(« Écarts ouverts, faux positifs : aucun. ») ; deux rubriques des §§ 4 et 5 portent encore l'ancien « — ».
+Chaque sous-titre porte le nom de son sous-système
+(« ### MFP — écarts ouverts », « ### Blitter — écarts voulus (ne pas réaligner) », « ### Blitter — refermés »,
+« ### Blitter — faux positifs » ; préfixes des §§ 7 à 15 : Bus, Blitter, SCC et SCU, RTC, FPU, CPU, GEMDOS HD, TOS,
+E/S), pour que `grep -n '^#'` dise de quelle puce il s'agit.
 
 **Statuts.**
 
@@ -48,7 +56,9 @@ Une rubrique vide se garde avec « — ».
 audible · **basse** = cas-limite, cosmétique, ou sans logiciel connu qui l'exerce.
 
 **Identifiants.** Le préfixe nomme le sous-système : `M`, `MC` MFP, `V`, `WS` vidéo, `D` FDC,
-`S` son, `BU` bus, `BL` blitter, `SC` SCC, `CPU` 68000. Les entrées Blitter s'appelaient
+`S` son, `BU` bus, `BL` blitter, `SC` SCC, `CPU` 68000 ; au § 17, `FS` socle, `F40` 68040, `DSP`, `XB` Crossbar,
+`FI` IDE, `FR` horloge DS1287, `FC` SCSI, `VD` VIDEL ([FO1] et [FO2], fermés le 2026-12-04, sont retirés ; [DSP17]
+est nouveau). Les entrées Blitter s'appelaient
 `B1`/`B3`/`B4` jusqu'au 2026-08-25 (commits antérieurs). La 6ᵉ passe (2026-07-12) avait
 numéroté ses restes par **sévérité** (`M3`, `B1`…`B15`, sans rapport avec `BL1`…) : ces
 numéros sont conservés, suffixés « (6ᵉ p.) ».
@@ -56,54 +66,56 @@ numéros sont conservés, suffixés « (6ᵉ p.) ».
 **Ancres.** Les `fichier:ligne` NeoST sont des **ancres** : c'est le **symbole** cité qui fait
 foi (`grep`, pas `sed -n`) ; `tools/check_doc_anchors.py` (palier `fast`) vérifie que chaque
 `Classe::méthode` cité existe. Lignes NeoST revérifiées le **2026-11-12**. Côté Hatari, une
-citation `@ f0736b24` (épingle de `tools/setup_hatari.sh`, v2.6.1-devel du 2026-08-18) a été
-lue à cette révision ; une citation sans révision date des passes de juin à août 2026
-(arbres `c9906f1` puis `981f291`) et peut avoir glissé de quelques lignes.
+citation vaut pour la révision qu'elle nomme : `@ f0736b24` a été lue à l'épingle d'alors
+(v2.6.1-devel du 2026-08-18) et n'a pas été relue depuis, `@ 36a8acf0` et `@ a03cd7c3` à ces
+révisions ; une citation sans révision date des passes de juin à août 2026 (arbres `c9906f1`
+puis `981f291`) et peut avoir glissé de quelques lignes. Épingle courante :
+[Installer et épingler l'oracle](HATARI_AUTOMATION.md#installer-et-épingler-loracle--toolssetup_hatarish).
 
 **Hors périmètre** (non comptés comme écarts) : moteur FDC `_MFM`/DPLL (SCP/KFS ; l'IPF est
-lue par un décodeur libre, § FDC), TT/Falcon, VME, FPU « not found » sur Mega STE (correct :
-Hatari n'émule pas le VME), USART relayée vers un tty hôte, son en mode headless. Le Mega STE
-suit Hatari faute de netlist de son décodage.
+lue par un décodeur libre, § FDC), VME, FPU « not found » sur Mega STE (correct :
+Hatari n'émule pas le VME), USART relayée vers un tty hôte, son en mode headless. Mega STE :
+schéma rév. 2 là où il est cité, Hatari ailleurs.
 
-Les deux documents qui précédaient celui-ci, `docs/IKBD_HATARI_DIFF.md` et
-`docs/SOUND_HATARI_DIFF.md`, décrivaient un code plus ancien et listaient comme absents des
-comportements implémentés depuis ; ils ont été supprimés (verdicts repris en § 6 et § 5).
+Les deux documents qui précédaient celui-ci, `docs/IKBD_HATARI_DIFF.md` et `docs/SOUND_HATARI_DIFF.md`,
+sont supprimés : ils listaient comme absents des comportements implémentés depuis (verdicts repris en § 6 et § 5).
 
 ## Bilan par sous-système
 
-| § | Sous-système | NeoST | Hatari | Fidélité | Ouverts (moyenne / basse) |
-|---|---|---|---|---|---|
-| 1 | MFP 68901, USART | `Mfp.cpp` | `mfp.c`, `rs232.c` | très élevée | 0 / 3 |
-| 2 | Vidéo (GLUE, MMU, Shifter) | `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` | `video.c`, `spec512.c` | très élevée | 1 / 10 |
-| 3 | FDC WD1772, DMA, STX, IPF | `Fdc.cpp`, `StxImage.cpp`, `IpfImage.cpp` | `fdc.c`, `floppies/*.c` | très élevée | 0 / 3 (+ D1/D2 assumés) |
-| 4 | ACSI | `Acsi.cpp`, `Fdc.cpp` | `hdc.c` | élevée | 0 / 2 |
-| 5 | Son (YM2149, DMA STE, LMC1992) | `YM2149.cpp`, `DmaSound.cpp` | `psg.c`, `sound.c`, `dmaSnd.c` | très élevée | 0 / 3 |
-| 6 | ACIA 6850, IKBD HD6301, MIDI | `Ikbd.cpp`, `MidiAcia.cpp` | `acia.c`, `ikbd.c`, `midi.c` | très élevée | 0 / 7 |
-| 7 | Bus, mémoire, bus error | `Bus.cpp` | `ioMem*.c`, `memory.c`, `stMemory.c` | très élevée | 0 / 0 |
-| 8 | Blitter | `Blitter.cpp` | `blitter.c` | très élevée (données byte-identiques) | 1 / 0 |
-| 9 | SCC Z85C30, SCU (Mega STE) | `Scc.cpp`, `Scu.hpp` | `scc.c`, `scu_vme.c` | élevée | 0 / 3 |
-| 10 | RTC RP5C15 | `Rtc.cpp` | `rtc.c` | élevée | 0 / 0 |
-| 11 | FPU 68881 | `Fpu.cpp`, `SoftFloat*.hpp` | `fpp.c`, `softfloat/` | très élevée | 0 / 0 |
-| 12 | CPU 68000 et intégration | `Cpu68k.cpp`, `extern/moira` | `cpu/newcpu.c`, `gencpu.c` | très élevée | 0 / 1 |
-| 13 | GEMDOS HD | `GemdosHd.cpp` | `gemdos.c`, `inffile.c` | élevée (écarts voulus nombreux) | 0 / 0 |
-| 14 | TOS et configuration | `Machine.cpp` | `tos.c` | — | 0 / 1 |
-| 15 | E/S : imprimante, pads, joysticks | `Machine.cpp`, `StePads.hpp` | `psg.c`, `printer.c` | élevée | 0 / 0 |
-| 16 | Extensions NeoST | `UltraSatan.cpp`, `Isp1160.cpp` | — | hors fidélité | — |
-| 17 | Falcon030 (socle, DSP56001, Crossbar) | `Bus.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` | `ioMemTabFalcon.c`, `falcon/*.c` | profil Falcon030 | 2 / 0 |
+| § | Sous-système | Fidélité | Ouverts (moyenne / basse) |
+|---|---|---|---|
+| 1 | MFP 68901, USART | très élevée | 0 / 2 |
+| 2 | Vidéo (GLUE, MMU, Shifter) | très élevée | 1 / 8 |
+| 3 | FDC WD1772, DMA, STX, IPF | très élevée | 0 / 3 (+ D1/D2 assumés) |
+| 4 | ACSI, et SCSI du TT en sous-section (`TtScsi.cpp` ↔ `ncr5380.c`) | élevée | 0 / 2 |
+| 5 | Son (YM2149, DMA STE, LMC1992) | très élevée | 0 / 0 |
+| 6 | ACIA 6850, IKBD HD6301, MIDI | très élevée | 0 / 1 |
+| 7 | Bus, mémoire, bus error | très élevée | 0 / 0 |
+| 8 | Blitter | très élevée (données byte-identiques) | 1 / 0 |
+| 9 | SCC Z85C30, SCU (Mega STE) | élevée | 0 / 3 |
+| 10 | RTC RP5C15 | élevée | 0 / 0 |
+| 11 | FPU 68881 | très élevée | 0 / 0 |
+| 12 | CPU 68000 et intégration | très élevée | 0 / 0 |
+| 13 | GEMDOS HD | élevée (écarts voulus nombreux) | 0 / 0 |
+| 14 | TOS et configuration | — | 0 / 1 |
+| 15 | E/S : imprimante, pads, joysticks | élevée | 0 / 0 |
+| 16 | Extensions NeoST (`UltraSatan.cpp`, `Isp1160.cpp`, sans équivalent Hatari) | hors fidélité | — |
+| 17 | Falcon030 — socle, 68040, DSP56001, Crossbar, IDE et NVRAM, SCSI, VIDEL (`Bus.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `falcon/*.c`) | profil Falcon030 | 0 / 0 |
 
-Les décomptes suivent les rubriques « Écarts ouverts » ci-dessous ; un écart voulu n'est pas
-compté. Aucune divergence connue ne casse un boot EmuTOS (ST, STE, Mega STE) ni un boot
+Les fichiers comparés sont dans le titre de chaque section ; la correspondance fonction par
+fonction est dans [HATARI_MAPPING](HATARI_MAPPING.md). Les décomptes suivent les rubriques
+« Écarts ouverts » ci-dessous ; un écart voulu n'est pas compté. Aucune divergence connue ne casse un boot EmuTOS (ST, STE, Mega STE) ni un boot
 disquette `.ST` normal.
 
 ---
 ## 1. MFP 68901 — `Mfp.cpp` ↔ `mfp.c`, `rs232.c`
 
 **Concordant** : chaîne d'interruption (IER/IPR/IMR/ISR/VR, délai de 4 cycles vers le CPU
-`kIrqDelayToCpu` ≙ `MFP_IRQ_DELAY_TO_CPU`, IACK, fin d'interruption automatique ou logicielle,
+`kIrqDelayToCpu` ≙ `MFP_IRQ_DELAY_TO_CPU` ([D] `mfp.c:374 @ f0736b24`), IACK, fin d'interruption automatique ou logicielle,
 antidatage), timers datés, compteur vivant, comptage d'événements Timer A/B. NeoST rend le
 vecteur parasite `$60` qu'Hatari laisse en TODO.
 
-### Écarts ouverts
+### MFP — écarts ouverts
 
 - **Retombée de l'IRQ immédiate** · ouvert, suivi · basse — identique à Hatari aujourd'hui ;
   Hatari porte un TODO pour un délai mesuré. NeoST : `Mfp::updateIrq` (`Mfp.cpp`).
@@ -111,17 +123,15 @@ vecteur parasite `$60` qu'Hatari laisse en TODO.
 - **Phase de l'horloge des timers à la mise sous tension** · ouvert [F] · basse — front 0 au
   cycle 0 (cf. « Départ des timers » ci-dessous). Tranché par : une mesure de la phase
   XTAL/CPU sur machine.
-- **Lignes RS-232 CTS/DCD/RI levées directement** · assumé · basse — `raise()` direct,
-  voulu pour la fiche de bouclage du diagnostic. NeoST : `Mfp::setRs232Cts` (`Mfp.hpp`).
 
-### Écarts voulus — ne pas réaligner
+### MFP — écarts voulus (ne pas réaligner)
 
 - **Compteur gardé en quittant le mode délai** · voulu [B] · basse · 2026-12-03 — passer un Timer A ou B
   en marche du mode délai au comptage d'événements ou au mode pulse, ou l'inverse, garde le compteur
   vivant (`Mfp::writeTimerCtrl` ; [B] MC68901 § 5.1.1 p. 5-1, § 5.2.1 p. 5-5 : seules l'expiration et
   l'écriture de TxDR timer arrêté rechargent). Hatari ne le fige qu'à l'arrêt
   (`MFP_TimerACtrl_WriteByte`, `mfp.c @ 36a8acf0`) : le compteur y revient à sa valeur de départ. Le
-  prescaler changé en marche, délai à délai, reste à part (TODO § 3.2). Test : `mfp_mode_change_logic.cpp`.
+  prescaler changé en marche, délai à délai, reste à part (TODO § 3.2, « Fiche contre code, restes de l'audit »). Test : `mfp_mode_change_logic.cpp`.
 - **TAI gardée par le /RESET** · voulu [B] · basse · 2026-11-27 — Hatari remet `TAI = 0` dans
   `MFP_Reset` (`mfp.c:565 @ 36a8acf0`). TAI est une broche ([B] MC68901 § 5.1.3 p. 5-4) : sur STE, la
   ligne XSINT du son DMA, qui joue à travers le /RESET. NeoST la garde (`Mfp::resetChip`) et ne la
@@ -155,19 +165,15 @@ vecteur parasite `$60` qu'Hatari laisse en TODO.
   `mfp.c:1645-1657 @ 36a8acf0` (`MFP_ReadTimer_CD`, même règle dans `MFP_ReadTimer_AB`)
   recharge depuis TxDR tout timer arrêté dans son dernier intervalle (commits `be1be10e`,
   2008, « Froggies Over The Fence », alors à 256, et `621ffc94`, 2025, « ST Connexion demos to
-  save/restore MFP state »). **Le titre cité contredit la règle** : la routine de sauvegarde
-  du MFP de ST Connexion (Punish Your Machine, écran F8 du menu HELP, `$4F50`) pulse Timer A
-  (TACR=1 puis 0 à 12 cycles, relire TADR jusqu'à 01, puis une impulsion de plus pour lire la
-  recharge). Avec un départ qui laisse un décompte dans l'impulsion, elle passe avec l'arrêt
-  littéral et se **bloque** avec la règle d'Hatari (à 2→1 le compteur s'arrête à 01 dans son
-  dernier intervalle, la règle le recharge, 01 n'est jamais lu) : essai NeoST du 2026-12-05.
-  Chez Hatari l'impulsion dure exactement une période de prescaler et la règle ne joue qu'au
-  dernier pas : elle imite le décompte qu'un vrai 68901 fait pendant une impulsion courte.
-  Ce décompte est modélisé à part (« Décompte engagé à l'arrêt », ci-dessous). Froggies Over
-  The Fence : disquettes absentes de ce poste, non rejoué. Garde :
-  `tests/mfp_pulse_logic.cpp`, quatre timers, quatre dates avant expiration, lecture, arrêt,
-  attente arrêté et reprise (64 assertions ; arrêt et reprise échouaient avant), et la boucle
-  de ST Connexion en puce nue. Pas une capture sur machine.
+  save/restore MFP state »). **Le titre cité contredit la règle** : la routine `$4F50` de
+  ST Connexion passe avec l'arrêt littéral et se **bloque** avec la règle d'Hatari (essai NeoST du
+  2026-12-05) :
+  [Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A](CASE_STUDIES.md#punish-your-machine--st-connexion-sauve-le-mfp-par-impulsions-de-timer-a-2026-12-05).
+  Le décompte qu'un vrai 68901 fait pendant une impulsion courte est modélisé à part (« Décompte
+  engagé à l'arrêt », ci-dessous). Froggies Over The Fence : disquettes absentes de ce poste, non
+  rejoué. Garde : `tests/mfp_pulse_logic.cpp`, quatre timers, quatre dates avant expiration,
+  lecture, arrêt, attente arrêté et reprise (64 assertions), et la boucle de ST Connexion en puce
+  nue. Pas une capture sur machine.
 - **Décompte engagé à l'arrêt** · [D] RTL · moyenne · 2026-12-05 — `Mfp::storeStoppedCounter`
   (`tickLatched`, arrêt par TxCR = 0) : un arrêt dans la dernière horloge des timers avant un
   décompte n'annule pas ce décompte ; à 01, recharge et fin de comptage. [D] RTL MiSTery
@@ -230,8 +236,9 @@ vecteur parasite `$60` qu'Hatari laisse en TODO.
   agranlund/STBlitter_RevA (pull-up R4 de l'INT blitter). Le 0 d'Hatari est un artefact :
   `MFP_Reset` pose GPIP = 0 (`mfp.c:523`) et rien ne relève le bit 6 (le bit 3 attend le
   premier `Blitter_Start`). Conséquences : un diff de trace sur `$FFFA01` contre Hatari est
-  attendu ; la convergence vers $B1, tentée, n'avait pas sauvé Closure
-  (`docs/CLOSURE_CHANTIER.md`, cycle 3). Le bouton Ultimate Ripper
+  attendu (enquête Closure :
+  [dossier](CLOSURE_CHANTIER.md#cycles-1-à-4-2026-08-11-et-12--pourquoi-lécran-restait-noir), journal du cycle 3 dans
+  [l'archive](archive/CLOSURE_CHANTIER_2026-08.md)). Le bouton Ultimate Ripper
   (`PortDevices::pressButton`) asserte RI (bit 6 → 0), effet sur le logiciel non vérifié.
   Validé : selftest MFP ($F1/$F9), test S Field Service (ST_Diagnostic v4.4, `--machine st`,
   loopback), Mega STE suite Q 11/11. [F] bit 3 au repos AVEC blitter (0 supposé, INT = copie
@@ -243,6 +250,8 @@ vecteur parasite `$60` qu'Hatari laisse en TODO.
 - **Jitter Lethal Xcess et « PATCH TIMER D »** · assumé · basse — non portés : le premier
   est un aléa codé sur le PC du jeu (le départ sur l'horloge des timers en donne la
   physique, ci-dessus), le second un raccourci de performance inutile ici.
+- **Lignes RS-232 CTS/DCD/RI levées directement** · assumé · basse — `raise()` direct,
+  voulu pour la fiche de bouclage du diagnostic. NeoST : `Mfp::setRs232Cts` (`Mfp.hpp`).
 
 ### Écarts voulus — USART (`Mfp.cpp` ↔ `rs232.c`, MAME `mc68901.cpp`)
 
@@ -251,7 +260,8 @@ Hatari tient l'USART en puits instantané ; NeoST suit le manuel MC68901UM et MA
 - **TX asynchrone** · voulu [B] · 2026-10-18 — TDR/TSR, Buffer Empty au chargement du TSR,
   émission et bouclage en fin de caractère. La désactivation laisse finir le TSR ; underrun et
   EOT distingués. Cadence selon UCR, phase rationnelle sauvegardée avec SERIAL_TX. Référence :
-  MAME `mc68901.cpp:958-1015,1387-1432`. Phase du premier front TC, framing synchrone et forme
+  [B] MC68901 (Motorola, janv. 1984, SHA-256 `5441a092…`) § 6.3 p. 6-6 et fig. 6-4 p. 6-7 ;
+  [D] MAME `mc68901.cpp:958-1015,1387-1432 @ ce391499d37d`. Phase du premier front TC, framing synchrone et forme
   d'onde BREAK approximatifs ; le puits hôte n'a pas d'horodatage.
 - **Bouclage interne** · voulu [B] · 2026-10-19 — TSR H/L = 11 relie TX à RX sans fiche
   externe ; SI/RC hôte déconnectés, même si TE = 0. SO reste observable, RE qualifie la
@@ -274,13 +284,17 @@ Hatari tient l'USART en puits instantané ; NeoST suit le manuel MC68901UM et MA
   `rs232.c:329-365`.
 - **RX désactivé, UDR persistant** · voulu [B] · 2026-10-18 — RE = 0 efface RSR, Buffer Full
   et overrun, sans effacer la donnée ni les IRQ pendantes ; UDR lit toujours le registre RX,
-  jamais le dernier octet TX (MAME `REGISTER_RSR/UDR`). Réacquisition après RE bas puis haut
+  jamais le dernier octet TX ([B] MC68901 fig. 6-3 p. 6-5, RE : « the receiver will be immediately
+  disabled. All flags will be cleared » ; [D] MAME `mc68901.cpp:920-926, 539-555 @ ce391499d37d`,
+  `REGISTER_RSR/UDR`). Réacquisition après RE bas puis haut
   au milieu d'un caractère approximative, faute de bits de câble.
 - **Underrun mémorisé** · voulu [B] · 2026-10-18 — UE reste posé lors des écritures et
   rechargements d'UDR ; les fins de caractère suivantes ne redemandent pas TXERR ; lecture de
   TSR et TE = 0 le réarment. Délai minimal d'une horloge TX avant effacement par lecture porté
-  (seuil sur la phase TX engagée). Délais de trame et d'UE sauvegardés en v36 (MAME
-  `tx_clock/REGISTER_UDR`).
+  (seuil sur la phase TX engagée). Délais de trame et d'UE sauvegardés en v36 ([B] MC68901
+  fig. 6-4 p. 6-7 : UE effacé par la lecture du TSR ou l'arrêt de l'émetteur, « does not need to be cleared before
+  writing to the UDR » ; [D] MAME `mc68901.cpp:1409-1417, 530-537 @ ce391499d37d`, `tx_clock` et `REGISTER_TSR`,
+  où le délai d'une horloge n'est qu'un commentaire, l. 532).
 - **END et auto-turnaround au repos** · voulu [B] · 2026-10-18 — TE coupé sans caractère en
   vol pose END immédiatement ; AT active RE puis se désarme ; en vol, effet à la fin du
   caractère. IRQ END sur nouveau front seulement, datée à la fin d'accès MMIO ou au stop
@@ -290,7 +304,8 @@ Hatari tient l'USART en puits instantané ; NeoST suit le manuel MC68901UM et MA
   MAME `REGISTER_RSR`).
 - **Mots courts en RX** · voulu [B] · 2026-10-18 — octet hôte aligné à droite et masqué à
   5..8 bits ; largeur mémorisée au début du caractère (état v31). Aucune erreur de parité ou
-  de framing synthétisée depuis un octet hôte (MAME `rx_frame_start/rx_clock`).
+  de framing synthétisée depuis un octet hôte ([B] MC68901 § 6.1.1 p. 6-1 : « followed by zeros in the unused
+  bit positions » ; [D] MAME `mc68901.cpp:1134, 1309-1320 @ ce391499d37d`, `rx_frame_start/rx_clock`).
 - **BREAK selon le mode** · voulu [B] · 2026-10-19 — B n'agit qu'en asynchrone (MC68901UM
   § 7.3.2, MAME `tx_clock`) ; en mode synchrone il ne bloque ni TDR ni UE, et un
   changement d'UCR libère le TDR retenu. BREAK asynchrone cadencé par caractère (MC68HC901
@@ -298,16 +313,16 @@ Hatari tient l'USART en puits instantané ; NeoST suit le manuel MC68901UM et MA
   reprise avec un stop d'une période TX (durée déduite), puis TDR ou UE. Pas de protocole
   synchrone complet, ni de phase TC initiale, ni d'onde physique.
 
-### Refermés
+### MFP — refermés
 
 - **[M1] Fronts des lignes GPIP** · moyenne · `bc15a67`, 2026-07-03 — machine de fronts
   centralisée, AER/DDR respectés, l'écriture d'AER re-déclenche les fronts : `Mfp::gpipSetLine`
   (`Mfp.hpp`), `Mfp::gpipUpdateInterrupt` (`Mfp.cpp`) ≙ `MFP_GPIP_Set_Line_Input` /
-  `_Update_Interrupt` (`mfp.c:1143-1219`, AER `mfp.c:2787-2790`). Tous les appelants passent
-  par elle : IKBD et MIDI en OU câblé (≙ `MFP_Main_Compute_GPIP_LINE_ACIA`), FDC
-  (`Mfp::setFdcLine`), blitter. GPIP0 BUSY y passe depuis le 2026-10-19 (`Mfp::setBusyLine`) ;
-  XSINT respecte DDR7 ; GPIP7 composé (XSINT et bouton Multiface) détecte son front après le
-  calcul complet du niveau (2026-10-19, plus d'IRQ parasite sous un bouton tenu).
+  `_Update_Interrupt` (`mfp.c:1143-1219`, AER `mfp.c:2787-2790`). Tous les appelants y passent
+  (IKBD et MIDI en OU câblé ≙ `MFP_Main_Compute_GPIP_LINE_ACIA`, FDC par `Mfp::setFdcLine`, blitter ;
+  depuis le 2026-10-19, GPIP0 BUSY par `Mfp::setBusyLine`, XSINT soumis à DDR7, et GPIP7 composé, XSINT et
+  bouton Multiface, dont le front est détecté après le calcul complet du niveau : plus d'IRQ parasite sous un
+  bouton tenu). Câblage : [GPIP](IMPLEMENTED.md#gpip).
 - **[MC] Conversion MFP→CPU sans reste accumulé** · moyenne-basse · 2026-08-14 — échéances
   absolues en 1/256 de cycle CPU (`Mfp::timerPeriodSubCycles`, `Mfp.cpp` ;
   `timerDueSub_`), même `CYCINT_SHIFT = 8` qu'Hatari (`cycInt.c:26-45`) ; plafond appliqué à
@@ -318,26 +333,19 @@ Hatari tient l'USART en puits instantané ; NeoST suit le manuel MC68901UM et MA
   `MFP_TimerB_EventCount` (`mfp.c:1297-1320`).
 - **`MFP_UpdateTimers` avant tout accès registre** · moyenne · 2026-09-02 — `Mfp::updateTimers`
   (`Mfp.cpp`) → `Scheduler::runMfpTimersTo` en tête de `Mfp::read8` / `Mfp::write8` ;
-  verrou `NEOST_MFP_UPDTIMERS` (défaut ON). Cas nommé par Hatari (`mfp.c:135`, Super Hang-On :
-  un `bclr #0,$fffffa0f` concurrent d'une expiration de Timer C acquittait une valeur
-  périmée, rasters clignotants). ≈ 9 % des accès registre trouvent un timer échu. Le dispatch
-  est ciblé sur les sources `TIMER_*` : un `syncTo` nu réactiverait le modèle sync-driven
-  réfuté (deadlock Enchanted Land). Un verdict « réfuté » écrit le matin même était un
-  artefact de mesure (`CHANGELOG.md`, 2026-09-02).
+  verrou `NEOST_MFP_UPDTIMERS` (défaut ON). Cas nommé par Hatari (`mfp.c:135`, Super Hang-On).
+  Le dispatch est ciblé sur les sources `TIMER_*` : un `syncTo` nu réactiverait le modèle
+  sync-driven réfuté (deadlock Enchanted Land).
 - **Compteur vivant lu sur l'échéance arrondie** · moyenne · 2026-09-02 — `Mfp::readTimerData`
-  (`Mfp.cpp`) partait du plafond entier vu par le Scheduler : TADR sortait un cran trop
-  haut quand le reste tombait sur un multiple du prescaler (6 lignes sur 100 de `mfp_poll`,
-  80 px). Il part de l'échéance sous-cyclique `timerDueSub_` ; `mfp_poll` passa alors à 0 px
-  (100 octets IPRA et TADR identiques) et fut promu `hatari`, avant de redevenir `snapshot`
-  le 2026-11-10 (départ sur l'horloge des timers, ci-dessus). `Mfp::storeStoppedCounter` a
-  reçu le même changement par cohérence, sans test qui le couvre à l'époque.
+  (`Mfp.cpp`) part de l'échéance sous-cyclique `timerDueSub_`, et non du plafond entier vu par le
+  Scheduler (TADR un cran trop haut sur 6 lignes sur 100 de `mfp_poll`, 80 px) ;
+  `Mfp::storeStoppedCounter` de même. `mfp_poll` est redevenu `snapshot` le 2026-11-10 (départ
+  sur l'horloge des timers, ci-dessus).
 - **Élection chronologique par lot** · basse · 2026-09-02, lot inter-callbacks fermé le
   2026-09-03 (A42) — `Mfp::raiseAt` (`Mfp.cpp`) arme `irqUpdateNeeded_` ;
   `Mfp::flushIrqUpdate` élit au calcul d'IPL et en fin de `Mfp::updateTimers` (≙ `mfp.c:689`,
-  `mfp.c:1084-1087`) ; `Scheduler::setDispatchHooks` borne le lot, `Mfp::setInDispatch`
-  suspend l'élection pendant le dispatch (`Machine.cpp`, verrous `NEOST_MFP_BATCH`,
-  `NEOST_IPL_BATCH`). Mesuré : 123 entrées groupées sur 1 000 123 (Super Hang-On). Depuis le
-  2026-11-10 le lot ne sert plus qu'à dater le front (élection par priorité fixe, ci-dessus).
+  `mfp.c:1084-1087`) ; verrous `NEOST_MFP_BATCH`, `NEOST_IPL_BATCH`. Depuis le 2026-11-10 le lot
+  ne sert plus qu'à dater le front (élection par priorité fixe, ci-dessus).
 - **Cycles d'écriture dans `MFP_IRQ_Time`** · basse · 2026-09-02 — une IRQ née d'une écriture
   registre est datée à la fin de l'accès (+2, `Mfp::writeEventTime`, `Mfp.cpp`), comme
   `Cycles_GetInternalCycleOnWriteAccess` (`mfp.c:113`, « properly fix Super Hang On »). Aucun
@@ -358,8 +366,10 @@ Hatari tient l'USART en puits instantané ; NeoST suit le manuel MC68901UM et MA
   front DE déjà échu avant de lire le compteur (l'exclusion de `TIMER_B` dans
   `runMfpTimersTo` rendait la valeur précédente). Le flux des 25 491 instructions du délai
   vidéo initial de TOS 2.06 concorde avec Hatari (`docs/CASE_STUDIES.md`, cas TOS 2.06).
+- **Bouchon RS-232 hors de l'état sauvegardé** · v51 — `Mfp::loopback_` n'est plus dans l'état :
+  réglage du frontal, comme les bouchons MIDI et SCC.
 
-### Faux positifs
+### MFP — faux positifs
 
 - **Wait-states des accès MFP** — appliqués par le `Bus` (`Bus::rdMfp`, `Bus.cpp` ;
   `Bus::wrMfp`, `Bus.cpp`, qui appellent `Cpu68k::addMfpWaitCycles`), pas par `Mfp.cpp`.
@@ -376,7 +386,7 @@ machine, restart du compteur vidéo (`Shifter::restartVideoCounter`, `VideoCount
 ≙ `Video_RestartVideoCounter`, événement `VC_RESTART`), filtre des écritures freq/res
 redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/Res`).
 
-### Écarts ouverts
+### Vidéo — écarts ouverts
 
 - **STE : écriture 60 Hz aux cycles 32-36** · ouvert · moyenne · 2026-10-22 —
   `blankline_blank_ste` : 0 px à la phase 28, mais aux phases 32/36 du cycle de 5 trames
@@ -386,20 +396,6 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
   fenêtre NO_DE (36,40] de `VideoGlue.cpp` contre `video.c` et la netlist. (Le décalage de
   4 px d'une ligne `left+2` à ces phases, lui, est un écart voulu : « Lignes 60 Hz isolées »
   ci-dessous.)
-- **Résidu STOP_MIDDLE de trois pixels** · voulu [D-RTL] · basse · 2026-10-19, tranché le 2026-11-12 — le
-  bord de fin de NeoST concorde au modèle GSTMCU au pixel (`run_stcpu_raster`, cas `hi_96_460`) ; les captures ST/STE
-  de `blankline_stop_*` diffèrent d'Hatari de trois pixels au dernier groupe de plans, premier
-  écart `(156,65)` du buffer 416×276 ; chacune des 61 captures Hatari 350-410 est identique.
-  `Video_CopyScreenLineColor` (`video.c @ f0736b24`) recopie 54 octets puis efface la suite du
-  buffer planaire, laissant décoder un dernier groupe partiel ; NeoST limite les pixels par la
-  fin DE à 164 cycles (normalisée). Les autres lignes et l'adresse accumulée concordent. Les
-  deux sondes restent en `snapshot`, jamais en référence Hatari tolérée ; la capture Hatari est
-  conservée (`tests/reference/blankline_stop_oracle.png`, ST et STE identiques à l'octet).
-  Reproduction : `python3 tools/make_blankline_test.py /tmp/blankline_stop.st`, puis
-  `bash tools/hatari_oracle.sh roms/etos192fr.img /tmp/blankline_stop.st 435 380
-  /tmp/blankline_stop.png st fastfdc 0`. Ni [Paulo Simoes](https://alive.atari.org/alive11/oscan2b.php)
-  (groupes de quatre plans, modèle simplifié) ni les [notes Tattersall/Troed](https://github.com/tattlemuss/atari_st_wiki/wiki/StevesVideoNotes)
-  ne tranchent ces trois pixels : une mesure du bord sur Atari est requise.
 - **Rendu par ligne daté à la frontière d'instruction** · ouvert · basse→moyenne · 5ᵉ passe —
   `Shifter::renderLine` (`Shifter.cpp`) part après l'instruction qui enjambe DE_end
   (376) : une écriture palette dans `[376, 376+carry)` est vue par la ligne y (Hatari : y+1).
@@ -411,43 +407,13 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
   stagger de +4 cycles des écritures au même cycle, ni bouclage de fin de ligne
   (`Spec512_StoreCyclePalette`, `spec512.c:185-199`). 0 px revendiqué sur le diaporama
   Spectrum 512.
-- **Datation des écritures couleur Spectrum 512** · ouvert · basse — offset calibré (−25)
-  distinct de la datation freq/res (+16) : fonctionne par calibration séparée, fragile.
-- **Compteur vidéo du STE, bordure gauche ouverte** · voulu [D-RTL] · moyenne · 2026-12-12 — le retrait long ouvre
-  le DE au cycle 4 (0 avec préchargement) et le retrait court 40 cycles plus tôt qu'une ligne ordinaire
-  (`VideoCounter::read`). Hatari part du cycle 0 et retire 2 octets (`video.c:1566-1569 @ 36a8acf0`) : 2 octets de
-  moins une fois le DE fermé. Avec scroll fin ou mode 336 px, le retrait long précharge 2 octets (`Shifter::prefetchBytes`) ;
-  Hatari le fait sur la ligne de 230 octets avec scroll fin seulement. Banc `tools/run_stcpu_counter.py`.
-- **Vrai processeur du clavier** · extension · 2026-12-13 — Hatari reconnaît cinq programmes 6301 à leur empreinte
-  (`ikbd.c:362-430 @ 36a8acf0`) ; avec la ROM du clavier, NeoST les exécute (`src/io/Hd6301.cpp`, [B] fiche Hitachi 1989).
-  [C] Le programme de *Froggies*, désassemblé, envoie `$7C` bouton relâché là où Hatari écrit `$FC` (`ikbd.c:3024`) : le
-  modèle par défaut est corrigé.
-- **Trames truquées du ST : état du Shifter** · écart voulu · 2026-12-13 — même modèle que sur STE (item suivant), avec
-  deux phases possibles du diviseur du Shifter à la mise sous tension (`NEOST_SHIFTER_STATE=1|2`, défaut 2). Hatari ne
-  connaît que l'état de réveil. [A] rapporté : vidéo d'un
-  vrai ST et deux autres témoins ([détail](HARDWARE_SOURCES.md)). Étalons `omega_ws2` et `omega_ws2_filmed`.
-- **Grille des lignes au rendu** · écart corrigé · 2026-12-13 — palette, scroll et modèle du Shifter lisent la vraie date
-  de chaque ligne (`Shifter::renderLineStart`) : une ligne à 60 Hz dure 508 cycles. Même exhibiteur.
-- **Pixels des trames truquées du STE** · écart voulu · 2026-12-12 — `src/core/ShifterMixed.cpp` suit le Shifter période par
-  période (transcription de `gstshifter.v` et `shifter_video.v` @ 4a6db7cc, logique relevée sur la puce décapsulée), là
-  où Hatari recopie des octets avec un décalage par type de ligne (`video.c:3850-4423 @ 36a8acf0`). Basse et moyenne
-  résolution sur une même ligne, plans après une ligne sans stabilisateur, état gardé d'une trame à l'autre, bord
-  gauche avec scroll fin. [A] rapporté : VibeCoding contre la capture OSSC de son auteur ; [D-RTL]
-  `tools/run_stcpu_lines.py`, 32 cas, trame entière identique. Hatari annonce VibeCoding, Double Rez Trouble et Snork mal
-  rendus (doc/compatibility.html). `NEOST_SHIFTER_MODEL=0` rend l'ancienne recopie.
-- **Compteur vidéo du STE écrit pendant l'affichage** · écart voulu · 2026-12-12 — l'écriture agit aussitôt : les mots
-  restants de la ligne viennent de la nouvelle adresse, puis LINEWID s'ajoute ; la relecture rend la nouvelle valeur
-  (`Shifter::writeVideoCounterByte`). Hatari (`video.c:5177 @ 36a8acf0`) garde l'adresse absolue dès la fin nominale du DE.
-  [B] *STE Developer Addendum*, 25 mai 1989, « Video Modifications » ; [D-RTL] `tools/run_stcpu_counter_write.py`,
-  36 cas identiques au pixel. Kryos retrouve son défileur et POV 136 reconnaît le STE, que Hatari donne en défaut.
-- **Quirks E605/Tekila sur `$FF8205/07/09` pendant DE** · écart voulu · 2026-12-12 — Hatari reconnaît les opcodes
-  (`video.c:5321-5343 @ 36a8acf0`, FIXME). NeoST date le mot préchargé et le retour en basse résolution
-  (`Shifter::renderGlueFrame`) : les deux écrans s'affichent sans rustine ([inventaire](RUSTINES.md)). Sur Big Wobble,
-  même ligne, Hatari affiche d'autres plans. [D-RTL] `tools/run_stcpu_shifter.py` ; [A] rapporté pour Tekila.
+- **Datation des écritures couleur Spectrum 512** · ouvert · basse — offset calibré (−25,
+  `kSpec512AlignCyc`) distinct de la datation freq/res (+2, `kSyncWriteOffsetCyc`) : fonctionne par
+  calibration séparée, fragile. Valeurs et origine : [Spectrum 512 et palette](IMPLEMENTED.md#spectrum-512-et-palette).
 - **V2, restes** · ouvert · basse — hack « TEMP » DOLB d'Hatari (`video.c:1841-1854 @ 36a8acf0`,
   reniflage de PC, non portable, média absent) ; rendu med 640 natif dans une trame mixte
   (buffer 416, réduction ×2 documentée). Les deux hacks Closure (WS2, STE) sont remplacés par
-  une fenêtre de cycles le 2026-12-05 (§ Écarts voulus, « Closure : ligne stabilisée en haute »).
+  une fenêtre de cycles le 2026-12-05 (écarts voulus, « Closure : ligne stabilisée en haute résolution seule »).
 - **Shifter arrêté (res 3), incertitudes** · ouvert [F] · basse · 2026-10-20 — l'arrêt lui-même est établi sur ST :
   les deux bits à 1 ferment les trois portes de l'horloge pixel ([D-schéma] ijor, Shifter de STFM relevé sur la puce,
   Atari-Forum p333893). Restent : noir franc ou couleur 0 ; lecture OCTET de `$FF8261` (alias complet conservé) ; trick sur STE (modèle STF
@@ -466,12 +432,15 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
   Ni l'un ni l'autre n'est mesuré : tranché par le schéma des sorties RGB du Shifter ou une capture
   sur moniteur couleur. Exhibiteur : chargements de Transbeauce 2.
 
-### Écarts voulus — ne pas réaligner
+### Vidéo — écarts voulus (ne pas réaligner)
+
+#### Bordures et lignes truquées (GLUE)
 
 - **HSYNC manqué, droite ouverte** · voulu [A] rapporté · 2026-12-30 — haute résolution posée avant HSYNC, rendue pendant : DE continue sur la
   ligne suivante, noire, 460 octets en tout (ljbk, STF, et modèle GSTMCU). [D] Hatari `video.c:2667-2841 @ f0736b24`, lu, non exécuté :
   226 + 186. Bascule répétée, droite fermée : une ligne vide sur deux, et non toutes. [Relevé](ATARI_FORUM_MESURES.md#hsync-manqué).
-- **Ligne de 14 octets** · voulu [A] · 2026-12-30 — gauche ouverte en haute résolution, basse rendue entre 32 et 54 :
+- **Ligne de 14 octets** · voulu [A] · 2026-12-30 — gauche ouverte en haute résolution, basse rendue entre 32 et 54 (cycles de NeoST ;
+  34 à 56 dans les dates du classeur, en WS3 et WS4) :
   14 octets et une ligne noire, relevés sur deux STF. [D] Hatari garde 186 octets (`video.c:2244-2438 @ f0736b24`, lu, non
   exécuté). La règle ne vaut que si la haute résolution était tenue jusque-là : une stabilisation moyenne/basse aux mêmes cycles laisse
   la gauche ouverte (Closure, No Cooper). [Relevé](ATARI_FORUM_MESURES.md#la-ligne-de-14-octets-et-le-classeur-de-2013).
@@ -480,16 +449,98 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
   capture Hatari de 2017. Le rendu PAL de NeoST inclut les écritures de palette du début
   de trame dans ces neuf lignes. Le banc `run_ossc_overscan.py` contrôle également le
   cadre présenté en zoom adaptatif. [Relevé et limites](HARDWARE_SOURCES.md#les-captures-ossc-des-bordures-doverscan).
-
 - **Overscan PAL à 230 et 224 octets** · voulu [A] · 2026-12-11 — L’essai OSSC de DHS
   mesure 48/44 px pour Hatari du 2017-08-13 à 230 octets, et 40/48 px à 224 octets.
-  NeoST reproduit les quatre largeurs propres aux wakestates du STfm et les couples
-  51/40 et 40/49 du STE. Dans The Overscan Demos, Suretrip 49 % et shforstv,
-  les colonnes 410–411 des bandes stabilisées en WS3 prennent la couleur du fond.
+  NeoST reproduit les largeurs relevées sur STfm, wakestate par wakestate, et sur STE.
+  Dans The Overscan Demos, Suretrip 49 % et shforstv, les colonnes 410–411 des bandes
+  stabilisées en WS3 prennent la couleur du fond (la 409 est la dernière colonne dessinée).
   Le comparateur y exige le dernier pixel de la même ligne de l’oracle ; il compare
   les deux captures Hatari entre elles dans leur forme originale. Voir
-  [le protocole et les limites](HARDWARE_SOURCES.md#les-captures-ossc-des-bordures-doverscan).
+  [les largeurs, le protocole et les limites](HARDWARE_SOURCES.md#les-captures-ossc-des-bordures-doverscan).
+- **Closure : ligne stabilisée en haute résolution seule** · voulu [D-RTL]/[F] · basse · 2026-12-05 —
+  `hi@0 · 50 Hz@8 · lo@16` (STE) ou `hi@4 · 50 Hz@12 · lo@20` (WS2) sur une ligne à retrait gauche :
+  NeoST la reconnaît par la seule fenêtre de cycles (`VideoGlue::updateGlueRes`, `HI_STAB`) ;
+  Hatari par l'opcode `$32883088` à PC−4 (`video.c:1811-1839 @ 36a8acf0`), rustine non portée.
+  Recopie STF identique à Hatari (stab moyen ; `closure_ws2` à 0 px). Recopie STE : Hatari écrit
+  `VideoOffset = -6` et un scroll de −10 (`STF_PixelScroll -= 10`, `video.c:3986-3992 @ 36a8acf0`, « should be measured on
+  real STE »), soit −4 octets de source et un décalage de −6 dans le repère de NeoST, qui prend
+  −4 octets et −7 : valeur du banc au pixel fx68k + GSTMCU + Shifter corrigé de son avance de 2 à 4
+  cycles (mesurée sur la ligne plein écran classique). `closure_ste` égale Hatari à 1 px près.
+  Dans le repère d'Hatari, NeoST a donc la même source (`medSrcBytes = VideoOffset + 2`, `shEff = 4 + scroll`,
+  `Shifter::renderGlueFrame`) et un décalage de −7 contre −6.
+  [F] tant qu'aucune capture d'un vrai STE ne tranche (écrit le 2026-12-05, avec l'enquête du
+  [Cycle 8](CLOSURE_CHANTIER.md#cycle-8-2026-12-05--ste-mega-ste-et-ws2--la-ligne-stabilisée-en-haute-résolution-seule)).
+  Mesuré depuis, le 2026-12-12, sur la capture d'un vrai STE (VideoDB de DHS n° 799, « Capture source : Atari STe
+  composite video », YouTube `w1h-LmqgGZU`, 1080p à 50 images/s) : écart de 0,15 à 0,2 px avec −7, 0,8 px avec la
+  géométrie d'Hatari. Grade A rapporté ; le grade de cette entrée n'a pas été révisé depuis, à arbitrer.
+  [F] Pixel absolu par rapport à la synchro : le composite ne le donne pas.
+  [Cycle 9](CLOSURE_CHANTIER.md#cycle-9-2026-12-12--mesure-sur-la-capture-dun-vrai-ste).
+- **Résidu STOP_MIDDLE de trois pixels** · voulu [D-RTL] · basse · 2026-10-19, tranché le 2026-11-12 — le
+  bord de fin de NeoST concorde au modèle GSTMCU au pixel (`run_stcpu_raster`, cas `hi_96_460`) ; les captures ST/STE
+  de `blankline_stop_*` diffèrent d'Hatari de trois pixels au dernier groupe de plans, premier
+  écart `(156,65)` du buffer 416×276 ; chacune des 61 captures Hatari 350-410 est identique.
+  `Video_CopyScreenLineColor` (`video.c @ f0736b24`) recopie 54 octets puis efface la suite du
+  buffer planaire, laissant décoder un dernier groupe partiel ; NeoST limite les pixels par la
+  fin DE à 164 cycles (normalisée). Les autres lignes et l'adresse accumulée concordent.
+  En cours de ligne (2026-11-12), `tools/run_stcpu_raster.py` rejoue des cas fixes sur fx68k + GSTMCU, verdicts dans
+  `tests/reference/stcpu_raster_cases.json` : les impulsions haute résolution de `blankline_stop_ste` (108 → 204,
+  STOP_MIDDLE) et de `blankline_node_late_ste` (56 → 104), aux mêmes cycles, sortent identiques au pixel, sauf 3 px à
+  la colonne de l'écriture, où le Shifter du modèle sort du monochrome le temps de la bascule. Le bord de fin de
+  STOP_MIDDLE concorde au modèle, pas aux trois pixels de plus d'Hatari. Ces deux étalons sont montés en `rtl`
+  (`tools/etalons.json`, « MONTÉ EN RTL le 2026-11-12 » ; [CHANGELOG de la 0.6](archive/CHANGELOG_0.6.md)), leur
+  référence reste la capture NeoST ; `blankline_stop_st` reste en `snapshot`. Aucun n'est une référence Hatari
+  tolérée ; la capture Hatari est
+  conservée (`tests/reference/blankline_stop_oracle.png`, ST et STE identiques à l'octet).
+  Reproduction : `python3 tools/make_blankline_test.py /tmp/blankline_stop.st`, puis
+  `bash tools/hatari_oracle.sh roms/etos192fr.img /tmp/blankline_stop.st 435 380
+  /tmp/blankline_stop.png st fastfdc 0`. Ni [Paulo Simoes](https://alive.atari.org/alive11/oscan2b.php)
+  (groupes de quatre plans, modèle simplifié) ni les [notes Tattersall/Troed](https://github.com/tattlemuss/atari_st_wiki/wiki/StevesVideoNotes)
+  ne tranchent ces trois pixels : une mesure du bord sur Atari est requise.
+- **GLUE du STE, trois seuils** · voulu [D-RTL] · basse · 2026-11-04 — `Line_Set_Pal` à 58,
+  haute résolution à 4 sans retrait gauche, haute résolution dans (40, 48] retirée à 56 sans
+  `NO_DE`. [D] gstmcu @ `4a6db7cc`, bloc « fort », `tools/run_glue_sweep.py` : 1654
+  impulsions sur 1664 en accord. Hatari `video.c @ f0736b24` garde 56, ≤ 4 et `NO_DE`.
+  → `docs/GLUE_SWEEP.md`.
+- **STE : impulsion hi-res tardive (40,56] = « no DE » + ligne 224** · voulu [D-netlist] ·
+  basse · 2026-10-22 — Hatari (`video.c:2503`) borne la détection no-DE à
+  `Preload_Start_Low_50` = 40 sur STE et rend STOP_MIDDLE + ligne 512 entre 40 et 56 ; la
+  netlist SYNC.PIN (4081P26 SYM 18-31 : longueur de ligne = f(MDE1) au rechargement du
+  compteur HSC, bord au cycle ~56 ; 4081P29 SYM 38-40 : HDE jamais posé si MDE1 = 1 à ~44 puis
+  MDE1B = 0 à ~56) donne no DE + 224 jusqu'à 56, comme le STF. `VideoGlue.cpp`, branche 71 Hz :
+  `<= HDE_On_Low_50`. Étalon `blankline_node_late_ste` en snapshot. Réserves : cycle 56 à ±4 ;
+  fenêtre (40,44] (DE précoce prédit à ~48) non portée ; aucune mesure STE.
+- **Prise des HBL et VBL sur STE** · voulu [D-RTL] · basse · 2026-11-04 — broche levée au
+  cycle exact et vue par `POLL_IPL`, au lieu du commit au dispatch (`intlev_load →
+  ipl_fetch_now`). [D] fx68k @ `0602ee46` + gstmcu @ `4a6db7cc`, `tools/run_stcpu_bench.py` :
+  MULU 256/256 contre 63/256, boucle courte 256/256 contre 216/256. Sonde `timer_b_event` à
+  14 cycles de première IRQ, consigné. ST inchangé, faute de modèle.
+- **Couleur des lignes masquées** · voulu · 2026-12-26 — BLANK et VBLANK sortent NOIRS chez NeoST ([B] schémas
+  C070231 f. 2, C070787 f. 3, C300780-001 f. 4 ; STe Field Service Manual p. 10), couleur 0 chez Hatari, qui note
+  lui-même « really display a black line » à faire. NO_DE et STOP_MIDDLE gardent la palette 0 ([F]).
+  ⚠ La page OSSC de DHS suppose du fond sur les lignes 308 et 309 :
+  [le litige](HARDWARE_SOURCES.md#les-captures-ossc-des-bordures-doverscan).
 
+#### Shifter et pixels
+
+- **Trames truquées du ST : état du Shifter** · voulu · 2026-12-13 — même modèle que sur STE (item suivant), avec
+  deux phases possibles du diviseur du Shifter à la mise sous tension (`NEOST_SHIFTER_STATE=1|2`, défaut 2). Hatari ne
+  connaît que l'état de réveil. [A] rapporté : vidéo d'un
+  vrai ST et deux autres témoins ([État du Shifter du STF à la mise sous tension](HARDWARE_SOURCES.md#état-du-shifter-du-stf-à-la-mise-sous-tension)). Étalons `omega_ws2` et `omega_ws2_filmed`.
+- **Pixels des trames truquées du STE** · voulu · 2026-12-12 — `src/core/ShifterMixed.cpp` suit le Shifter période par
+  période (transcription de `gstshifter.v` et `shifter_video.v` @ 4a6db7cc, logique relevée sur la puce décapsulée), là
+  où Hatari recopie des octets avec un décalage par type de ligne (`video.c:3850-4423 @ 36a8acf0`). Basse et moyenne
+  résolution sur une même ligne, plans après une ligne sans stabilisateur, état gardé d'une trame à l'autre, bord
+  gauche avec scroll fin. [A] rapporté : VibeCoding contre la capture OSSC de son auteur ; [D-RTL]
+  `tools/run_stcpu_lines.py`, 32 cas, trame entière identique. Hatari annonce VibeCoding, Double Rez Trouble et Snork mal
+  rendus (doc/compatibility.html). `NEOST_SHIFTER_MODEL=0` rend l'ancienne recopie.
+- **Hardscroll 4 px LO/MED/LO de Paulo Simoes** · voulu [D-RTL] · basse · 2026-11-12 — porté selon le
+  modèle du Shifter (`shifter_video.v @ 4a6db7cc`) ; la loi (phase −D px modulo 16, plans tournés, compteur
+  vidéo intact, jusqu'à la fin de la trame) est dans [Bordures et GLUE](IMPLEMENTED.md#bordures-et-glue).
+  Hatari (`video.c:1772-1803 @ f0736b24`) rend +13/+9/+5/+1 px, recule `pVideoRaster` et décale toute
+  la ligne de bascule ; le modèle et le seul témoin tiers (ljbk, atari-forum t=24855 : 0/4/8/12 px ;
+  [relevés sur deux STF](HARDWARE_SOURCES.md#le-hardscroll-de-4-px-de-paulo-simoes-relevé-sur-deux-stf))
+  le contredisent. Aucun titre de la collection. Garde : étalon `rtl_lomedlo`, cas fixes de
+  `tests/reference/stcpu_raster_cases.json`.
 - **Écritures palette du blitter sur la 1ʳᵉ ligne d'un blit HOG lancé après un MULU** · voulu [A] ·
   basse · 2026-12-10 — `BLT_STE2` de Cyprian, rangée 5 : le blit part hors de la grille de 4 cycles,
   après un MULU de 62 cycles. NeoST montre ses écritures dès cette ligne (y=73, x≥265) ; Hatari
@@ -499,27 +550,47 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
   bleu−rouge vaut 33, comme le motif de la rangée 4 (30), contre 100 sur le tracé bleu à gauche.
   La cause côté Hatari n'est pas cherchée. Garde : `tools/run_cyprian_blitter.py`
   (`docs/CASE_STUDIES.md` « Tests BLiTTER de Cyprian »).
+- **Shifter arrêté (res 3)** · assumé, ligne noire en extension · basse · 2026-10-20 —
+  `Shifter::writeShifterRes` (`VideoGlue.cpp`) ≙ `Video_WriteToShifterRes`, `video.c:1888-2006` : un
+  `move.b` vers `$FF8261` change la résolution du Shifter seul (`ioMemTabST.c:71`,
+  `ioMemTabSTE.c:120`) ; un `move.w` vers `$FF8260` donne l'octet haut aux deux ; res 3 posée au
+  cycle-ligne ≥ 64, retour ≥ 72 et ≤ 32 cycles après → lignes suivantes décalées de 0/4/8/12 px,
+  compteur −0/−2/−4/−6 octets (`vc_.stopInc`). Deux écarts :
+  - **Arrêt et retour sur la MÊME ligne** · assumé — Hatari ne compare que des
+    cycles-ligne (`ResPosStop_Shifter.LineCycles`) : un arrêt posé ligne N et levé ligne N+1
+    passe son « ≤ 32 » ; sur une durée négative il réécrit `DisplayPixelShift = 0` aux lignes
+    suivantes, sur une durée positive qui chevauche le HBL il arme un décalage. NeoST n'arme rien
+    dans les deux cas (avant le correctif, la normalisation modulo 16 donnait −4/−8/−12 px et
+    −2/−4/−6 octets par ligne). Le trick Troed/Sync décrit un arrêt de 8 à 32 cycles ([D] `video.c:1907-1920 @ f0736b24` :
+    « at least 8 cycles », « max 32 cycles ») ; un arrêt plus long n'est pas documenté.
+  - **Ligne noire** · extension — une ligne est noircie
+    (aire active seulement) si un intervalle res 3, en cours ou le dernier terminé, couvre toute
+    sa fenêtre DE (`Shifter::lineStoppedOver`, `VideoGlue.cpp`). Hatari n'affiche pas de
+    noir. Un arrêt partiel (8 à 32 cycles) ne noircit rien, comme Hatari (TODO `video.c:1914`).
+  Ce qui n'est pas mesuré (noir franc ou couleur 0, entre autres) : « Shifter arrêté (res 3),
+  incertitudes », écarts ouverts.
+- **Polarité monochrome** · voulu · 2026-12-26 — bit 0 du registre 0 seul ([B] Engineering Hardware
+  Specification 1986, p. PDF 10 et 29) ; Hatari teste `& 0x777`. Écart visible sur une valeur comme `$770`.
 
-- **Closure : ligne stabilisée en haute résolution seule** · voulu [D-RTL]/[F] · basse · 2026-12-05 —
-  `hi@0 · 50 Hz@8 · lo@16` (STE) ou `hi@4 · 50 Hz@12 · lo@20` (WS2) sur une ligne à retrait gauche :
-  NeoST la reconnaît par la seule fenêtre de cycles (`VideoGlue::updateGlueRes`, `HI_STAB`) ;
-  Hatari par l'opcode `$32883088` à PC−4 (`video.c:1811-1839 @ 36a8acf0`), rustine non portée.
-  Recopie STF identique à Hatari (stab moyen ; `closure_ws2` à 0 px). Recopie STE : source −4
-  octets comme Hatari, mais décalage −7 contre −6 (`video.c:3977-3985`, « should be measured on
-  real STE ») : valeur du banc au pixel fx68k + GSTMCU + Shifter corrigé de son avance de 2 à 4
-  cycles (mesurée sur la ligne plein écran classique). `closure_ste` égale Hatari à 1 px près.
-  [F] tant qu'aucune capture d'un vrai STE ne tranche. Cf. `CLOSURE_CHANTIER.md` § Cycle 8.
+#### Registres du STE (scroll, compteur, RESET)
 
-- **Hardscroll 4 px LO/MED/LO de Paulo Simoes** · voulu [D-RTL] · basse · 2026-11-12 — porté selon le
-  modèle du Shifter (`shifter_video.v @ 4a6db7cc`) : phase −D px modulo 16, plans tournés, compteur
-  vidéo intact, jusqu'à la fin de la trame. Hatari (`video.c:1772-1803 @ f0736b24`) rend
-  +13/+9/+5/+1 px, recule `pVideoRaster` et décale toute la ligne de bascule ; le modèle et le seul
-  témoin tiers (ljbk, atari-forum t=24855 : 0/4/8/12 px) le contredisent. Aucun titre de la
-  collection. Garde : étalon `rtl_lomedlo`, cas fixes de `tests/reference/stcpu_raster_cases.json`.
+- **Compteur vidéo du STE, bordure gauche ouverte** · voulu [D-RTL] · moyenne · 2026-12-12 — le retrait long ouvre
+  le DE au cycle 4 (0 avec préchargement) et le retrait court 40 cycles plus tôt qu'une ligne ordinaire
+  (`VideoCounter::read`). Hatari part du cycle 0 et retire 2 octets (`video.c:1566-1569 @ 36a8acf0`) : 2 octets de
+  moins une fois le DE fermé. Avec scroll fin ou mode 336 px, le retrait long précharge 2 octets (`Shifter::prefetchBytes`) ;
+  Hatari le fait sur la ligne de 230 octets avec scroll fin seulement. Banc `tools/run_stcpu_counter.py`.
+- **Compteur vidéo du STE écrit pendant l'affichage** · voulu · 2026-12-12 — l'écriture agit aussitôt : les mots
+  restants de la ligne viennent de la nouvelle adresse, puis LINEWID s'ajoute ; la relecture rend la nouvelle valeur
+  (`Shifter::writeVideoCounterByte`). Hatari (`video.c:5177 @ 36a8acf0`) garde l'adresse absolue dès la fin nominale du DE.
+  [B] *STE Developer Addendum*, 25 mai 1989, « Video Modifications » ; [D-RTL] `tools/run_stcpu_counter_write.py`,
+  36 cas identiques au pixel. Kryos retrouve son défileur et POV 136 reconnaît le STE, que Hatari donne en défaut.
+- **Quirks E605/Tekila sur `$FF8205/07/09` pendant DE** · voulu · 2026-12-12 — Hatari reconnaît les opcodes
+  (`video.c:5321-5343 @ 36a8acf0`, FIXME). NeoST date le mot préchargé et le retour en basse résolution
+  (`Shifter::renderGlueFrame`) : les deux écrans s'affichent sans rustine ([inventaire](RUSTINES.md)). Sur Big Wobble,
+  même ligne, Hatari affiche d'autres plans. [D-RTL] `tools/run_stcpu_shifter.py` ; [A] rapporté pour Tekila.
 - **`$FF8264/65` écrit en plein DE (STE)** · voulu [D-RTL] · basse · 2026-11-12 — NeoST décale aussitôt
   le reste de la ligne, comme le modèle (banc `--kind scroll` 60/64) ; Hatari attend la ligne
   suivante (`video.c:5876 @ f0736b24`). `$FF8207` reste à la ligne suivante (TODO).
-
 - **NOSCROLL du STE, sans fenêtre de temps** · voulu [B] · basse · 2026-11-12 —
   `$FF8264/65` sont deux registres dans deux puces : le décalage (Shifter) suit toute
   écriture ; NOSCROLL (GST MCU, prefetch) ne suit que les accès qui activent LDS (`$FF8265` en
@@ -545,78 +616,39 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
   mémorisée et relue, comme chez Hatari. [B] ST-4081 feuille 10 : bascule EXTS (PA034) relue
   sur ID8 par PA037. `gstmcu.v:375-380 @ 4a6db7cc` relit `{pal, 0}` : MiSTery omet la synchro
   externe, ne pas s'aligner sur le RTL.
-- **Prise des HBL et VBL sur STE** · voulu [D-RTL] · basse · 2026-11-04 — broche levée au
-  cycle exact et vue par `POLL_IPL`, au lieu du commit au dispatch (`intlev_load →
-  ipl_fetch_now`). [D] fx68k @ `0602ee46` + gstmcu @ `4a6db7cc`, `tools/run_stcpu_bench.py` :
-  MULU 256/256 contre 63/256, boucle courte 256/256 contre 216/256. Sonde `timer_b_event` à
-  14 cycles de première IRQ, consigné. ST inchangé, faute de modèle.
-- **GLUE du STE, trois seuils** · voulu [D-RTL] · basse · 2026-11-04 — `Line_Set_Pal` à 58,
-  haute résolution à 4 sans retrait gauche, haute résolution dans (40, 48] retirée à 56 sans
-  `NO_DE`. [D] gstmcu @ `4a6db7cc`, bloc « fort », `tools/run_glue_sweep.py` : 1654
-  impulsions sur 1664 en accord. Hatari `video.c @ f0736b24` garde 56, ≤ 4 et `NO_DE`.
-  → `docs/GLUE_SWEEP.md`.
-- **STE : impulsion hi-res tardive (40,56] = « no DE » + ligne 224** · voulu [D-netlist] ·
-  basse · 2026-10-22 — Hatari (`video.c:2503`) borne la détection no-DE à
-  `Preload_Start_Low_50` = 40 sur STE et rend STOP_MIDDLE + ligne 512 entre 40 et 56 ; la
-  netlist SYNC.PIN (4081P26 SYM 18-31 : longueur de ligne = f(MDE1) au rechargement du
-  compteur HSC, bord au cycle ~56 ; 4081P29 SYM 38-40 : HDE jamais posé si MDE1 = 1 à ~44 puis
-  MDE1B = 0 à ~56) donne no DE + 224 jusqu'à 56, comme le STF. `VideoGlue.cpp`, branche 71 Hz :
-  `<= HDE_On_Low_50`. Étalon `blankline_node_late_ste` en snapshot. Réserves : cycle 56 à ±4 ;
-  fenêtre (40,44] (DE précoce prédit à ~48) non portée ; aucune mesure STE.
+
+#### Hatari en défaut (A40, A41, VBL)
+
 - **Lignes 60 Hz isolées `left+2 / right-2` (A40)** · voulu (défaut d'Hatari) · basse ·
   2026-08-30, revu le 2026-10-22 — même état GLUE des deux côtés (trace Hatari
   `video_border_h` : `detect left+2 / right-2 60Hz 53<->373` ; `H_DE 53<->377 border=2`, DE
   52→376), mais `Video_CopyScreenLineColor` (`video.c:4041-4056`) recopie 160 octets à un
-  offset fixe et range les 2 octets left+2 dans le plan 3 du groupe x = 32-47 : 2 octets en
-  basse résolution ne sont pas 4 pixels mais un mot de plan sur 16 pixels, et le groupe à
+  offset fixe et range les 2 octets left+2 dans le plan 3 du groupe x = 32-47 : le groupe à
   cheval sort avec des plans mixtes. NeoST émet depuis DE = 52, plans alignés, décalés de
   4 px — compteur de pixels du Shifter réarmé au premier LOAD après DE (decap Cwik,
-  `shifter_video.v`), principe qu'Hatari applique lui-même à LEFT_OFF
-  (`DisplayPixelShift = -4`, `video.c:256`). Mesuré sur `overscan_top` : tête = plans 0-2 à
-  zéro + plan 3 à $FFFF → index 8 ($333), queue (memset `right-2`) = plans 0-2 à $FFFF +
-  plan 3 à zéro → index 7 ($555) (palette relevée par `--dump-at 380 FF8240 32`) ; l'oracle
-  montre 16 px de $333 en x = 32..47 et 16 px de $555 en x = 352..367 ; 4 lignes `bm=00a` ×
-  32 px + 1 ligne `bm=002` × 16 px = **144 px**, tout l'écart. Relevé de la ligne y = 0 :
-
-  | x | 0..31 | 32..43 | 44..47 | 48..351 | 352..363 | 364..367 | 368..415 |
-  |---|---|---|---|---|---|---|---|
-  | NeoST | noir | noir | blanc | blanc | blanc | noir | noir |
-  | Hatari | noir | `$333` | `$333` | blanc | `$555` | `$555` | noir |
-
-  L'écart est stable sur les 61 trames du balayage, limité aux 5 premières lignes (celles
-  qu'ouvre le retrait de bordure haute, lui conforme ; au-delà, `y ≥ 5`, images identiques),
-  indépendant de la ROM (`etos192fr` et `tos102uk`, oracle identique à l'octet entre les deux :
-  ces disques sont des secteurs de boot autonomes) et du numéro de trame. `#666666` ($333) et
-  `#AAAAAA` ($555) sont des coloris ST légaux : c'est bien du rendu, pas une incrustation. Contre-épreuve : `scroll_8264` et `scroll_8265`, mêmes
-  conditions, à 0 px. Conséquences : `overscan_top` reste `snapshot` **définitivement** ;
+  `shifter_video.v` ; [D] MiSTery `gstmcu/hdl/shifter_video.v:76-79, 96-106 @ a00deb5b` : `load_d1` retombe hors DE et
+  remonte au front de LOAD, `pixCntr` tenu à 4 jusque-là ; le fichier ne nomme pas le decap), principe qu'Hatari applique lui-même à LEFT_OFF
+  (`DisplayPixelShift = -4`, `video.c:256`). Sur `overscan_top`, c'est tout l'écart : **144 px**
+  (4 lignes × 32 px + 1 ligne × 16 px ; chez Hatari, 16 px de `$333` en x = 32..47 et 16 px de
+  `$555` en x = 352..367), stable sur les 61 trames du balayage, limité aux 5 premières lignes
+  (celles qu'ouvre le retrait de bordure haute, lui conforme), indépendant de la ROM et du numéro
+  de trame. Contre-épreuve : `scroll_8264` et `scroll_8265`, mêmes conditions, à 0 px.
+  Conséquences : `overscan_top` reste `snapshot` **définitivement** ;
   `blankline_blank_st` en snapshot à la phase 32 (bit-identique à la phase 28), remonté en
   `hatari` le 2026-11-10 (le programme se verrouille sur le compteur vidéo et écrit au
   cycle 28) ; `blankline_blank_ste` (STE, phases 32/36 : 204 px sur la ligne buffer 65)
-  capture la phase 40.
+  capture la phase 40. Mesure pixel par pixel : « A40 est FERMÉ » (2026-08-30),
+  [CHANGELOG de la 0.6](archive/CHANGELOG_0.6.md).
 - **Première ligne quand la bordure haute est retirée (A41)** · voulu (défaut d'Hatari) ·
   basse · 2026-09-01 — Hatari amorce sa palette avec des écritures pas encore faites :
   `Spec512_StartFrame` (`spec512.c:233`) fait `nScanLine += OVERSCAN_TOP` sous
   `V_OVERSCAN_NO_TOP`, les `CyclePalettes` des scanlines 0 à 28 ne sont jamais rejouées, et
   l'amorce vient de `pHBLPalettes[]`, que le `pHBLPalettes -= OVERSCAN_TOP` de `video.c:3429`
-  (« FIXME useless ? ») a garni d'écritures postérieures. Mesuré sur Closure : l'amorce vaut
-  `000 100 200 210 310 310 320 420 430 531 442 541 552 652 652 763`, exactement le bloc que la
-  démo écrit aux cycles 438-508 de la ligne 34, 380 cycles après les pixels qu'il colore
-  (contexte : `vover=3 nStartHBL=34 STScreenStartHorizLine=0 OVERSCAN_TOP=29 nScanLine=29
-  skip=5`). NeoST applique les écritures à leur cycle. `closure` reste `snapshot`
-  **définitivement** (27 px irréductibles, minimum sur 70 trames voisines : 27 ou 43).
-- **Shifter arrêté (res 3) : arrêt et retour sur la MÊME ligne** · assumé · basse ·
-  2026-10-20 — `Shifter::writeShifterRes` (`VideoGlue.cpp`). Hatari ne compare que des
-  cycles-ligne (`ResPosStop_Shifter.LineCycles`) : un arrêt posé ligne N et levé ligne N+1
-  passe son « ≤ 32 » ; sur une durée négative il réécrit `DisplayPixelShift = 0` aux lignes
-  suivantes, sur une durée positive qui chevauche le HBL il arme un décalage. NeoST n'arme rien
-  dans les deux cas (avant le correctif, la normalisation modulo 16 donnait −4/−8/−12 px et
-  −2/−4/−6 octets par ligne). Le trick Troed/Sync décrit un arrêt de 8 à 32 cycles ; un arrêt
-  plus long n'est pas documenté.
-- **Ligne noire « Shifter arrêté »** · extension · basse · 2026-10-20 — une ligne est noircie
-  (aire active seulement) si un intervalle res 3, en cours ou le dernier terminé, couvre toute
-  sa fenêtre DE (`Shifter::lineStoppedOver`, `VideoGlue.cpp`). Hatari n'affiche pas de
-  noir. Un arrêt partiel (8 à 32 cycles) ne noircit rien, comme Hatari (TODO `video.c:1914`).
-  Noir franc ou couleur 0 : non mesuré.
+  (« FIXME useless ? ») a garni d'écritures postérieures. Mesuré sur Closure : l'amorce est le bloc
+  que la démo écrit aux cycles 438-508 de la ligne 34, 380 cycles après les pixels qu'il colore.
+  NeoST applique les écritures à leur cycle. `closure` reste `snapshot`
+  **définitivement** (27 px irréductibles, minimum sur 70 trames voisines : 27 ou 43). Mesure :
+  « A41 — les 27 px de Closure sont à Hatari » (2026-09-01), [CHANGELOG de la 0.6](archive/CHANGELOG_0.6.md).
 - **Origine de la VBL du témoin Hatari** · voulu (ne pas porter) · basse · 2026-11-04 —
   `video.c:4984-4993 @ f0736b24` soustrait un dépassement mesuré sur l'horloge immédiate à
   l'horloge globale sans les cycles internes du CPU : les traces TOS 2.06 montrent des périodes
@@ -624,49 +656,19 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
   temporaire d'Hatari restaure les origines et périodes de NeoST. À phases d'index imposées
   identiques, 60 cycles d'écart restent à AUTO ; la collision de pile TOS 2.06 n'est pas fermée
   (§ 14, `docs/CASE_STUDIES.md`).
-- **Sens du port A du PSG** · pas d'écart, essai retiré le 2026-12-26 — la fiche met le port en entrée quand R7 bit 6 = 0
-  ([B] YM2149 § (3) p. 6), mais `what.if.game` choisit ses lecteurs avec R7 = 0 et charge sur le fer. NeoST pilote donc
-  les lignes quel que soit R7, comme Hatari (`psg.c:370-420 @ f0736b24`) :
-  [le cas](CASE_STUDIES.md).
-- **Couleur des lignes masquées** · voulu · 2026-12-26 — BLANK et VBLANK sortent NOIRS chez NeoST ([B] schémas
-  C070231 f. 2, C070787 f. 3, C300780-001 f. 4 ; STe Field Service Manual p. 10), couleur 0 chez Hatari, qui note
-  lui-même « really display a black line » à faire. NO_DE et STOP_MIDDLE gardent la palette 0 ([F]).
-  ⚠ La page OSSC de DHS suppose du fond sur les lignes 308 et 309 :
-  [le litige](HARDWARE_SOURCES.md#les-captures-ossc-des-bordures-doverscan).
-- **Polarité monochrome** · voulu · 2026-12-26 — bit 0 du registre 0 seul ([B] Engineering Hardware
-  Specification 1986, p. PDF 10 et 29) ; Hatari teste `& 0x777`. Écart visible sur une valeur comme `$770`.
-- **Opérandes « unnormal » du 68881** · voulu · 2026-12-26 — normalisés avant l'opération ([B] MC68881/82 UM
-  § 3.5.1) ; Hatari les traite en encodage invalide.
-- **DMA en écriture sur STE** · voulu · 2026-12-28 — NeoST précharge les deux banques
-  de 16 octets ([A] [STE de C. Zietz](SILICIUM_MESURES.md#dma-et-acsi)). Le rechargement
-  par 16 octets de `FDC_DMA_FIFO_Pull` ([D] `fdc.c:1421-1426` @ f0736b24) ne suffit pas
-  pour rendre l’avance initiale du pointeur. Le front de décompte reste à mesurer.
-- **Queue ACSI de moins de 16 octets** · voulu · 2026-12-26 — elle reste dans la FIFO ([B] ACSI/DMA Integration
-  Guide, 1991, p. 14 et 18) ; Hatari l'écrit tout de suite en RAM.
-- **Niveau du son DMA** · voulu · 2026-12-27 — `kDmaGain = −0,087` au lieu de −0,1875, soit 6,7 dB de moins qu'Hatari face au YM
-  (`dmaSnd.c:520-535` @ f0736b24, « 3/4 level »). [B] déduit : les schémas STE (f. 5), Mega STE (f. 6) et TT (f. 8) donnent
-  0,29 à 0,40 du YM à trois voies ; [F] valeur exacte. `compare_sound` (NeoST contre Hatari) le montre dans `level_ratio`.
-- **Mega STE à 16 MHz : ROM, cartouche et E/S** · voulu · 2026-12-26 — huit cycles CPU par accès, le bus restant à 8 MHz
-  ([A] rapporté : GEMBench 6 d'exxos, 26 temps à 1,1 % près ; `tools/run_gembench.py`). Hatari @ f0736b24 en compte quatre
-  (`m68000.c:1470`, banques `FAST`) et lit la ROM 41 % trop vite.
-- **Bus error du Mega STE** · voulu · 2026-12-26 — 256 coups de 16 MHz comptés par le SCU ([B] schéma rév. 2
-  f. 5 et 8), aucun chez Hatari.
 
-### Refermés
+### Vidéo — refermés
 
-- **Dates des écritures palette du blitter** · moyenne · 2026-12-10 — `recordColorWrite` datait
-  l'écriture du blitter au début de son accès, celle du CPU au milieu ; `applyShifterBusAlignment`
-  en faisait une attente propagée, +4 cycles par alternance (`BLiT_H6a4f` : 18 870 px d'Hatari,
-  barres rouges 60 px à droite de la photo du STE réel). Milieu d'accès pour les deux, et accès du
-  blitter hors grille de 4 cycles daté au créneau suivant sans propagation : cinq tests de
-  Cyprian à 0 px d'Hatari, `BLT_STE2` à 139 px (écart voulu ci-dessus). [A] photos de Cyprian ;
-  [D] `cycles.c:173,182 @ 36a8acf0`.
+- **Dates des écritures palette du blitter** · moyenne · 2026-12-10 — milieu d'accès pour le CPU
+  comme pour le blitter (`recordColorWrite`), et accès du blitter hors grille de 4 cycles daté au
+  créneau suivant sans propagation (`applyShifterBusAlignment`) : cinq tests de Cyprian à 0 px
+  d'Hatari, `BLT_STE2` à 139 px (écart voulu ci-dessus). [A] photos de Cyprian ;
+  [D] `cycles.c:173,182 @ 36a8acf0`. Les tests :
+  [Tests BLiTTER de Cyprian](TEST_SOFTWARE.md#tests-blitter-de-cyprian-2026-12-10).
 - **[WS] Hybride WS1/WS3** · moyenne · 2026-07-08 — tranché WS3 complet (≙
-  `VIDEO_TIMING_DEFAULT = WS3`, `video.c:624`) : positions GLUE +1 (`glue::kWsInc`,
-  `VideoGlue.hpp`), IRQ HBL à cpl (512/508/224), VBL 64. Ancres de rendu, compteur et
-  spec512 FIXES 56/376 (≙ `LINE_START/END_CYCLE_*`, `video.h:91-95`, hors table WS) ; DE
-  stockés renormalisés −inc au rendu ; datations read −6 / write +2 / spec512 −25 inchangées
-  (indépendantes du WS). `NEOST_WS=1..4` pour l'A/B.
+  `VIDEO_TIMING_DEFAULT = WS3`, `video.c:624`) ; ancres de rendu, compteur et spec512 fixes 56/376
+  (≙ `LINE_START/END_CYCLE_*`, `video.h:91-95`, hors table WS) ; `NEOST_WS=1..4` pour l'A/B. Détail :
+  [Bordures et GLUE](IMPLEMENTED.md#bordures-et-glue), « État de réveil du STF : WS3 par défaut ».
 - **[V1] Branche STE de la GLUE** · moyenne · 2026-07-08 — table STE de `glue::Timing`
   (preload MMU 0/36/40, `Line_Set_Pal` 56, HSync −52/−12, Remove 500, HBL à cpl, inc 0),
   `LEFT_OFF_2_STE` (+20 o, −8 px), ligne NO_DE freq dans (36,40], latch res sans le −1 STF
@@ -679,27 +681,23 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
   `Video_WriteToGlueRes` : overscan med-res, `LEFT_OFF_MED` (+26 o), variante STE
   `LEFT_OFF_2_STE_MED` (+20 o, −16 px), stab med, scrolls hardware 13/9/5/1 px, rendu
   multi-résolution par ligne (≙ `Video_StoreResolution`). No Cooper greetings 0 px. Écriture de
-  `$FF8261` et Shifter arrêté (res 3) portés le 2026-10-20 (`Shifter::writeShifterRes` ≙
-  `Video_WriteToShifterRes`, `video.c:1888-2006`) : un `move.b` vers `$FF8261` change la
-  résolution du Shifter seul (`ioMemTabST.c:71`, `ioMemTabSTE.c:120`) ; un `move.w` vers
-  `$FF8260` donne l'octet haut aux deux ; res 3 posée au cycle-ligne ≥ 64, retour ≥ 72 et
-  ≤ 32 cycles après → lignes suivantes décalées de 0/4/8/12 px, compteur −0/−2/−4/−6 octets
-  (`vc_.stopInc`). `NEOST_V2` ne gate plus que le raccourcissement HBL (opt-in). Restes :
-  rubrique « ouverts ».
+  `$FF8261` et Shifter arrêté (res 3) portés le 2026-10-20 : « Shifter arrêté (res 3) », écarts
+  voulus. `NEOST_V2` ne gate plus que le raccourcissement HBL (opt-in). Restes : rubrique
+  « ouverts ».
 - **[V3] Attribution de ligne à la grille réelle** · basse · clos le 2026-09-01 —
-  `NEOST_LINELEN_ATTR` (ON, `ShifterInternal.hpp:32`) et `NEOST_LINELEN` (ON, `Shifter.cpp:101`)
+  `NEOST_LINELEN_ATTR` (ON, `ShifterInternal.hpp`) et `NEOST_LINELEN` (ON, `Shifter.cpp`)
   ; longueur de ligne persistante (≙ `nCyclesPerLine`) ; exhibiteur `freq_switch` : 18/18
   écritures freq à la même ligne et au même cycle qu'Hatari, `=0` fait rougir l'étalon.
   Closure n'exerce pas V3 (bit-identique avec et sans, 2026-08-30). Réserve : rubrique
   « ouverts ».
 - **NO_DE / BLANK / STOP_MIDDLE sans palette** · moyenne · 2026-10-19 — `Shifter::finishFrame`
-  (`Shifter.cpp`) ne lançait `Shifter::renderGlueFrame` que sur bordure élargie, écriture
-  palette ou VBlank : les masques restaient invisibles (`blankline_node_st` : 157 px sur la
-  ligne masquée). Rendu désormais déclenché aussi par NO_DE/BLANK/STOP_MIDDLE ;
-  `bordersTrick_` garde son sens de cadrage. ≙ `Video_CopyScreenLineColor @ f0736b24` : NO_DE
+  (`Shifter.cpp`) lance `Shifter::renderGlueFrame` aussi sur NO_DE/BLANK/STOP_MIDDLE, et plus
+  seulement sur bordure élargie, écriture palette ou VBlank ; `glue_.bordersTrick` garde son sens
+  de cadrage. ≙ `Video_CopyScreenLineColor @ f0736b24` : NO_DE
   saute la lecture et l'avance RAM, BLANK efface après lecture, STOP_MIDDLE raccourcit.
   `BORDERMASK_EMPTY_LINE` et `BORDERMASK_BLANK_LINE` ne sont plus produits à ce pin : aucun
-  port de leurs branches mortes. Gardes : onze contrôles GLUE, sondes `blankline_*`.
+  port de leurs branches mortes. Gardes : onze contrôles GLUE, sondes `blankline_*`
+  ([Sondes `blankline_*` : lignes masquées](TEST_SOFTWARE.md#sondes-blankline_--lignes-masquées-blank--no_de--stop)).
 - **NO_SYNC / SYNC_HIGH** · gardes ajoutées le 2026-10-19 — les branches correspondaient déjà
   à `Video_Update_Glue_State @ f0736b24` (impulsion hi-res avant HSYNC ou pendant, masque
   NO_DE/NO_COUNT sur la ligne suivante, extension d'une ligne de la fenêtre basse ; retour
@@ -735,14 +733,14 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
   nominale au lieu de `nStartHBL`/`nEndHBL`, attente du CPU facturée aux accès du blitter.
   Hatari fait foi ici au grade D seulement : aucun relevé sur machine.
 - **Datation res 3 sur la grille réelle** · 2026-10-20 — `Shifter::realLinePos`
-  (`VideoGlue.cpp`) date sur `glueLineStart_` (≙ `Video_ConvertPosition`, `video.c:1224`) ;
+  (`VideoGlue.cpp`) date sur `glue_.lineStart` (≙ `Video_ConvertPosition`, `video.c:1224`) ;
   l'ancienne grille nominale `fc/cpl` dérivait de 4 cycles par ligne de 508. Avec
   `NEOST_LINELEN_ATTR=0`, retour à la grille nominale.
 - **`$FF8260`/`$FF8261` en lecture** · 2026-07-09 — port de `Video_Res_ReadByte`
   (`video.c:5281`) : bits 2-7 forcés à 1 sur STF/Mega ST, à 0 sur STE ; `$8261` rendait `$FF`
   (void). `Shifter::read8` (`Shifter.cpp`).
 - **[B15 (6ᵉ p.)] Compteur vidéo sur 22 bits** · 2026-10-20 — `kVideoAddrMask` = $3FFFFF
-  (`Shifter.hpp:726` ≙ `Video_GetAddrMask` / `DMA_MaskAddressHigh`) à l'avance de ligne, au
+  (`Shifter.hpp` ≙ `Video_GetAddrMask` / `DMA_MaskAddressHigh`) à l'avance de ligne, au
   restart, en lecture/écriture `$FF8205/07/09`, à la capture et sur chaque mot fetché ;
   glue-selftest « b15 ».
 - **`$FF8264` du STE relit la valeur écrite** · `bc15a67` — ≙ `Video_HorScroll_Read_8264`
@@ -759,10 +757,12 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp` ≙ `ShifterFrame.Freq/
 - **Seuil Spectrum 512 à 512 accès** · 2026-07-12 — ramené à 1 comme Hatari : plus de
   bascule de chemin de rendu d'une trame à l'autre.
 - **VBlank** · 2026-10-18 — comparateurs 50/60 Hz et remise à ON au VSYNC
-  (`video.c:3443-3487`) ; lignes masquées à la palette 0 sans avancer la base vidéo ; étalons
+  (`video.c:3443-3487`) ; lignes masquées à la palette 0 (noires depuis le 2026-12-26, « Couleur des lignes masquées ») sans avancer la base vidéo ; étalons
   `vblank_on/off` (640 → 0 px). Le compteur intra-ligne garde le calcul d'adresse d'Hatari.
+- **Grille des lignes au rendu** · refermé · 2026-12-13 — palette, scroll et modèle du Shifter lisent la vraie date
+  de chaque ligne (`Shifter::renderLineStart`) : une ligne à 60 Hz dure 508 cycles. Même exhibiteur que « Trames truquées du ST : état du Shifter » (écarts voulus).
 
-### Faux positifs
+### Vidéo — faux positifs
 
 - **« CyclesPerVBL ±4 »** (2026-08-25) — l'affectation pleine de `CyclesPerVBL` n'existe chez
   Hatari que dans la branche VDI (`video.c:4937-4942`) ; en mode normal la VBL vient de la
@@ -792,7 +792,7 @@ retenue des bits 7/15 de `$FF860B/0D` sur ST et Mega ST puis masque d'adresse (S
 sans retenue ; garde `tests/fdc_register_logic.cpp`). La conversion Mega STE 16 MHz suit
 Hatari (2 cycles bus), sans mesure physique.
 
-### Écarts ouverts
+### FDC — écarts ouverts
 
 - **Secteur sans données (`pData == NULL`) sans RNF** · ouvert · basse — lu 512 × `0x00` avec
   statut OK (image de bord). NeoST : `Fdc::readSectorStx` (`Fdc.cpp`,
@@ -805,28 +805,15 @@ Hatari (2 cycles bus), sans mesure physique.
   était vierge ou formatée : tranché par un dump de cette face ou une convention de
   représentation, sans confondre ce manque avec le délai du 1772.
 
-### Écarts voulus — ne pas réaligner
+### FDC — écarts voulus (ne pas réaligner)
+
+#### WD1772 : fiche et relevés sur disquettes
 
 - **READ TRACK : premier octet de synchro** · voulu [A] · 2026-12-30 — NeoST rend `$14 $A1 $A1`, Hatari trois `$A1`
   (`fdc.c:5445`, `FDC_ReadTrack_ST` @ 36a8acf0). Sur 26 images STX prises sur de vraies disquettes, aucun premier octet ne vaut
   `$A1`. → `FIRST_SYNC_READ`, `Fdc.cpp`.
 - **Synchros en nombre anormal devant un ID** · voulu [A] rapporté · 2026-12-30 — sur une piste écrite puis relue, quatre synchros cachent
   l'ID et sept le montrent (J. Louis-Guérin, « Atari Floppy Disk Copy Protection » rév. 1.4, § 4.6.5). → `WrittenTrack.cpp`.
-- **[D1] WRITE TRACK STX réinterprété** · assumé · moyenne — NeoST relit le flux MFM écrit et
-  le rend aux lectures (`StxImage::reinterpretSaveTrack`, `StxImage.cpp` ;
-  `Fdc::writeTrackStx`, `Fdc.cpp` : `$FE` → ID, `$FB/$F8` → données). Depuis le 2026-11-11 l'analyse est celle de la puce
-  (`wdtrack::parse`, `src/io/WrittenTrack.cpp`) : marques derrière trois `$F5`, CRC relus,
-  drapeaux Pasti posés d'après les défauts (CRC d'ID → RNF+CRC, ID sans données → RNF, CRC de
-  données → CRC, `$F8` → RECORD TYPE) ; une piste formatée avec des CRC faux les garde.
-  L'ancien « CRC régénéré, statut neutralisé » ne vaut plus. Hatari ne relit pas
-  (`FDC_WriteTrack_STX`, `stx.c:2027-2134`, `pDataRead = NULL`, TODO « convert pDataWrite
-  into pDataRead »).
-  Impact : utilisable par les formateurs ordinaires ; à arbitrer pour les protections
-  « formate puis relit » (Copylock).
-- **[D2] READ TRACK STX rend la piste réécrite** · assumé · moyenne — après WRITE TRACK,
-  `Fdc::readTrackStx` repart du flux écrit et applique les écritures de secteurs suivantes.
-  [D] Hatari utilise le dump d’origine ou des écarts standard entre secteurs
-  (`src/floppies/stx.c:1893-1910` @ 36a8acf0). La fidélité physique reste à mesurer.
 - **[D3] Cadence disque indépendante du vol de bus CPU** · voulu [B] · 2026-11-04 — les 32
   cycles par bloc DMA sont facturés au CPU et au Scheduler, mais retirés du réarmement FDC :
   4 096 cycles pour 16 octets MFM au lieu de 4 128 (`Fdc::billDmaCycles`, `Fdc::onFdcEvent`,
@@ -859,16 +846,6 @@ Hatari (2 cycles bus), sans mesure physique.
   sur 23 000 trames) : tout identique ; seul ID sans données de la collection : Lethal Xcess
   disque 1, piste 79 face 1, secteur 1, non lu par la recette — effet attendu : RNF au
   cinquième index (~1 s) au lieu d'immédiat.
-- **Marques d'une piste écrite (`.ST`)** · voulu [B] · 2026-11-11 — WD177X-00 p. 1-13 : en
-  MFM, seul `$F5` écrit un A1 de synchro ; `$FE`, `$FB`, `$F8` ne sont des marques que derrière
-  trois A1 (p. 1-18 ; [D] MAME `wd_fdc.cpp:1853-1880 @ ce391499d37d`) ; `$F7` écrit le CRC.
-  `Fdc::parseWrittenTrack` (`Fdc.cpp`) relit la piste comme la puce : CRC d'ID faux → ID
-  ignoré (RNF+CRC), CRC de données faux → S3, marque hors fenêtre → ID sans données. Seule une
-  piste entièrement saine va dans le `.st`, le reste en mémoire. `Flopfmt` + `Floprd` vérifiés
-  sous TOS 1.04 et EmuTOS (pistes 0-2 relues en `$E5`). Chaque `$F5` précharge `$CDB4` ; après `$F7` le CRC vaut 0 et
-  l'octet suivant s'écrit tel quel ; `$FC-$FF` valent un ID, `$F8-$FB` des données ([A] rapporté, 2026-12-26 : J. Louis-Guérin,
-  « Atari Floppy Disk Copy Protection » rév. 1.4, p. 10, 35 et 72, pistes relevées au KryoFlux). Dragonflight en dépend
-  pour ses sauvegardes, Z-Out pour ses pistes `$FD`.
 - **Registre de données relu** · voulu [B] · 2026-11-11 — WD177X-00 p. 1-3 : chaque octet
   transféré passe par le DR ; relu en `$FF8604` (A1A0 = 11), il rend le dernier octet lu ou
   écrit. NeoST (comme Hatari) le laissait à la dernière valeur écrite par le CPU.
@@ -881,13 +858,35 @@ Hatari (2 cycles bus), sans mesure physique.
   `FdcSound::Index`, sans accès aux états privés. Le cœur satisfaisait déjà ce cas ; aucun
   timing modifié. Pas une mesure physique du lecteur ni de la phase exacte d'INTRQ.
 - **READ ADDRESS : CRC d'ID après le sixième octet** · voulu [B] · 2026-10-19 — selon WD1772 et
-  MAME ; Hatari partageait l'omission. CRC de données sans effet ici.
+  MAME ([B] WD177X-00, Western Digital, SHA-256 `a2b26709…`, p. 1-13, « Read Address » : six octets, CRC compris,
+  « the CRC error status bit is set if there is a CRC error » ; [D] MAME `wd_fdc.cpp:1919-1923 @ ce391499d37d`) ;
+  Hatari partageait l'omission. CRC de données sans effet ici.
 - **WPRT après la montée en régime** · voulu [B] · 2026-10-20 — WRITE SECTOR teste la
   protection dans `RUN_WS_MOTORON`, après le spin-up (6 index si h = 0) et le délai E, avant la
   recherche d'ID, et à chaque secteur d'un multi-secteurs ; WRITE TRACK dans `RUN_WT_MOTORON`,
-  avant l'attente de l'index. Organigrammes type II/III du WD177x, MAME `wd_fdc.cpp`
-  (`SETTLE_DONE` → `wpt_r`). Hatari faute WRITE SECTOR dès le premier événement et WRITE TRACK
+  avant l'attente de l'index. [B] WD177X-00 p. 1-9 (organigramme type II) et p. 1-14 (type III, WRITE TRACK) ; [D] MAME
+  `wd_fdc.cpp:1005-1012, 883-890 @ ce391499d37d` (`SETTLE_DONE` → `wpt_r`). L'organigramme p. 1-9 écrit « h = 1 » sur la
+  branche qui attend les six index, à l'inverse de la table des drapeaux p. 1-6 (« H = 0, Enable Spin-up Sequence »)
+  que suit ce texte. Hatari faute WRITE SECTOR dès le premier événement et WRITE TRACK
   après l'index (jusqu'à un tour trop tard). Test : `tests/fdc_media_change_logic.cpp`.
+
+#### STX et `.wd1772`
+
+- **[D1] WRITE TRACK STX réinterprété** · assumé · moyenne — NeoST relit le flux MFM écrit et
+  le rend aux lectures (`StxImage::reinterpretSaveTrack`, `StxImage.cpp` ;
+  `Fdc::writeTrackStx`, `Fdc.cpp` : `$FE` → ID, `$FB/$F8` → données). Depuis le 2026-11-11 l'analyse est celle de la puce
+  (`wdtrack::parse`, `src/io/WrittenTrack.cpp`) : marques derrière trois `$F5`, CRC relus,
+  drapeaux Pasti posés d'après les défauts (CRC d'ID → RNF+CRC, ID sans données → RNF, CRC de
+  données → CRC, `$F8` → RECORD TYPE) ; une piste formatée avec des CRC faux les garde.
+  L'ancien « CRC régénéré, statut neutralisé » ne vaut plus. Hatari ne relit pas
+  (`FDC_WriteTrack_STX`, `stx.c:2027-2134`, `pDataRead = NULL`, TODO « convert pDataWrite
+  into pDataRead »).
+  Impact : utilisable par les formateurs ordinaires ; à arbitrer pour les protections
+  « formate puis relit » (Copylock).
+- **[D2] READ TRACK STX rend la piste réécrite** · assumé · moyenne — après WRITE TRACK,
+  `Fdc::readTrackStx` repart du flux écrit et applique les écritures de secteurs suivantes.
+  [D] Hatari utilise le dump d’origine ou des écarts standard entre secteurs
+  (`src/floppies/stx.c:1893-1910` @ 36a8acf0). La fidélité physique reste à mesurer.
 - **Densité HD/ED du STX** · voulu (NeoST plus cohérent) · basse — `BitPosition` recadré sur
   la densité (`Fdc::densityFactor`, `Fdc.cpp`), identique en DD ; depuis le 2026-10-20 la
   durée de lecture standard d'un secteur (`ReadTime` nul) vaut 32 µs/octet ÷ `densityFactor()`
@@ -895,20 +894,11 @@ Hatari (2 cycles bus), sans mesure physique.
   un secteur HD y dure deux secteurs et le suivant coûte un tour.
 - **CRC de données STX réinscriptible** · voulu [B] · 2026-10-20 — un WRITE SECTOR sur un
   secteur à CRC de DONNÉES faux (statut Pasti CRC sans RNF) écrit un champ neuf au CRC juste ;
-  la relecture ne signale plus de CRC. Le WD1772 ne contrôle que le CRC d'ID (MAME
-  `wd_fdc.cpp` `write_sector`). Hatari refuse ce cas (`stx.c:1735`, contre son propre
+  la relecture ne signale plus de CRC. Le WD1772 ne contrôle que le CRC d'ID ([B] WD177X-00 p. 1-9 : « If the ID field CRC is correct, the data field
+  is located and is either written into, or read from » ; [D] MAME `wd_fdc.cpp:1028-1043, 2290-2313 @ ce391499d37d`,
+  `write_sector_continue` puis `live_run`). Hatari refuse ce cas (`stx.c:1735`, contre son propre
   commentaire « ID field CRC » ligne 1704) et annonce un succès sans rien écrire. Un CRC d'ID
   faux reste refusé. Test : `tests/stx_data_crc_write_logic.cpp`.
-- **Compteur de secteurs DMA appliqué à l'ACSI** · voulu [C] · 2026-10-20 — transfert borné à
-  count × 512, rien à compte nul (données en attente jusqu'à un compte programmé et un retour
-  en mode DMA), décompte par bloc de 512 octets (`$8606` bit 1 = 0 après un transfert complet ;
-  une queue < 512 le laisse). Même puce DMA que la disquette ; le diagnostic Field Service
-  vérifie ce bit. Hatari (`hdc.c`, `Acsi_DmaTransfer`) ignore le compteur. Test :
-  `tests/fdc_acsi_logic.cpp`.
-- **Compteur DMA en écriture** · assumé [F] — décrémenté au 33ᵉ rechargement de 16 octets
-  ([D] Hatari `fdc.c:1421-1426 @ f0736b24`) quand MiSTery décompte au 32ᵉ
-  (`atarist/dma.v:342-387 @ a00deb5b`) ; aucune source primaire de la puce DMA du ST.
-  Commentaire à `Fdc::fifoPull` (`Fdc.cpp`).
 - **STX : piste absente formatée** · voulu [B] · 2026-11-12 — un WRITE TRACK sur une piste
   que l'image ne décrit pas (au-delà de la dernière, 80-82 compris ; face 1 d'une STX simple
   face) crée la piste (`StxImage::addTrack`, `StxImage.cpp`) puis suit D1/D2. [B] WD177X-00
@@ -927,20 +917,6 @@ Hatari (2 cycles bus), sans mesure physique.
   Même étiquette pour les blocs qu'un montage ne sait pas rattacher (compagnon d'un autre dump
   du même nom) : gardés et récrits, là où Hatari rejette le fichier. Test :
   `tests/media_writeback_logic.cpp`.
-- **WRITE TRACK `.ST`, emplacement des ID** · voulu [B] · 2026-10-19, révisé le 2026-10-22 et
-  le 2026-10-24 — un flux qui colle à la géométrie de l'image (C/H = tête et face, numéros
-  1..spt uniques, 512 o) est écrit dans le `.st` ; un flux non représentable n'est plus rejeté
-  par LOST DATA (LOST DATA = DRQ non servie, `fdc1772.v:885`) : la piste est gardée en mémoire
-  (`FloppyDisk::stOverride`, volatile, hors `.st` ; portée par les seuls états avec médias) et relue selon ses ID
-  (READ SECTOR/ADDRESS/TRACK, WRITE SECTOR, recherche d'ID) ; un WRITE TRACK standard la rend
-  au `.st`. Depuis le 2026-12-19, si toutes les pistes et faces adoptent une nouvelle géométrie
-  régulière reconnue au remontage, NeoST remplace l’image entière (par exemple de 720 à 800 Ko).
-  Hatari refuse tout WRITE TRACK ST (LOST DATA, TODO). Corrige le test F de
-  STE_Test v1.9 (secteurs 10-18 sur la piste 79, « Disk A: DS / Disk B: DS », Pass). Les ID
-  n'actionnent ni STEP ni SIDE. Le 2026-10-24 : READ/WRITE SECTOR et READ ADDRESS servent le
-  champ ID trouvé sous la tête (`Fdc::ovSecIdx_`) et non le premier du même numéro (pistes à
-  ID dupliqués) ; READ ADDRESS ne compare plus l'octet de taille brut à ses bits 0-1 ; les
-  positions angulaires comptent `$F7` pour deux octets (`fdc_track_id_location_logic.cpp`).
 - **STX : WRITE SECTOR A8/A9, F8 persistant** · extension · 2026-10-19 — bit 0 choisit FB
   normal ou F8 supprimé ; statut RECTYPE et CRC du READ TRACK reconstruit cohérents. F8
   persiste dans un supplément SECT `NDAM` + marque ; un SECT ancien sans métadonnée vaut FB.
@@ -957,11 +933,37 @@ Hatari (2 cycles bus), sans mesure physique.
 - **STX : piste effacée** · extension · 2026-10-19 — un WRITE TRACK sans secteur exploitable
   remplace la vue des secteurs par une vue vide ; les anciennes données ne réapparaissent pas,
   même après remontage du `.wd1772`.
+
+#### Images `.ST`, `.MSA`, `.DIM` et IPF
+
+- **Marques d'une piste écrite (`.ST`)** · voulu [B] · 2026-11-11 — WD177X-00 p. 1-13 : en
+  MFM, seul `$F5` écrit un A1 de synchro ; `$FE`, `$FB`, `$F8` ne sont des marques que derrière
+  trois A1 (p. 1-18 ; [D] MAME `wd_fdc.cpp:1853-1880 @ ce391499d37d`) ; `$F7` écrit le CRC.
+  `Fdc::parseWrittenTrack` (`Fdc.cpp`) relit la piste comme la puce : CRC d'ID faux → ID
+  ignoré (RNF+CRC), CRC de données faux → S3, marque hors fenêtre → ID sans données. Seule une
+  piste entièrement saine va dans le `.st`, le reste en mémoire. `Flopfmt` + `Floprd` vérifiés
+  sous TOS 1.04 et EmuTOS (pistes 0-2 relues en `$E5`). Chaque `$F5` précharge `$CDB4` ; après `$F7` le CRC vaut 0 et
+  l'octet suivant s'écrit tel quel ; `$FC-$FF` valent un ID, `$F8-$FB` des données ([A] rapporté, 2026-12-26 : J. Louis-Guérin,
+  « Atari Floppy Disk Copy Protection » rév. 1.4, p. 10, 35 et 72, pistes relevées au KryoFlux). Dragonflight en dépend
+  pour ses sauvegardes, Z-Out pour ses pistes `$FD`.
+- **WRITE TRACK `.ST`, emplacement des ID** · voulu [B] · 2026-10-19, révisé le 2026-10-22 et
+  le 2026-10-24 — un flux qui colle à la géométrie de l'image (C/H = tête et face, numéros
+  1..spt uniques, 512 o) est écrit dans le `.st` ; un flux non représentable n'est plus rejeté
+  par LOST DATA (LOST DATA = DRQ non servie, `fdc1772.v:885`) : la piste est gardée en mémoire
+  (`FloppyDisk::stOverride`, volatile, hors `.st` ; portée par les seuls états avec médias) et relue selon ses ID
+  (READ SECTOR/ADDRESS/TRACK, WRITE SECTOR, recherche d'ID) ; un WRITE TRACK standard la rend
+  au `.st`. Depuis le 2026-12-19, si toutes les pistes et faces adoptent une nouvelle géométrie
+  régulière reconnue au remontage, NeoST remplace l’image entière (par exemple de 720 à 800 Ko).
+  Hatari refuse tout WRITE TRACK ST (LOST DATA, TODO). Corrige le test F de
+  STE_Test v1.9 (secteurs 10-18 sur la piste 79, « Disk A: DS / Disk B: DS », Pass). Les ID
+  n'actionnent ni STEP ni SIDE. Le 2026-10-24 : READ/WRITE SECTOR et READ ADDRESS servent le
+  champ ID trouvé sous la tête (`Fdc::ovSecIdx_`) et non le premier du même numéro (pistes à
+  ID dupliqués) ; READ ADDRESS ne compare plus l'octet de taille brut à ses bits 0-1 ; les
+  positions angulaires comptent `$F7` pour deux octets (`fdc_track_id_location_logic.cpp`).
 - **IPF sans libcapsimage** · assumé · 2026-10-22 — Hatari délègue l'IPF à libcapsimage
   (licence SPS non libre, chargée dynamiquement) et la lit par son moteur `_MFM`/DPLL. NeoST
-  décode le conteneur (adaptation de MAME `ipf_dsk.cpp`, BSD-3), lit le flux de cellules une
-  fois au montage avec un séparateur idéal (règles MAME `wd_fdc.cpp`) et monte le résultat sur
-  le chemin STX. Identique pour les protections « secteurs » (ID non standard, CRC voulus,
+  la lit par un décodeur libre, une fois au montage, et monte le résultat sur le chemin STX
+  ([Disquette (FDC WD1772 + DMA)](IMPLEMENTED.md#disquette-fdc-wd1772--dma), « Images IPF »). Identique pour les protections « secteurs » (ID non standard, CRC voulus,
   chevauchements, pistes longues, densité variable, weak bits sur les données) ; divergent pour
   ce qui exige un DPLL vivant (perte de synchro aléatoire, ID instables d'un tour à l'autre).
   Non comparable à l'oracle local (bâti sans capsimage).
@@ -976,18 +978,34 @@ Hatari (2 cycles bus), sans mesure physique.
   fixe. Hatari teste en `dim.c:234 @ 36a8acf0` la signature `$42 $43` au lieu de `$42 $42`
   (commit `42f3b642`, 2026-11-12) et refuse ainsi toute `.dim` : régression amont, non suivie.
 
-### Refermés
+#### DMA
+
+- **Compteur de secteurs DMA appliqué à l'ACSI** · voulu [C] · 2026-10-20 — transfert borné à
+  count × 512, rien à compte nul (données en attente jusqu'à un compte programmé et un retour
+  en mode DMA), décompte par bloc de 512 octets (`$8606` bit 1 = 0 après un transfert complet ;
+  une queue < 512 le laisse). Même puce DMA que la disquette ; le diagnostic Field Service
+  vérifie ce bit. [B] *Atari ST Engineering Hardware Specification*, 7 janvier 1986, p. 28 (p. 30 du PDF, SHA-256
+  `93b1670a…`) : `$FF8606` lu, bit 1 = « _Sector Count Zero Status ». [C] MegaSTE_Diagnostic v1.5 (SHA-256 `352d4b87…`),
+  test « D DMA Port », `$FA39AC`-`$FA39B6` : `move.w (a0),d0` (A0 = `$FF8606`, posé en `$FA390C`), `andi.w #7,d0`,
+  `cmpi.w #1,d0`, sinon « D3 DMA not responding » (chaîne `$FACC9A`). Hatari (`hdc.c`, `Acsi_DmaTransfer`) ignore le compteur. Test :
+  `tests/fdc_acsi_logic.cpp`.
+- **Compteur DMA en écriture** · assumé [F] — décrémenté au 33ᵉ rechargement de 16 octets
+  ([D] Hatari `fdc.c:1421-1426 @ f0736b24`) quand MiSTery décompte au 32ᵉ
+  (`atarist/dma.v:342-387 @ a00deb5b`) ; aucune source primaire de la puce DMA du ST.
+  Commentaire à `Fdc::fifoPull` (`Fdc.cpp`).
+- **DMA en écriture sur STE** · voulu · 2026-12-28 — NeoST précharge les deux banques
+  de 16 octets ([A] [STE de C. Zietz](SILICIUM_MESURES.md#dma-et-acsi)). Le rechargement
+  par 16 octets de `FDC_DMA_FIFO_Pull` ([D] `fdc.c:1421-1426` @ f0736b24) ne suffit pas
+  pour rendre l’avance initiale du pointeur. Le front de décompte reste à mesurer.
+
+### FDC — refermés
 
 - **[D0] `.MSA`/`.DIM` montées en lecture seule, WPRT présenté au programme** · moyenne ·
   2026-08-01 — Hatari ne dérive WPRT que du réglage et de `stat()`, jamais du format
-  (`floppy.c:205-225`, `Floppy_IsWriteProtected`) ; chez NeoST le drapeau pilotait le statut
-  du WD1772 (`Fdc::updateWriteSectors`, `Fdc::updateWriteTrack`, type I) : sauvegardes,
-  high-scores, écritures du bureau et protections « écrit puis relit » échouaient. Dispatch de
-  `Fdc::writeBack` (`Fdc.cpp`) par format ; `writeProtect` ne vient plus que de `stat()` ;
-  `!raw` ne subsiste que là où l'on ne sait pas ré-encoder (STX, en-tête reconnu mais
-  indécodable). Garde : `neost-headless --msa-selftest` (étalon `msa_selftest`, palier
-  `fast`), 44 cas (6 géométries × 7 motifs, `$E5` isolé, runs longs, piste incompressible,
-  montage → écriture → remontage `.msa` et `.dim`). L'ancienne mention « conformes (vérifiés
+  (`floppy.c:205-225`, `Floppy_IsWriteProtected`) ; NeoST de même depuis : dispatch de
+  `Fdc::writeBack` (`Fdc.cpp`) par format, `!raw` ne subsiste que là où l'on ne sait pas
+  ré-encoder (STX, en-tête reconnu mais indécodable). Garde : `neost-headless --msa-selftest`
+  (étalon `msa_selftest`, palier `fast`), 44 cas. L'ancienne mention « conformes (vérifiés
   ligne à ligne) » était fausse et avait masqué l'écart.
 - **Sélection lecteur/face poussée par le PSG (`D-PSG`)** · moyenne · 2026-08-25 — chemin
   manquant : un programme qui écrivait sa commande avant de sélectionner le lecteur restait à
@@ -1026,7 +1044,7 @@ Hatari (2 cycles bus), sans mesure physique.
   d'`indexCheckUpdate` avant la commande : l'équivalent existe aux points de consommation
   (`Fdc::indexCheckUpdate` en tête de chaque événement et à la lecture de STR).
 
-### Faux positifs
+### FDC — faux positifs
 
 - **[D4] Piste de 6 268 contre 6 250 octets** (revérifié le 2026-10-18) — le
   `FDC_TRACK_BYTES_STANDARD` actif d'Hatari vaut 6 268 (`fdc.c:~410`, la formule 6 250 y est
@@ -1043,21 +1061,14 @@ READY, REQUEST SENSE, READ/WRITE 6 et 10, INQUIRY, READ CAPACITY, MODE SENSE 00/
 FORMAT, SHIP, REPORT LUNS) ; géométrie de MODE SENSE ; table de partitions DOS et Atari ;
 incrément et masque de l'adresse DMA ; court-circuit FIFO.
 
-### Écarts ouverts
+### ACSI — écarts ouverts
 
 - **[B7 (6ᵉ p.)] `dmaWrite_` remis à faux à chaque commande** · ouvert · basse — Hatari le
   garde jusqu'au transfert (refus d'un sens contradictoire). NeoST : `Acsi.cpp`.
 - **[B8 (6ᵉ p.)] Octet ACSI sans image** · ouvert · basse — Hatari ignore l'octet
   (`$FF8604` = 0) ; NeoST pose status = 2 (la sonde du TOS est identique).
-- **GPIP5 partagée FDC/ACSI** · voulu [B] · 2026-11-26 — deux sorties câblées ensemble : la
-  ligne est basse tant que l'INTRQ du WD1772 ou l'IRQ de la cible ACSI l'est (`Fdc::fdcSetIrq`,
-  comme Hatari depuis `b83e3cc7`). Une IRQ ACSI ne remplace plus les sources disquette, la
-  lecture du statut FDC n'efface plus la source ACSI. Écart : la lecture du statut ACSI relâche
-  l'IRQ de la cible, au front de /CS ([B] Atari, notes d'application ACSI, 27 sept. 1985,
-  p. 4-5, phases commande et état) ; Hatari @ 36a8acf0 ne la relâche qu'à l'octet de
-  commande suivant, ce qui laisserait GPIP5 basse après chaque accès disque.
 
-### Écarts voulus — ne pas réaligner
+### ACSI — écarts voulus (ne pas réaligner)
 
 - **WRITE(10) de zéro bloc** · [B] Sur un LBA valide, la cible termine avec
   GOOD sans phase de données. Le banc TT vérifie le statut par le NCR5380 et
@@ -1069,7 +1080,8 @@ incrément et masque de l'adresse DMA ; court-circuit FIFO.
   `ACSI_TRANSFER_MIN_CYCLES` (`hdc.c`) : 1 000 cycles bus à 8 MHz, 500 à 16 MHz ; une bascule de
   vitesse garde les cycles CPU restants. Données et adresse DMA mises à jour immédiatement ;
   l'acquittement des octets reste immédiat. Le reset annule l'échéance, le DMA suivant la
-  remplace. Délai de l'oracle, pas une mesure ni un test Idris OS.
+  remplace. Délai de l'oracle, pas une mesure ni un test Idris OS : [D] `hdc.c:85,1265 @ 36a8acf0` ;
+  [F] durée réelle inconnue, tranchée par une capture de l'IRQ ACSI (GPIP5) après le dernier octet DMA d'un disque réel.
 - **Taille au montage** · assumé · 2026-10-19 — images de plus de UINT32_MAX secteurs
   refusées avant conversion (maximum NeoST 2 Tio − 512 o, limite des compteurs, pas du
   matériel). Slot UltraSatan conservé sans carte.
@@ -1086,8 +1098,17 @@ incrément et masque de l'adresse DMA ; court-circuit FIFO.
   si aucune lettre libre, sans perdre la configuration ; retrait ACSI puis reset remappe le
   dossier ; l'interface n'annonce plus une collision C: systématique (masque GEMDOS réel).
   Limite commune à Hatari : comptage des racines DOS/Atari, pas d'exploration XGM.
+- **GPIP5 partagée FDC/ACSI** · voulu [B] · 2026-11-26 — deux sorties câblées ensemble : la
+  ligne est basse tant que l'INTRQ du WD1772 ou l'IRQ de la cible ACSI l'est (`Fdc::fdcSetIrq`,
+  comme Hatari depuis `b83e3cc7`). Une IRQ ACSI ne remplace plus les sources disquette, la
+  lecture du statut FDC n'efface plus la source ACSI. Écart : la lecture du statut ACSI relâche
+  l'IRQ de la cible, au front de /CS ([B] Atari, notes d'application ACSI, 27 sept. 1985,
+  p. 4-5, phases commande et état) ; Hatari @ 36a8acf0 ne la relâche qu'à l'octet de
+  commande suivant, ce qui laisserait GPIP5 basse après chaque accès disque.
+- **Queue ACSI de moins de 16 octets** · voulu · 2026-12-26 — elle reste dans la FIFO ([B] ACSI/DMA Integration
+  Guide, 1991, p. 14 et 18) ; Hatari l'écrit tout de suite en RAM.
 
-### Refermés
+### ACSI — refermés
 
 - **INQUIRY `buf[4]`** · moyenne · 2026-06-15 — « Additional Length » garde la valeur fixe 31
   de `inquiry_bytes[4]` (`hdc.c:218-246`) ; il était écrasé par `count()-5`.
@@ -1099,12 +1120,14 @@ incrément et masque de l'adresse DMA ; court-circuit FIFO.
   supportées (RAM ≤ 4 Mo, masque DMA $3FFFFE) ; sonde MMIO ST/STE/Mega STE, 12 contrôles
   ASan/UBSan.
 
-### Faux positifs
+### ACSI — faux positifs
 
 —
 
----
 ### SCSI du TT
+
+Sous-section du § 4 pour le TT : écarts voulus (ne pas réaligner) de `TtScsi.cpp` contre `ncr5380.c` ;
+pas d'écart ouvert.
 
 - **Résidu DMA SCSI** · voulu [B] · 2026-11-28 — les octets de fin qui ne
   complètent pas le long restent lisibles dans le registre résiduel. Le pilote
@@ -1132,28 +1155,13 @@ latch de lecture), moteur 250 kHz, table DAC 32³, ET logique ton/bruit, demi-am
 HPF, passe-bas C10 du STF (`YM2149::setStfLowPass`, appelé pour `!STE` ≙
 `Config_IsMachineST`), rééchantillonneur 16.16, FIR anti-repliement du DMA, Microwire/LMC
 (gains, panoramique), XSINT → GPIP7 + Timer A, resets froid et chaud, reset du port A.
-L'ancien `docs/SOUND_HATARI_DIFF.md` (table DAC, ET ton/bruit, filtres, FIFO, start == end,
-resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
 
-### Écarts ouverts
+### Son — écarts ouverts
 
-- **Dernier échantillon DMA au repos** · assumé · basse — non tenu en continu (Hatari,
-  `dmaSnd.c:557-577 @ 36a8acf0`, ajoute l'offset `FrameLeft/Right` tenu). Item du TODO « Tenue du
-  dernier échantillon DMA ». À trancher avant tout diff WAV au bit près.
+—
 
-### Écarts voulus — ne pas réaligner
+### Son — écarts voulus (ne pas réaligner)
 
-- **Overrun du 6850 (clavier et MIDI)** · voulu [B] · 2026-12-26 — HD6850 (Hitachi, Data Book U70, 1985, fig. 14 et p. 514) et
-  MC6850 p. 8-9 : le SR rend RDRF tant qu'OVRN est posé, l'IRQ RX tient, et la lecture de RDR seule acquitte. Hatari
-  (`acia.c:856-881 @ f0736b24`) rend OVRN sans RDRF et exige SR puis RDR.
-- **Horloge E propre à chaque machine** · voulu [B]/[C] · 2026-12-27 — Hatari garde bus/10 (0,8 MHz) partout
-  (`acia.c:546-561`, `m68000.c:810-822` @ f0736b24). NeoST : horloge du 68000 divisée par 10 sur Mega STE, donc 1,6 MHz à
-  16 MHz (M68000UM p. PDF 43, schéma rév. 2 f. 1 et 3), IACK autovectorisé compris ; 1 MHz libre sur TT (« TT MCU »,
-  techpubs) ; CPUCLKB/8 = 2 MHz sur Falcon (schéma rév. L f. 3 et 13, GAL U62, U63 et U67 lues dans les puces).
-- **Attente de l'E-Clock à chaque accès ACIA** · voulu [B] · 2026-12-26 — sur 68000 à 8 MHz, chaque cycle VPA attend E
-  (M68000UM Rev. 8, annexe B, p. B-3 et B-4) ; Hatari (`acia.c:128-142 @ 36a8acf0`) ne le fait qu'au premier accès de
-  l'instruction. Mêmes durées pour `move` et `movep`, dont les accès se suivent ; `clr.b` et `bset` diffèrent.
-  Garde : `tests/acia_vpa_wait_logic.cpp`.
 - **Attentes du YM2149 sur machine à 68000** · voulu [B] · 2026-12-26 — NeoST compte un cycle par cycle de bus
   (ST-4081 f. 8, P8015 et P8016 ; f. 3, P3018), puis l'accès RAM suivant se réaligne
   (`Cpu68k::addPsgWaitCycles`). Hatari (`psg.c:PSG_WaitState @ 36a8acf0`) compte quatre cycles par
@@ -1164,9 +1172,6 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
   (mono, moyenne G+D) coupé quand PA6 du PSG vaut 1 ([B] schéma C301762-001 f. 3 : IOA6 →
   XSPKON ; f. 8 : U306B en inverseur → Q802 ; [C] TOS 3.06 $E000BA pose PA6 = 0,
   `AudioMix.cpp`). Hatari `psg.c:422-460 @ 36a8acf0` n'a ni haut-parleur ni coupure sur TT.
-- **RESET sur STE et son DMA** · voulu [B] · basse · 2026-11-12 — NeoST suit la netlist ST-4081
-  (f. 13, 14, 17) : début, fin, compteur et contrôle à 0, lecture arrêtée (`DmaSound::resbReset`).
-  Hatari (customreset) ne touche pas au son DMA.
 - **Fin de trame du son DMA sur STE** · voulu [B] · basse · 2026-11-12 — NeoST date XSINT et le
   Timer A au fetch du dernier mot, hors DE ([B] ST-4081 f. 20, `DmaSound::armFrameEnd`) ;
   Hatari au HBL (`dmaSnd.c:727-741 @ f0736b24`), jusqu'à 136 cycles plus tard. FIFO de quatre mots
@@ -1175,6 +1180,9 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
 - **`$FF8921` relu sous le masque `0x83`** · voulu [B] · basse · 2026-11-11 — Hatari garde
   `0x8F` ; le manuel matériel du TT (Atari, « 8920 RW 0000 0000 a000 00bb ») et la
   transcription du STE Developer Addendum mettent les bits 2-6 à zéro, comme MAME et MiSTery.
+  [B] *Atari TT030 Hardware Reference Manual*, « DMA SOUND SUBSYSTEM », p. 26 du PDF (SHA-256 `93c17bee…`) ; [D] MAME
+  `atarist.cpp:589 @ ce391499d37d` (`data & 0x83`), MiSTery `gstshifter.v:125,159 @ a00deb5b`. La transcription de
+  l'Addendum n'a pas été rouverte le 2027-01-01.
   NeoST : `DmaSound::write8` (`DmaSound.cpp`), case `0x21`. (Avant : `mode_ &= 0x8F`,
   masqué à l'écriture.)
 - **`$FF8920`, octet pair relu `0x00`, écriture ignorée** · voulu [B] · basse · 2026-11-12 —
@@ -1195,20 +1203,19 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
 - **Son DMA du STE d'après la netlist** · voulu [B] · basse · 2026-10-22 — `$FF8901` relu sur
   4 bits (`REGISTER.PIN`) ; fin `$FF890F-13` relue via l'étage SFT, figé à chaque début de
   trame pendant la lecture (4081P14, `DmaSound::read8`). Mega STE inchangé
-  (`DmaSound::steNetlist`, posé par le Bus, `Bus.cpp:1568`).
+  (`DmaSound::steNetlist`, posé par le Bus, `Bus.cpp`).
 - **`$FF8920-3F` au créneau de la RAM, sur STE** · voulu [B] · basse · 2026-11-04 — [B]
   ST-4081 feuilles 19 et 21, CMAP par SMAPB. Hatari n'aligne que couleurs, résolution et
   `$FF8264/65`. Écart de 2 cycles au plus, seulement à une lecture ou écriture en phase 4n + 2.
-- **Son DMA coupé par l'instruction RESET (STE)** · voulu [B] + déduction · basse · 2026-12-05 —
+- **Son DMA coupé par l'instruction RESET (STE)** · voulu [B] + déduction · basse · 2026-11-12, complété le 2026-12-05 —
   Hatari `customreset` (`cpu/hatari-glue.c:54-77` @ 36a8acf0) ne touche pas au son DMA.
   Schéma STe C300780-001 f. 1 : la broche RESET du MC68000 U100 est sur XRESET (7406 U210A à
   collecteur ouvert, R107) ; f. 4 : XRESET sur la broche RESET du GST MCU. Netlist ST-4081, relue
   en image : f. 9 plage /RESET → RESB, f. 7 NO2 P7032 + I2 P7034 (entrées RESB et ITESTB seules)
   → POR3BO, f. 1 quatre inverseurs → PORB. PORB suit donc la broche ; l'instruction RESET
   ([B] M68000UM rév. 8 § 5.5 p. 5-29, 124 périodes) efface SNDON et le contrôle (PD109, f. 13),
-  SFB, les deux étages de la fin (f. 14) et le compteur (f. 17) : `DmaSound::resbReset`.
-  `gstmcu.v:434-438` @ 4a6db7cc coupe aussi sur resb. Jusqu'au 2026-12-05, NeoST gardait PLAY,
-  REPEAT et la fin latchée (lecture de PORB comme mise sous tension). Mega STE : même
+  SFB (le début), les deux étages de la fin (f. 14) et le compteur (f. 17) ; la lecture s'arrête : `DmaSound::resbReset`.
+  `gstmcu.v:434-438` @ 4a6db7cc coupe aussi sur resb. Mega STE : même
   effet depuis le 2026-12-28, et l'instruction y remet aussi `$FF8E21` à 0 (8 MHz, cache coupé) et le SCC ([B] schéma rév. 2
   f. 1, 2 et 5, PAL SYSCTL et SCCCTL, `Bus::peripheralReset`) ; Hatari ne le fait pas.
 - **Son DMA : début et fin à 0 au reset à chaud (« Brace »)** · [B] + déduction · basse ·
@@ -1222,13 +1229,16 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
   NeoST intègre la réponse de R502 ∥ C506 sur les deux fronts (U507, τ = 10 µs).
   [D] Hatari `sound.c:468-494 @ f0736b24` laisse passer le front montant dans son filtre PWM.
 - **Filtre C10 du STF** · voulu (défaut d'Hatari) · moyenne · 2026-11-04 — NeoST coupe à 7,7
-  et 2,1 kHz, les valeurs du circuit que cite Hatari lui-même (`sound.c:439-440 @ f0736b24`) ;
+  et 2,1 kHz, les valeurs du circuit que cite Hatari lui-même ([D] `sound.c:439-440 @ f0736b24` : 7693,7 et 2096,6 Hz ;
+  composants du schéma : `YM2149.cpp`, `applyLpfStf250`) ;
   Hatari applique à 250 kHz des coefficients calculés pour 44,1 kHz, soit 43 et 11 kHz.
   NeoST : `YM2149::applyLpfStf250` (`YM2149.cpp`).
 - **Bruit du YM à R6 = 0** · voulu (défaut d'Hatari) · basse · 2026-11-04 — NeoST rend R6 = 0
-  égal à R6 = 1, comme Hatari dit l'avoir mesuré (`sound.c:1046 @ f0736b24`) ; son code tire le
+  égal à R6 = 1, comme Hatari dit l'avoir mesuré ([D] `sound.c:1046 @ f0736b24`, commentaire « As measured on a real YM2149 », sans machine
+  ni protocole) ; son code tire le
   LFSR deux fois trop vite. Concordant avec le relevé de N. Pomarède sur STF (`per` = 0 ≡ 1
-  pour le bruit et l'enveloppe).
+  pour le bruit et l'enveloppe ; [E] ici, pièce absente du dépôt et non rouverte le 2027-01-01 : gradé [A] dans `YM2149.cpp`,
+  `updateFromRegs`, d'après atari-forum.com/viewtopic.php?t=31610&start=25, 9 juin 2017, lu le 2026-11-11).
 - **Granularité du rechargement de la FIFO DMA** · voulu (Hatari non reproductible) · basse ·
   2026-09-02 — sur un poll serré de `$FF890B/0D`, NeoST rend le découpage par HBL idéal du
   débit : à 50 066 Hz stéréo, 100 132 o/s ÷ 15 650 lignes/s = 6,398 o/ligne, donc des sauts de
@@ -1243,43 +1253,42 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
 - **Écritures R9/R10 au même pas 250 kHz que R8** · voulu · basse — 37,5 % des écritures d'un
   digidrum tombent dans un pas déjà occupé (R9 et R10, 8 et 28 cycles après R8) : les séparer
   synthétiserait des transitoires de 1 à 3,5 µs qui sont l'ordre d'écriture du 68000, que le
-  passe-bas C10 efface. Pas un reliquat.
+  passe-bas C10 efface ([F] déduit des coupures de 7,7 et 2,1 kHz, non mesuré ; tranché par une capture de la sortie
+  audio d'un STF pendant un digidrum). Pas un reliquat.
+- **Dernier échantillon DMA au repos** · assumé · basse — non tenu en continu (Hatari,
+  `dmaSnd.c:557-577 @ 36a8acf0`, ajoute l'offset `FrameLeft/Right` tenu). Item du TODO « Tenue du
+  dernier échantillon DMA ». À trancher avant tout diff WAV au bit près.
+- **Niveau du son DMA** · voulu · 2026-12-27 — `kDmaGain = −0,087` au lieu de −0,1875, soit 6,7 dB de moins qu'Hatari face au YM
+  (`dmaSnd.c:520-535` @ f0736b24, « 3/4 level »). [B] déduit : les schémas STE (f. 5), Mega STE (f. 6) et TT (f. 8) donnent
+  0,29 à 0,40 du YM à trois voies ; [F] valeur exacte. `compare_sound` (NeoST contre Hatari) le montre dans `level_ratio`.
 
-### Refermés
+### Son — refermés
 
-- **Fréquences du son DMA du TT** · moyenne · 2026-12-04 — NeoST jouait le TT aux fréquences du
-  STE (6258…50066 Hz, celles du *TT030 Hardware Reference Manual* p. 26). Le schéma C301762-001
-  ([B] feuilles 2 et 8) ne donne au shifter son U800 que CLK16F et CLK2, issus de l'oscillateur
-  unique de 32,215905 MHz ; aucune des fréquences du manuel n'en est une division entière.
-  NeoST cadence désormais un échantillon à 50 kHz sur 160 cycles du TT, comme Hatari
-  `dmaSnd.c:219-222 @ a03cd7c3` (32 215 905 / 640 = 50 337 Hz) ; le diviseur interne reste [D]
-  (`DmaSound.cpp`, `dacRatio`). Garde : `testTtDmaSoundClock`.
+- **Fréquences du son DMA du TT** · moyenne · 2026-12-04 — un échantillon à 50 kHz sur 160 cycles
+  du TT (32 215 905 / 640 = 50 337 Hz), comme Hatari `dmaSnd.c:219-222 @ a03cd7c3`, au lieu des
+  fréquences du STE ; [B] schéma C301762-001, feuilles 2 et 8 ; le diviseur interne reste [D]
+  (`DmaSound.cpp`, `dacRatio`). Garde : `testTtDmaSoundClock`. Détail :
+  [Son DMA et cache des E/S](TT_BRINGUP.md#son-dma-et-cache-des-es).
 - **[S1] Passe-bas STF jamais activé** · moyenne · 2026-06-15 — `setStfLowPass(!STE)` appelé
   par `Machine` ; ST et Mega ST passent par `YM2149::applyLpfStf250` (≙ `LowPassFilter`,
   `sound.c:1946-1951`) au lieu de rester en PWM.
 - **[S2] FIFO de 8 octets et avance au HBL du DMA STE** · moyenne · 2026-07-07 — FIFO en anneau
   fetchée par mots (`DmaSound::fifoRefill`, `DmaSound.cpp` ≙ `dmaSnd.c:342`) à chaque HBL
-  (`DmaSound::onHbl`, `DmaSound.cpp`, appelé par `Machine::onHbl` ≙
-  `DmaSnd_STE_HBL_Update`, `video.c:3322`) ; consommation datée au reste fractionnaire
-  (`DmaSound::updateDac`, `DmaSound.cpp`) qui capture les octets au fetch (plus de
-  relecture RAM en fin de trame : Mental Hangover, Power Up Plus) ; fin de trame au fetch
-  (XSINT/Timer A en avance, quantifiée HBL) ; compteur `$FF8909` = adresse de fetch (≙
+  (`DmaSound::onHbl`, appelé par `Machine::onHbl` ≙ `DmaSnd_STE_HBL_Update`, `video.c:3322`) ;
+  consommation datée au reste fractionnaire (`DmaSound::updateDac`), qui capture les octets au
+  fetch (Mental Hangover, Power Up Plus) ; compteur `$FF8909` = adresse de fetch (≙
   `DmaSnd_GetFrameCount`) ; réalignement mono → stéréo (`DmaSound::fifoSetStereo` ≙
-  `dmaSnd.c:419`). Étalon `tools/make_dmasnd_test.py` : 33,3 % d'octets B, oracle 33,2 %. Le
-  2026-08-06, `DmaSound::liveCounter` (`DmaSound.cpp`) perd un `fifoRefill` de trop (≙
-  `DmaSnd_GetFrameCount` n'appelle que `Sound_Update`), et `DmaSound::startNewFrame` ne remet
-  plus `phase_`/`haveCur_` qu'au front PLAY 0 → 1 (≙ `DmaInitSample`).
+  `dmaSnd.c:419`). Étalon `tools/make_dmasnd_test.py` : 33,3 % d'octets B, oracle 33,2 %.
+  Retouches du 2026-08-06 : `DmaSound::liveCounter`, `DmaSound::startNewFrame` (≙ `DmaInitSample`).
 - **[S3] Gain LMC ×2 manquant (YM STE −6 dB)** · moyenne · 2026-07-07 — `kLmcMakeup = 2.0`
-  (`DmaSound.cpp:741` ≙ ×2 de `left/right_gain`, `dmaSnd.c:1152-1153, 1460-1461`) ; cloche GEM
+  (`DmaSound.cpp` ≙ ×2 de `left/right_gain`, `dmaSnd.c:1152-1153, 1460-1461`) ; cloche GEM
   ST contre STE : rapport RMS 1,000. Le niveau du canal DMA a été corrigé ensuite (ligne
   suivante).
 - **Niveau et signe du canal DMA** · moyenne · 2026-08-07 — `kDmaGain = −0.1875`
   jusqu'au 2026-12-27 : le ÷4 d'Hatari (`dmaSnd.c:520-535`) couvre la demi-table STE et la
-  pré-compensation du ×2 de `kLmcMakeup`, appliqué ensuite au mix entier. L'étape du
-  2026-07-07 (0,375, « 3/4 level ») laissait le DMA +6 dB au-dessus d'Hatari ; sa validation
-  mesurait NeoST contre sa propre lecture du commentaire, pas contre un WAV oracle. Le signe
-  ×−1 (les amplis op du STE mettent YM et DMA en opposition, [B] schéma f. 5) date du 2026-08-07. Le même schéma donne un DMA 5 à 8 dB plus faible
-  que ce ¾ : écart voulu depuis le 2026-12-27, voir « Niveau du son DMA ».
+  pré-compensation du ×2 de `kLmcMakeup`, appliqué ensuite au mix entier. Signe ×−1 : les amplis
+  op du STE mettent YM et DMA en opposition ([B] schéma f. 5). Le même schéma donne un DMA 5 à
+  8 dB plus faible que ce ¾ : écart voulu depuis le 2026-12-27, voir « Niveau du son DMA ».
 - **[S4] Table DAC** · moyenne · 2026-07-07 — la table MESURÉE est le défaut, comme
   `YM_TABLE_MIXING` (`configuration.c:807`) : mesures de Paulo Simoes 16³ vendorisées
   (`ym2149_fixed_vol.h`) et interpolées en 32³ (≙ `interpolate_volumetable`,
@@ -1293,7 +1302,7 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
 - **Correcteur LMC1992 en plateaux Savinkoff** · 2026-08-07 — port exact de
   `DmaSnd_Bass_Shelf`/`DmaSnd_Treble_Shelf` (`dmaSnd.c:1366-1404`), coupures 118,2763 et
   8 438,756 Hz du 1ᵉʳ ordre, au lieu d'un RBJ 2ᵉ ordre 200/8000 Hz ; identité exacte à 0 dB.
-- **Horloge YM 250 663 Hz** · 2026-08-07 — `YM_250_HZ` (`YM2149.hpp`) = MCLK
+- **Horloge YM 250 663 Hz** · 2026-08-07 — cadence du compteur YM (commentaire « Cadence du compteur YM » de `YM2149.hpp`) = MCLK
   32 084 988 ÷ 2 ÷ 2 ÷ 4 ÷ 8, même MCLK sur ST et STE chez Hatari (`clocks_timings.c`) ;
   l'ancien 250 000 jouait ~4,6 cents trop bas, et le « 250 332 STE » de la 5ᵉ passe était juste :
   STE et Mega STE sont à 250 331 Hz depuis le 2026-12-26.
@@ -1319,15 +1328,20 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
   perdait des demi-échantillons à la moyenne L/R entière (moyenne flottante désormais).
 - **Reset du registre R7 du PSG** · 2026-10-19 — remis à zéro selon Hatari et MAME (l'ancien
   `$FF` est retiré) ; la déviation documentée de la lecture de `$FF8802` est inchangée.
-- **Méthode : aucun son en headless** · levé — `--sound-dump F` écrit un WAV 48 kHz stéréo
-  s16 de la même chaîne que le GUI ; `NEOST_DMASND_TRACE=1` émet le rechargement FIFO au format
-  « DMA snd fifo refill » d'Hatari.
+- **Méthode : aucun son en headless** · levé — `--sound-dump F` (WAV 48 kHz stéréo s16 de la chaîne du GUI) et
+  `NEOST_DMASND_TRACE=1` (format « DMA snd fifo refill » d'Hatari) :
+  [Dumps son](../DEV.md#dumps-son---ym-dump---sound-dump) et
+  [Sondes audio et base de temps](../DEV.md#sondes-audio-et-base-de-temps-neost_dmasnd_trace-neost_mw_trace-neost_qdelta_diag-neost_blit_trace).
 
-### Faux positifs
+### Son — faux positifs
 
 - **`mode_` non masqué à la relecture** — masqué à l'écriture (puis `0x83`, ci-dessus).
 - **« YM nu dès PLAY = 0 »**, **« kDmaGain 0,7 contre 0,75 »** (cartographie 2026-07-08) —
   périmés : drainage porté, gain repris le 2026-08-07.
+- **Sens du port A du PSG** · pas d'écart, essai retiré le 2026-12-26 — la fiche met le port en entrée quand R7 bit 6 = 0
+  ([B] YM2149 § (3) p. 6), mais `what.if.game` choisit ses lecteurs avec R7 = 0 et charge sur le fer. NeoST pilote donc
+  les lignes quel que soit R7, comme Hatari (`psg.c:370-420 @ f0736b24`) :
+  [CASE_STUDIES, tableau de tête, ligne « what.if.game »](CASE_STUDIES.md).
 
 ---
 
@@ -1335,20 +1349,19 @@ resets, `Mfp::reset`) a été supprimé : tout y était implémenté.
 
 **Concordant** : modèle TIE, master reset du 6850, overrun et cadence série, fenêtre critique
 de reset, tampon borné, pause `$13`, commandes usuelles et rapports `$07-$9A`, les six
-programmes 6301 propres (Froggies, Transbeauce 2, Dragonnels, Chaos A.D., Audio Sculpture),
+programmes 6301 propres de cinq titres (Froggies, Transbeauce 2, Dragonnels, Chaos A.D., Audio
+Sculpture en deux variantes),
 duplication feu/boutons (`IKBD_DuplicateMouseFireButtons` : le feu du joystick 1 compte comme
-bouton droit en `$0D`, 2026-07-12). L'ancien `docs/IKBD_HATARI_DIFF.md` (TIE, master reset,
-`$08`/`$1A`/`$19`/`$20`/`$21`/`$87-$9A`, pause, overrun, cadence, quirks de reset) a été
-supprimé : tout y était implémenté.
+bouton droit en `$0D`, 2026-07-12).
 
-### Écarts ouverts
+### ACIA, IKBD et MIDI — écarts ouverts
 
 - **Cadence du clavier pour les autres diviseurs de l'ACIA** · ouvert · basse — le 6301 émet à 128 µs par bit quel que soit
   le diviseur de l'ACIA ([B] HD6301, quartz de 4 MHz) ; Hatari dérive la cadence de `Clock_Divider`
   (`acia.c:800-804`, `ikbd.c:1027-1032 @ 36a8acf0`). Aux /16 et /1, NeoST livre l'octet entier au lieu d'erreurs de trame.
   Le break suspend les départs sans simuler la ligne physique basse ni les erreurs SCI.
 
-### Écarts voulus — ne pas réaligner
+### ACIA, IKBD et MIDI — écarts voulus (ne pas réaligner)
 
 - **Souris relative, Y inversé (`$0F`)** · voulu [C] · basse · 2026-11-27 — Hatari borne Δy à
   [−128, 127] puis applique le sens (`ikbd.c:1395-1416 @ 36a8acf0`) : −128 sort `$80`, à rebours.
@@ -1396,51 +1409,6 @@ supprimé : tout y était implémenté.
 - **Master reset : IRQ tenue haute** · voulu [B] · basse · 2026-11-04 — MC6850 § Master Reset
   p. 5, [D] `gen_uart.v:347-348 @ a00deb5b`. Hatari (`acia.c:727-730 @ f0736b24`) la lève sous
   `CR=%x01xxx11`.
-- **IKBD calé sur la ROM 6301 désassemblée** · voulu [C] · 2026-10-22 — MiSTery
-  `ikbd/rom/IKBD.ASM` (révision tardive du clavier, dont la logique des commandes ne dépend a
-  priori pas). `Ikbd.cpp` :
-  - **Octets de mode** : `$C9` = souris activée (bit 7, `mouseOn_`), port 0 au joystick
-    (bit 1, `port0Joy_`, posé par `$14/$15/$17/$18/$19` via `$FA47`, effacé par toute commande
-    souris `$FBAF`), mode souris (bits 6-5) ; `$CA` = mode joystick et activation (bit 5,
-    `joysticksEnabled_`). `$92` rapporte le seul bit 7 ; `$1A` n'efface que le bit 5 (`$94`
-    répond toujours `$14`) ; une commande souris arrête `$17/$18/$19`.
-  - **Fenêtre de reset** (`$F010 sei … $F139 cli`) : un seul octet reçu pendant l'init attend
-    dans le RDR et s'exécute après ; un second déborde et tout est perdu (`$FF40`). Remplace
-    les quatre quirks d'Hatari (Barbarian `$08+$14`, Hammerfist `$12+$14`, `$12+$1A`, `$13`
-    ignoré pour Just Buggin') : restent les défauts (souris relative + joystick 1 en
-    événement ; jamais le joystick 0). Just Buggin' envoie `$80 $01 $11 $13` d'un trait, `$11`
-    est retenu puis perdu avec `$13` ; Barbarian (Psygnosis) envoie
-    `$80 $01 $08 $0B 03 03 $14`, tout est perdu, souris et joystick 1 répondent ensemble
-    (`docs/CASE_STUDIES.md`).
-  - **Tampon de sortie de 21 octets** (`$D9-$ED` ; Hatari 1 024) ; les réponses d'état sont
-    admises appel par appel (`$FCD7`) et peuvent être tronquées.
-  - **PAUSE `$13`** (`$F9AF`) : les octets déjà en file sortent encore ; seules les commandes
-    qui sortent par `$F91B` lèvent la pause (pas les rapports d'état, ni `$0D` hors mode
-    absolu, `$16` refusé, `$80 xx`) ; rapports d'état ignorés pendant la pause et pendant
-    `$17/$18` ; décompte de `$17` gelé (`$FEAC`).
-  - **Souris absolue** : `$09` ne remet PAS la position à zéro (`$FACB` — Hatari avait raison,
-    la doc du protocole a tort) ; position mise à jour en mode absolu seulement ; `$0D`
-    (`$FB39`) ne répond qu'en mode absolu, avec les événements boutons CUMULÉS (`$C2`) qu'il
-    efface ; `$07` bits 0-1 envoient les événements du passage ; `$0E` (`$FB5F`) passe en mode
-    absolu ; échelle par défaut 1, 0 fige l'axe ; bornes 0/0 après boot.
-  - **`$07` bit 2** en relatif : un changement de bouton seul ne produit plus de `$F8`.
-  - **`$16`** refusé si joysticks désactivés ou hors modes événement/interrogation ; joystick 0
-    lu à 0 si le port 0 sert la souris.
-  - **Émission « dès que la ligne est libre »** (`$F54A`) : paquets `$F8` envoyés quand la ligne
-    se libère et que le cumul atteint le seuil, ou sur changement de bouton, ou au-delà de
-    ±127 ; le cumul sous le seuil est gardé (Hatari scrute toutes les 150 000 cycles et abandonne
-    le reliquat). Même règle pour les flèches `$0A` (une paire par axe, cumul effacé) et pour
-    `$17` à taux 0.
-  - **`$18`** (`$F8A2`) : un échantillon du feu du joystick 1 par tour de boucle, 177 µs
-    enfoncé / 180 µs relâché, +15 µs au 8ᵉ (octet écrit dans le TDR), attente 57 µs ligne
-    occupée et 34 µs sous pause — cycles HD6301 comptés sur la ROM, hors interruptions du
-    timer ; clavier non scruté. **`$19`** (joystick 0 en flèches, RX/TX/VX en dixièmes de
-    seconde, feu `$74/$F4`) scruté toutes les 1 ms ; `$94` rapporte `$19` et ses paramètres.
-    Hatari reconnaît `$18`/`$19` sans les émuler.
-  - **Valeurs extrêmes** : taux `$17` à 0, seuil `$0B` à 0 et pas `$0A` à 0 = flux continus au
-    débit de la ligne ; mois 0 = horloge figée ; `$1B` recharge le compteur de ms.
-  Conservés (la ROM les confirme) : `$88` complété à 8 octets avec le dernier mode choisi,
-  `$9A` piloté par `$1A` seul.
 - **Émission MIDI à la fin du caractère** · voulu · 2026-10-18 — Hatari `midi.c:277` écrit au
   backend dès l'accès CPU ; NeoST attend la fin du caractère (TDR/TSR, `MidiAcia::advanceTx`,
   `MidiAcia.cpp`, débit selon `midi.c`, transfert selon `acia.c::ACIA_Clock_TX`). TX suit
@@ -1448,6 +1416,10 @@ supprimé : tout y était implémenté.
   de format](MC6850_MIDI.md) s’appliquent aux bits à venir (2026-12-29).
   BREAK retient le TDR, laisse finir le TSR et reprend au front du
   diviseur. RX hôte à 31 250 bauds 8N1 ; aucune erreur physique synthétisée.
+  Format : côté NeoST, longueur, parité et stops (CR2–4) s'appliquent aux fronts à venir du caractère engagé
+  ([B] MC6850, DS9493R4, 1985, p. 8). [D] Hatari `36a8acf0`, `src/acia.c:915–922`, prépare le format de son ACIA
+  générique au chargement du TSR. Son chemin MIDI distinct (`src/midi.c:39–45`) n’expose que les indicateurs IRQ,
+  TX vide et RX plein.
 - **MIDI RX, registre unique** · voulu (référence `acia.c`) · 2026-10-18 — RDRF protège un seul
   caractère achevé ; les suivants sont perdus et posent RX_Overrun ; OVRN apparaît à la lecture
   de RDR puis s'acquitte à la lecture suivante de RDR ([B] HD6850, Hitachi U70, p. 514).
@@ -1464,24 +1436,86 @@ supprimé : tout y était implémenté.
   (`ikbd.c:1484`). Observable seulement tampon plein.
 - **État des programmes 6301 propres** · voulu · basse — réinitialisé à chaque reconnaissance
   (les `static` d'Hatari casseraient un second lancement).
+- **Overrun du 6850 (clavier et MIDI)** · voulu [B] · 2026-12-26 — HD6850 (Hitachi, Data Book U70, 1985, fig. 14 et p. 514) et
+  MC6850 p. 8-9 : le SR rend RDRF tant qu'OVRN est posé, l'IRQ RX tient, et la lecture de RDR seule acquitte. Hatari
+  (`acia.c:856-881 @ f0736b24`) rend OVRN sans RDRF et exige SR puis RDR.
+- **Horloge E propre à chaque machine** · voulu [B]/[C] · 2026-12-27 — Hatari garde bus/10 (0,8 MHz) partout
+  (`acia.c:546-561`, `m68000.c:810-822` @ f0736b24). NeoST : horloge du 68000 divisée par 10 sur Mega STE, donc 1,6 MHz à
+  16 MHz (M68000UM p. PDF 43, schéma rév. 2 f. 1 et 3), IACK autovectorisé compris ; 1 MHz libre sur TT (« TT MCU »,
+  techpubs) ; CPUCLKB/8 = 2 MHz sur Falcon (schéma rév. L f. 3 et 13, GAL U62, U63 et U67 lues dans les puces).
+- **Attente de l'E-Clock à chaque accès ACIA** · voulu [B] · 2026-12-26 — sur 68000 à 8 MHz, chaque cycle VPA attend E
+  (M68000UM Rev. 8, annexe B, p. B-3 et B-4) ; Hatari (`acia.c:128-142 @ 36a8acf0`) ne le fait qu'au premier accès de
+  l'instruction. Mêmes durées pour `move` et `movep`, dont les accès se suivent ; `clr.b` et `bset` diffèrent.
+  Garde : `tests/acia_vpa_wait_logic.cpp`.
+- **Vrai processeur du clavier** · extension · 2026-12-13 — Hatari reconnaît cinq titres à l'empreinte de leur programme 6301
+  (six empreintes, Audio Sculpture en deux variantes ; `ikbd.c:362-430 @ 36a8acf0`) ; avec la ROM du clavier, NeoST les exécute (`src/io/Hd6301.cpp`, [B] fiche Hitachi 1989).
+  [C] Le programme de *Froggies*, désassemblé, envoie `$7C` bouton relâché là où Hatari écrit `$FC` (`ikbd.c:3024`) : le
+  modèle par défaut est corrigé.
 
-### Refermés
+#### IKBD d'après la ROM 6301
 
-- **Horloge IKBD amorcée sur l'heure hôte** · haute · 2026-12-19 — NeoST posait l'heure de
-  l'hôte dans l'horloge du clavier (modèle et vrai 6301) ; [D] Hatari l'efface au démarrage à
-  froid (`ikbd.c:540-546` @ 36a8acf0), [C] la ROM HD6301V1 aussi (`extern/mistery/ikbd/rom/IKBD.ASM`
-  $F000-$F009 : $88 ≠ $AA → RAM $80-$FF effacée, horloge $82-$87 comprise). L'écart n'était
-  pas un confort sans effet : EmuTOS lit l'horloge (`$1C`) au démarrage, le RDR de l'ACIA garde
-  le dernier octet reçu, les secondes, et à 39 s c'est `$39`, la barre d'espace. Closure lit
-  `$FFFC02` sans regarder RDRF (`move.b $fc02.w,d0 ; cmp.b #$39,d0` en `$25636`), saute toutes
-  ses parties et reste sur un écran noir : une fois sur soixante sur la page web (lancement à
-  hh:mm:38), le bureau et libretro aussi. Aligné : horloge à zéro et arrêtée à la mise sous
-  tension ; `setClock` (headless, rejeux) et le `$1B` de l'Atari la règlent toujours.
+**IKBD calé sur la ROM 6301 désassemblée** · voulu [C] · 2026-10-22 — MiSTery
+`ikbd/rom/IKBD.ASM` (révision tardive du clavier, dont la logique des commandes ne dépend a
+priori pas). `Ikbd.cpp` :
+
+- **Octets de mode** : `$C9` = souris activée (bit 7, `mouseOn_`), port 0 au joystick
+  (bit 1, `port0Joy_`, posé par `$14/$15/$17/$18/$19` via `$FA47`, effacé par toute commande
+  souris `$FBAF`), mode souris (bits 6-5) ; `$CA` = mode joystick et activation (bit 5,
+  `joysticksEnabled_`). `$92` rapporte le seul bit 7 ; `$1A` n'efface que le bit 5 (`$94`
+  répond toujours `$14`) ; une commande souris arrête `$17/$18/$19`.
+- **Fenêtre de reset** (`$F010 sei … $F139 cli`) : un seul octet reçu pendant l'init attend
+  dans le RDR et s'exécute après ; un second déborde et tout est perdu (`$FF40`). Remplace
+  les quatre quirks d'Hatari (Barbarian `$08+$14`, Hammerfist `$12+$14`, `$12+$1A`, `$13`
+  ignoré pour Just Buggin') : restent les défauts (souris relative + joystick 1 en
+  événement ; jamais le joystick 0). Just Buggin' envoie `$80 $01 $11 $13` d'un trait, `$11`
+  est retenu puis perdu avec `$13` ; Barbarian (Psygnosis) envoie
+  `$80 $01 $08 $0B 03 03 $14`, tout est perdu, souris et joystick 1 répondent ensemble
+  (`docs/CASE_STUDIES.md`).
+- **Tampon de sortie de 21 octets** (`$D9-$ED` ; Hatari 1 024) ; les réponses d'état sont
+  admises appel par appel (`$FCD7`) et peuvent être tronquées.
+- **PAUSE `$13`** (`$F9AF`) : les octets déjà en file sortent encore ; seules les commandes
+  qui sortent par `$F91B` lèvent la pause (pas les rapports d'état, ni `$0D` hors mode
+  absolu, `$16` refusé, `$80 xx`) ; rapports d'état ignorés pendant la pause et pendant
+  `$17/$18` ; décompte de `$17` gelé (`$FEAC`).
+- **Souris absolue** : `$09` ne remet PAS la position à zéro (`$FACB` — Hatari avait raison,
+  la doc du protocole a tort) ; position mise à jour en mode absolu seulement ; `$0D`
+  (`$FB39`) ne répond qu'en mode absolu, avec les événements boutons CUMULÉS (`$C2`) qu'il
+  efface ; `$07` bits 0-1 envoient les événements du passage ; `$0E` (`$FB5F`) passe en mode
+  absolu ; échelle par défaut 1, 0 fige l'axe ; bornes 0/0 après boot.
+- **`$07` bit 2** en relatif : un changement de bouton seul ne produit plus de `$F8`.
+- **`$16`** refusé si joysticks désactivés ou hors modes événement/interrogation ; joystick 0
+  lu à 0 si le port 0 sert la souris.
+- **Émission « dès que la ligne est libre »** (`$F54A`) : paquets `$F8` envoyés quand la ligne
+  se libère et que le cumul atteint le seuil, ou sur changement de bouton, ou au-delà de
+  ±127 ; le cumul sous le seuil est gardé (Hatari scrute toutes les 150 000 cycles et abandonne
+  le reliquat). Même règle pour les flèches `$0A` (une paire par axe, cumul effacé) et pour
+  `$17` à taux 0.
+- **`$18`** (`$F8A2`) : un échantillon du feu du joystick 1 par tour de boucle, 177 µs
+  enfoncé / 180 µs relâché, +15 µs au 8ᵉ (octet écrit dans le TDR), attente 57 µs ligne
+  occupée et 34 µs sous pause — cycles HD6301 comptés sur la ROM, hors interruptions du
+  timer ; clavier non scruté. **`$19`** (joystick 0 en flèches, RX/TX/VX en dixièmes de
+  seconde, feu `$74/$F4`) scruté toutes les 1 ms ; `$94` rapporte `$19` et ses paramètres.
+  Hatari reconnaît `$18`/`$19` sans les émuler.
+- **Valeurs extrêmes** : taux `$17` à 0, seuil `$0B` à 0 et pas `$0A` à 0 = flux continus au
+  débit de la ligne ; mois 0 = horloge figée ; `$1B` recharge le compteur de ms.
+
+Conservés (la ROM les confirme) : `$88` complété à 8 octets avec le dernier mode choisi,
+`$9A` piloté par `$1A` seul.
+
+### ACIA, IKBD et MIDI — refermés
+
+- **Horloge IKBD amorcée sur l'heure hôte** · haute · 2026-12-19 — horloge à zéro et arrêtée à la
+  mise sous tension, comme [D] Hatari (`ikbd.c:540-546` @ 36a8acf0) et [C] la ROM HD6301V1
+  (`extern/mistery/ikbd/rom/IKBD.ASM` $F000-$F009 : $88 ≠ $AA → RAM $80-$FF effacée, horloge
+  $82-$87 comprise) ; `setClock` (headless, rejeux) et le `$1B` de l'Atari la règlent toujours.
+  L'heure de l'hôte n'était pas un confort sans effet : EmuTOS lit l'horloge (`$1C`) au démarrage,
+  le RDR de l'ACIA garde les secondes, et à 39 s c'est `$39`, la barre d'espace, que Closure lit en
+  `$FFFC02` sans regarder RDRF (écran noir une fois sur soixante).
 
 - **Empreinte des programmes 6301 propres** · haute · 2026-10-20 — NeoST calculait un vrai
   CRC32, alors que la fonction d'Hatari (`utils.c:crc32_add_byte`) teste
   `(c & 0x80) ^ (crc & 0x80000000)` ; les valeurs de la table venant d'Hatari, aucun programme
-  réel n'était reconnu (Froggies, Transbeauce 2, Dragonnels, Chaos A.D., Audio Sculpture).
+  réel n'était reconnu (les cinq titres de « Vrai processeur du clavier », écarts voulus).
   Clé d'identification, pas du matériel : la fonction d'Hatari est reprise à l'identique,
   vérifiée contre son `utils.c` compilé.
 - **Datation de l'IRQ clavier** · 2026-10-19 — front GPIP4 daté au transfert TDR → TSR ou au
@@ -1525,11 +1559,8 @@ supprimé : tout y était implémenté.
 - **TDRE qui ne tombait jamais sans TIE (MIDI et clavier)** · 2026-10-18 — TDR et TSR
   distincts, TDRE tombe à l'écriture TDR et remonte au chargement du TSR, indépendamment de TIE.
 - **Limites `$18`/`$19` du 2026-10-18** — périmées : émulées depuis le 2026-10-22 (ci-dessus).
-- **`Blitter::reset` relâche GPU_DONE** · 2026-10-22 (même lot) — pas de blit fantôme après un
-  reset à chaud en plein blit. Le bouchon RS-232 (`Mfp::loopback_`) n'est plus dans l'état
-  depuis la v51 : réglage du frontal, comme les bouchons MIDI et SCC.
 
-### Faux positifs
+### ACIA, IKBD et MIDI — faux positifs
 
 - **Bits SR du MIDI (OVRN/DCD/CTS/FE/PE)** (5ᵉ passe) — `midi.c:39-41` ne les modélise pas
   non plus.
@@ -1540,7 +1571,8 @@ supprimé : tout y était implémenté.
 **Concordant** : MMU et banques ST contre STE (`ConfToBank` : banque 1 calquée sur la
 banque 0 au STE), repliement RAS/CAS, trou MMU du STF (banque 0 = 128 Ko et banque 1 = 2 Mo :
 `$40000-$7FFFF` void, `Bus::mmuTranslate`, `Bus.cpp` ≙ `memory_map_Standard_RAM`, quirk
-mesuré sur STF), liste blanche des bus errors par modèle (octet par octet, patches Mega ST et
+mesuré sur STF ; [D] `cpu/memory.c:1622-1629 @ 36a8acf0`, dont le commentaire [NP] décrit le trou sans dire qu'il a été
+mesuré), liste blanche des bus errors par modèle (octet par octet, patches Mega ST et
 Mega STE, octets impairs du SCU ; un accès mot/long ne faute que si tous ses octets fautent),
 fenêtres ROM, accès DMA (lecture 0, écriture ignorée en zone fautive), protection superviseur
 `< $800`, zone RAM vide qui rend la dernière valeur du bus (`cpuDb`, ≙ `VoidMem_*`), zone
@@ -1552,11 +1584,9 @@ sans wait-state ; ≙ `ioMemTabST.c:143-150`, `Bus::rdMfp`, 2026-08-07, requalif
 (`Bus::wrPsg`, `Bus.cpp`, requalifié le 2026-10-19). `$FC0000-$FEFFFF` faute avec un TOS
 en `$E00000` (`memory.c:1784`, cas IK+ dans `docs/CASE_STUDIES.md`).
 
-### Écarts ouverts
+Écarts ouverts : aucun.
 
-—
-
-### Écarts voulus — ne pas réaligner
+### Bus — écarts voulus (ne pas réaligner)
 
 - **Décodage du STE d'après la netlist du GST MCU** · voulu [B] · 2026-10-22 — la netlist est
   le câblage du circuit. Sources : netlist texte Atari du 4081 (archive ASIC de Christian
@@ -1595,10 +1625,12 @@ en `$E00000` (`memory.c:1784`, cas IK+ dans `docs/CASE_STUDIES.md`).
     garde la sélection écrite indéfiniment ;
   - chien de garde `/BERR` (4081P11, compteur 7 bits à 8 MHz remis à zéro hors /AS) : une bus
     error arrive ~64 cycles après /AS, soit 64 cycles d'attente en plus d'un accès normal
-    (`kBerrTimeoutWait`, `Cpu68k.cpp` ; 60 avant le 2026-12-28 ; [A] 801 erreurs de bus de Dio sur STE,
+    (`kBerrTimeoutWait`, `Cpu68k.cpp` ; 60 avant le 2026-12-28 ; [A] 802 erreurs de bus de Dio sur STE,
+    863 rejouées (685 + 178), 679 + 123 de durée concordante, 61 hors compte, `tests/dio_ste_cases.inc` et
+    `tests/dio_ste_logic.cpp` ;
     [tables](ATARI_FORUM_MESURES.md#résultats-de-neost-sur-les-tables-de-dio)). Hatari n'en compte aucun. Le délai de 64 cycles est
-    aussi appliqué au ST et au Mega ST d'après un document Atari (relevés de tiers du
-    2026-11-11, `TODO.md` § 5) ;
+    aussi appliqué au ST et au Mega ST d'après un document Atari ([E] ici, pièce absente du dépôt et non rouverte le 2027-01-01 : gradé [B] dans `Cpu68k.cpp`,
+    « Atari MegaST Bus », 9 mai 1991, DOIT_ST § 3.11, mikrosk.github.io/doitarchive/doit_st/030b.htm, lu le 2026-11-11 ; relevés de tiers du 2026-11-11, `TODO.md` § 5) ;
   - son DMA : § 5, « Son DMA du STE d'après la netlist ».
   Mega STE : le schéma rév. 2 f. 5 y place la même puce (U501, GSTMCU). Les écritures refusées en `$FF9200/10/20`, la
   sélection des pads et le cycle `/VPA` de `$FFFC08-$FFFDFF` s'y appliquent depuis le 2026-12-30 ; `$FF8001` et
@@ -1636,7 +1668,10 @@ en `$E00000` (`memory.c:1784`, cas IK+ dans `docs/CASE_STUDIES.md`).
   l'existence de SIMMFIX2 ; MAME (`stmmu.cpp`, banques indépendantes) les contredit. [F] À
   confirmer sur vrai STE : lecture `$FF8001` bits 0-1, décodage d'une banque 1 de 128 Ko.
 
-### Refermés
+- **Bus error du Mega STE** · voulu · 2026-12-26 — 256 coups de 16 MHz comptés par le SCU ([B] schéma rév. 2
+  f. 5 et 8), aucun chez Hatari.
+
+### Bus — refermés
 
 - **[BU1] Miroir du PSG `$FF8804-$FF88FF`** · moyenne · 2026-06-15 — routé vers le YM2149
   (plage `+0x100`, décodage `addr & 3`, wait-states inclus, plage close à `$FF88FF`), comme
@@ -1658,7 +1693,7 @@ en `$E00000` (`memory.c:1784`, cas IK+ dans `docs/CASE_STUDIES.md`).
   au lieu de `$00` ; régression ajoutée le 2026-10-18.
 - **`read32` en zone RAM vide** — assemblé par `cpuDb`, équivalent à `VoidMem_lget`.
 
-### Faux positifs
+### Bus — faux positifs
 
 - **Distinction `IoMem_VoidRead` (`$FF`) / `_00` (`$00`) « non générale »** — Hatari ne
   l'emploie que sur quelques registres vidéo du STE, que NeoST couvre exactement (§ 2).
@@ -1679,27 +1714,23 @@ arbitrage ST/STE/Mega STE) — **byte-identique à l'oracle** (mesuré le 2026-0
 unifiée et facturation par accès (BL3, BL4), PRE_START commun HOG/partagé, recouvrement des
 cycles CPU internes (BL5). Accès bus du blitter par le modèle DMA (`Blitter::readWord`,
 `Blitter.cpp` ≙ `STMemory_DMA_ReadWord`, `stMemory.c:724` : zone fautive lue `$0000`
-(`DMA_READ_WORD_BUS_ERR`), écriture absorbée ; corrigé le 2026-07-07, un blit sur zone
-fautive lisait `$FF` par le dispatch CPU). Cycle RMW/TAS atomique dans le modèle courant (aucun dispatch Scheduler
+(`DMA_READ_WORD_BUS_ERR`), écriture absorbée). Cycle RMW/TAS atomique dans le modèle courant (aucun dispatch Scheduler
 entre lecture et écriture CPU ; banc du 2026-10-19, propriété à conserver si le dispatch
 devient interne à l'instruction).
 
-### Écarts ouverts
+### Blitter — écarts ouverts
 
 - **Blitter et IRQ du Mega STE à 16 MHz** · ouvert · moyenne · 2026-10-19 — la comparaison
-  globale contre Hatari reste ouverte. Qualification CPU/cache du 2026-10-19 : alignement RAM
-  au début du cycle, attente supplémentaire passée par `sync`, décision hit/miss avant les
-  cycles, valeur du hit conservée pendant un DMA, cache invalidé avant les huit cycles
-  d'arbitrage (≙ `blitter.c:395-421`). Onze sondes CPU/cache sans IRQ ni DMA : égalité exacte
-  contre deux captures Hatari identiques (intervalles 16 MHz convertis en cycles bus 8 MHz) ;
-  mutants rejetés. Le banc global (douze configurations) a révélé deux défauts de l'épingle
-  Hatari (cycles DMA sans conversion à 16 MHz, IPL CPU périmé sans interrupt pendant) ; les
-  deux corrections expérimentales rétablissent les bornes physiques, avec des écarts résiduels
-  d'environ 12 à 24 cycles. Aucune référence issue des échecs. Le résidu attend la capture IACK
-  (`docs/HATARI_MEGASTE_AUDIT.md`, `docs/MFP_IACK_MEASUREMENT.md`). Ne pas compenser par les
-  délais du blitter.
+  globale contre Hatari reste ouverte. Le banc (douze configurations) a révélé deux défauts de
+  l'épingle Hatari (cycles DMA sans conversion à 16 MHz, IPL CPU périmé sans interruption
+  pendante) ; corrigés à titre expérimental, ils laissent des écarts d'environ 12 à 24 cycles,
+  qui attendent la capture IACK (`docs/MFP_IACK_MEASUREMENT.md`). Aucune référence issue des
+  échecs. **Ne pas compenser par les délais du blitter.** Qualification du CPU et du cache,
+  protocole et chiffres :
+  [Blitter et IRQ MegaSTE](HATARI_MEGASTE_AUDIT.md#blitter-et-irq-megaste--contrôle-des-domaines-dhorloge) ;
+  reste-à-faire : `TODO.md` § 3.3, « Résidu blitter/IRQ Mega STE 16 MHz ».
 
-### Écarts voulus — ne pas réaligner
+### Blitter — écarts voulus (ne pas réaligner)
 
 - **L'instruction RESET coupe un blit** · voulu [B] · basse · 2026-12-03 — la broche /RESET efface BUSY et
   HOG (netlists 4051/ST-4082) : `Bus::peripheralReset` appelle `Blitter::reset(false)`, comptes et adresses
@@ -1714,8 +1745,8 @@ devient interne à l'instruction).
   relus 0 (masque `0xCF`). Reset à chaud : seuls BUSY et HOG ont une remise à zéro
   (`Blitter::reset`, `Blitter.cpp`).
 - **Ligne INT (GPIP3) = BUSY** · voulu [D-RTL], confirmé par la netlist · basse · 2026-10-22 —
-  MiSTery `stBlitter.sv:185-190` : `INTn = rBusy & !ctrlWr`, câblée sans inversion sur GPIP3
-  (`atarist_sdram.sv:623`). NeoST (`Blitter::controlWritten`, `Blitter.cpp` ;
+  MiSTery `stBlitter.sv:185-190 @ a00deb5b` : `INTn = rBusy & !ctrlWr`, câblée sans inversion sur GPIP3
+  (`atarist_sdram.sv:623 @ a00deb5b`). NeoST (`Blitter::controlWritten`, `Blitter.cpp` ;
   `Blitter::start`, `Blitter.cpp` ; `Blitter::pauseTransfer`, `Blitter.cpp`) : la ligne
   retombe à la pause (BUSY écrit à 0) et remonte à la reprise ; toute écriture CPU de l'octet
   `$FF8A3C` pendant un blit la fait passer 1 → 0 → 1 (relance `bset #7` du non-hog), ce qui
@@ -1724,12 +1755,15 @@ devient interne à l'instruction).
   2026-10-19, un événement pouvait voir BUSY = 0 pendant les quatre cycles de restitution alors
   que GPIP3 restait haut). Non mesuré sur matériel.
 - **Mode partagé : fenêtre de comptage de 2 cycles** · voulu [B] · basse · 2026-11-04 — au lieu
-  de 4, et l'accès CPU retenu compte parmi les 64 du CPU. [B] ST-4082 feuille 1 (compteur
-  cadencé par AS) et [D] `stBlitter.sv:238-250 @ a00deb5b` avec fx68k @ `0602ee46` ; Hatari
-  `blitter.c:69-79 @ f0736b24` annonce 4 cycles, « my guess ». Une boucle d'EXG donne 64 accès
-  par tranche chez NeoST et le RTL, 63 chez Hatari. Écarts : `blitter_timer` à 122 px, tous dans
-  la zone x 48-55, y 32-128 du buffer (`tolerated_zones`, 0 px hors d'elle), sondes
-  `blitter_shared_large` et `blitter_shared_ram`. → `docs/STBLITTER_BENCH.md`.
+  de 4, et l'accès CPU retenu compte parmi les 64 du CPU : une boucle d'EXG donne 64 accès par
+  tranche chez NeoST et le RTL, 63 chez Hatari. [B] ST-4082 feuille 1 (compteur cadencé par AS)
+  et [D] `stBlitter.sv:238-250 @ a00deb5b` avec fx68k @ `0602ee46` ; Hatari
+  `blitter.c:69-79 @ f0736b24` annonce 4 cycles, « my guess ». Écarts : `blitter_timer` à 122 px
+  (`tolerated_zones` : zone x 48-55, y 32-128 du buffer, 0 px hors d'elle : tolérés par leur zone, pas par leur
+  nombre), sondes `blitter_shared_large` (20 cycles de durée d'écart) et `blitter_shared_ram` (8 cycles). Les autres
+  étalons et la suite d'Hatari restent à leur verdict. Tableau des tranches et cinq règles retenues :
+  [Verdicts du banc et règles retenues](STBLITTER_BENCH.md#verdicts-du-banc-et-règles-retenues) ; exception du
+  Mega STE à 16 MHz : [Ce que le banc du blitter ne couvre pas](STBLITTER_BENCH.md#ce-que-le-banc-du-blitter-ne-couvre-pas).
 - **SMUDGE en HOP 0** · voulu [B] · basse · 2026-11-04 — la source se lit ([B] ST-4082
   feuille 1, HOP<1> OU SMUDGE). Hatari ne la lit pas ; même résultat, deux accès de plus par mot.
 - **Adresse source relue en plein mot** · voulu [D-RTL] · basse · 2026-11-04 — elle avance
@@ -1745,62 +1779,42 @@ devient interne à l'instruction).
   reprend après 64 × 4 cycles (`blitter.c:1013`) quand NeoST compte 64 cycles du 68030 ([F]).
   Avant ce lot, le crédit n'était jamais rendu sur le 68030 (Beams, `docs/CASE_STUDIES.md`).
 
-### Refermés
+### Blitter — refermés
 
-- **[BL1] Compteur X/Y écrit à 0 = 65 536** · haute · 2026-06-15, en deux passes — X par
-  bouclage 16 bits, Y par `yLatch_` converti à l'écriture de `$FF8A38` (≙
-  `Blitter_LinesPerBitblock_WriteWord`, `blitter.c:1356`). La première passe (0 → 65 536 relu
-  dans `runSlice`) relançait un blit de 65 536 lignes au redémarrage du pilote TOS (`bset #7`
-  sur un compte Y résiduel nul) : bureau TOS 1.06 STE brouillé. Modèle complet (`c96311c`) :
-  démarrage avec résiduel 0 → BUSY et HOG effacés, aucun blit (`Blitter_Control_WriteByte`,
-  `blitter.c:1433-1437`) ; écrire 0 puis démarrer → 65 536 lignes.
+- **[BL1] Compteur X/Y écrit à 0 = 65 536** · haute · 2026-06-15 — X par bouclage 16 bits, Y par
+  `yLatch_` converti à l'écriture de `$FF8A38` (≙ `Blitter_LinesPerBitblock_WriteWord`,
+  `blitter.c:1356`). Démarrage avec un résiduel nul → BUSY et HOG effacés, aucun blit
+  (`Blitter_Control_WriteByte`, `blitter.c:1433-1437`, `c96311c`) ; écrire 0 puis démarrer →
+  65 536 lignes. Sans la seconde règle, le pilote TOS (`bset #7` sur un compte Y résiduel nul)
+  relançait 65 536 lignes : bureau TOS 1.06 STE brouillé.
 - **[BL2] Accès octet aux registres mot** · moyenne · 2026-06-15 — `Blitter::write8`
   (`Blitter.cpp`) ignore l'accès octet (`off < 0x3A`) ; seuls HOP, LOP, contrôle et skew
   restent accessibles en octet (≙ `Blitter_CheckAccess_Byte`, `blitter.c:972`). La lecture
   rend le registre vivant (ci-dessus).
 - **[BL3] Cycles volés hors de l'horloge de l'ordonnanceur** · haute · 2026-08-25 —
-  `Blitter::onSlice` (`Blitter.cpp`, callback de l'échéance `Scheduler::BLITTER`) facturait
-  des cycles ni dans `ran` ni dans `sched.now()`, perdus puis résorbés par le `syncTo` de
-  `Cpu68k::rebaseQuantumAndSync` : escalier 136 → 1 088 cycles bus sur Lethal Xcess, 2 tics de
-  Timer A mangés, TADR `$3C`, garde `ILLEGAL` du jeu (cassait `megast`, `ste`, `megaste`).
-  Porté par `Blitter::billCycles` (`Blitter.cpp`) → `Scheduler::addStolenCycles`
-  (`Scheduler.hpp`) ≙ `Blitter_AddCycles` (`blitter.c:342-354`), discriminé par
-  `Cpu68k::inRun` (en HOG, `ran` capte déjà le stall). Pas de crochet générique dans
-  `Cpu68k::addBusWaitCycles` : une lecture d'observation hors machine (`bus.read8(0xFFFA01)`
-  de `serialLoopbackSelfTest`) ne doit pas avancer l'horloge. Sonde : `NEOST_QDELTA_DIAG`
-  (§ 12).
+  `Blitter::onSlice` (`Blitter.cpp`) facturait des cycles absents de `ran` et de `sched.now()` :
+  escalier 136 → 1 088 cycles bus sur Lethal Xcess, 2 tics de Timer A mangés (cassait `megast`,
+  `ste`, `megaste`). Porté par `Blitter::billCycles` (`Blitter.cpp`) →
+  `Scheduler::addStolenCycles` (`Scheduler.hpp`) ≙ `Blitter_AddCycles` (`blitter.c:342-354`),
+  discriminé par `Cpu68k::inRun`. Pas de crochet générique dans `Cpu68k::addBusWaitCycles` : une
+  lecture d'observation hors machine ne doit pas avancer l'horloge. Sonde de non-régression :
+  `NEOST_QDELTA_DIAG` ([Sondes audio et base de temps](../DEV.md#sondes-audio-et-base-de-temps-neost_dmasnd_trace-neost_mw_trace-neost_qdelta_diag-neost_blit_trace)).
 - **[BL4] Facturation par accès** · 2026-08-25 — `Blitter::billCycles` (≙ `Blitter_AddCycles`
   + `Blitter_FlushCycles`, `blitter.c:356-374`, appel de `CycInt_Process` en `:366`) est appelé
   par `readWord`/`writeWord` et à chaque arbitrage, à sa position réelle ;
-  `Scheduler::addStolenCycles` dispatche (`syncTo`) au lieu d'avancer `now_` en silence.
-  `Scheduler::runTo` rendu ré-entrant par un garde RAII (`FiringGuard`) sur `firingDue_` (seul
-  état non local), comme `CycInt_Process` (`cycInt.h:85-88`, `while (ActiveInt <= now)
-  CallActiveHandler()`, sans masque anti-relance, ré-entré depuis le handler
-  `INTERRUPT_BLITTER`) ; le membre `inDispatch_` introduit par BL3 est retiré. Mesuré : retard max d'IRQ timer 265 → 132 (Lethal Xcess, `megast`),
-  170 → 132 (`ste`/`megaste`), 265 → 161 au boot EmuTOS `megast` nu ; 26 000 trames et
-  ~1,6 M préemptions sous assertions actives (`-UNDEBUG`) ;
-  `machine=st` bit-identique.
+  `Scheduler::addStolenCycles` dispatche (`syncTo`) ; `Scheduler::runTo` est ré-entrant par le
+  garde `FiringGuard` sur `firingDue_`, comme `CycInt_Process` (`cycInt.h:85-88`). Retard max
+  d'IRQ timer 265 → 132 (Lethal Xcess, `megast`) ; `machine=st` bit-identique.
 - **[BL5] Datation des blits** · clos le 2026-10-19 — reprise PRE_START pendant
   l'instruction, callbacks de début/fin de cycle bus, exclusion de l'accès initiateur,
   recouvrement des cycles CPU internes jusqu'au prochain accès (hooks Moira par cycle bus, ≙
   `Blitter_Check_Simultaneous_CPU`, `blitter.c:1641` ; crédit CPU sérialisé en v49) ; GPU_DONE
   émis après restitution du bus ; alignement RAM avant `SYNC(2)` sur l'adresse réelle de chaque
-  mot. Dix sondes blitter au pin (ROM/RAM, HOG/partagé, tailles, MULU, TAS), 64 copies après
-  huit échauffements : fin +4 cycles, IRQ +2 en ROM / +4 en RAM, compte CPU identique ; dix-sept
-  sondes sans exception KNOWN ni décalage incorporé aux références. L'écart synthétique partagé
-  « +60 cycles / IRQ +42 / trois tours CPU » est corrigé (quatre échecs reproduits avant, 155
-  contrôles CPU/blitter après sous ASan/UBSan) ; la garde ISR Mega STE v2 refuse une IRQ
-  pendant BUSY ; le rebase préserve le dispatch DMA par accès sans double facturation ; le
-  verrou TAS couvre le read-modify-write et se libère avant le préfetch ; les traces portent les
-  instructions réelles, et les continuations d'IRQ/RTE ne comptent plus comme travail CPU ;
-  crédit CPU sérialisé en v49, avec test de reprise TAS D0 → BRA dans les deux modes. Les
-  68 derniers pixels venaient de l'alignement RAM calculé au callback médian, après une
-  éventuelle tranche DMA ; le crochet Moira reçoit l'adresse réelle de chaque mot et aligne le
-  début de l'accès avant `SYNC(2)`, sans nouvelle constante. 100 relevés TADR et données
-  copiées identiques ; `blitter_timer` : 68 → 0 px (0/114 816), deux oracles identiques,
-  `blitter_timer.png` produit par `--oracle`, promu en oracle Hatari reproductible. HOG passe
-  par le PRE_START et le recouvrement communs au lieu de tourner dans l'écriture du registre ;
-  les anciens essais qui ajoutaient un simple délai au chemin synchrone ne réfutent pas ce port. Les estimations et réfutations du 2026-08-26 sont historiques (`CHANGELOG.md`).
+  mot ; HOG par le PRE_START et le recouvrement communs. Dix sondes blitter au pin : fin
+  +4 cycles, IRQ +2 en ROM / +4 en RAM, compte CPU identique ; `blitter_timer` : 68 → 0 px
+  (0/114 816), promu en oracle Hatari reproductible. Les anciens essais qui ajoutaient un simple
+  délai au chemin synchrone ne réfutent pas ce port ; les estimations et réfutations du
+  2026-08-26 sont historiques ([CHANGELOG de la 0.6](archive/CHANGELOG_0.6.md)).
 - **BL-GPIP3 : GPU_DONE jamais réarmée haute** · moyenne · 2026-06-15 — `Blitter::start`
   dé-asserte la ligne à chaque (re)démarrage (≙ `Blitter_Start`, `blitter.c:895`),
   `Blitter::finishTransfer` (`Blitter.cpp`) la rabaisse.
@@ -1813,19 +1827,26 @@ devient interne à l'instruction).
 - **Suspension au milieu d'un mot** · basse · 2026-07-07 — la tranche non-hog rend le bus au
   64ᵉ accès même entre deux accès d'un mot (≙ `BLITTER_CONTINUE_LATER_IF_MAX_BUS_REACHED`),
   état du mot (`haveSrc_`/`haveDst_`/`fetchSrc_`/`dstWord_` ≙ `BlitterState`) persistant entre
-  tranches. Sans sauver les drapeaux, la reprise refaisait la
-  lecture source (6 px verts au bord des icônes GEM, `--walk-mouse` tos106fr STE).
+  tranches. Sans sauver les drapeaux, la reprise refaisait la lecture source (6 px verts au
+  bord des icônes GEM).
 - **Part CPU non-hog = 64 accès bus réels** · basse · 2026-07-07 — comptés par les callbacks
   mémoire de Moira (`bus_.blitterCountCpu` → `Blitter::noteCpuBusAccess`, `Blitter.cpp`),
   le 64ᵉ arme PRE_START et date la tranche à +4 cycles (≙ `BLITTER_PHASE_COUNT_CPU_BUS` /
   `Blitter_HOG_CPU_mem_access_after`, modèle CE de l'oracle) ; l'ancien forfait de 256 cycles
   facturait le CPU même sans accès.
-- **Reset à chaud** · 2026-10-19 — conserve la RAM halftone et le pipeline source (≙
-  `Blitter_Reset`), annule le transfert, remet les commandes à zéro ; initialisation froide
-  déterministe NeoST sans mesure de la valeur matérielle à la mise sous tension.
+- **Reset à chaud** · 2026-10-19, remplacé le 2026-10-22 — le modèle calqué sur `Blitter_Reset`
+  (RAM halftone et pipeline source conservés, transfert annulé, commandes remises à zéro) a cédé
+  à celui de la netlist : seuls BUSY et HOG retombent (Écarts voulus, « Registres d'après la
+  netlist 4051/4082 »). Initialisation froide déterministe NeoST, sans mesure de la valeur
+  matérielle à la mise sous tension.
 - **Attente du CPU facturée aux accès du blitter** · 2026-11-03 — lot DHS (§ 2).
+- **Blit sur zone fautive** · 2026-07-07 — il lisait `$FF` par le dispatch CPU ; il passe par le
+  modèle DMA (`Blitter::readWord`, lecture `$0000`, ligne « Concordant »).
 
-### Faux positifs
+- **`Blitter::reset` relâche GPU_DONE** · 2026-10-22 (lot de l'IKBD calé sur la ROM 6301) — pas de blit fantôme après un
+  reset à chaud en plein blit.
+
+### Blitter — faux positifs
 
 - **BL-MST** (5ᵉ passe) — `IoMem_FixVoidAccessForMegaST` (`ioMem.c:172-196`) dé-faute
   `$FF8A3E/3F` sur Mega ST aussi : carte de fautes identique.
@@ -1845,21 +1866,31 @@ VIS/NV, resets matériel et canal, IRQ niveau 5 gatée par le SCU). SCU : gating
 des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; MAME
 `z80scc.cpp` en appui.
 
-### Écarts ouverts
+Faux positifs : aucun.
+
+### SCC et SCU — écarts ouverts
 
 - **[SC4] Accès aux masques SCU (`$FF8E01`/`$FF8E0D`)** · assumé · basse — chez Hatari, lire
   ou écrire un masque purge toutes les IRQ SCU pendantes (`scu_vme.c:202-221,351-369`) ; dans
   NeoST le modèle « sources vivantes » (`Scu::syncState` repeuple les pendings à chaque
   `updateIpl`, `Cpu68k.cpp`) les fait survivre. Observable seulement si un programme
   scrute `$FF8E01` avec une VBL/HBL en attente ; à retrancher si un étalon Mega STE l'expose.
-- **Routage LAN / Serial 2 par le bit 7 du port A du PSG** · ouvert · basse — non modélisé
-  (`psg.c:423-426` → `scc.c:402-416`, cartographie du 2026-07-08) ; le port A ne pilote dans
-  NeoST que la sélection FDC et les lignes RS-232 du MFP.
+  [B] Atari, « Design Specification for the TT Interrupt Controller (SCU) » (techpubs `PGSTREAM/TEXT/SCU.TXT` l. 141-143,
+  SHA-256 `0648ebfa…`) : l'état est « Inverse of the actual state of the system interrupts taken before the mask gates »,
+  sans purge décrite. [F] L'absence de purge est déduite de ce silence ; tranchée par une lecture de `$FF8E03` après un
+  accès à `$FF8E01` sur Mega STE ou TT, IRQ en attente. Hatari : lignes lues `@ 36a8acf0`.
+- **Routage LAN / Serial 2 par le bit 7 du port A du PSG** · ouvert · basse — non modélisé dans
+  le cœur (`psg.c:423-426` → `scc.c:402-416`, cartographie du 2026-07-08) ; le port A n'y pilote
+  que la sélection FDC et les lignes RS-232 du MFP. Seul le headless lit PA7, sur TT, pour ses
+  captures de la voie A (`--scc-a-dump`, `TtLan.cpp` ;
+  [trames SDLC sur le port LAN](TT_BRINGUP.md#trames-sdlc-sur-le-port-lan)). Reste-à-faire :
+  `TODO.md` § 3.7, « SCC, restes ».
 - **DPLL et série hôte réelle** · ouvert · basse — restent l'asservissement au signal, la détection physique
   d'abandon, l'auto-clear X21 et d'autres fonctions de WR7'. Sur la voie A du TT, le débit nominal de la DPLL
-  et la FIFO de statut sont [émulés en SDLC](TT_BRINGUP.md#trames-sdlc-sur-le-port-lan).
+  et la FIFO de statut sont [émulés en SDLC](TT_BRINGUP.md#trames-sdlc-sur-le-port-lan). Reste-à-faire :
+  `TODO.md` § 3.7, « SCC, restes ».
 
-### Écarts voulus — ne pas réaligner
+### SCC et SCU — écarts voulus (ne pas réaligner)
 
 - **TxIP sur le vidage du tampon** · voulu [B] · basse · 2026-12-03 — [B] UM0109 p. 49-50 (NMOS/CMOS) : TxIP
   naît quand le tampon d'émission se vide, TxIE validé. Hatari `SCC_Update_RR3` (`scc.c @ 36a8acf0`) le
@@ -1878,7 +1909,7 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
   contrôle le remet à zéro (UM010902-0609 p. 28 et 30). Hatari (`scc.c:1644 @ f0736b24`) le
   remet à toute lecture.
 - **[SC2] RR9 = image de RR13** · voulu [B] · basse · 2026-07-12 — NeoST rend `WR[13]`
-  (`Scc.cpp:1239`) ; Hatari rend `WR[9]` (`scc.c:1606-1610`, dont le commentaire « also returns
+  (`Scc::readControl`, `Scc.cpp`) ; Hatari rend `WR[9]` (`scc.c:1606-1610`, dont le commentaire « also returns
   RR13 » contredit le code). Un diff SCC contre l'oracle diffère à l'octet si un programme lit
   RR9.
 - **[SC5] Miroirs RR6/RR7** · voulu [B] · basse · 2026-10-18 — choix FIFO par WR15 du canal
@@ -1979,16 +2010,15 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
   la trame engagée, un TDR écrit pendant l'arrêt ne remplace pas le TSR actif et attend TX
   Enable et CTS (v32). Résolution au caractère, sans phase exacte du front de bit, ni erreur RX
   ni symbole corrompu inventés.
-- **[SC3] `$FF8E07` (VME Interrupter)** · voulu (défaut d'Hatari) · basse — NeoST rend
-  `vmeInterrupter` (`Scu.hpp`) ; Hatari rend `SCU.SysInterrupter` (copier-coller,
-  `scu_vme.c:282-286`).
+- **[SC3] `$FF8E07` (VME Interrupter) : registre propre, IRQ3 et IRQ1 logicielle** · voulu (défaut
+  d'Hatari) · basse — [B] Atari, « Design Specification for the TT Interrupt Controller (SCU) » (techpubs `PGSTREAM/TEXT/SCU.TXT`
+  l. 145-152, SHA-256 `0648ebfa…`) : `$FF8E07` est un registre propre, et le bit 0
+  de `$FF8E05` lève l'IRQ1. NeoST rend `vmeInterrupter` (`Scu.hpp`) ; Hatari rend `SCU.SysInterrupter`
+  (copier-coller, [D] `scu_vme.c:282-286 @ 36a8acf0`). IRQ3 de `$FF8E07` sur Mega STE (2026-12-26) : [B] schéma Mega STE
+  rév. 2 f. 8, même boucle que sur TT ; Hatari l'ignore (`scu_vme.c:288-306 @ 36a8acf0`).
 - **CTS et DCD sans câble, horloge /TRxCA** · voulu · 2026-12-26 — au repos sans appareil ([B] récepteur 1489 ouvert, SN75189 SLLS095D
-  p. 4 ; schémas Mega STE f. 10, TT f. 9, Falcon rév. L f. 10), assertés chez Hatari (`scc.c:811,837 @ f0736b24`). /TRxCA vient du
-  LAN, donc sans horloge ici ; Hatari la replie sur BCLK (`scc.c:1001-1006 @ f0736b24`).
-- **IRQ3 de `$FF8E07` sur Mega STE** · voulu · 2026-12-26 — [B] schéma Mega STE rév. 2 f. 8, même boucle que sur TT ; Hatari
-  l'ignore (`scu_vme.c:288-306 @ 36a8acf0`).
-- **SCU : IRQ1 logicielle** · voulu · basse — [B] spécification du SCU (techpubs) : le bit 0 de `$FF8E05` lève
-  l'IRQ1, et `$FF8E07` est un registre propre.
+  p. 4 ; schémas Mega STE f. 10, TT f. 9, Falcon rév. L f. 10), assertés chez Hatari (`scc.c:811,837 @ f0736b24`). /TRxCA (LCLK) vient du
+  LAN, donc sans horloge ici, TT compris ; Hatari la replie sur BCLK (`scc.c:1001-1006 @ f0736b24`).
 - **SCU : bits 0 câblés et GPR1 à 0** · voulu · 2026-12-30 — [B] spécification du SCU : bit 0 des masques et de `$FF8E0F` à 0, bit 0 de
   `$FF8E03` à 1. GPR1 vaut 0 à la mise sous tension ; [C] TOS 3.06 (`$E00230`) y pose lui-même le bit 0. Hatari relit l'octet tel quel
   et part de `$01` (`scu_vme.c:136` @ `36a8acf0`).
@@ -1998,25 +2028,22 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
   masques à chaque reset (`SCU_Reset`, `scu_vme.c @ 36a8acf0`), comme le dit le *TT030 Hardware Reference Manual*
   de juin 1990 § II.5, que sa propre table § V contredit.
 
-### Refermés
+### SCC et SCU — refermés
 
 - **Horloges de la voie B du SCC du TT** · moyenne · 2026-12-05 — NeoST suivait le *TT030
   Hardware Reference Manual* § III.3 (/RTxCB à 2,4576 MHz, /TRxCB sur le Timer C du MFP-TT) ;
   il suit désormais le schéma C301762-001 f. 9 (/RTxCB = TCCLK, /TRxCB = BCLK), comme
   Hatari `scc.c:52-53, 965-1009 @ 36a8acf0` (`Scc::rtxcClock/trxcClock`). La fréquence de TCCLK
   est la période de sortie du Timer C, BRG compris (`brgSourceDiv`, état v84). [C] Pilote
-  Linux/m68k `atari_SCC.c` (linux-2.2.26, `bdtab_TTChB`). Reste : NeoST laisse /TRxCA du TT
-  sans horloge (LCLK, LAN), Hatari la replie sur BCLK.
+  Linux/m68k `atari_SCC.c` (linux-2.2.26, `bdtab_TTChB`). /TRxCA : écart voulu « CTS et DCD sans
+  câble, horloge /TRxCA ».
 - **No-Vector à l'IACK** · moyenne · 2026-06-15 — sur IACK niveau 5 avec WR9 NV armé
   (`Scc::processIack`, `Scc.cpp`, rend −1), NeoST rendait l'auto-vecteur 29 au lieu du
   vecteur parasite 24 (`$60`) d'Hatari (`iack_cycle` : `vector < 0 → 24`) ; `Cpu68k.cpp` rend
   24. La branche MFP était déjà conforme.
-- **SCU jamais réinitialisé** · haute · 2026-06-15 — `Scu::reset` (masques et états à 0, GPR1 = $01, GPR2 = 0)
-  appelé par `Machine::hardReset`. Depuis le 2026-12-27, le bouton reset ne l'efface plus : écart voulu ci-dessus.
-
-### Faux positifs
-
-—
+- **SCU jamais réinitialisé** · haute · 2026-06-15 — `Scu::reset` appelé par `Machine::hardReset`. État actuel (mise
+  sous tension seule, GPR1 et GPR2 à 0) : écarts voulus « SCU gardé au bouton reset » et « SCU : bits 0 câblés et
+  GPR1 à 0 ».
 
 ---
 
@@ -2025,14 +2052,14 @@ des adresses impaires. Référence matérielle : Zilog UM0109 (UM010902-0609) ; 
 **Concordant** : 16 registres, banque AM/PM, mode, adresses impaires, sonde du TOS aux
 adresses 2/3. Référence : Ricoh EK-086-9908.
 
-### Écarts ouverts
+Écarts ouverts, refermés, faux positifs : aucun.
 
-—
-
-### Écarts voulus — ne pas réaligner
+### RTC — écarts voulus (ne pas réaligner)
 
 - **RP5C15 sur Mega seulement** · voulu · basse — la puce n'existe que sur Mega ; Hatari
-  l'expose sur toute ST/STE.
+  l'expose sur toute ST/STE. [D] Hatari `ioMem.c:372-380 @ 36a8acf0` (« Disable real time clock on non-Mega machines ») :
+  à cette révision Hatari rend `$FFFC21-$FFFC3F` vides sur ST et STE, l'écart décrit ici n'y est donc plus. Mega ST :
+  [B] schéma C100166 rév. 9 (« MEGA ST 4 », Atari Japan) f. 3, p. 5 du PDF (SHA-256 `40e9e827…`) : U25 = RP5C15.
 - **Attente de l'horloge E** · voulu [B] · basse — un accès à l'horloge est un cycle `/VPA`, au même coût que l'ACIA.
   Mega STE : vecteurs de test d'Atari pour le 4081 (`COMB.PRN`, `$FFFC20` : `/RTCCS` = 0, `/VPA` = 0, `/DTACK` = 1).
   Mega ST : schéma C100166 rév. 9 f. 1, la PAL U37 reçoit `/VMA` et ne rend pas `/DTACK`. Hatari n'ajoute rien.
@@ -2049,14 +2076,6 @@ adresses 2/3. Référence : Ricoh EK-086-9908.
 - **Temps émulé (cycles) plutôt que `localtime()`** · assumé — déterminisme headless ; le
   rattrapage conserve les durées au-delà de 90 000 s, sans boucle seconde par seconde.
 
-### Refermés
-
-—
-
-### Faux positifs
-
-—
-
 ---
 
 ## 11. FPU MC68881 (Mega STE) — `Fpu.cpp`, `SoftFloatX80.hpp`, `SoftFloatFpsp.hpp`, `SoftFloatDecimal.hpp` ↔ `fpp.c`, `softfloat/`
@@ -2065,19 +2084,16 @@ adresses 2/3. Référence : Ricoh EK-086-9908.
 d'exception et priorités, prédicats FBcc/FScc, valeurs des constantes FMOVECR, FCMP/FTST,
 octet quotient de FMOD/FREM, FSAVE/FRESTORE (idle `$1F18`/null), FSGLMUL/FSGLDIV, FSCALE,
 FMOD, octet AEXC. Transcendantes calculées par le port de `softfloat_fpsp.c`
-(`src/io/SoftFloatFpsp.hpp`, 2026-10-20) bit à bit comme Hatari (1 050 564 comparaisons, 0
-écart). Bancs : `tools/test_fpu_unary_oracle.py` (1 443 cas), `tools/check_fmovecr_oracle.py`
-(2 048), `tools/test_fpu_decimal_oracle.py --sanitize` (161 348 contrôles),
-`tools/test_fpu_next_oracle.py --check-mutation` (1 156 cas FINT/FINTRZ), contre les vraies
-fonctions d'Hatari compilées. Socket vide → « not found » : hors périmètre.
+(`src/io/SoftFloatFpsp.hpp`, 2026-10-20) bit à bit comme Hatari. Bancs contre les vraies
+fonctions d'Hatari compilées et comptes d'oracles : [FPU MC68881](IMPLEMENTED.md#fpu-mc68881)
+(`tools/run_fpu_oracles.py`). Socket vide → « not found » : hors périmètre.
 
-### Écarts ouverts
+Écarts ouverts, faux positifs : aucun.
 
-—
+### FPU — écarts voulus (ne pas réaligner)
 
-### Écarts voulus — ne pas réaligner
-
-- **[B11 (6ᵉ p.)] SNaN double** · voulu · basse — NeoST livre SNAN (plus proche du 68881) ;
+- **[B11 (6ᵉ p.)] SNaN double** · voulu · basse — NeoST livre SNAN (plus proche du 68881 : [B] *MC68881/MC68882 User's Manual*,
+  Motorola, 1987, § 4.5.4.2 p. 4-13, SHA-256 `4d3f9029…`, « the SNAN bit is set in the FPSR EXC byte ») ;
   Hatari lève OPERR à la conversion.
 - **Sortie P d'un étendu non canonique** · assumé · basse — OPERR + NaN, pour éviter les
   décalages indéfinis du source décimal amont. Le k dynamique reste fixé à 17 (Dn inaccessible
@@ -2087,7 +2103,10 @@ fonctions d'Hatari compilées. Socket vide → « not found » : hors périmètr
   68881 (dernier bit non garanti sur silicium) ; « zéro » non normalisé après underflow en
   simple ou double (`3F81:0…0`, traité Z), probablement un vrai ±0 sur 68881.
 
-### Refermés
+- **Opérandes « unnormal » du 68881** · voulu · 2026-12-26 — normalisés avant l'opération ([B] MC68881/82 UM
+  § 3.5.1) ; Hatari les traite en encodage invalide.
+
+### FPU — refermés
 
 - **Propagation des NaN** · élevée · 2026-06-15 — `propagateNaN`/`propagateNaN1`
   (`SoftFloatX80.hpp`) rendent l'opérande NaN réel quiété (≙ `SOFTFLOAT_68K`,
@@ -2116,10 +2135,6 @@ fonctions d'Hatari compilées. Socket vide → « not found » : hors périmètr
   est fusionné dans le statut principal avant FPSR et CIR ; INEX2 et SNAN ne se perdent plus
   (354 échecs avec le défaut rétabli ; mini-ROM : groupes 53 et 54).
 
-### Faux positifs
-
-—
-
 ---
 
 ## 12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`
@@ -2129,15 +2144,14 @@ fonctions d'Hatari compilées. Socket vide → « not found » : hors périmètr
 effacement du pending, reset SSP/PC par la ROM, gating IPL (priorité MFP > VBL > HBL ; SCU sur
 Mega STE), STOP, wait-states PSG/MFP/ACIA/bus et E-clock, Mega STE 16 MHz (créneau bus et
 cache), instruction RESET (≙ `customreset`, `hatari-glue.c:49-77`, par le crochet Moira ;
-`Bus::peripheralReset`, `Bus.cpp`). Patches vendorisés audités le 2026-08-13 contre l'amont
+`Bus::peripheralReset`, `Bus.cpp`), sauf le blitter : § 8, « L'instruction RESET coupe un
+blit ». Patches vendorisés audités le 2026-08-13 contre l'amont
 (`extern/moira/NEOST_VENDOR.md` : diff intégral, 5 fichiers modifiés, tous les hunks
 documentés, aucun écart accidentel).
 
-### Écarts ouverts
+Écarts ouverts, faux positifs : aucun.
 
-Aucun.
-
-### Écarts voulus — ne pas réaligner
+### CPU — écarts voulus (ne pas réaligner)
 
 - **STOP : IRQ pendante prise à STOP+8, STOP en 4 cycles** · voulu [D-RTL] · 2026-10-22,
   2026-11-03 — le 68000 teste l'interruption AVANT d'écrire le masque et ré-itère STOP 4 cycles
@@ -2147,13 +2161,15 @@ Aucun.
   perdus au retrait du préfetch (2026-10-22) sont rétablis le 2026-11-03 : IRQ pendante au même
   cycle qu'Hatari et fx68k. Sonde cartouche sur la chaîne Timer B → handler → stop → HBL de
   Super Hang-On (3 997 chaînes) : NeoST = Hatari segment par segment.
-- **Durée de l'IACK MFP : 12 cycles** · historique — montée de 12 à 16 le 2026-08-06 pour
-  égaler Hatari sur Super Hang-On (chaîne fixe Hatari 144 cycles, NeoST 140), elle compensait
-  en fait le défaut STOP+4 de Moira ; revenue à 12 le 2026-10-22 (`g_iackMfp`,
-  `Cpu68k.cpp`). Les étalons `blankline_blank_st`, `blankline_node_late_st`, `nocooper` et
-  les sondes `fdc_read/write`, verts avec 16, ne mesuraient pas l'IACK : ils masquaient la
-  fenêtre de blank GLUE (§ 2) et une fin de commande WD1772 à −6 cycles (deux artefacts
-  d'Hatari, tolérance 8).
+- **Durée de l'IACK MFP : 12 cycles** · assumé — `g_iackMfp` (`Cpu68k.cpp`, défaut 12,
+  `NEOST_IACK_MFP`) ; le bloc d'IACK de niveau 6 vaut `cpuTicks(cpuMul, g_iackMfp) + 4`, soit 16
+  cycles CPU à 8 MHz et 28 à 16 MHz. **Ne pas remonter à 16 pour égaler Hatari** : montée de 12
+  à 16 le 2026-08-06 pour égaler Hatari sur Super Hang-On (chaîne fixe Hatari 144 cycles, NeoST
+  140), elle compensait en fait le défaut STOP+4 de Moira ; revenue à 12 le 2026-10-22. Les
+  étalons `blankline_blank_st`, `blankline_node_late_st`, `nocooper` et les sondes
+  `fdc_read/write`, verts avec 16, ne mesuraient pas l'IACK : ils masquaient la fenêtre de
+  blank GLUE (§ 2) et une fin de commande WD1772 à −6 cycles (deux artefacts d'Hatari,
+  tolérance 8). Mesure qui trancherait : `TODO.md` § 9, « Latence IACK MFP ».
 - **Dispatch des événements échus au point d'IACK** · conforme (`NEOST_IACK_SYNC`, défaut ON)
   · 2026-08-07 — port du `CycInt_Process()` + `MFP_UpdateIRQ_All` d'Hatari juste avant la
   séquence d'IACK (`newcpu.c:2938-2946` branche MFP, `:2998-3003` branche vidéo) ; un événement
@@ -2162,7 +2178,12 @@ Aucun.
   facturé deux fois (raster décalé de ~16 cycles). Règle : tout dispatch déclenché depuis un
   crochet Moira rebase.
 
-### Refermés
+- **Mega STE à 16 MHz : ROM, cartouche et E/S** · voulu · 2026-12-26 — huit cycles CPU par accès, le bus restant à 8 MHz
+  ([A] rapporté : [GEMBench 6 d'exxos](HARDWARE_SOURCES.md#gembench-6--les-machines-dorigine-dexxos), 26 temps à
+  1,1 % près ; `tools/run_gembench.py`). Hatari @ f0736b24 en compte quatre (`m68000.c:1470`, banques `FAST`) et lit la
+  ROM 41 % trop vite.
+
+### CPU — refermés
 
 - **Saut STOP hors de la grille paire** · refermé · haute · 2026-11-12 — NeoST saute à l'événement
   suivant au lieu de rejouer STOP par pas de 4 comme Hatari (`gencpu.c:7018 @ f0736b24`) ; le saut
@@ -2173,9 +2194,9 @@ Aucun.
 
 - **[CPU2] Phase mi-accès à 16 MHz** · requalifié le 2026-11-12 — `chipWait16` n'avait pas reçu
   la correction de phase mi-accès `(c − 2)` appliquée à `chipWait8` le 2026-07-02 ; il n'existe plus :
-  l'accès Mega STE 16 MHz passe par `readMste16Mhz`/`writeMste16Mhz`, dont la qualification du
-  2026-10-19 (alignement RAM au début du cycle, onze sondes CPU/cache à égalité exacte avec
-  Hatari, § 8) couvre la phase. Le résidu 16 MHz est celui du blitter et des IRQ (§ 8).
+  l'accès Mega STE 16 MHz passe par `readMste16Mhz`/`writeMste16Mhz`, dont la
+  [qualification du 2026-10-19](HATARI_MEGASTE_AUDIT.md#blitter-et-irq-megaste--contrôle-des-domaines-dhorloge)
+  couvre la phase. Le résidu 16 MHz est celui du blitter et des IRQ (§ 8).
 - **[CPU3] Échantillon IPL différé non sérialisé** · 2026-10-20 — en mode `g_iplFetch`
   (`NEOST_IPLFETCH=1`, opt-in), l'échantillon armé au save était perdu au load (IRQ reconnue
   une frontière trop tard) ; `iplDeferred` dans l'état CPU (après `iplDelay2`), refusé au chargement hors [-1,7] ; format v50.
@@ -2200,19 +2221,27 @@ Aucun.
 
 L'inventaire des verrous `NEOST_*` est `tools/env_locks.json` (garde
 `tools/check_env_locks.py`). Verdicts face à Hatari, à ne pas refaire :
-`NEOST_RAISE_WINDOW` (différé d'`ipl_fetch` à la frontière) — mesuré : Hatari CE committe
-sans différé, K > 0 sur-diffère, défaut 0 ; `NEOST_PIN_ARM` réfuté ; `NEOST_VC_WAIT` redondant
-avec `NEOST_RAM_SLOT` ; `NEOST_IPLFETCH` (≙ `ipl_fetch_next`) candidat de refonte non validé
-en jeu ; `NEOST_SYNC_DISPATCH` (modèle sync-driven) supprimé le 2026-08-28 (deadlock Enchanted
-Land, `blitter_timer` à 245 px). Sondes inertes sans variable : `NEOST_IACK_DISP=1` (fréquence
-des IACK où un événement était échu), `NEOST_QDELTA_DIAG=<seuil>` (non-régression de BL3 :
-écart `busOfClock(horloge CPU) − sched.now()` à chaque entrée de `Cpu68k::run` ; il vaut 40 en
-régime normal — décalage de RESET, `Moira::reset` lit SSP/PC avant le démarrage de
-l'ordonnanceur, constant —, ce qu'on traque est un escalier 136, 272, … 1 088).
 
-### Faux positifs
-
-—
+- `NEOST_RAISE_WINDOW` (différé d'`ipl_fetch` à la frontière) — mesuré : Hatari CE committe
+  sans différé, K > 0 sur-diffère ; défaut 0.
+- `NEOST_PIN_ARM` — réfuté (double prise HBL sur Super Hang-On, 2026-07-02). À relire : cette réfutation portait sur
+  le pré-armement d'alors ; le code donne aujourd'hui un défaut 3 (`src/core/Cpu68k.cpp`, `g_pinArmMask`), actif
+  seulement sur STE à 8 MHz (`pinsAtCycle`).
+- `NEOST_RAM_SLOT` et `NEOST_IACK` — défaut ON depuis le 2026-06-17 (`Cpu68k.cpp`) : ensemble, ils donnent au
+  faisceau la dérive d'Hatari (+78 cycles par ligne au banc `tools/make_respulse_test.py`) ; RAM_SLOT seul +64, IACK
+  seul verrouillé. `NEOST_RAM_SLOT` fait converger 14 boucles sur 14 du banc `tools/make_cycle_bench.py` (2 sur 14
+  sans). → [Mesures RAM_SLOT, E-clock, offsets](MOIRA_WINUAE_CONVERGENCE.md#3-mesures-du-2026-06-1617--ram_slot-e-clock-offsets)
+- `NEOST_IACK_AT` — défaut ON depuis le 2026-07-02 : E-clock et bloc occupé au point d'IACK réel (hooks
+  `iackSyncBefore/After`), l'ancien chemin `willInterrupt` sur-comptait de +8 cycles.
+- `NEOST_RAISE_COMMIT` — défaut 3 (HBL et VBL) depuis le 2026-07-02, `NEOST_MFP_EXACT` — défaut 3.
+- `NEOST_VC_WAIT` — redondant avec `NEOST_RAM_SLOT`.
+- `NEOST_IPLFETCH` (≙ `ipl_fetch_next`) — candidat de refonte, non validé en jeu.
+- `NEOST_SYNC_DISPATCH` (modèle sync-driven) — supprimé le 2026-08-28 (deadlock Enchanted
+  Land, `blitter_timer` à 245 px).
+- Sondes, inertes sans leur variable : `NEOST_IACK_DISP=1` (fréquence des IACK où un événement
+  était échu) et `NEOST_QDELTA_DIAG=<seuil>` (non-régression de [BL3], § 8 : 40 en régime
+  normal, l'escalier 136, 272, … 1 088 est le défaut) →
+  [Sondes audio et base de temps](../DEV.md#sondes-audio-et-base-de-temps-neost_dmasnd_trace-neost_mw_trace-neost_qdelta_diag-neost_blit_trace).
 
 ---
 
@@ -2224,11 +2253,9 @@ Pexec/LoadAndReloc/relocation, conversion des chemins, codes d'erreur et table e
 (portage 1:1, audit du 2026-10-20), replis sur le TOS, partitions C..Z. Les symlinks d'un
 montage sont suivis, même modèle de confiance qu'Hatari (2026-07-12).
 
-### Écarts ouverts
+Écarts ouverts, faux positifs : aucun.
 
-—
-
-### Écarts voulus — ne pas réaligner
+### GEMDOS HD — écarts voulus (ne pas réaligner)
 
 Tranchés par le vrai TOS exécuté (banc `tools/run_gemdos_ab.py`, TOS 1.04, 2.06, EmuTOS) et
 [C] EmuTOS `proc.c @ 5679730f` ; Hatari [D] `gemdos.c`.
@@ -2334,7 +2361,7 @@ Tranchés par le vrai TOS exécuté (banc `tools/run_gemdos_ab.py`, TOS 1.04, 2.
   lecteurs, Dfree, étiquette de volume, octets après le NUL d'un nom ; sous EmuTOS, Dgetpath
   d'un dossier courant détruit (pointeur pendant dans `xrmdir`, non reproduit).
 
-### Refermés
+### GEMDOS HD — refermés
 
 - **Tampon ou nom dans le port cartouche** · 2026-10-20 — `$FA0000-$FBFFFF` était refusé
   (ERANGE ou repli TOS) ; Hatari l'accepte (banque ABFLAG_ROM). `GemdosHd::checkArea`
@@ -2356,21 +2383,21 @@ Tranchés par le vrai TOS exécuté (banc `tools/run_gemdos_ab.py`, TOS 1.04, 2.
   le jeu de caractères : le gain est la cohérence macOS ↔ Linux. Gardes : `selftest_logic`
   (13 cas) et `gemdos-selftest` (fichier réel).
 
-### Faux positifs
-
-—
-
 ---
 
 ## 14. TOS et configuration — `Machine.cpp` ↔ `tos.c`
 
-### Écarts ouverts
+Refermés, faux positifs : aucun.
+
+### TOS — écarts ouverts
 
 - **Collision de pile au démarrage de TOS 2.06** · ouvert · basse — les traces concordent sur
   1 190 instructions depuis `$E01240`, puis divergent à la VBL avant le changement de pile.
-  Indépendante de Vroom. `docs/CASE_STUDIES.md`, cas TOS 2.06.
+  Indépendante de Vroom. Étude :
+  [TOS 2.06 : la VBL écrase le contexte sur la pile temporaire](CASE_STUDIES.md#tos-206--la-vbl-écrase-le-contexte-sur-la-pile-temporaire-2026-11-04) ;
+  reste-à-faire : `TODO.md` § 4, « Collision de pile au démarrage de TOS 2.06 ».
 
-### Écarts voulus — ne pas réaligner
+### TOS — écarts voulus (ne pas réaligner)
 
 - **Cartouche ROM : lecture courte refusée** · assumé · basse · 2026-11-12 — une image lue
   incomplètement est refusée, la cartouche précédente reste montée ; Hatari `cart.c @ f0736b24`
@@ -2379,8 +2406,8 @@ Tranchés par le vrai TOS exécuté (banc `tools/run_gemdos_ab.py`, TOS 1.04, 2.
 
 - **ROM TOS exécutée intacte** · voulu [C] · 2026-11-04 — les patchs de checksum, de boot DMA
   et les variables RAM préremplies d'Hatari ne sont pas portés (audit
-  `tools/audit_tos_patches.py`, lecture par famille dans `HATARI_AUTOMATION.md` § « Patchs
-  TOS »). Contrôle de somme de TOS 2.06 : Hatari écrit un BRA en `$E007FA` (`tos.c:483
+  `tools/audit_tos_patches.py`, lecture par famille ci-dessous, « Patchs TOS d'Hatari : ce qu'ils
+  contournent »). Contrôle de somme de TOS 2.06 : Hatari écrit un BRA en `$E007FA` (`tos.c:483
   @ f0736b24`, `TP_ALWAYS`) ; NeoST exécute la boucle ([C] TOS 2.06 UK, `$E015CC`-`$E015E2`),
   environ 170 trames de plus au démarrage en 4 Mo, mêmes périodes des deux côtés pour le test
   mémoire ; une comparaison datée vise la fin du test (`boot_tos206uk`).
@@ -2392,13 +2419,52 @@ Tranchés par le vrai TOS exécuté (banc `tools/run_gemdos_ab.py`, TOS 1.04, 2.
   patch, 0 px. (Rétrogradation en ST d'un TOS ≤ 1.04 sur STE/Mega STE, comme Hatari, aussi côté
   WASM depuis le 2026-08-07.)
 
-### Refermés
+### TOS — Patchs TOS d'Hatari : ce qu'ils contournent (audit du 2026-11-04)
 
-—
+Commandes de capture et d'audit (`tools/trace_tos206_boot.py`, `tools/audit_tos_patches.py`) et
+règle `--patch-tos off` : [Patchs TOS : capturer le démarrage et auditer les ROM](HATARI_AUTOMATION.md#patchs-tos--capturer-le-démarrage-et-auditer-les-rom).
 
-### Faux positifs
+**[D] Référence : Hatari `f0736b24b32b0439300b52107ba6ab434469ec3c`,
+`src/tos.c:69-114,443-503,759-824,1220-1253` et
+`src/stMemory.c:228-306,367-390,478-500`.** Ces patchs ne sont pas tous des
+compensations d'un défaut matériel émulé. Les transporter dans le cœur ferait
+parfois disparaître un comportement authentique du logiciel.
 
-—
+| Patch / condition | Effet constaté ou code remplacé | Comment s'en passer dans NeoST |
+|---|---|---|
+| TOS 2.06, checksum, `TP_ALWAYS` | `$E007FA` : `2e3c0001` devient `60000098`, branchement vers `$E00894`. Le commentaire Hatari explique que les autres patchs invalident le checksum. Même sans autre patch ROM actif, celui-ci reste appliqué. | Charger les octets originaux et exécuter le contrôle. Ce patch ne protège ni GEMDOS ni sa pile ; il change surtout la chronologie du boot. |
+| TOS 1.00–2.06, boot DMA, `TP_HDIMAGE_OFF` | Remplace l'appel de recherche du disque dur par deux NOP. Pour 2.06 : `$E00898`, appel de `$E0097A`. Condition effective : pas d'ACSI, pas d'IDE 0 **et `fast-boot on`**. | Laisser le TOS sonder le bus ACSI et expirer en l'absence de cible. `Fdc::writeAcsi` ne lève déjà pas d'IRQ pour une cible absente. Ne pas faire réussir artificiellement la détection. |
+| TOS 1.02, souris grandes résolutions, `TP_ALWAYS` | UK : `$FD0030`, `ADDA.W D1,A1` devient `ADDA.L D1,A1` (`d2c1 → d3c1`). Appliqué même sans VDI étendu. | Émuler correctement les deux instructions et conserver le code original. Le patch corrige le logiciel pour les grandes résolutions VDI ; il ne démontre pas un défaut du 68000. |
+| TOS 2.05 sur ST, `TP_ANTI_STE` | Supprime des accès son DMA, Microwire, joypads, compteur vidéo et densité disquette STE ; modifie aussi des branches. | `Machine::adjustMachineForTos` sélectionne désormais STE si ST/Mega ST a été demandé, en préservant STE/Mega STE. La trace FR diverge dès `CLR.W $FFFF8900` en `$E00096`, avant l'installation des vecteurs : écran uniforme. Le bureau est atteint après correction sans patch de ROM. Les branches conditionnelles Hatari sont inventoriées dans la source, pas exercées par l'audit natif STE ci-dessous. |
+| Logo TOS 2.06, `TP_VDIRES` | Remplace le dessin du logo par une routine adaptée aux dimensions/plans VDI étendus. | Les modes vidéo ST/STE natifs exécutent la routine originale. Une résolution VDI virtuelle est une extension distincte, pas une correction du Shifter. |
+| RAM de démarrage, `bPatchTos` | Même avec `fast-boot off`, Hatari préremplit `phystop` (`$42E`) et `memtop` (`$436`). Avec fast boot : signatures `memvalid/memval2/memval3`, configuration MMU, etc. | Laisser le TOS découvrir la RAM par le décodage MMU et produire ses propres variables. `--patch-tos off` est nécessaire en plus de `--fast-boot off` pour comparer cet état initial. |
+
+Les patchs PMMU, 68040/060, RAM supplémentaire Falcon, Sparrow et ST-Book concernent
+d'autres configurations. Leur présence dans Hatari ne constitue pas une liste
+de corrections à appliquer au ST/STE 68000 de NeoST. L'override du pays des
+EmuTOS multilingues est encore un autre chemin (`tos.c:1231-1243`), hors du test
+des ROM Atari ci-dessous.
+
+**Mesure reproductible, sans disque et sans écriture dans les ROM sources**
+(`tools/audit_tos_patches.py`, sept ROM : TOS 1.00, 1.02, 1.04, 1.06, 1.62 UK, 2.05 FR, 2.06 UK).
+Le débogueur relève ROM et RAM basse avant la première instruction du TOS dans
+trois modes : patchs désactivés, patchs actifs sans fast boot, puis avec fast boot.
+Le JSON conserve révision, commandes, empreintes et plages réellement différentes.
+Résultat sur les sept ROM : **21 captures**, zéro différence ROM dans les sept
+captures sans patch ; un octet différent pour 1.02 et trois pour 2.06 avec les
+patchs par défaut ; quatre octets de plus avec fast boot pour chacune des sept ROM.
+Les plages remplacées peuvent être plus grandes que le nombre d'octets différents.
+Les empreintes des sources restent identiques après l'audit.
+
+Sur le scénario TOS 2.06 STE 1 Mo, `diskA.st`, graine Hatari 4, SPACE à 100/300
+tenu huit trames, le PC `$E01240` est atteint au cycle **55 796 504** sans patch,
+contre **26 920 016** avec patch et sans fast boot. Les registres D3/D6 diffèrent
+aussi. Ce delta de 28 876 488 cycles est celui du scénario complet, pas une
+mesure isolée du coût de la routine checksum. Les deux parcours changent donc
+les conditions temporelles de la collision GEMDOS ; aucun patch répertorié ne
+répare directement cette collision. Voir
+[TOS 2.06 : la VBL écrase le contexte sur la pile temporaire](CASE_STUDIES.md#tos-206--la-vbl-écrase-le-contexte-sur-la-pile-temporaire-2026-11-04)
+dans `CASE_STUDIES.md`.
 
 ---
 
@@ -2409,39 +2475,39 @@ Mega STE `$BF`, paddles REALSTICK, crayon optique, bus errors octet/mot `$FF9200
 JOYWE et écriture en bus error d'après la netlist, § 7), JoystickInput (mapping, ports), suivi
 du front de strobe Centronics.
 
-### Écarts ouverts
+Écarts ouverts, faux positifs : aucun.
 
-—
-
-### Écarts voulus — ne pas réaligner
+### E/S — écarts voulus (ne pas réaligner)
 
 - **Rangées du pad sélectionnées ensemble** · 2026-12-03 — Hatari ne lit que la première
   rangée sélectionnée (chaîne else-if de `joy.c` @ 36a8acf0) ; NeoST met les interrupteurs
   des rangées en parallèle (`StePads::readButtonsDip`, `readDirections`), d'après « The
   Atari Enhanced Joystick Ports FAQ » v0.90 du 24 septembre 1996 (« Xav's Hint #2 » :
-  `$FFF8` écrit, le bit 1 de `$FF9200` tombe pour A, B ou C). Document tiers, non mesuré.
+  `$FFF8` écrit, le bit 1 de `$FF9200` tombe pour A, B ou C). Document tiers, non mesuré : [E] ici, pièce absente du dépôt et non rouverte
+  le 2027-01-01 (gamesx.com/controldata/ejp_faq.htm, cité dans `StePads.hpp`) ; [F] tranché par JOYTEST sur
+  un vrai STE, deux rangées sélectionnées ensemble.
 - **Port B du PSG en sortie : l'adaptateur parallèle ne se lit pas** · 2026-12-03 — Hatari
   rend les joysticks de l'adaptateur quel que soit le bit 7 du registre 7 ; NeoST ne les
   rend que port B en entrée (`Machine::parallelPortRead`), comme relevé sur machine réelle
-  par JOYTEST (github.com/stephane-perez/joystick-tester, `docs/fr/NOTES.md`).
+  par JOYTEST ([E] ici, pièce absente du dépôt et non rouverte le 2027-01-01 : gradé [A] dans `Machine.hpp`,
+  `setParallelJoysticks`, d'après github.com/stephane-perez/joystick-tester, `docs/fr/NOTES.md`, lu le 2026-12-03, machine non nommée).
 - **Lecture de `$FF9202` puis de `$FF9200`** — la bascule JOYWE (§ 7) masque les boutons
-  après une lecture de `$FF9202` ; le même relevé JOYTEST le constate sur un vrai STE,
-  Hatari ne le fait pas.
+  après une lecture de `$FF9202` ; le même relevé JOYTEST le constate sur un vrai STE
+  ([E] ici, même pièce non rouverte, gradé [A] dans `StePads.hpp`), Hatari ne le fait pas.
 
-### Refermés
+### E/S — refermés
 
 - **Joysticks « parallel port » sur les ports A/B du PSG** · très basse · 2026-12-02 —
   adaptateur quatre joueurs : directions sur le port B (joystick 3 = D4-D7, joystick 4 =
   D0-D3), tirs sur BUSY et STROBE (`Machine::setParallelJoysticks`, `parallelPortRead`) ;
-  câblage confirmé sur machine réelle par JOYTEST. Aucun titre joué.
+  câblage confirmé sur machine réelle par JOYTEST ([E] ici, même pièce qu'aux écarts voulus, non rouverte, gradé [A] dans
+  `Machine.hpp`). Aucun titre joué.
 - **Imprimante Centronics** · moyenne · 2026-06-15 — sur chaque front de strobe, l'octet du
   port B est capturé dans un fichier hôte (`Machine::setPrinterFile`, `Machine.hpp` ;
   `--printer FILE`) et BUSY (GPIP0) est asserté bas (≙ `psg.c:388-390`,
-  `Printer_TransferByteTo` + `MFP_GPIP_Set_Line_Input LINE0 LOW`) ; sans fichier, rien.
-
-### Faux positifs
-
-—
+  `Printer_TransferByteTo` + `MFP_GPIP_Set_Line_Input LINE0 LOW`) ; sans fichier, rien. État
+  actuel de BUSY (basse tant qu'une imprimante est branchée, depuis le 2026-12-08) :
+  [Imprimante Centronics et Epson ESC/P](IMPLEMENTED.md#imprimante-centronics-et-epson-escp).
 
 ---
 
@@ -2452,26 +2518,28 @@ Inactives par défaut et sans effet sur les étalons (réseau OFF pendant
 → [`docs/EXTENSIONS.md`](EXTENSIONS.md)
 
 - **UltraSatan sur le bus ACSI** · extension · 2026-08-21 — `src/io/UltraSatan.*`,
-  `Acsi::attachUltraSatan` (`Acsi.cpp`). Hatari n'émule qu'un disque ACSI générique ; NeoST
-  ajoute sur demande les 2 slots, l'INQUIRY `JOOKIE  UltraSatan`, l'état « slot vide = NOT
-  READY » et les paquets ICD `$20 'US…'` du firmware v1.20 (atarijookie/ce-atari). Ces paquets
-  ne sont routés que vers les cibles UltraSatan ; une cible ordinaire reste identique à
-  `hdc.c`.
-- **NetUSBee : ISP1160 USB sur le port cartouche** · extension · 2026-08-21 —
-  `src/io/Isp1160.*`, `Bus::read8Slow` (`Bus.cpp`). La moitié NE2000 est l'EtherNEC ;
-  l'ISP1160 est décodé aux adresses du pilote FreeMiNT. Depuis le 2026-11-10 : deux ports
-  (clavier/souris HID, disque SCSI/Bulk-Only sur image), horloge USB de 1 ms et transferts ATL,
-  validés avec USB4TOS `098f002a`. La fenêtre LSB `$FA0000-$FA01FF` partage une lecture du CR
-  Ethernet sans le modifier ; le document de conception de 2006 place ce latch ailleurs, la
-  révision reste à mesurer sur une vraie carte. ITL/isochrone et timing électrique non
-  exécutés. → [`docs/NETUSBEE.md`](NETUSBEE.md)
+  `Acsi::attachUltraSatan` (`Acsi.cpp`). Hatari n'émule qu'un disque ACSI générique ; les paquets
+  ICD propres à l'UltraSatan ne sont routés que vers ses cibles, une cible ordinaire reste
+  identique à `hdc.c`. →
+  [UltraSatan](EXTENSIONS.md#ultrasatan--interface-sdmmc-sur-le-bus-acsi---ultrasatan-gui-hard-disks)
+- **NetUSBee : ISP1160 USB sur le port cartouche** · extension · 2026-08-21, deux ports USB
+  depuis le 2026-11-10 — `src/io/Isp1160.*`, `Bus::read8Slow` (`Bus.cpp`). Sans équivalent chez
+  Hatari ; la moitié NE2000 est l'EtherNEC. Modèle, limites (ITL/isochrone non exécutés) et
+  validation USB4TOS `098f002a` : [Modèle et limites](NETUSBEE.md#modèle-et-limites) ; latch
+  `$FA0000`, dont la révision reste à mesurer sur une vraie carte :
+  [NETUSBEE.md § Sources](NETUSBEE.md#sources-b-et-c).
 
 ---
 
-## 17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`
+## 17. Falcon030 — socle, 68040, DSP56001, Crossbar, IDE et NVRAM, SCSI, VIDEL
 
 Profil Falcon030. Hatari se cite @ `a03cd7c3` (les fichiers Falcon y sont identiques à
-l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `TODO.md` § 10.
+l'épingle locale `36a8acf0`). Récit : [CHANGELOG de la 0.7](archive/CHANGELOG_0.7.md), 2026-12-04. Fichiers du socle, du DSP et de la
+matrice : `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔
+`ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c` ; ceux des autres parties sont
+dans leur titre.
+
+**Écarts ouverts** : aucun ici ; le reste-à-faire du Falcon est dans `TODO.md` § 10.
 
 ### Écarts voulus — socle, bus, FDC (ne pas réaligner)
 
@@ -2484,8 +2552,8 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
   rév. L (C303007-001, 8/06/93, SHA-256 05c2d222…) f. 3 (p. PDF 157) : I3 ← DSPINT, rappel
   R148 ; f. 9 (p. 163) : DSPINT = broche 22 du connecteur DSP J9 ; f. 14 (p. 168) : HREQ →
   XMFPINT seul. [C] TOS 4.02/4.04 servent la HREQ par IVR et n'arment pas GPIP3. Depuis le
-  2026-12-05, **même valeur que Hatari** (GPIP3 constant à 1, `mfp.c:2000-2013` @ `36a8acf0`) ;
-  NeoST faisait suivre la HREQ à GPIP3 avant. GPIP7 : même choix que Hatari, sauf TOS 2.07
+  2026-12-05, **même valeur que Hatari** (GPIP3 constant à 1, `mfp.c:2000-2013` @ `36a8acf0`).
+  GPIP7 : même choix que Hatari, sauf TOS 2.07
   (Sparrow) où Hatari XORe encore le moniteur (`mfp.c:1930-1932`) — non repris, [F].
 - **[FS3] HREQ sur le niveau 6, vecteur IVR, MFP avant DSP à l'IACK** · voulu [B] (ordre),
   [C] (GAL) — `Cpu68k.cpp` (IACK niveau 6). [B] schéma rév. L f. 3 : IEI du MC68901 tiré à
@@ -2497,7 +2565,9 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
   /XMFPINT · /XIACK · /XIEO_MFP, ce qui confirme l'ordre. [D] Le listing reconstruit par
   R. Czuba (1997, `U44.LCR`) omet la négation de IEOMFP.
 - **[FS4] Lecture octet de `$FF8604-$FF860F` sans faute, écriture octet fautive** · [A]/[D] —
-  `Fdc::read8`/`write8`. [A] `tests/buserror/results/fal_{n,c}_b.txt` pour la lecture ; Hatari
+  `Fdc::read8`/`write8`. [A] tiers, Hatari `tests/buserror/results/fal_{n,c}_b.txt` @ `f0736b24`
+  pour la lecture (machine et réserve sur `fal_n` :
+  [relevés de bus error](HARDWARE_SOURCES.md#sources-et-usages-dans-neost)) ; Hatari
   `fdc.c:4759`, `5008` pour l'écriture. Identique à Hatari ; consigné parce que NeoST fautait
   aussi en lecture avant le 2026-12-04.
 - **[FS5] Horloge de l'AJAX à 8,000 MHz (oscillateur U37 / 4), pas au quartz vidéo** · voulu
@@ -2506,8 +2576,8 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
   register » ; schéma rév. L f. 8 (CLK de l'AJAX = FCCLK), f. 7 (CLK32I du SDMA = DSP_32M),
   f. 14 (DSP_32M = U37 « 32MHZ »). Hatari prend FDC_Freq = DSP_Freq / 2 avec DSP_Freq =
   quartz vidéo et double ses délais (`fdc.c:1008-1056`, `clocks_timings.c:334-352` @
-  `36a8acf0`) : 8,021 MHz en PAL. Écart voulu depuis le 2026-12-05 (NeoST suivait le bus
-  avant), 0,27 % sur les délais et le débit. Le reste de la conversion vers le bus est porté
+  `36a8acf0`) : 8,021 MHz en PAL. Écart voulu depuis le 2026-12-05, 0,27 % sur les délais
+  et le débit. Le reste de la conversion vers le bus est porté
   d'un événement enchaîné au suivant (`Fdc::fdcToBusChained`) : 6 250 octets durent un tour
   à un cycle près, là où l'arrondi par événement d'Hatari les allongerait de 0,125 %. En HD,
   seul le débit suit FCCLK / 2, comme Hatari : [F] pour les autres délais (`fdcClockHz`).
@@ -2537,7 +2607,7 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
   « Free running 32 Mhz clock divided by four » (§ 2.1.6, p. PDF 30), sur U37. Hatari prend
   SCC_Freq = CLK8 = DSP_Freq / 4 sur le quartz vidéo, 8 021 247 Hz en PAL (`scc.c:58,107`,
   `clocks_timings.c:334-357` @ `36a8acf0`). Depuis le 2026-12-05 ; débits du BRG sur PCLK plus
-  bas de 0,27 % (PAL) qu'avant. Le PSG suit la même règle : [FS11].
+  bas de 0,27 % (PAL) que chez Hatari. Le PSG suit la même règle : [FS11].
 - **[FS11] Grille du PSG sur CLK2 = 2,000 MHz (32 MHz / 16), 250 000 Hz** · voulu [B] —
   `YM2149::ym250Hz`, `PsgAdcTap`. Schéma rév. L f. 3 (p. PDF 157) : CLK (br. 19) du YM-3439
   U17 = CLK2 ; f. 7 : CLK2 = br. 113 du SDMA ; § 2.1.6, tableau du SDMA (p. PDF 30, lu sur
@@ -2553,27 +2623,55 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
 - **[FS13] Enregistrement toujours en 16 bits** · voulu [B], 2026-12-30 — `SDMA.TXT` et DevDoc de janvier 1993. Hatari écrit des octets quand
   `$FF8921` est en mode 8 bits.
 
+### Bande passante de la ST-RAM en True Color : NemBench 2.1 (écart voulu, ne pas réaligner)
+
+Le test indépendant NemBench 2.1 permet de départager les modèles pour la
+bande passante. Même programme, même lanceur de mode RGB 640 × 400, même
+EmuTOS 512 et mêmes 4 Mio sur les deux émulateurs. Les témoins en RAM donnent
+01A8 et 40 mots/ligne en monochrome, 012C et 640 mots/ligne en True Color.
+Les valeurs sur le fer sont celles de Xerus.
+Relevé du 2026-12-10 ; depuis le 2026-12-28, NeoST garde 76 à 77 % du débit monochrome en True Color, d'après la
+[loi du retard](BUS_FALCON_MESURES.md#loi-du-retard) : les lignes « NeoST » ci-dessous sont celles du 10 décembre.
+
+| Lecture / écriture / copie linéaires, Mio/s | Monochrome | True Color |
+|---|---|---|
+| Falcon réel | 5,475 / 6,660 / 3,336 | 4,113 / 4,983 / 2,501 |
+| NeoST | 5,679 / 6,898 / 3,280 | 4,742 / 5,461 / 2,634 |
+| Hatari, MMU coupée | 7,185 / 7,972 / 3,991 | 7,193 / 7,972 / 3,996 |
+| Hatari, MMU active | 7,905 / 7,914 / 3,947 | 7,905 / 7,914 / 3,947 |
+
+Sur le fer, le passage en True Color coûte environ 25 % de débit. Hatari
+reproduit moins de 0,2 % de variation. NeoST reproduit une perte de 16,5 à
+20,8 % selon l'opération. Le guide de maintenance Atari § 2.1.8 décrit
+l'insertion d'attentes pendant les accès vidéo à la DRAM. Hatari rend donc
+trop de bande passante au CPU sur ce test ; NeoST en rend également un peu
+trop.
+[Mesures publiées sur Falcon](HARDWARE_SOURCES.md#nembench-21--débits-st-ram-du-falcon-et-du-tt) ·
+[Relevés complets, archive](archive/PERFORMANCE_PORT_DSP_2026-12.md)
+
+[A] Sur le Falcon de Xerus, NemBench RGB conserve environ 75 % du débit
+ST-RAM monochrome en True Color.
+
 ### Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`
 
 Profil Falcon 040 (`--falcon-cpu 68040`, 68040 générique), comparé à `--cpulevel 4` ([guide](FALCON_BRINGUP.md#falcon-à-68040-générique)).
 
+**Concordant** : même plan de 32 bits ([F40-2], d'accord [D] : RAM rapide en `$01000000`, image
+`$FFxxxxxx`, trou en erreur de bus, `src/cpu/memory.c:1743-1770,1833-1851`) ; horloge insensible à
+`$FF8007` bit 0 ([F40-3], d'accord [D] : `ioMemTabFalcon.c:122-133`) ; cookies d'EmuTOS 512k ([F40-4],
+d'accord [D] : même jarre de 12 entrées, `_CPU` 40, `_FPU` `$00080000`, `_FRB`…, même
+`ramtop`/`ramvalid`, VBL 1500 contre trame 1500 ; 2026-12-05,
+`--ttram 16 --memsize 4 --fpu internal --mmu on --addr24 off`).
+
 - **[F40-1] TOS 4.04 non patché** · voulu — Hatari réécrit TOS 4.0x en ROM pour le 68040
-  (`TP_FIX_040`, `src/tos.c:268-458`, table `509-721`, condition `792-795` : code de
-  démarrage injecté à `$E7B000`, `_CPU` forcé ; et `TP_ANTI_PMMU`, `658-659`, qui efface les
-  `PMOVE` quand sa MMU est coupée). NeoST ne patche pas la ROM : TOS 4.04
-  s'arrête en `$E0006A` sur le `PMOVE` du 68030 (ligne F, vecteur 11, double faute sur un
-  SSP de `$602E0404`), comme le ferait le même TOS sur un 68040 nu. EmuTOS 512k est la ROM du
-  profil. Ne pas copier ces patches.
-- **[F40-2] Même plan de 32 bits** · d'accord [D] — RAM rapide en `$01000000`, image
-  `$FFxxxxxx`, trou en erreur de bus (`src/cpu/memory.c:1743-1770,1833-1851`).
-- **[F40-3] Horloge insensible à `$FF8007` bit 0** · d'accord [D] — `ioMemTabFalcon.c:122-133`.
-- **[F40-4] Cookies d'EmuTOS 512k** · d'accord [D] — même jarre (12 entrées : `_CPU` 40,
-  `_FPU` `$00080000`, `_FRB`…), même `ramtop`/`ramvalid`, VBL 1500 contre trame 1500
-  (2026-12-05, `--ttram 16 --memsize 4 --fpu internal --mmu on --addr24 off`).
-- **[F40-5] Trame d'access error** · écart de Moira, pas d'Hatari — Moira empile le PC de
-  l'instruction fautive et la relance après `RTE`, y compris pour une faute d'écriture ; [B]
-  M68040UM p. 8-24 : « Stacked PC Points To Next Instruction ». WinUAE/Hatari empilent le PC
-  selon leur modèle de restart (non lu ici, [F]). À trancher par un 68040 réel.
+  (`TP_FIX_040`, `src/tos.c:268-458`, table `509-721`, condition `792-795` : code de démarrage
+  injecté à `$E7B000`, `_CPU` forcé ; `TP_ANTI_PMMU`, `658-659` : `PMOVE` effacés quand sa MMU est
+  coupée). NeoST ne patche pas la ROM : TOS 4.04 s'arrête en `$E0006A`
+  ([C] TOS 4.04, SHA-256 `9e076c46…`, `$E0006A` = `F039 4000 00E4 9430`, `PMOVE $00E49430,TC` du 68030),
+  comme le ferait le même TOS sur un 68040 nu ([F] déduit, aucune machine de ce type mesurée) ; EmuTOS 512k est la ROM du profil. **Ne pas copier
+  ces patches.** Déroulé de l'arrêt :
+  [TOS 4.04 d'origine sur le 68040](FALCON_BRINGUP.md#tos-404-dorigine-sur-le-68040).
+- **[F40-5] Trame d'access error** : refermé, voir « Falcon030 — refermés » en fin de section.
 
 ### DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel
 
@@ -2625,18 +2723,14 @@ et les variantes utilisées.
   effacement par SSISR puis RX ou TX/TSR, demandes en NIVEAU (TIE/RIE avec TDE/RDF déjà posé),
   TE = 0 ou RE = 0 sans transfert (`Dsp56001.cpp`, `ssiIrq`, `dsp_core_ssi_Receive_SC0/SCK`).
   Hatari `dsp_core.c:767-771` et `861-865` @ 36a8acf0 lève toujours le vecteur sans exception
-  (« hack: DATA_E is replaced by DATA for now, else there's no sound », commit c4fb6dff ;
-  émission depuis 8a0d2212, 2009, « Willie's adventure works again » ; réception depuis
-  a345e248), ne pose ni ROE ni TUE, écrase RX, ne lève la demande d'émission qu'au créneau.
-  NeoST recopiait cette rustine avec son commentaire jusqu'au 2026-12-05. La physique qu'elle
-  imitait : sans demande en niveau, le premier créneau après TE trouve TDE à 1 (reset), donc
-  une sous-alimentation, le vecteur P:$0012 et plus de son (contre-épreuve : 20 des 28 démos
-  Falcon du corpus le prennent, quatre finissent sur un écran uni). Avec la demande en niveau, aucune
-  démo du corpus ne pose TUE ; Hmmm et Lockup émettent leur premier mot au créneau 0 (voie
-  gauche). Hatari donne le même sens sur Hmmm (son enregistré, 2026-12-05), mais par hasard de
-  phase : il ne réarme pas l'attente de trame au front de TE (`dsp_core.c:909-910` @ 36a8acf0)
-  et lève sa demande au créneau qui suit l'écriture de CRB, quel qu'il soit
-  ([guide](FALCON_BRINGUP.md#dsp56001-dans-la-machine)).
+  (« hack: DATA_E is replaced by DATA for now, else there's no sound »), ne pose ni ROE ni TUE,
+  écrase RX, ne lève la demande d'émission qu'au créneau et ne réarme pas l'attente de trame au
+  front de TE (`dsp_core.c:909-910` @ 36a8acf0). Ne pas recopier cette rustine : sans demande en
+  niveau, le premier créneau après TE trouve TDE à 1 (reset), donc une sous-alimentation, le
+  vecteur P:$0012 et plus de son ([guide](FALCON_BRINGUP.md#ssi)). Premier mot sur la voie gauche : Hatari
+  donne le même sens sur Hmmm (son enregistré, 2026-12-05), mais par hasard de phase, sa demande partant au
+  créneau qui suit l'écriture de CRB, quel qu'il soit (contre-épreuve sur 28 démos et commits d'Hatari :
+  [CHANGELOG de la 0.7](archive/CHANGELOG_0.7.md), 2026-12-05).
 - **[DSP15] RE au début du mot, à la demande sans donnée** · [B] UM § 11.3.2.2.13 p. 11-80,
   § 11.3.7.4.1 p. 11-127/128 — basse · 2026-12-05. RE effacé pendant la réception d'un mot :
   le mot passe dans RX (NeoST prend RE au début du mot, `Crossbar::dspRecvStart`,
@@ -2648,10 +2742,60 @@ et les variantes utilisées.
   en reset individuel ; SCKD = 1, matrice débranchée : horloge interne (PSR, PM, WL, DC, SCD2).
   Hatari (`dsp_core.c` @ 36a8acf0) ignore PCC pour le SSI et ne lit pas SCKD (`crb_src_clock`
   stocké seulement) : sans la matrice, son SSI n'avance pas.
+- **[DSP17] Interruption rapide pendant un saut sur bit périphérique** — si la recherche du
+  vecteur remplace le deuxième mot d'un `JCLR` de deux mots, le DSP abandonne
+  l'instruction et la reprend au retour (Motorola DSP56000/DSP56001 User's Manual, §8.2.3). NeoST
+  applique cette règle aux sauts sur bit périphérique avant la lecture du port : une lecture
+  anticipée de HRX aurait consommé le mot (effet de bord gardé par le test DSP).
+  Lorsque le premier saut sur bit périphérique utilise les deux prélectures
+  normales, NeoST passe au vecteur à la fin de ce saut et sauve le PC qu'il a
+  choisi. [B] Manuel DSP56000/DSP56001 (1990), § 8.2.3 et fig. 8-6. Hatari
+  décompte encore une instruction normale dans ce cas [D]
+  (`src/falcon/dsp_cpu.c:1015-1022` @ `36a8acf0`). Dans Lockup, ce retard
+  permettait au 68030 de mélanger les octets de deux mots successifs
+  ([étude de cas](CASE_STUDIES.md#lockup--traits-au-transfert-dsp--68030-2026-12-12)). La phase
+  exacte des transferts de cette démo reste à mesurer sur Falcon physique.
+
+### DSP56001 — débit du port hôte et du calcul interne : DSPBench 3.0b
+
+Même exécutable officiel sur les deux émulateurs, Falcon030 à 16 MHz, DSP à 32 MHz,
+4 Mio, EmuTOS 512 US, sans FPU, RGB 640 × 400 monochrome. Hatari 2.6.1-devel
+utilise `--cpu-exact on --mmu off --dsp emu`. Dans NeoST, le lanceur coupe TC
+et réserve TT1 à la plage $FF000000–$FFFFFFFF, non cachable, où DSPBench lit ses E/S.
+La ST-RAM du banc est en mémoire basse. Le contrôle relit TC à la trame 3000.
+Les débits sont ceux de l’horloge invitée. Le mode vidéo du Falcon physique
+n’est pas établi par le relevé publié. [DSPBench officiel](https://www.leonik.net/dml/sec_nemb.py)
+· [Relevé de dml sur Falcon de série](https://www.exxosforum.co.uk/forum/viewtopic.php?f=112&start=90&t=8042)
+
+| DSPBench 3.0b | Falcon de série publié | NeoST | Hatari |
+|---|---:|---:|---:|
+| DSP → ST-RAM, mots de 16 bits (Mo/s) | 2,758 | 2,748 | 2,608 |
+| ST-RAM → DSP, mots de 16 bits (Mo/s) | 2,343 | 1,969 | 2,360 |
+| MAC, code et deux opérandes internes (Mips) | 16,000 | 16,000 | 32,100 |
+
+Les débits de NeoST sont ceux de ce relevé ; l'état livré est dans
+[FALCON_BRINGUP § Port hôte vu du 68030](FALCON_BRINGUP.md#port-hôte-vu-du-68030). Sur le MAC avec programme et opérandes
+en mémoire interne, Hatari affiche environ le double du Falcon de série (32,1 contre 16,000 Mips).
+
+Horloges CPU par `MOVE` entre D2 et le port, `tools/run_bus030_bench.py --only dsp-widths --hatari extern/hatari/build/src/hatari`,
+Hatari 2.6.1-devel en mode CPU exact, face aux lignes R et W de Nimbench (Doug Little, cache I actif,
+[relevé](https://listengine.tuxfamily.org/lists.tuxfamily.org/hatari-devel/2017/02/msg00081.html)) :
+
+| Horloges CPU par MOVE | Falcon publié (Nimbench) | Hatari (BUS030) |
+|---|---:|---:|
+| Lecture 8 bits | 6 | 3,01 |
+| Lecture 16 bits | 9 | 7,03 |
+| Lecture 32 bits | 15 | 18,07 |
+| Écriture 8 bits | 4 | 3,01 |
+| Écriture 16 bits | 7 | 7,02 |
+| Écriture 32 bits | 13 | 18,07 |
 
 ### Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc
 
-Détail et sources dans `src/core/Crossbar.cpp` ; banc `tools/crossbar_diff`.
+Détail et sources dans `src/core/Crossbar.cpp` ; banc `tools/crossbar_diff`. Éditions, d'après l'en-tête de ce fichier :
+« Toolkit », « Hardware.n » et « Sound.n » = *Atari Falcon030 Toolkit Developer Documentation* v1.1, 1ᵉʳ février 1993 ;
+« SG » = *Atari Falcon030 Service Guide* C303062-001, 1ᵉʳ octobre 1992 ; « SDMA.TXT » = techpubs `PGSTREAM/TEXT/SDMA.TXT`
+(SHA-256 `5572072f…`).
 
 - **[XB1] Cadences de compatibilité STE** (`$FF8935 = 0`) · [B] Toolkit Hardware.21, Sound.10 —
   25,175 MHz / 256 / 16, 8, 4, 2 (6146 Hz muet, 12 292, 24 585, 49 170 Hz). Hatari :
@@ -2666,13 +2810,16 @@ Détail et sources dans `src/core/Crossbar.cpp` ; banc `tools/crossbar_diff`.
 - **[XB6] 8 bits dans l'octet haut du mot** · cadrage [F] — +12 dB par rapport à Hatari (×64).
 - **[XB7] Reset du codec par le bit 3 de `$FF8937`** · [B] SDMA.TXT, [C] effets. Absent de Hatari.
 - **[XB8] Mono en boucle** · banc — Hatari teste la fin à chaque mot et relance la trame entre
-  L et R du dernier échantillon (perdu à chaque tour).
+  L et R du dernier échantillon (perdu à chaque tour). [F] Aucun document ne dit où le SDMA teste la fin de trame ;
+  tranché par une lecture mono en boucle sur un Falcon, dernier échantillon comparé.
 - **[XB10] Émission du SSI chargée au début du créneau** · [B] UM § 11.3.2.3.7, fig. 11-86 —
   TDE et TFS au début du mot, mot livré à la fin ; avec les mots bout à bout de [XB4], le
   DSP a un mot (81 cycles à 49 170 Hz) pour écrire le suivant. Hatari étale les mots sur la
   période et charge à l'échange : fenêtre de 162 cycles. Vu sur EPlay 1.69 (2026-12-04).
 - **[XB9] Deux canaux sur une même ligne d'interruption** · banc — Hatari suit le dernier qui
-  bouge ; `$FF8936` (pistes enregistrées) ignoré.
+  bouge ; `$FF8936` (pistes enregistrées) ignoré. [B] SDMA.TXT l. 497-519 (lignes non vides, `tr -d '\r' | nl`) : « 11 - play OR record » pour SINT comme pour
+  SCNT. [F] `$FF8936` borne les créneaux enregistrés (Toolkit Sound.4, `settracks`) ; tranché par huit mots distincts par
+  trame envoyés du DSP sur un Falcon.
 - **[XB11] Le PSG dans l'ADC vers la matrice** · [B] Toolkit Hardware.32, Sound.3 (ADCINPUT),
   Sound.8 (saturation) — l'ADC numérise le PSG ou le micro voie par voie, avec le gain de
   `$FF8939`, pour le DMA d'enregistrement, le DSP et la sortie externe ; saturation dans
@@ -2687,15 +2834,6 @@ Détail et sources dans `src/core/Crossbar.cpp` ; banc `tools/crossbar_diff`.
   première demande du DSP, et livre d'abord `(0 << 2) | (w0 >> 14)`. Le flux de Lockup n'est
   aligné que si le DSP lit d'abord `(w0 << 2) | (w1 >> 14)` (durée du morceau en ticks).
   [F] Instant où la liaison reprend son retard.
-
-### Écarts ouverts
-
-- **[FO1] SCSI du Falcon (NCR 5380 par le DMA)** · fermé le 2026-12-04, voir [FC1-FC8]. La
-  phase blanche d'EmuTOS 512k sans disque n'était pas due au SCSI : c'est le délai du pilote
-  disquette, `timeout_gpip`, sur un lecteur vide.
-- **[FO2] VIDEL** · fermé le 2026-12-04, voir [VD1-VD11] ci-dessous (lot A).
-
----
 
 ### Port IDE et horloge DS1287 — `FalconIde.cpp`, `FalconNvram.cpp` ↔ `ide.c`, `falcon/nvram.c` (ne pas réaligner)
 
@@ -2793,7 +2931,9 @@ carte, [B]) ; les valeurs des modes, des tables de TOS 4.04 reprises par EmuTOS 
 - **[VD2] Unités du compteur horizontal en pixels** · voulu — `Videl::layout`. Une unité vaut
   diviseur / horloges par pixel. Hatari divise par les seules horloges par pixel : bordures
   quatre fois trop étroites en RGB 320 pixels (10 et 15 au lieu de 40 et 60), et 43 pixels à
-  gauche du bureau ST VGA de TOS 4 au lieu de 8 de chaque côté.
+  gauche du bureau ST VGA de TOS 4 au lieu de 8 de chaque côté. [B] « Sparrow video chip specification » rév. A5,
+  19 décembre 1991 (techpubs `PGSTREAM/TEXT/VIDEL.A05`, SHA-256 `987ee108…`) § 4.6 : « In VGA the programmable counters
+  are defined on a two pixel resolution » ; autres moniteurs : `Videl::divider`.
 - **[VD3] Bordure droite = reste de la fenêtre HBE…HBB** · voulu [B] — même fonction. HBE et
   HBB bornent le blanking ([B] spécification 1992) ; la formule de Hatari tirée de HDE laisse
   16 pixels d'écart sur les modes compatibles RGB. [F] HDE n'agit pas sur l'image (Hatari non
@@ -2841,12 +2981,6 @@ carte, [B]) ; les valeurs des modes, des tables de TOS 4.04 reprises par EmuTOS 
   d'après l'« Authoritative guide to the Falcon video hardware » (non retrouvé). Seuls les
   modes compatibles ST sur RGB et TV (VCO `$081/$083`) en dépendent : ST basse 44 + 320 + 56
   au lieu de 28 + 320 + 72. Hatari ignore ce bit.
-- **[VD15] Retard HDB → DE en plans Falcon** · voulu [B]/[C] — `Videl::layout`. [B] VTG Cook
-  Book rév. A2 tableau 1 : d1 + 16 pixels + 128 / bpp + 1 ; Hatari compte 18 pixels au lieu
-  de 16 (sa formule rejoint le tableau en true color et en mode ST). [C] Avec le Cook Book, la
-  fin du DE (HDE + d3) tombe exactement LWD pixels après le début dans toutes les tables de
-  TOS 4.04 à bordure (sauf `$0010`, [F]). Bordure gauche 2 pixels plus étroite que chez Hatari
-  ramené à l'échelle.
 - **[VD13] Synchro externe** · [B]/[C]/[F] — `$FF820A` bit 0 (horloge externe) et SPSHIFT
   bits 5-6 (VSYNC, HSYNC externes) se relisent ([C] EmuTOS `vsetsync`). Sans genlock, la
   broche 15 tirée au +5 V ne fournit aucune horloge ([B] Toolkit Hardware.14) : image noire.
@@ -2865,46 +2999,31 @@ carte, [B]) ; les valeurs des modes, des tables de TOS 4.04 reprises par EmuTOS 
   contient. Hatari l'aligne sur 2 en 16 bits, sans source (`video.c:5185`).
   [F] Le VIDEL reçoit aussi l'écriture de la base et pourrait jeter le premier mot : à filmer sur un Falcon.
 
+### Falcon030 — refermés
+
+- **Phase blanche d'EmuTOS 512k sans disque** · 2026-12-04 — elle n'était pas due au SCSI : c'est le
+  délai du pilote disquette, `timeout_gpip`, sur un lecteur vide. Les entrées ouvertes [FO1] (SCSI du
+  Falcon, NCR 5380 par le DMA) et [FO2] (VIDEL), fermées le même jour, sont devenues [FC1]-[FC8] et
+  [VD1]-[VD11].
+- **[F40-5] Trame d'access error du 68040** · 2026-12-09 — Moira empilait le PC de l'instruction
+  fautive et la relançait après `RTE`, y compris pour une faute d'écriture ; [B] M68040UM p. 8-24 :
+  « Stacked PC Points To Next Instruction ». L'écriture fautive est désormais tenue en attente (WB3)
+  et l'instruction se termine (`writeStackFrame0111`, `extern/moira/NEOST_VENDOR.md`). Ce qui restait
+  [F] dans l'entrée d'origine (modèle de restart de WinUAE/Hatari non lu, à trancher par un 68040
+  réel) est traité dans le guide :
+  [68040 : écarts de Moira au manuel, gardés](FALCON_BRINGUP.md#68040--écarts-de-moira-au-manuel-gardés).
+- **[VD15] Retard HDB → DE en plans Falcon** · était voulu [B]/[C], relevé du 2026-12-28 — `Videl::pipelinePixels`. NeoST suivait
+  le [B] VTG Cook Book rév. A2 tableau 1 (d1 + 16 pixels + 128 / bpp + 1), soit une bordure gauche
+  2 pixels plus étroite que chez Hatari ramené à l'échelle : Hatari compte 18 pixels au lieu de 16
+  (sa formule rejoint le tableau en true color et en mode ST). NeoST compte maintenant 128 / bpp + 2
+  en plans, comme Hatari, d'après le relevé du Falcon de redpixel décrit dans
+  [VIDEL](FALCON_BRINGUP.md#videl). Constat d'origine, à relire avec ce relevé : [C] avec le Cook
+  Book, la fin du DE (HDE + d3) tombe exactement LWD pixels après le début dans toutes les tables de
+  TOS 4.04 à bordure (sauf `$0010`, [F]).
+
 ## Annexe — où sont passées les anciennes sections
 
-Ce document était rangé par passe d'audit jusqu'au 2026-11-12. Les renvois d'autres documents
-et des messages de commit vers ses anciennes sections se lisent ainsi :
-
-| Ancienne section | Où lire désormais |
-|---|---|
-| Priorités — divergences HAUTE et MOYENNE (tableau `BL1`…`D4`) | entrée de même identifiant dans son sous-système |
-| Détail par sous-système | §§ 1 à 13 |
-| Cas où NeoST améliore Hatari | rubriques « Écarts voulus » de chaque sous-système |
-| 2ᵉ passe (2026-06-15), dont *Nouveaux — BASSES* (Vidéo), BUS-LEAK, BL-GPIP3, M-MIDI | § 2 (V2, `$FF8261`), § 7, § 8, § 6 ; récit : `CHANGELOG.md`, 2026-06-15 |
-| 3ᵉ passe (RTC, ACSI, GEMDOS, FPU, SCU) | §§ 10, 4, 13, 11, 9 ; récit : `CHANGELOG.md`, 2026-06-15 |
-| 4ᵉ passe (CPU, E/S, Centronics) | §§ 12, 15, 9 ; récit : `CHANGELOG.md`, 2026-06-15 |
-| 5ᵉ passe (2026-07-07) et ses chantiers Super Hang-On et Rick Dangerous | sous-systèmes ; récit : `CHANGELOG.md`, 2026-07-07 |
-| État des mécanismes CPU « gated » | § 12, « Verrous du cœur » ; `tools/env_locks.json` |
-| 6ᵉ passe (2026-07-12), restes `M3`, `B1`…`B15` | numéros suffixés « (6ᵉ p.) » ; récit : `CHANGELOG.md`, 2026-07-12 |
-| 7ᵉ, 8ᵉ, 9ᵉ passes (2026-08-06) | sous-systèmes ; défauts sans rapport avec Hatari : `CHANGELOG.md`, 2026-08-06 |
-| 10ᵉ passe (2026-08-06/07) | § 12 (IACK), § 5, § 2 ; banc et mesures : `CHANGELOG.md`, 2026-08-06/07 |
-| 11ᵉ passe (`trace_odd`, `overscan_top`) | § 2, « Lignes 60 Hz isolées (A40) » ; récit : `CHANGELOG.md`, 2026-08-29 |
-| Extensions NeoST sans équivalent Hatari | § 16 |
-| Falcon030 : socle, DSP56001, Crossbar | § 17 |
-| Sections datées du 2026-11-03 au 2026-11-12 (MFP, SCC, ACIA, WD1772, STE/DHS, TOS) | sous-système de la puce |
-| Documents internes périmés supprimés | en-tête |
-
-### Lockup et les interruptions rapides du DSP56001
-
-La démo originale exécute un `JCLR` de deux mots pendant que son vecteur
-de transmission alimente le port hôte. Si la recherche du vecteur remplace
-le deuxième mot, le DSP abandonne l'instruction et la reprend au retour
-(Motorola DSP56000/DSP56001 User's Manual, §8.2.3). NeoST applique cette
-règle aux sauts sur bit périphérique avant la lecture du port. Une lecture
-anticipée de HRX aurait consommé le mot. Le test DSP vérifie cet effet de
-bord. Dans Lockup, compter la branche entière à ce stade retardait le mot
-suivant et produisait des traits horizontaux. Les captures Firefox montrent
-les anneaux, le logo et les cubes après correction. La phase exacte des
-transferts de cette démo reste à mesurer sur Falcon physique.
-
-Lorsque le premier saut sur bit périphérique utilise les deux prélectures
-normales, NeoST passe au vecteur à la fin de ce saut et sauve le PC qu'il a
-choisi. [B] Manuel DSP56000/DSP56001 (1990), § 8.2.3 et fig. 8-6. Hatari
-décompte encore une instruction normale dans ce cas [D]
-(`src/falcon/dsp_cpu.c:1015-1022` @ `36a8acf0`). Dans Lockup, ce retard
-permettait au 68030 de mélanger les octets de deux mots successifs.
+Ce document était rangé par passe d'audit jusqu'au 2026-11-12 (2ᵉ à 11ᵉ passe, restes `M3`, `B1`…`B15`).
+La table qui traduit ses anciennes sections, pour lire les renvois d'autres documents et des messages de
+commit : [anciennes sections](archive/HATARI_DIVERGENCES_ANCIENNES_SECTIONS.md). Les passes sont datées aux
+archives du CHANGELOG ([0.5 et avant](archive/CHANGELOG_0.5_et_avant.md), [0.6](archive/CHANGELOG_0.6.md)).

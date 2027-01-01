@@ -272,7 +272,7 @@ connectivité.
 
 - **the-st** (`TS/docs/adr/0001-one-oscillator-one-time-domain.md`, correction du 2026-11-28 ;
   `TS/design/board-inventory.md` l. 182 et 842) met le 68000 du STE sur U303, à 8,010613 MHz.
-- **NeoST** a des relevés HWTST de ljbk [A] (atari-forum t=24862 ; `CHANGELOG.md:3802-3815`,
+- **NeoST** a des relevés HWTST de ljbk [A] (atari-forum t=24862 ; `CHANGELOG.md:3802-3815`, depuis le 2027-01-01 `docs/archive/CHANGELOG_0.6.md`, entrée du 2026-11-11,
   `src/gui/ConfigWindow.cpp:425`) : 8,021 MHz en PAL. U303/SCLK ne sert que le WD1772 et le son DMA
   (`src/io/Fdc.cpp:1296-1330`, schéma [B]).
 - La table de the-st se contredit d'ailleurs elle-même (« 32.042454/4 »). **Ne rien changer.**

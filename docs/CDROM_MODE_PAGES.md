@@ -1,10 +1,10 @@
 # CD-ROM du Falcon et du TT — dix contrôles des pages de mode
 
-Le 29 décembre 2026, le banc `tests/cdrom_logic.cpp` a été étendu pour
-réinjecter les paramètres annoncés par MODE SENSE dans MODE SELECT, puis
-relire les réglages. Le premier passage sur l’ancien lecteur a produit
-16 échecs. Deux autres contrôles ont ensuite reproduit une demande de
-transfert de zéro octet sur le port IDE.
+Règles de MODE SENSE, MODE SELECT et READ CD du lecteur ATAPI et SCSI, avec
+les pages de norme qui les fondent. À ouvrir avant de toucher `src/io/CdRom*`
+ou `tests/cdrom_logic.cpp`. Le banc réinjecte les paramètres annoncés par
+MODE SENSE dans MODE SELECT, puis relit les réglages : voir
+[Rejouer](#rejouer).
 
 Le code de sense est donné sous la forme clé, ASC, ASCQ. Par exemple,
 `05 1A 00` indique une liste de paramètres tronquée. Le statut CHK du
@@ -23,10 +23,14 @@ port ATAPI et le registre Error précèdent cette réponse de REQUEST SENSE.
 | 9 | Descripteur SCSI | SELECT(6) et SELECT(10) acceptent zéro ou huit octets de descripteur. Un descripteur de huit octets dont seuls quatre arrivent donne `05 1A 00`. Une taille de quatre dans une liste complète donne `05 26 00`. [B] Pioneer § 2.5–2.6 p. 25, 27, 29 et SCSI-2 § 8.2.8. |
 | 10 | Limite de transfert de un octet | INQUIRY peut rendre un dernier octet. Pour deux octets demandés, l’arrondi de la limite donne zéro. NeoST applique ABRT avant tout DRQ de données. [B] SFF § 5.4 p. 22–23 et ATA/ATAPI-4 § 8.21.4 p. 119. |
 
-Le refus du dixième cas est une déduction des deux règles. Le pilote
-enfreint la contrainte de parité. Il reste à comparer ce cas à un lecteur
-PIO en observant Status, Error, DRQ et INTRQ. Les réglages du modèle,
-dont les cinq tentatives de relecture, ne sont pas des mesures de lecteur.
+[F] Le refus du dixième cas est une déduction des deux règles : aucune ne
+décrit ce que fait le lecteur quand l’arrondi donne zéro. [B] Le pilote
+enfreint la contrainte de parité (ATA/ATAPI-4 § 8.21.4 p. 119, point 2 :
+limite paire dès que la longueur demandée la dépasse). La comparaison à un lecteur PIO, qui trancherait ce refus, est au
+[TODO § 10](../TODO.md#10-falcon030-6804068060-et-travaux-communs-tt-falcon), item « Stockage Falcon ». [F] Les réglages du modèle,
+dont les cinq tentatives de relecture, ne sont pas des mesures de lecteur :
+un MODE SENSE de la page 01h par défaut, octet 3, sur un lecteur d’époque
+trancherait ce nombre (`src/io/CdRom.cpp`, `kRecoveryPage`).
 La tolérance des pages constructeur inconnues en SCSI reste [F].
 
 ## Lecture de secteurs
@@ -52,12 +56,12 @@ sa validité prend fin à chaque nouvelle commande, même à taille égale.
 - [B] Une incompatibilité de type arrête READ CD au premier bloc
   concerné avec `05 64 00` (MMC tables 31 p. 34, 34 p. 36 et A.3
   p. 144). Les blocs compatibles précédents restent disponibles.
-  Pour READ CD, NeoST traite MODE2/2336 et MODE2/2352 comme des
+  [F] Pour READ CD, NeoST traite MODE2/2336 et MODE2/2352 comme des
   secteurs sans forme. Une demande explicite XA forme 1 ou 2 échoue
   donc sans livrer 2 336 octets. La détection des formes XA reste
-  ouverte. Il faudrait comparer les réponses d’un lecteur sur des
-  secteurs sans forme et des secteurs XA de chaque forme identifiés
-  indépendamment, y compris sur une même piste.
+  ouverte : l’essai qui la trancherait est au
+  [TODO § 10](../TODO.md#10-falcon030-6804068060-et-travaux-communs-tt-falcon),
+  item « Stockage Falcon ».
 
 ## Références locales
 

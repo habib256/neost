@@ -9,7 +9,8 @@
 #  transparent octets ↔ socket, donc un simple terminal suffit — exactement ce
 #  que faisaient les BBS, et ce que fait UNITERM.PRG interactivement.
 #  (Le NetUSBee, lui, exige une pile TCP/IP sur l'ST — STinG — ET un backend
-#  réseau réel côté NeoST : cf. TODO.md « EtherNEC — backend réel ».)
+#  réseau réel côté NeoST : soldé, cf. docs/EXTENSIONS.md « NAT intégré (`--nat`,
+#  GUI Network) ».)
 #
 #  Tout passe par le BIOS (trap #13) : Bconout/Bconstat/Bconin sur le port AUX
 #  (device 1 = RS-232) et la console (device 2 = écran). Aucun accès direct au

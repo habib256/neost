@@ -34,17 +34,22 @@ commande en root et rend sa sortie, ce qui permet d'écrire des bancs qui sollic
 et les puces depuis Linux.
 
 - **Disque.** Linux ne voit pas le lecteur GEMDOS, et Dropbear ne tient pas dans
-  l'initramfs du Falcon030 (voir SSH). `--net` copie donc
+  l'initramfs du Falcon030 (voir la puce « SSH » ci-dessous). `--net` copie donc
   `linux/hd` sur une image FAT16 temporaire de 32 Mio, montée en IDE sur le Falcon et en
   SCSI (cible 0) sur le TT. EmuTOS 512 Ko monte la partition sans pilote et lance
-  `C:\AUTO\ATABOOT.PRG` ; TOS 4.04 et 3.06 n'ont pas ce pilote en ROM.
+  `C:\AUTO\ATABOOT.PRG` ; TOS 4.04 et 3.06 n'ont pas ce pilote en ROM ([E] aucun
+  désassemblage cité ; seul indice, pour TOS 4.04 : `_drvbits = 3` sur une image MBR sans
+  pilote, constat écrit dans [FALCON_BRINGUP § Disque IDE](../docs/FALCON_BRINGUP.md#disque-ide)
+  et qu'aucun cas de `tools/run_falcon_ide.py` ne rejoue ; rien pour TOS 3.06 ; tranché par
+  le désassemblage de l'amorçage disque des deux ROM).
 - **Réseau.** Le noyau voit l'Ethernet NatFeat (`CONFIG_NFETH`, `--nf-ethernet`), servi par
   l'interruption 5, port cartouche libre. L'EtherNEC (`CONFIG_ATARI_ETHERNEC`, NE2000
-  interrogée par le timer) reste dans le noyau, pour `--ethernec --nat`. Essai du 2026-12-27
-  sur `falcon040`, 512 Kio par SSH en temps Atari : 7 à 12 s en émission et 8,5 s en
-  réception par NatFeat, 8 s et 8 s par l'EtherNEC ; ping moyen 11 ms contre 17 ms.
+  interrogée par le timer) reste dans le noyau, pour `--ethernec --nat` ; les débits sont
+  comparables (essai du 2026-12-27 sur `falcon040`, chiffres au
+  [CHANGELOG](../CHANGELOG.md), « Linux/m68k : Ethernet NatFeat »).
   `/init` donne à `eth0` l'adresse fixe 10.0.2.15 du NAT de NeoST (passerelle
-  10.0.2.2) et envoie un ping à la passerelle. Ce ping est nécessaire : le NAT n'accepte
+  10.0.2.2, voir [NAT intégré](../docs/EXTENSIONS.md#nat-intégré---nat-gui-network)) et
+  envoie un ping à la passerelle. Ce ping est nécessaire : le NAT n'accepte
   aucune connexion entrante avant d'avoir vu une trame de l'invité
   (`extern/nat/BuiltinNatBackend.cpp:683`).
 - **SSH.** Dropbear et ses bibliothèques glibc sont dans `hd/SSH`. `/init` monte `/dev/sda1`
@@ -58,7 +63,12 @@ et les puces depuis Linux.
 
 ## Les machines
 
-Toutes les mémoires sont celles de machines qui ont existé.
+Les mémoires des profils `falcon030` et `tt` sont celles de machines qui ont existé ; celle de
+`falcon040` est expliquée sous le tableau.
+[B] Atari Falcon030 Service Guide C303062-001 (1992, SHA-256 05c2d222…), § 1.0 : « shipped with
+1, 4, or 14 Mbytes of RAM » ; § 2.1.4 : « only 14 Mbytes of RAM may be accessed ».
+[B] Atari TT030 Field Service Manual rév. B (SHA-256 242d8889…), § 2.2.4, p. 6-7 (p. PDF 7-8) :
+2 Mio sur la carte mère, carte de ST-RAM de 2 ou 8 Mio, carte de TT-RAM de 4 ou 16 Mio.
 
 | Profil | Machine | ROM | Mémoire libre sous Linux |
 |---|---|---|---|
@@ -70,7 +80,8 @@ Toutes les mémoires sont celles de machines qui ont existé.
 (`docs/FALCON_BRINGUP.md`). ataboot le prend pour un Afterburner040 et sonde 64 Mio de
 FastRAM : c'est la taille retenue.
 
-`tt` : ataboot alloue le noyau et la ramdisk (5,9 Mio) en ST-RAM, voir plus bas. Un TT à
+`tt` : ataboot alloue le noyau et la ramdisk (5,9 Mio) en ST-RAM, voir
+[ataboot en ST-RAM](#ataboot-en-st-ram-prgflags-à-0). Un TT à
 4 Mio de ST-RAM échoue donc (« Unable to allocate memory »), même avec de la TT-RAM.
 
 ## Contenu de `hd/`
@@ -97,45 +108,57 @@ Paquets Debian Ports (m68k) d'origine, sur `http://ftp.ports.debian.org/debian-p
 | `libgmp10_6.3.0+dfsg-5+b2` | `286db8a205f44e42c163b9859e8fb15c150135251a33629ada6b8305652a6f6a` |
 | `zlib1g_1.3.dfsg+really1.3.2-4` | `570b7aa624700708489651684f4b677ac47f557d54cac2343554ddf8d8190b6a` |
 
-## Ce que ce chantier a établi
+## Constats : mémoire du noyau, ataboot (prgflags, cpusha), défauts du 68040
 
-- [C] linux-7.3 `block/bio-integrity.c:561-566` réserve au démarrage deux blocs de 2 Mio
-  d'un tenant et panique s'il ne les obtient pas. Observé dans NeoST (pas sur le fer) : le
-  noyau Debian générique `7.3.8+deb14-m68k` (7,3 Mio chargés) ne démarre pas dans 14 Mio,
-  panique « bio: can't create integrity buf pool », puis,
-  ce pool écarté par `initcall_blacklist=bio_integrity_initfn`, « System is deadlocked on
-  memory ». Même échec sur un TT à 10 + 16 Mio. Le noyau allégé d'Hatari (4 Mio, sans
-  `BLK_DEV_INTEGRITY`) laisse 5 Mio libres sur le Falcon.
-- [C] ataboot 3.3 `linuxboot.c:356-365` refuse que son tampon de chargement soit en FastRAM
-  sur un Afterburner040. Le binaire Debian porte `prgflags = 4` (Malloc depuis la TT-RAM) :
-  sous EmuTOS, qui ajoute la FastRAM au pool, le tampon y était pris et la recopie finale
-  lisait `$146C` au lieu de `$0100146C` ; le noyau sautait dans une page vide. Avec
-  `prgflags = 0`, le tampon est en ST-RAM et le 68040 démarre. [F] Inconnu : où l'octet
-  de poids fort se perd (allocateur d'ataboot ou retour d'EmuTOS). Tranché par : une trace
-  du `Mxalloc` d'ataboot.
-- [C] ataboot ne vidait pas le cache de données avant de le couper
-  (`inline-funcs.h:47-55` du paquet). [B] M68040 UM § 4.1, p. 4-5 : seul CPUSH recopie
-  les lignes modifiées. Sur un vrai 68040 ou 68060 en copy-back, une partie du noyau
-  recopié peut rester dans le cache : [A] constaté sur un Falcon CT60 par Miro Kropáček
-  (liste debian-68k, juillet 2026), correctif amont mikrosk/m68kboot `c6408a2e`.
-  `src/ataboot/patch_ataboot.py` pose le même `cpusha bc` dans le binaire, à taille égale,
-  sans déplacer les opérandes relogés par TOS (TEXT+17d8, TEXT+24ea). Une trace confirme le
-  résultat : le 68040 exécute `cpusha bc` et le 68030 le saute. NeoST ne modélise pas les
-  caches du 040 et ne montre donc pas la panne d'origine ; quand un modèle copy-back
-  existera, l'ataboot Debian non corrigé devra échouer.
-- Linux a révélé deux défauts du 68040 de Moira, corrigés le 2026-12-09
-  (`extern/moira/NEOST_VENDOR.md`) :
-  1. Une écriture fautive relançait l'instruction après que le noyau avait déjà fait la
-     réécriture. `ld.so` relogeait ainsi deux fois un pointeur (`add.l d1,4(a0)` sur une
-     page copiée à la première écriture), d'où un SIGSEGV dans tout programme dynamique.
-     [B] M68040 UM § 8.4.6 ; [D] Hatari `gencpu.c:2531-2540`.
-  2. Un accès non aligné à cheval sur deux pages lisait la seconde partie dans la page
-     physique voisine. `ld.so` lisait ainsi un bourrage `e_ident` faux (`tst.l 13(a2)`
-     entre deux pages de pile). Le 68030 de Moira partageait ce défaut.
-  Méthode : la même exécution de `ld.so`, tracée sur le 030 puis sur le 040 avec
-  `norandmaps`, comparée ligne à ligne jusqu'à la première divergence.
-- `LD_DEAD_CODE_DATA_ELIMINATION` est désactivé dans `src/kernel.config` : il empêche le
-  noyau de démarrer depuis la TT-RAM (note du guide d'Hatari `doc/m68k-linux.txt` §3.1).
+### Noyau Debian trop gros pour 14 Mio
+
+[C] linux-7.3 `block/bio-integrity.c:561-566` réserve au démarrage deux blocs de 2 Mio
+d'un tenant et panique s'il ne les obtient pas. Observé dans NeoST (pas sur le fer) : le
+noyau Debian générique `7.3.8+deb14-m68k` (7,3 Mio chargés) ne démarre pas dans 14 Mio,
+panique « bio: can't create integrity buf pool », puis,
+ce pool écarté par `initcall_blacklist=bio_integrity_initfn`, « System is deadlocked on
+memory ». Même échec sur un TT à 10 + 16 Mio. Le noyau allégé d'Hatari (4 Mio, sans
+`BLK_DEV_INTEGRITY`) laisse 5 Mio libres sur le Falcon.
+
+### ataboot en ST-RAM (`prgflags` à 0)
+
+[C] ataboot 3.3 `linuxboot.c:356-365` refuse que son tampon de chargement soit en FastRAM
+sur un Afterburner040. Le binaire Debian porte `prgflags = 4` (Malloc depuis la TT-RAM) :
+sous EmuTOS, qui ajoute la FastRAM au pool, le tampon y était pris et la recopie finale
+lisait `$146C` au lieu de `$0100146C` ; le noyau sautait dans une page vide. Avec
+`prgflags = 0`, le tampon est en ST-RAM et le 68040 démarre. [F] Inconnu : où l'octet
+de poids fort se perd (allocateur d'ataboot ou retour d'EmuTOS). Tranché par : une trace
+du `Mxalloc` d'ataboot.
+
+### ataboot et `cpusha bc` avant de couper les caches
+
+[C] ataboot ne vidait pas le cache de données avant de le couper
+(`inline-funcs.h:47-55` du paquet). [B] M68040 UM § 4.1, p. 4-5 : seul CPUSH recopie
+les lignes modifiées. Sur un vrai 68040 ou 68060 en copy-back, une partie du noyau
+recopié peut rester dans le cache : [A] constaté sur un Falcon CT60 par Miro Kropáček
+(liste debian-68k, juillet 2026), correctif amont mikrosk/m68kboot `c6408a2e`.
+`src/ataboot/patch_ataboot.py` pose le même `cpusha bc` dans le binaire, à taille égale,
+sans déplacer les opérandes relogés par TOS (TEXT+17d8, TEXT+24ea). Une trace confirme le
+résultat : le 68040 exécute `cpusha bc` et le 68030 le saute. NeoST ne modélise pas les
+caches du 040 et ne montre donc pas la panne d'origine ; le test de régression prévu pour
+un futur modèle copy-back est au [TODO](../TODO.md) § 10.
+
+### Défauts du 68040 de Moira révélés par Linux
+
+Linux sert de banc MMU : il a révélé deux défauts du 68040 de Moira, corrigés le 2026-12-09
+(une écriture fautive relancée, [B] M68040 UM § 8.4.6, [D] Hatari `gencpu.c:2531-2540` ; un
+accès non aligné à cheval sur deux pages, partagé par le 68030, [B] M68040 UM § 7.3, p. 7-6 :
+un opérande peut commencer à n'importe quel octet). Correctifs :
+[`extern/moira/NEOST_VENDOR.md`](../extern/moira/NEOST_VENDOR.md), « Mise à jour amont du
+2026-12-09 » ; récit de la panne de `ld.so` :
+[journal de la 0.7](../docs/archive/CHANGELOG_0.7.md), au 2026-12-09.
+Méthode : la même exécution de `ld.so`, tracée sur le 030 puis sur le 040 avec
+`norandmaps`, comparée ligne à ligne jusqu'à la première divergence.
+
+### `LD_DEAD_CODE_DATA_ELIMINATION` désactivé
+
+`LD_DEAD_CODE_DATA_ELIMINATION` est désactivé dans `src/kernel.config` : il empêche le
+noyau de démarrer depuis la TT-RAM (note du guide d'Hatari `doc/m68k-linux.txt` §3.1).
 
 ## Licences et sources
 

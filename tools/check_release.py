@@ -14,6 +14,8 @@
 #    2. == la plus récente en-tête de release du CHANGELOG (`## x.y.z — …`) ;
 #    3. les releases du CHANGELOG ne SAUTENT pas de numéro de patch sans qu'une
 #       ligne de la section « Numéros sautés » le justifie ;
+#    3 bis. l'index « Versions archivées » du CHANGELOG et les titres `## x.y.z` des
+#       archives nomment les mêmes versions, dans les mêmes fichiers ;
 #    4. le bandeau du README (« Latest release **x.y.z** (date) », ses notes et la
 #       ligne des états sauvegardés) nomme cette dernière release, et
 #       docs/release-notes/x.y.z.md existe (le bandeau annonçait encore la 0.7.7
@@ -22,6 +24,14 @@
 #  Il ne pose PAS de tag et ne publie rien : taguer est une décision de mainteneur.
 #  Il garantit seulement qu'au moment de la poser, elle porte sur des chiffres qui
 #  disent tous la même chose.
+#
+#  OÙ SONT LES RELEASES (depuis le 2027-01-01). CHANGELOG.md ne garde que la version
+#  courante et ce qui la suit ; les versions closes sont archivées telles quelles sous
+#  docs/archive/CHANGELOG_*.md, une série par fichier. Les points 1 et 2 se lisent donc
+#  dans CHANGELOG.md seul (la version courante doit y avoir son en-tête), le point 3 sur
+#  CHANGELOG.md ET ses archives : le compte des releases et la recherche des trous
+#  portent sur les mêmes en-têtes qu'avant l'archivage. La section « Numéros de
+#  version sautés » et l'index « Versions archivées » restent dans CHANGELOG.md.
 #
 #  Usage : check_release.py [--verbose]   (code de sortie 1 si un numéro diverge)
 #
@@ -40,6 +50,12 @@ README = ROOT / "README.md"
 NOTES = ROOT / "docs" / "release-notes"
 
 REL_HEADING = re.compile(r"^## (\d+\.\d+(?:\.\d+)?)\b", re.M)
+
+# Versions closes, archivées hors de CHANGELOG.md (une série par fichier).
+ARCHIVES = ROOT / "docs" / "archive"
+ARCHIVE_GLOB = "CHANGELOG_*.md"
+INDEX_TITLE = "## Versions archivées"
+INDEX_LINK = re.compile(r"\[(\d+\.\d+(?:\.\d+)?)\]\(docs/archive/(CHANGELOG_[^)#\s]+\.md)(?:#[^)\s]*)?\)")
 
 
 def parts(v: str) -> tuple[int, ...]:
@@ -60,6 +76,51 @@ def undocumented(holes: list[str], chlog: str) -> list[str]:
     end = chlog.find("\n## ", start + len(SKIPPED_TITLE))
     section = chlog[start:end if end >= 0 else len(chlog)]
     return [h for h in holes if not re.search(r"(?<![\d.])" + re.escape(h) + r"(?![\d])", section)]
+
+
+def archived_releases() -> dict[str, list[str]]:
+    """En-têtes « ## x.y.z » de chaque archive docs/archive/CHANGELOG_*.md, par nom de fichier."""
+    if not ARCHIVES.is_dir():
+        return {}
+    return {p.name: REL_HEADING.findall(p.read_text(encoding="utf-8"))
+            for p in sorted(ARCHIVES.glob(ARCHIVE_GLOB))}
+
+
+def archive_errors(chlog: str, live: list[str], archived: dict[str, list[str]]) -> list[str]:
+    """Écarts entre l'index « Versions archivées » du CHANGELOG et les en-têtes des archives.
+
+    Le contrôle des numéros sautés porte sur TOUTES les releases, archivées comprises. Une archive
+    retirée, renommée ou tronquée ferait disparaître ses versions du compte sans bruit, et avec elles
+    les trous qu'elles bornent : tant que tout tenait dans un fichier, ce risque n'existait pas. L'index,
+    resté dans CHANGELOG.md, nomme donc chaque version archivée et son fichier ; les deux listes doivent
+    coïncider, et une version ne vit qu'à un endroit."""
+    start = chlog.find(INDEX_TITLE)
+    section = ""
+    if start >= 0:
+        end = chlog.find("\n## ", start + len(INDEX_TITLE))
+        section = chlog[start:end if end >= 0 else len(chlog)]
+    errors, indexed, found = [], {}, {}
+    for ver, name in INDEX_LINK.findall(section):
+        if ver in indexed:
+            errors.append(f"l'index « Versions archivées » nomme deux fois la {ver}")
+        indexed[ver] = name
+    for name, versions in archived.items():
+        for ver in versions:
+            if ver in found:
+                errors.append(f"la {ver} a deux en-têtes dans les archives ({found[ver]} et {name})")
+            found[ver] = name
+    for ver in live:
+        if ver in found:
+            errors.append(f"la {ver} a son en-tête dans CHANGELOG.md ET dans docs/archive/{found[ver]}")
+    for ver, name in indexed.items():
+        if found.get(ver) != name:
+            errors.append(f"l'index « Versions archivées » renvoie la {ver} à docs/archive/{name}, "
+                          f"qui ne porte pas d'en-tête « ## {ver} »")
+    for ver, name in found.items():
+        if ver not in indexed:
+            errors.append(f"docs/archive/{name} porte « ## {ver} », absente de l'index "
+                          "« Versions archivées » du CHANGELOG")
+    return errors
 
 
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August",
@@ -138,13 +199,19 @@ def main() -> int:
     # avant son bump. Elle n'est pas une release : écartée des comparaisons, mais elle doit
     # être unique, en tête et SUPÉRIEURE à la version de CMakeLists.txt.
     pending = re.findall(r"^## (\d+\.\d+(?:\.\d+)?) — En préparation\s*$", chlog, re.M)
-    releases = [r for r in REL_HEADING.findall(chlog) if r not in pending]
-    if not releases:
+    # La dernière release se lit dans CHANGELOG.md SEUL : la version courante doit y garder son
+    # en-tête, une archive ne peut pas la fournir à sa place. Les versions closes, elles, viennent
+    # de docs/archive/CHANGELOG_*.md ; le compte et les trous portent sur l'ensemble.
+    live = [r for r in REL_HEADING.findall(chlog) if r not in pending]
+    if not live:
         print("✗ CHANGELOG.md : aucune en-tête de release « ## x.y.z — … »", file=sys.stderr)
         return 2
-    top = releases[0]
+    top = live[0]
+    archived = archived_releases()
+    releases = live + [ver for versions in archived.values() for ver in versions]
 
     errors = state_errors(cmake_ver)
+    errors += archive_errors(chlog, live, archived)
     if len(pending) > 1:
         errors.append(f"plusieurs sections « En préparation » : {', '.join(pending)}")
     if pending:
@@ -200,6 +267,8 @@ def main() -> int:
         print(f"  CHANGELOG (courante) {chlog_cur}")
         print(f"  CHANGELOG (dernière) {top}")
         print(f"  releases             {', '.join(ordered)}")
+        for name, versions in archived.items():
+            print(f"  archive              docs/archive/{name} : {', '.join(versions) or 'aucune en-tête'}")
         if holes:
             print(f"  trous                {', '.join(holes)} (expliqués : {skipped_note})")
 

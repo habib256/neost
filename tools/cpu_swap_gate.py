@@ -65,7 +65,7 @@ import title_cmd as T  # noqa: E402
 LINE = re.compile(r"arch-hash frame=(\d+) machine=([0-9a-f]+) cpu=([0-9a-f]+)")
 SUITES = ("etalons", "replays", "collection", "megaste")
 
-# Collection : deux configurations PAL, celles de l'A/B du 2026-11-10 (CHANGELOG).
+# Collection : deux configurations PAL, celles de l'A/B du 2026-11-10 (docs/archive/CHANGELOG_0.6.md, entrée du 2026-11-10).
 COLLECTION_DIRS = ("disks/st", "disks/stx")
 COLLECTION_EXT = {".st", ".msa", ".stx", ".dim"}
 COLLECTION_CFG = (("st", "roms/tos104uk.img"), ("ste", "roms/tos162uk.img"),

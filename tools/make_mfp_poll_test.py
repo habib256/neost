@@ -91,7 +91,7 @@ label('code')
 # le 2026-09-02 — décaler de 40 cycles la datation des écritures registre
 # (NEOST_MFP_WRITE_END=40) le laisse à 0 px, alors que le même décalage déplace
 # 24 773 px sur Super Hang-On. C'est ce qui l'a fait rejeter à tort le port de
-# MFP_UpdateTimers le matin du 2026-09-02 (cf. CHANGELOG).
+# MFP_UpdateTimers le matin du 2026-09-02 (cf. docs/archive/CHANGELOG_0.6.md, entrée du 2026-09-02).
 w(0x46FC, 0x2700)                  # move.w #$2700,sr
 
 # ---- vidéo : basse résolution, 50 Hz, base écran $020000 -------------------

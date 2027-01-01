@@ -2,13 +2,11 @@
 
 Transforme un Raspberry Pi en **borne d'arcade Atari ST** : mise sous tension →
 écran ST, sans bureau, sans gestionnaire de connexion, sans serveur de son.
-Cible validée sur le papier pour **Pi 4 / Pi 400 (64 bits)** ; les scripts
-détectent aussi le Pi 5 et le Pi 3.
+Cible : **Pi 4 / Pi 400 (64 bits)** ; les scripts détectent aussi le Pi 5 et le Pi 3.
 
-> ⚠ Les scripts de ce dossier **n'ont pas encore été exécutés sur une machine
-> réelle** — ils sont écrits à partir des recettes standard Debian/Pi OS et de ce
-> que `src/gui/`/`Audio.cpp` attendent réellement. Prévoir un clavier et une
-> carte SD de secours pour le premier essai (cf. § *Rattrapage*).
+> ⚠ Scripts jamais exécutés sur une machine réelle : item TODO « Borne Raspberry Pi :
+> premier essai sur le fer ». Prévoir un clavier et une carte SD de secours pour le
+> premier essai (cf. § *Rattrapage*).
 
 ---
 
@@ -23,9 +21,9 @@ imprime sur `stderr`, au plus une fois toutes les ~5 s :
 
 | Lecture                              | Diagnostic                                                              | Remède                                            |
 |--------------------------------------|-------------------------------------------------------------------------|---------------------------------------------------|
-| **trames/s < 50**                    | le Pi ne tient pas la cadence : c'est du CPU                             | build natif, couper le CRT, § 3                    |
+| **trames/s < 50**                    | le Pi ne tient pas la cadence : c'est du CPU                             | build natif (ci-dessous), couper le CRT (§ 3)      |
 | **trames/s ≈ 50** mais underruns     | gigue d'ordonnancement : un thread se fait préempter                     | la borne (§ 1-2) + `--audio-latency`               |
-| aucun message, son quand même haché  | ce n'est pas l'anneau : c'est la couche de sortie (PipeWire, HDMI)       | § 2 (ALSA en direct)                               |
+| aucun message, son quand même haché  | ce n'est pas l'anneau : c'est la couche de sortie (PipeWire, HDMI)       | § 3bis (ALSA en direct)                            |
 
 Deux commandes qui règlent souvent le problème avant toute réinstallation :
 
@@ -37,26 +35,24 @@ cat /sys/devices/system/cpu/cpufreq/policy0/scaling_governor   # `ondemand` → 
 
 ### Le binaire compte autant que le système
 
-Avant de dégraisser le système, prendre le bon binaire : **l'AppImage publiée est
-aarch64 générique**, elle doit tourner du Pi 3 au Pi 5. Un binaire taillé pour le
-cœur du Pi 400 (`-mcpu=cortex-a72`) **et compilé en deux passes guidées par profil
-+ LTO** va nettement plus vite sur exactement le même code — mesuré **−34 %** de
-temps d'émulation pour la seule recette de compilation, en plus de ~−37 % obtenus
-par l'optimisation du cœur lui-même.
+Avant de dégraisser le système, prendre un binaire `-mcpu=cortex-a72` compilé avec PGO et LTO : l'artefact de
+la CI (§ 2.a, rien à compiler sur le Pi) ou la commande ci-dessous. Gains mesurés, méthode et pièges :
+[5. La recette de build : PGO + LTO](../../docs/PERFORMANCE.md#5-la-recette-de-build--pgo--lto) (−34 % de temps
+d'émulation pour la seule recette de compilation), en plus du gain du cœur lui-même :
+[4. Gain cumulé du § 3](../../docs/PERFORMANCE.md#4-gain-cumulé-du--3-st-avant-la-070).
 
 ```sh
 packaging/raspberry/build_native_pi.sh --pgo --install   # sur le Pi, ~1 h
 ```
-
-…ou, sans rien compiler sur le Pi, récupérer l'artefact de la CI (déjà PGO+LTO,
-cf. § 2.a). Méthode, mesures et pièges : **[`docs/PERFORMANCE.md`](../../docs/PERFORMANCE.md)**.
 
 ---
 
 ## 1. Ce que la borne enlève, et ce que ça rapporte
 
 Debian lui-même ne coûte presque rien une fois démarré. Les postes qui coûtent,
-par ordre décroissant :
+par ordre décroissant ([F] classement et coûts estimés, aucun relevé sur un Pi — à trancher par
+`tools/run_perfbench.py --budget` et le compteur d'underruns, poste par poste, lors de l'item TODO « Borne Raspberry Pi :
+premier essai sur le fer ») :
 
 | Poste supprimé                | Pourquoi c'est cher sur un Pi 4                                                                 |
 |-------------------------------|--------------------------------------------------------------------------------------------------|
@@ -65,13 +61,14 @@ par ordre décroissant :
 | **Gouverneur `ondemand`**     | les rampes de fréquence produisent le hachage périodique caractéristique                           |
 | **IRQ sur tous les cœurs**    | l'USB et l'Ethernet préemptent la boucle d'émulation → `irqaffinity=0`                             |
 | **Wi-Fi / Bluetooth**         | les interruptions `brcmfmac` sont une source de gigue documentée                                   |
-| **Le binaire générique**      | l'AppImage est aarch64 générique ; `-mcpu=cortex-a72` vaut ~10-20 % sur Moira                      |
 
 Le boot direct ne fait **pas** gagner de puissance en soi — il supprime des
-concurrents. Le gain « puissance » vient du build natif (§ 3).
+concurrents. Le gain « puissance » vient du build natif (§ 0, « Le binaire compte
+autant que le système », et § 2.a).
 
 Ce qui reste : un noyau Debian, `systemd`, un X nu, NeoST. Environ 120 Mo de RAM
-et ~7 s de la mise sous tension à l'écran ST.
+et ~7 s de la mise sous tension à l'écran ST ([F] estimation, jamais mesurée — à trancher par
+`free -m` et `systemd-analyze` sur la borne installée, même item TODO).
 
 **Pourquoi X et pas Wayland ?** `cage` sur DRM/KMS serait plus élégant, mais
 GLFW doit alors être compilé avec le backend Wayland : le `libglfw3` de Debian
@@ -96,12 +93,13 @@ le **premier démarrage fasse tout seul** l'installation : plus rien à taper.
 Depuis le poste de développement, carte SD montée :
 
 ```sh
-# 1. Archive : sources + ROMs + disquettes (~44 Mo compressés)
+# 1. Archive : sources + ROMs + disquettes. Ajouter à la dernière ligne ses
+#    propres médias (carts/, dossiers de disquettes) : tar échoue sur un chemin absent.
 tar -czf neost-payload.tar.gz --transform 's,^,neost/,' \
     CMakeLists.txt LICENSE README.md DEV.md CHANGELOG.md \
     src extern/moira extern/imgui extern/miniaudio packaging tools \
     tests/stx_writetrack_test.cpp \
-    roms fonts gemdos carts disks/diskA.st disks/st disks/stx
+    roms fonts gemdos disks/diskA.st
 
 # 2. Déposer l'archive + le script sur la partition de démarrage
 cp neost-payload.tar.gz            /media/$USER/bootfs/
@@ -117,10 +115,15 @@ cp packaging/raspberry/provision.sh /media/$USER/bootfs/neost-provision.sh
 déclare la cible `neost-stx-test` (même en `EXCLUDE_FROM_ALL`), et **la
 configuration CMake échoue entièrement** si le fichier manque.
 
-**Binaires pré-compilés (recommandé)** — compiler sur un Pi 4 prend 20 à 40
-minutes. Le workflow `.github/workflows/pi-borne.yml` fait le même travail sur
+**Binaires pré-compilés (recommandé)** — l'AppImage publiée est aarch64
+générique, elle doit tourner du Pi 3 au Pi 5 ; un binaire taillé pour le cœur du
+Pi 4 et du Pi 400 (`-mcpu=cortex-a72`, qui vaut ~10-20 % sur Moira — [F] estimation, à trancher en
+comparant les trames/s de l'AppImage générique et de ce binaire sur un même Pi 4), compilé en
+deux passes guidées par profil avec LTO, va nettement plus vite sur le même code.
+Compiler sur un Pi 4 prend 20 à 40 minutes (~1 h avec `--pgo`). Le workflow
+`.github/workflows/pi-borne.yml` fait le même travail sur
 un runner ARM64 natif, dans un conteneur `debian:bookworm`, avec
-`-mcpu=cortex-a72`, et vérifie que le plancher glibc reste ≤ 2.36. Pousser la
+`-mcpu=cortex-a72`, PGO et LTO, et vérifie que le plancher glibc reste ≤ 2.36. Pousser la
 branche `borne-raspberry` le déclenche ; ensuite :
 
 ```sh
@@ -137,7 +140,9 @@ demi-heure.
 
 Au premier démarrage, le Pi installe les paquets, déballe l'archive dans
 `/usr/local/src/neost`, met les binaires en place, installe la borne et la
-démarre. Suivre :
+démarre. ⚠ Avec l'archive ci-dessus (EmuTOS seul), corriger ensuite `NEOST_ROM` et
+`NEOST_DISK` dans `/etc/neost-kiosk.conf` (§ 3) : `provision.sh` y écrit une ROM et une
+disquette absentes du dépôt. Suivre :
 
 ```sh
 ssh <utilisateur>@<hôte>.local
@@ -178,7 +183,7 @@ données et la config relativement à `exeDir/..`.
 /opt/neost/bin/neost              ← exeDir
 /opt/neost/bin/neost-kiosk.sh     ← ExecStart du service (lance X nu)
 /opt/neost/bin/neost-session.sh   ← lancé PAR startx, devient NeoST
-/opt/neost/roms/  disks/  fonts/  gemdos/  carts/
+/opt/neost/roms/  disks/  fonts/  gemdos/      (et carts/ si la source en contient un)
 /opt/neost/neost.cfg              ← cfgPath() : exeDir + "/../neost.cfg" s'il existe ou si
                                     le dossier est inscriptible, sinon ~/.config/neost/
 /etc/neost-kiosk.conf             ← réglages de la borne (ROM, latence, CRT)
@@ -191,6 +196,7 @@ données et la config relativement à `exeDir/..`.
 | `provision.sh`           | premier démarrage clé en main (déballe, installe, lance)                  |
 | `install_kiosk.sh`       | tout le système (idempotent, `--uninstall` pour revenir en arrière)       |
 | `build_native_pi.sh`     | compilation SUR le Pi, `-mcpu=<cœur réel>`, `--install` vers `/opt/neost` |
+| `pgo_train.sh`           | parcours d'entraînement du profil (appelé par `build_native_pi.sh --pgo`) |
 | `build_in_bookworm_pi.sh`| compilation en conteneur bookworm arm64 (utilisé par la CI)               |
 | `neost-bt.sh`            | enceinte Bluetooth : `scan` / `pair` / `connect` / `status`               |
 | `neost-bt-connect.{service,timer}` | reconnexion de l'enceinte toutes les 30 s                       |
@@ -203,7 +209,7 @@ données et la config relativement à `exeDir/..`.
 ## 3. Réglages de la borne — `/etc/neost-kiosk.conf`
 
 ```sh
-NEOST_ROM=roms/tos162uk.img     # ⚠ suffixe us → 60 Hz NTSC ; uk/fr/de/es → 50 Hz PAL
+NEOST_ROM=roms/etos256uk.img    # ⚠ suffixe us → 60 Hz NTSC ; uk/fr/de/es → 50 Hz PAL
 NEOST_DISK=disks/Jeu.stx
 NEOST_AUDIO_LATENCY=120         # coussin audio en ms
 NEOST_CRT_PRESET=               # off | leger | arcade | phosphor
@@ -211,6 +217,14 @@ NEOST_EXTRA_ARGS=               # ex. --kiosk-monitor 1
 ```
 
 Après modification : `sudo systemctl restart neost-kiosk@pi`.
+
+Un TOS personnel se dépose dans `/opt/neost/roms/`. ⚠ Toujours vérifier `NEOST_ROM` et `NEOST_DISK` après
+l'installation : `provision.sh` et `install_kiosk.sh` écrivent `NEOST_ROM="roms/tos162uk.img"` dans le fichier
+(et `provision.sh` y ajoute `NEOST_DISK="disks/st/New Zealand Story.st"`), et `neost-session.sh` retombe sur la même
+ROM si la variable est vide. Ni cette ROM Atari ni `disks/st/` ne sont dans le dépôt (`roms/` ne contient, pour
+ROM système, que les EmuTOS `etos192`, `etos256` et `etos512`, en `fr`, `uk` et `us`) : sans médias personnels, la
+borne ne démarre pas sur ces valeurs (item TODO « Borne Raspberry Pi : valeurs par défaut des scripts absentes du
+dépôt »).
 
 **Borne TT030 ou Falcon030** : `NEOST_ROM=roms/etos512fr.img` (ou
 `etos512us.img`, ou un TOS 3.06 / 4.04 personnel) et `machine=tt` ou `machine=falcon` dans
@@ -231,11 +245,9 @@ Ce n'est pas un remède à une boucle d'émulation trop lente — seulement à l
 **Le preset CRT est le premier poste à couper** si les trames/s ne tiennent pas :
 c'est un shader plein écran, et sur Pi 4 il se paie comptant.
 
-⚠ **`NEOST_BIN` vers une AppImage antérieure à `--audio-latency`** : ces anciens
-binaires ignoraient les options `--` inconnues mais gardaient leurs valeurs comme arguments (les actuels les refusent, code 2)
-**positionnels** — `--audio-latency 120` y deviendrait donc « ROM = 120 » et la
-borne ne démarrerait pas. Échappatoire : mettre `NEOST_AUDIO_LATENCY=""`
-(vide ⇒ `neost-session.sh` n'émet pas l'option du tout).
+⚠ **`NEOST_BIN` vers un binaire antérieur à `--audio-latency`** : mettre `NEOST_AUDIO_LATENCY=""`
+(vide ⇒ `neost-session.sh` n'émet pas l'option), sinon il prend `120` pour le chemin de la ROM et la borne ne
+démarre pas. Les binaires actuels refusent une option inconnue (code 2).
 
 ---
 

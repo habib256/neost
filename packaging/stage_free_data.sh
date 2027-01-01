@@ -38,7 +38,7 @@ cp "$SRC/disks/diskA.st" "$DEST/disks/"
 
 # Démos de démonstration — les trois productions demoscene que la purge du
 # 2026-08-30 a délibérément GARDÉES (diffusion libre par usage de la scène,
-# cf. CHANGELOG.md). Elles ne sont pas décoratives : ce sont les étalons qui
+# cf. docs/archive/CHANGELOG_0.6.md, entrée du 2026-08-30). Elles ne sont pas décoratives : ce sont les étalons qui
 # exercent le plus le Shifter (4 bordures, overscan med-res, rasters fins), et
 # elles donnent au paquet de quoi se montrer sans aucune image sous copyright.
 # ⚠ Liste EXPLICITE, jamais un glob sur disks/etalons/ : ce dossier contient

@@ -1,4 +1,11 @@
-# Catalogues des disquettes de compilation
+# Catalogues et empreintes de disquettes (data/compdisks)
+
+Métadonnées qui nomment une image de disquette : catalogues de compilations de la scène, de domaine
+public et de magazines, et empreintes TOSEC et No-Intro. À ouvrir pour la provenance, la licence ou
+la couverture d'un fichier, ou pour refaire un import. Le bureau les charge au démarrage
+(`src/gui/AppInit.cpp`) et `src/io/CompDisks.cpp` les interroge pour la page Floppy et la borne.
+Ce README part dans les paquets avec les catalogues et `LICENSE` (`packaging/stage_free_data.sh`) :
+rien de privé ici.
 
 ## CompDisks.json
 
@@ -13,7 +20,7 @@ les jeux qu'elle contient (`Games`) et la clé de sa capture de menu (`Screensho
   paquet qui embarquerait ce fichier (et à nommer dans `packaging/licenses/THIRD-PARTY.txt`).
 - **Aucune image disque** : seulement des noms et des listes de jeux.
 
-Lu par `src/io/CompDisks.cpp` (2026-11-11) : la page Floppy et la borne affichent l'équipe, le numéro
+Lu par `src/io/CompDisks.cpp` : la page Floppy et la borne affichent l'équipe, le numéro
 et les jeux d'une disquette reconnue. Embarqué dans les paquets avec sa licence.
 
 Au démarrage, NeoST lit aussi `disks/LGD/index.tsv` s'il existe. Pour une image LGD
@@ -95,7 +102,7 @@ python3 tools/import_floppy_dats.py --tosec /chemin/tosec.zip --no-intro /chemin
   --st-format data/compdisks/STFormat.json data/compdisks/Fingerprints.tsv
 ```
 
-## Atari Legend
+## disks/atari-legend.tsv — import facultatif d'Atari Legend
 
 L'import local et facultatif lit un export public MariaDB `.sql.gz` fourni
 par l'utilisateur. Il associe les images locales `.ST`, `.MSA` ou `.STX`
@@ -110,7 +117,7 @@ ou un remplacement de médias.
 python3 tools/import_atari_legend.py /chemin/atari-legend.sql.gz disks
 ```
 
-## Demozoo
+## data/demozoo/ — relevés Demozoo
 
 Les relevés [ST/E](../demozoo/ST-E.tsv) et [TT et Falcon](../demozoo/TT-Falcon.tsv)
 sont consultables depuis le harnais de démos. La [recette et les étalons](../../docs/TEST_SOFTWARE.md#catalogue-demozoo-tt-et-falcon)

@@ -6,13 +6,26 @@
 stdin/stdout : un **programme tiers** (serveur MCP, harnais de test, fuzzer, explorateur
 d'états) conduit la machine de façon **reproductible** — il injecte des entrées trame par
 trame, observe l'écran et quelques variables, sauvegarde puis reprend un état, recommence.
-Le protocole est au § 5 ; c'est la partie qui sert à écrire un client.
+
+Ouvrir ce document pour :
+
+- **écrire un client** : [Spécification du protocole](#spécification-du-protocole-pour-écrire-un-client) ;
+- **déboguer un programme au tuyau** (points d'arrêt, pas à pas, registres, symboles, carte de
+  chaleur) : [Commandes de débogage](#commandes-de-débogage) ;
+- **comparer NeoST à Hatari** sur un même script d'entrées :
+  [§ 9, oracle différentiel](#9-oracle-différentiel--toolsdrive_oraclepy) ;
+- **brancher un agent par MCP** : [§ 12](#12-serveur-mcp--toolsneost_mcppy).
+
+Il porte aussi le contrat de déterminisme (§ 1), les coûts mesurés (§ 2), les injections et
+les sondes de la ligne de commande (§ 3 et § 4), la boucle d'exploration sans serveur et sa
+recette datée sur Rick Dangerous (§ 6 et § 7), les pièges du headless piloté (§ 8), la
+recherche des variables d'un jeu (§ 10) et ce qu'il faut joindre à un rapport de divergence
+(§ 11).
 
 Les outils `tools/drive*.py` sont des clients d'exemple du mode serveur. Ils sont nés d'un
-premier usage, historique : brancher un moteur d'exploration d'états
+premier usage : brancher un moteur d'exploration d'états
 ([OpenDST](https://github.com/pingidentity/opendst), Yannick Lecaillez) sur un jeu Atari ST,
-façon [Go-Explore](https://www.uber.com/fr/en/blog/go-explore/) ; ils s'appelaient
-`opendst*.py` jusqu'au 5 décembre 2026.
+façon [Go-Explore](https://www.uber.com/fr/en/blog/go-explore/).
 
 ⚠ **Aucune ROM TOS ni image de jeu ne peut être fournie avec NeoST.** EmuTOS mis à part
 (livré, libre), il faut ses propres dumps. Les recettes ci-dessous nomment des fichiers qui
@@ -36,16 +49,17 @@ Tout est piloté par **`tools/drive.py`** — un verbe, le reste de la ligne pas
 
 | verbe | ce que ça fait | section |
 |---|---|---|
-| `server` | `neost-headless --server` : la machine au bout d'un tuyau | § 5 |
-| `memdiff` | **trouver les variables du jeu en RAM** par diff d'états (position, munitions…) | § 10 |
-| `explore` | boucle Go-Explore minimale (archive de cellules) | § 10 |
-| `oracle` | rejouer le même script sous NeoST **et** Hatari, comparer | § 9 |
-| `compile` | compiler un script joystick en masques (un octet par trame) | § 3 |
-| `equiv` | le verdict : le serveur rend exactement ce que rend la boucle `--frames` | § 5 |
-| `hatari` | installer l'oracle Hatari épinglé, patch NeoST appliqué | § 9 |
+| `server` | `neost-headless --server` : la machine au bout d'un tuyau | [§ 5](#5-le-mode-serveur----server) |
+| `memdiff` | **trouver les variables du jeu en RAM** par diff d'états (position, munitions…) | [§ 10](#10-trouver-les-variables-dun-jeu-et-explorer--memdiff-explore) |
+| `explore` | boucle Go-Explore minimale (archive de cellules) | [§ 10](#10-trouver-les-variables-dun-jeu-et-explorer--memdiff-explore) |
+| `oracle` | rejouer le même script sous NeoST **et** Hatari, comparer | [§ 9](#9-oracle-différentiel--toolsdrive_oraclepy) |
+| `compile` | compiler un script joystick en masques (un octet par trame) | [§ 3](#3-injecter-les-entrées) |
+| `equiv` | le verdict : le serveur rend exactement ce que rend la boucle `--frames` | [équivalence](#équivalence-avec-la-boucle---frames-vérifiée-en-ci) |
+| `hatari` | installer l'oracle Hatari épinglé, patch NeoST appliqué | [§ 9](#9-oracle-différentiel--toolsdrive_oraclepy) |
 | `doc` | où lire quoi | — |
 
-Le client Java (ou autre) est à écrire côté planner : le **contrat du protocole** est en § 5,
+Le client Java (ou autre) est à écrire côté planner : le **contrat du protocole**
+([Spécification du protocole](#spécification-du-protocole-pour-écrire-un-client)) est
 exhaustif et sans dépendance au C++ — c'est tout ce qu'il faut.
 
 ## 1. Le contrat de déterminisme
@@ -64,9 +78,8 @@ une fois pour toutes, pour toute la durée d'une campagne :
 
 **Interdit pendant une campagne** — ces options branchent le monde extérieur, donc
 l'horloge murale et le réseau, et détruisent la reproductibilité : `--slirp`,
-`--slirp-restricted`, `--modem`, `--midi-net`, `--ethernec`/`--netusbee` avec un vrai
-backend, et l'horloge de l'UltraSatan (`--ultrasatan`). Elles sont toutes **OFF par
-défaut** : il suffit de ne pas les demander.
+`--slirp-restricted`, `--modem`, `--midi-net` et `--ethernec`/`--netusbee` avec un vrai
+backend. Elles sont toutes **OFF par défaut** : il suffit de ne pas les demander.
 
 **Lecteur GEMDOS hôte (`--gemdos`)** : permis, à condition de figer aussi le dossier. Le
 chemin absolu du montage entre dans l'état, et les dates que l'invité lit (Fsfirst,
@@ -92,57 +105,67 @@ Ce test fait le vrai travail : il exécute N trames, sauvegarde, poursuit 200 tr
 **restaure et rejoue les mêmes 200 trames**. L'état re-sérialisé ET l'écran doivent être
 identiques — c'est exactement la primitive dont dépend une archive de cellules.
 
-## 2. Ce que ça vaut, mesuré
+## 2. Coûts mesurés : trame, save, load, itération
 
-Mesures relevées le 2026-09-04 sur un cœur (Linux x86-64, build Release), sur le boot d'un
-jeu réel (Rick Dangerous, 900 trames, `--fastfdc`) :
+Mesures sur un cœur (Linux x86-64, build Release), sur le boot d'un jeu réel (Rick Dangerous,
+900 trames, `--fastfdc`), relevées le 2026-09-04 ; reprise et sauvegarde d'un état
+re-mesurées le 2026-09-05 sur le code publié, machine au repos. Ce tableau fait foi pour tout
+le document.
 
 | Grandeur | Valeur |
 |---|---|
 | Une trame | **1,45 ms** (EmuTOS au bureau comme Rick Dangerous en jeu — mesuré dans les deux cas) |
 | Reproductibilité | deux exécutions → PPM **et** dump de 32 Ko de RAM au **même md5** |
 | Save-state | **1,35 Mo** en 512 Ko de RAM (non compressé) |
-| Reprise d'un état | **5,1 ms** (`load` en mémoire) — était 21,6 ms avant l'optimisation du CRC |
-| Sauvegarde d'un état | **3,1 ms** — était 10,2 ms |
+| Reprise d'un état | **5,1 ms** (`load` en mémoire) |
+| Sauvegarde d'un état | **3,1 ms** |
 | Itération « reprise + 60 trames + sauvegarde » | 5,1 + 60 × 1,45 + 3,1 ≈ **95 ms**, dont **91 %** d'émulation pure |
-
-(Mesures du 2026-09-05 sur le code publié, machine au repos ; les chiffres « était » viennent
-de la lignée précédente, même code.)
 
 Une itération d'exploration coûte donc quelques dizaines de millisecondes, dominées par
 l'émulation elle-même. Les itérations sont indépendantes : elles se parallélisent en
 lançant N processus (ou N serveurs).
 
-**Où est passé le temps.** Le `load` coûtait 21,6 ms, soit *quinze trames émulées*, pour
-un état de 1,35 Mo. La cause n'était ni le disque ni le processus : le CRC-32 du format
-était calculé **bit à bit**, et `loadState` en payait deux plus une sérialisation complète
-(le filet de sécurité qui permet de rejouer l'état courant si la restauration échoue en
-cours de route). Table de CRC + sauvegarde de filet sérialisée sans CRC — mêmes valeurs,
-même format, les états déjà écrits restent lisibles — et la reprise tombe à 3,9 ms. Le
-mode GUI (F5/F7) en profite autant.
+Valeurs d'avant la table de CRC-32 et histoire de cette optimisation :
+[CHANGELOG 0.6, « Pilotage externe déterministe de NeoST »](archive/CHANGELOG_0.6.md#pilotage-externe-déterministe-de-neost-2026-09-04).
+
+### Ce que le serveur fait gagner
+
+Itérations par seconde, un cœur :
+
+| Itération | Ligne de commande | Serveur |
+|---|---|---|
+| reprise seule | 129/s | **249/s** |
+| reprise + 5 trames | 79/s | **109/s** |
+| reprise + 60 trames + sauvegarde | 15,1/s | **16,3/s** |
+
+Rapport mesuré sur Rick Dangerous en jeu, sur une lignée du code antérieure au tableau
+ci-dessus : c'est le **rapport** entre les deux colonnes qui compte, pas les valeurs absolues.
+Le serveur gagne franchement sur les **rollouts courts** et sur les boucles qui sauvegardent
+beaucoup, et presque rien quand l'émulation domine : à 1,45 ms la trame, 60 trames coûtent
+87 ms qu'aucune tuyauterie ne fera disparaître.
 
 ## 3. Injecter les entrées
 
 ### Scripts joystick — `--joy-script N "SCRIPT"`, `--joy-script-file N FICHIER`
 
-Un token = une trame, à partir de la trame N. Grammaire complète et raisons du choix dans
-[`src/util/JoyScript.hpp`](../src/util/JoyScript.hpp) :
+Un token = une trame, à partir de la trame N : `U` `D` `L` `R` `F`, neutre `.`, combinaison
+`[UF]`, masque brut `[$88]`, répétition `TOKEN*N`. Tableau de la grammaire :
+[DEV § Débogage headless](../DEV.md#débogage-headless-loutil-n1) ; implémentation et raisons
+du choix : [`src/util/JoyScript.hpp`](../src/util/JoyScript.hpp), grammaire testée par
+`neost-selftest`. Un script fautif est **refusé avant le démarrage de la machine**, avec un
+message.
 
-| Token | Effet |
-|---|---|
-| `U` `D` `L` `R` `F` | haut, bas, gauche, droite, feu — une trame |
-| `.` | neutre, une trame |
-| `[UF]` `[DL]` | **combinaison** sur une trame : feu + direction, diagonales |
-| `[$88]` `[0x88]` | la même trame en masque brut (préfixe `$`/`0x` **obligatoire** : sans lui, `DF` est bas+feu, pas la valeur `$DF`) |
-| `TOKEN*N` | répète le token N fois **au total** (`R*30` = 30 trames à droite) |
-
-Blancs et sauts de ligne ignorés, `#` commente jusqu'à la fin de la ligne. Un script fautif
-est **refusé avant le démarrage de la machine**, avec un message — pas silencieusement
-traduit en « neutre » comme le faisait l'ancien parseur.
+⚠ Deux ruptures assumées avec l'ancien parseur : un caractère inconnu **refuse le run avant
+le boot** (il valait « neutre »), et les minuscules `u/d/l/r/f` valent la direction (elles
+valaient « neutre »). Une recette archivée avec un caractère de remplissage doit être
+réécrite avec `.`.
 
 Les combinaisons ne sont pas un confort : sans elles, un jeu d'action est injouable. Dans
-Rick Dangerous, le tir est feu+haut et la dynamite feu+bas ; l'ancien script ne posait
-qu'un bit à la fois et ne pouvait donc produire ni l'un ni l'autre.
+Rick Dangerous, le tir est feu+haut et la dynamite feu+bas. Vérifié au niveau 1, au bout de la recette du
+[§ 7](#7-recette-vérifiée--rick-dangerous-jusquen-jeu) : le feu **seul** ne fait rien à ce
+point du niveau, et `D` seul non plus — mais `[DF]` (dynamite) produit un écran distinct des
+deux, et `[$82]` donne le **même hachage** que `[DF]`, aux deux notations près. C'est la
+preuve de bout en bout que la combinaison atteint bien la machine.
 
 Autres injections datées : `--joy-at N MASQUE` (état tenu), `--keys-at N "STR"`,
 `--key-down`/`--key-up` (touche tenue), `--mouse-at N "SCRIPT"`.
@@ -179,9 +202,9 @@ c'est `--dump-at` ou `--trace`.
 Vérifié : `--probe-every 1` sur 900 trames, avec hachage de 512 Ko de RAM à chaque trame,
 rend **exactement la même capture d'écran** qu'un run sans sonde.
 
-⚠ Les journaux vont sur **stderr**, les données sur **stdout** : un pilote externe lit
-stdout au fil de l'eau (la sortie est vidée à chaque ligne). Ne pas combiner avec
-`--trace -`, qui écrit aussi sur stdout.
+⚠ Les échantillons sortent sur **stdout** (vidée à chaque ligne, pour un pilote qui lit au
+fil de l'eau), les journaux sur **stderr**. Ne pas combiner avec `--trace -`, qui écrit aussi
+sur stdout.
 
 ## 5. Le mode serveur — `--server`
 
@@ -189,55 +212,19 @@ stdout au fil de l'eau (la sortie est vidée à chaque ligne). Ne pas combiner a
 ligne sur stdin, une réponse par ligne sur stdout (`ok …` ou `err …`). Le processus vit, la
 ROM n'est chargée qu'une fois, et les états tiennent dans des **emplacements en mémoire**.
 
-| Commande | Effet |
-|---|---|
-| `hello` | identité : version, **commit et date de build**, machine, RAM, médias **montés à l'instant** (`insert`/`eject` les changent), lecteur B branché ou non |
-| `run N` | exécute N trames (≤ 10 M par commande), entrées inchangées |
-| `play SCRIPT` | script joystick (même grammaire qu'`--joy-script`) : un masque par trame |
-| `joy P1 [P0]` | état joystick **tenu** (masques hexa — `80` = feu, comme `--joy 80` et `--joy-at N 80` côté ligne de commande, désormais hexa aussi). Au démarrage du serveur, le tenu est celui que `--joy` ou `--load-state` a posé sur la machine, pas 0 |
-| `key make\|break SC` | touche, scancode ST en hexa (`39` = espace) |
-| `mouse DX DY BTN` | souris relative ; `BTN` bit 0 = gauche, bit 1 = droite |
-| `peek ADR LEN` | LEN octets (≤ 4096) en hexa, sans effet de bord — l'espace I/O `$FF8000+` se lit `$FF`, comme `--probe`. `ADR` peut être un symbole chargé |
-| `observe` | un échantillon **sans avancer d'une trame** |
-| `save N` / `load N` | emplacement d'état en mémoire (`--server-slots`, 64 par défaut). `load` reprend aussi l'état joystick **tenu au moment du `save`** : reprendre une cellule, c'est reprendre ses entrées |
-| `export N FICHIER` | grave un emplacement — le fichier est relisible par `--load-state` |
-| `import N FICHIER` | charge un fichier d'état dans un emplacement |
-| `probe SPEC` | ajoute une sonde à chaud (`NOM=ADR:LEN`) |
-| `shot FICHIER` | capture d'écran : PNG si le nom finit par `.png`, PPM sinon |
-| `slots` | occupation des emplacements |
-| `insert A\|B FICHIER` | change la disquette **à chaud** (.st/.msa/.dim/.stx), comme la main de l'utilisateur |
-| `eject A\|B` | retire la disquette (lecteur vide) |
-| `quit` | fin de session (la fin de stdin fait pareil) |
-| `break`, `watch`, `breaks`, `delete` | points d'arrêt et surveillances mémoire (§ 5, « Commandes de débogage ») |
-| `cont`, `step`, `next`, `finish` | courir jusqu'à un arrêt, pas à pas, par-dessus un appel, jusqu'au retour |
-| `regs`, `poke`, `disasm` | registres, écriture en RAM, désassemblage |
-| `symbols`, `sym` | table de symboles (exécutable TOS ou fichier `nm`) |
-| `heat` | carte de chaleur des accès mémoire |
+Commandes, réponses et bornes :
+[Spécification du protocole](#spécification-du-protocole-pour-écrire-un-client). Points
+d'arrêt, pas à pas, registres, symboles et carte de chaleur :
+[Commandes de débogage](#commandes-de-débogage).
 
 `run`, `play`, `load` et `observe` répondent avec **les champs d'observation** (`frame=`,
 `screen=`, `ram=`, sondes) : un rollout entier ne coûte qu'un aller-retour.
-
-Trois précisions de contrat : une ligne vide ou un commentaire `#` ne produit **aucune
-réponse** (un client strict requête/réponse ne doit pas en envoyer) ; `hello` est **informatif** — ses chemins peuvent contenir des
-espaces, ne pas le découper en `clé=valeur` ; et `import` remet la datation de l'emplacement
-à **0** (un fichier ne porte pas de numéro de trame), là où `save`/`load` la conservent.
-`play` pilote le port 1 et **neutralise le port 0**, comme `--joy-script`.
-
-**Options refusées** (code 2, avant le boot) : ce que seule la boucle `--frames` applique —
-entrées datées (`--keys`, `--keys-at`, `--scancode-at`, `--key-down/up`, `--joy-at`,
-`--joy-script*`, `--mouse-at`, `--disk-at`, `--reset-at`, `--button-at`), `--loopback*`,
-`--walk-mouse`, arrêts (`--break`, `--watch`, `--break-sym`, `--until-pc` : le serveur a ses
-commandes `break`, `watch` et `cont`), empreintes
-périodiques (`--state-hash-every`, `--arch-hash-every`), `--trace-from`, et les pompes
-hôte réseau. Elles étaient ignorées en silence jusqu'au 2026-11-12 ; les sorties de fin
-de run (`--screenshot`, `--save-state`…) restent seulement signalées. Un média demandé et
-introuvable (`--disk`, `--acsi`, `--sd1/2`, `--gemdos`, `--cart`) empêche le démarrage.
 
 ```
 $ printf 'hello\nplay R*20 [DF]*8\nsave 0\nrun 40\nload 0\nquit\n' \
       | ./build/neost-headless <rom> --machine st --disk <jeu> --fastfdc \
                                --probe x=1A34:2 --server
-ok neost=0.5.2 machine=st ram=512k tos=… disk=… fastfdc=1
+ok neost=… machine=st ram=512k tos=… disk=… … fastfdc=1 … commit=… built=…
 ok frame=28 screen=7520a6b0409ae583 x=0x0058
 ok bytes=1349097
 ok frame=68 screen=… x=0x0071
@@ -245,31 +232,25 @@ ok frame=28 screen=7520a6b0409ae583 x=0x0058
 ok bye
 ```
 
-**Ce que le serveur fait gagner, mesuré** (itérations par seconde, un cœur) :
+### Options refusées au démarrage
 
-| Itération | Ligne de commande | Serveur |
-|---|---|---|
-| reprise seule | 129/s | **249/s** |
-| reprise + 5 trames | 79/s | **109/s** |
-| reprise + 60 trames + sauvegarde | 15,1/s | **16,3/s** |
+Refusé avec le code 2, avant le boot : ce que seule la boucle `--frames` applique —
+entrées datées (`--keys`, `--keys-at`, `--scancode-at`, `--key-down/up`, `--joy-at`,
+`--joy-script*`, `--mouse-at`, `--disk-at`, `--reset-at`, `--button-at`), `--loopback*`,
+`--walk-mouse`, arrêts (`--break`, `--watch`, `--break-sym`, `--until-pc` : le serveur a ses
+commandes `break`, `watch` et `cont`), empreintes
+périodiques (`--state-hash-every`, `--arch-hash-every`), `--trace-from`, et les pompes
+hôte réseau. Les sorties de fin
+de run (`--screenshot`, `--save-state`…) restent seulement signalées. Un média demandé et
+introuvable (`--disk`, `--acsi`, `--sd1/2`, `--gemdos`, `--cart`) empêche le démarrage.
 
-(Rapport mesuré sur la lignée précédente, Rick Dangerous en jeu ; les valeurs absolues du
-tableau de § 2 sont plus récentes — c'est le RAPPORT qui compte ici.) Autrement dit : le
-serveur gagne franchement sur les **rollouts courts** et sur les boucles qui sauvegardent
-beaucoup, et presque rien quand l'émulation domine — ce qui est la vérité et pas une
-déception : à 1,45 ms la trame, 60 trames coûtent 87 ms qu'aucune tuyauterie ne fera
-disparaître. Le vrai gain de ce lot, pour les deux modes, vient de l'optimisation du
-CRC ci-dessus.
+### Équivalence avec la boucle `--frames`, vérifiée en CI
 
-**Le contrat, vérifié en CI.** Une session serveur rend exactement ce que rend la boucle
+Une session serveur rend exactement ce que rend la boucle
 `--frames` : mêmes champs d'observation, même capture d'écran au bit près, et un état
 `export`é se relit par `--load-state`. C'est le rôle de `tools/run_server_equiv.py`, câblé
 au palier `fast` de `run_all.py` — sans lui, une divergence entre les deux chemins
 fausserait toute l'archive d'un pilote, silencieusement, puisque les deux « marchent ».
-
-⚠ Après `play`, le dernier masque du script **reste posé** (comme la boucle `--frames`
-quand le script s'épuise) : terminer par `.` pour relâcher. `load` repose l'état joystick
-que le client tient, sinon un `joy 80` suivi d'un `load` relâcherait le feu en silence.
 
 ### Commandes de débogage
 
@@ -296,7 +277,9 @@ arrêt au milieu d'une trame se relit comme celui du bureau.
 | `heat on\|off\|clear` | `ok heat=on\|off` / `ok` | carte de chaleur des accès mémoire, attachée au serveur ; un `load` l'efface |
 | `heat top [N] [r\|w\|x\|m]` | `ok <cellule>\|<cellule>…` | les N cellules (mots de 16 bits, 10 par défaut, 1000 au plus) les plus sollicitées par type : `TYPE ADRESSE count=<n> [pc=<dernier PC>] [src=blitter\|disk\|sound\|host] [<symbole+déc>]` ; `r` lecture, `w` écriture, `x` exécution, `m` autre maître du bus |
 
-**Champs d'arrêt.** `cont`, `step`, `next` et `finish` répondent toujours par des jetons
+#### Champs d'arrêt
+
+`cont`, `step`, `next` et `finish` répondent toujours par des jetons
 d'arrêt **suivis** des champs d'observation ; `run` et `play` aussi, mais **seulement** si un
 arrêt les a interrompus — sans point d'arrêt armé, leur réponse est celle d'avant, octet
 pour octet. Les jetons d'arrêt précèdent `frame=` (un nom de sonde ne peut donc pas les
@@ -310,13 +293,17 @@ masquer) :
 | `frames` | `pc=` `[sym=]` | budget de trames épuisé sans arrêt |
 | `halted` | `pc=` | processeur figé (double faute de bus) : `cont` refuse de courir |
 
-**Compteur de trames et arrêts.** `frame=` compte les trames **finies**. Un arrêt au milieu
+#### Compteur de trames et arrêts
+
+`frame=` compte les trames **finies**. Un arrêt au milieu
 d'une trame ne la compte pas ; la commande suivante qui fait courir (`run 1` pour « avancer
 d'une trame », `cont`) la finit et la compte. Un pas qui franchit la fin de trame la compte
 aussi. Un `play` interrompu ne joue pas le reste du script.
 
-**Vérifié au palier `fast`** (`tools/run_server_equiv.py`, programme fabriqué par
-`tools/make_debug_prg.py`, lancé d'un lecteur GEMDOS hôte) : un arrêt `break` au tuyau laisse
+#### Vérification au palier `fast`
+
+`tools/run_server_equiv.py`, programme fabriqué par
+`tools/make_debug_prg.py`, lancé d'un lecteur GEMDOS hôte : un arrêt `break` au tuyau laisse
 un état **identique au bit près** à celui de `--frames N --break ADR --save-state` ; trois
 arrêts, deux pas et un `next` suivis d'un `run` donnent le même état qu'une course continue
 du même nombre de trames (mutation vérifiée : compter la trame interrompue fait échouer
@@ -339,35 +326,45 @@ ok bye
 
 ### Spécification du protocole (pour écrire un client)
 
-**Transport.** Un processus `neost-headless … --server`. Commandes sur **stdin**, une par
+#### Transport
+
+Un processus `neost-headless … --server`. Commandes sur **stdin**, une par
 ligne (terminée par `\n` ; un `\r` final est toléré). Réponses sur **stdout**, une par
 commande, vidées immédiatement. **Tout journal va sur stderr** — stdout ne porte que des
 réponses. Aucune sortie sur stdout avant la première commande.
 
-**Forme des réponses.** Exactement trois : `ok`, `ok <champs>`, `err <message>`. Une ligne
+#### Forme des réponses
+
+Exactement trois : `ok`, `ok <champs>`, `err <message>`. Une ligne
 vide ou commençant par `#` ne produit **aucune** réponse (ne pas en envoyer si le client
 compte les réponses). Un verbe inconnu répond `err unknown command '…'`.
 
-**Champs d'observation** (`run`, `play`, `load`, `observe`) — jetons `clé=valeur` séparés
+#### Champs d'observation
+
+Rendus par `run`, `play`, `load` et `observe` : jetons `clé=valeur` séparés
 par une espace, dans cet ordre : `frame=<entier>` `screen=<16 chiffres hexa>`
 `[ram=<16 chiffres hexa>]` puis une paire par sonde, `nom=0x<hexa>` (2, 4 ou 8 chiffres
 selon la longueur). Les noms de sonde ne contiennent ni espace ni `=` (refusés sinon) et
 sont uniques. `screen`/`ram` sont des FNV-1a 64 bits ; `ram` n'apparaît qu'avec `--hash-ram`.
 
-**Nombres.** Masques joystick, adresses et longueurs de `--hash-ram` : **hexadécimal**, préfixe
+#### Nombres
+
+Masques joystick, adresses et longueurs de `--hash-ram` : **hexadécimal**, préfixe
 `$` ou `0x` facultatif (`80`, `$80`, `0x80` = feu). Comptes de trames, indices d'emplacement,
 longueur de `peek`, `mouse` : **décimal strict** (le jeton entier doit être un nombre).
 Arité stricte : un argument de trop est une erreur.
 
+#### Commandes
+
 | commande | réponse | sémantique et bornes |
 |---|---|---|
-| `hello` | `ok neost=… machine=… ram=… tos=… disk=… diskb=… driveb=on\|off fastfdc=… mono=0\|1 fpu=0\|1 fpu_model=… cpu=… fast_ram_mib=… …` | Les chemins peuvent contenir des espaces. `disk` et `diskb` désignent les images montées **à l'instant**, avec `-` si le lecteur est vide. La configuration et l'identité de build sont détaillées ci-dessous. |
+| `hello` | `ok neost=… machine=… ram=… tos=… disk=… diskb=… driveb=on\|off fastfdc=… mono=0\|1 fpu=0\|1 fpu_model=… cpu=… fast_ram_mib=… …` | **Informatif** : les chemins peuvent contenir des espaces, ne pas le découper en `clé=valeur`. `disk` et `diskb` désignent les images montées **à l'instant**, avec `-` si le lecteur est vide. La configuration et l'identité de build sont détaillées ci-dessous. |
 | `run N` | `ok <champs>` | N trames, 0 ≤ N ≤ 10 000 000 ; entrées inchangées |
-| `play SCRIPT` | `ok <champs>` | grammaire § 3 ; un masque **posé avant** chaque trame ; le dernier masque **reste posé** ; le port 0 est **mis à zéro** pendant le script ; total ≤ 10 M trames ; un script fautif ne joue **rien** |
-| `joy P1 [P0]` | `ok` | état tenu jusqu'au prochain `joy`/`play` ; bits haut 01 bas 02 gauche 04 droite 08 feu 80 |
+| `play SCRIPT` | `ok <champs>` | grammaire d'`--joy-script` ([§ 3](#3-injecter-les-entrées)) ; pilote le port 1, un masque **posé avant** chaque trame ; le dernier masque **reste posé** (comme la boucle `--frames` quand le script s'épuise) : terminer par `.` pour relâcher ; le port 0 est **mis à zéro** pendant le script ; total ≤ 10 M trames ; un script fautif ne joue **rien** |
+| `joy P1 [P0]` | `ok` | masques **hexa**, comme `--joy 80` et `--joy-at N 80` ; état tenu jusqu'au prochain `joy`/`play` ; bits haut 01 bas 02 gauche 04 droite 08 feu 80. Au démarrage du serveur, le tenu est celui que `--joy` ou `--load-state` a posé sur la machine, pas 0 |
 | `key make SC` / `key break SC` | `ok` | scancode ST hexa, 01..7F (`39` = espace) |
 | `mouse DX DY BTN` | `ok` | relatif, DX/DY ∈ [−32768, 32767], BTN 0..3 (bit 0 gauche, bit 1 droite) |
-| `peek ADR LEN` | `ok <2·LEN chiffres hexa>` | 1 ≤ LEN ≤ 4096 ; adresse 24 bits, reboucle ; **sans effet de bord**, l'espace I/O `$FF8000+` se lit `FF`. Un symbole chargé l'emporte sur la lecture hexadécimale |
+| `peek ADR LEN` | `ok <2·LEN chiffres hexa>` | 1 ≤ LEN ≤ 4096 ; adresse 24 bits, reboucle ; **sans effet de bord**, comme une sonde ([§ 4](#4-observer----probe---probe-every---hash-ram)) : l'espace I/O `$FF8000+` se lit `FF`. Un symbole chargé l'emporte sur la lecture hexadécimale |
 | `observe` | `ok <champs>` | sans avancer |
 | `save N` | `ok bytes=<taille>` | emplacement 0 ≤ N < `--server-slots` (64 par défaut, max 4096) ; mémorise l'état, la trame **et le joystick tenu**. `err save: <motif>` sinon — notamment pendant un blit HOG à cheval sur la fin de trame (instruction garée, `The CPU is halted by a blitter transfer…`) : réessayer après quelques `run` |
 | `load N` | `ok <champs>` | restaure les trois ; `err load: <motif>` si vide ou refusé (CRC, version, ROM, machine…) — la machine reste intacte. Pendant une instruction garée, l'état entier est validé, puis l'instruction est **abandonnée** (comme un reset) et l'état chargé ; refusé, l'instruction continue |
@@ -376,11 +373,13 @@ Arité stricte : un argument de trop est une erreur.
 | `probe NOM=ADR:LEN` | `ok` | ajoute une sonde (LEN 1, 2 ou 4) ; nom ≤ 64 caractères, unique |
 | `shot FICHIER` | `ok` | capture PNG si `FICHIER` finit par `.png` (casse indifférente), PPM (P6) sinon |
 | `slots` | `ok used=<n>/<max> bytes=<total>` | |
-| `insert A\|B FICHIER` | `ok drive=<A\|B> path=<FICHIER>` | aucune trame ne passe. Arme la fenêtre de changement de média d'Hatari (**WPRT forcé 18 VBL**), que le TOS lit pour remarquer l'échange (`Mediach`). `err` si l'image est illisible (le lecteur reste **tel quel**) ou si B est débranché (`--drive-b off`). ⚠ Laisser passer **≥ 40 trames** avant que le programme ne touche le lecteur : le TOS ne lit WPRT de A que toutes les 16 VBL, et un accès < 0,5 s après le précédent pendant que WPRT est haut lui fait conclure « pas de changement » (EmuTOS `flop_mediach`, comme Atari TOS). Les écritures suivent `--disk-ro` |
+| `insert A\|B FICHIER` | `ok drive=<A\|B> path=<FICHIER>` | change la disquette **à chaud** (.st/.msa/.dim/.stx/.ipf), comme la main de l'utilisateur ; aucune trame ne passe. Arme la fenêtre de changement de média d'Hatari (**WPRT forcé 18 VBL**, [D] Hatari `floppy.h:20` et `floppy.c:475-501` @ f0736b24), que le TOS lit pour remarquer l'échange (`Mediach`). `err` si l'image est illisible (le lecteur reste **tel quel**) ou si B est débranché (`--drive-b off`). ⚠ Laisser passer **≥ 40 trames** avant que le programme ne touche le lecteur : le TOS ne lit WPRT de A que toutes les 16 VBL ([D] Hatari `fdc.c:217-221` @ f0736b24, qui rapporte le code du TOS 1.02 FR entre `$FC1BC4` et `$FC1EBC` : un lecteur testé toutes les 8 VBL, donc chacun toutes les 16 avec deux lecteurs ; ROM non relue ici), et un accès < 0,5 s après le précédent pendant que WPRT est haut lui fait conclure « pas de changement » (EmuTOS `flop_mediach`, comme Atari TOS ; [E] ni version ni adresse : à remplacer par `bios/floppy.c` d'EmuTOS à une révision nommée et par l'adresse de la routine dans une ROM Atari désassemblée). Les écritures suivent `--disk-ro` |
 | `eject A\|B` | `ok drive=<A\|B> path=-` | même fenêtre (WPRT forcé), puis lecteur vide (le TOS lit « Drive not ready ») |
 | `quit` | `ok bye` | alias `exit` ; puis le processus sort (code 0) ; une fin de stdin fait pareil |
 
-**Identité de `hello`.** `ram` indique la ST-RAM, `fast_ram_mib` la RAM rapide en Mio et
+#### Identité de `hello`
+
+`ram` indique la ST-RAM, `fast_ram_mib` la RAM rapide en Mio et
 `cpu` le modèle du processeur. Le Falcon à 68040 ou 68LC040 ajoute `cpu_mhz`.
 `fpu` indique la présence de l'unité de calcul et `fpu_model` son modèle, ou `-` en
 son absence. `cart`, `gemdos`, `acsi` et `fdcseed` valent `-` en l'absence du
@@ -390,17 +389,25 @@ périphérique ou de la graine correspondante. `quartz` (`pal`, `32042`, `32216`
 ou `nogit` hors dépôt. `built` est en ISO 8601 sans espace. Un banc compare `commit`
 à `git rev-parse --short=12 HEAD` pour refuser un binaire périmé.
 
-**Compteur de trames.** Il part de 0 au démarrage (ou après `--load-state`), avance de 1 par
+#### Compteur de trames
+
+Il part de 0 au démarrage (ou après `--load-state`), avance de 1 par
 trame émulée, et **est restauré par `load`** : la trame publiée après un `load` est celle du
 `save`. C'est ce qui rend la datation des cellules comparable d'une branche à l'autre.
 
-**Cadrage de `shot` en basse résolution ST/STE.** Avec les bordures, la zone de 320 × 200
+#### Cadrage de `shot` en basse résolution ST/STE
+
+Avec les bordures, la zone de 320 × 200
 commence à x = 48 et y = hauteur − 247, soit y = 38 à 50 Hz (416 × 285, neuf lignes de fond
 supplémentaires en haut) et y = 29 à 60 Hz (416 × 276). Les coordonnées partent de zéro.
 
-**Médias et états.** Un save-state ne contient **pas** la disquette (ni son contenu ni son chemin, comme `--save-state`) : `load` après un `insert` reprend la machine **avec la disquette montée maintenant**. Pour rejouer une cellule, rejouer aussi ses `insert`.
+#### Médias et états
 
-**Destinations des sorties.** Le headless réserve les chemins de la ROM, de la cartouche et
+Un save-state ne contient **pas** la disquette (ni son contenu ni son chemin, comme `--save-state`) : `load` après un `insert` reprend la machine **avec la disquette montée maintenant**. Pour rejouer une cellule, rejouer aussi ses `insert`.
+
+#### Destinations des sorties
+
+Le headless réserve les chemins de la ROM, de la cartouche et
 des images de média déclarées, y compris les disquettes prévues par `--disk-at`. Un conflit
 avec une trace, une capture ou une autre sortie fixe est refusé avec le code 2 avant
 l'ouverture de la sortie. Les captures périodiques vérifient chaque chemin calculé.
@@ -411,16 +418,21 @@ protection couvre l'archive et l'image montée. Le compagnon `.wd1772` qui conti
 extension. Ces contrôles s'appliquent avec ou sans
 `--disk-ro`, qui garde les écritures invitées de la disquette en RAM.
 
-**Garanties.** Une même séquence de commandes, sur un même binaire et une même configuration
+#### Garanties
+
+Une même séquence de commandes, sur un même binaire et une même configuration
 (§ 1), rend des réponses **identiques octet pour octet** — y compris à travers
 `save`/`load`/`export`/`import` (vérifié par `equiv`, dont le verdict est mutation-testé).
 Une commande en erreur ne modifie **ni** la machine **ni** les emplacements. Si le client
 meurt, le serveur sort proprement (EPIPE) ; si stdout devient inutilisable (disque plein),
 il sort avec un code ≠ 0 au lieu de répondre dans le vide.
 
-**Coûts** (§ 2) : ~1,45 ms la trame, ~5 ms un `load`, ~3 ms un `save`, ~0,5 ms un `observe`
-(hachage de l'écran), 25 µs de plancher par commande. Un `run`/`play` long **bloque** la
-réponse d'autant : prévoir le délai côté client, pas de délai d'attente court.
+#### Coûts
+
+Trame, `save`, `load` et itération : [§ 2](#2-coûts-mesurés--trame-save-load-itération). S'y
+ajoutent ~0,5 ms pour un `observe` (hachage de l'écran) et 25 µs de plancher par commande. Un
+`run`/`play` long **bloque** la réponse d'autant : prévoir le délai côté client, pas de délai
+d'attente court.
 
 ### Paralléliser
 
@@ -441,23 +453,25 @@ with ProcessPoolExecutor(max_workers=8) as ex:
 ```sh
 # 1. Une fois : atteindre le point de départ et le graver
 ./build/neost-headless <rom> --machine st --disk <jeu> --fastfdc \
-    --frames 32000 <injections de boot> --save-state cell0.sav
+    --frames 32000 <injections de boot> --save-state cell0.state
 
 # 2. N fois : reprendre une cellule, jouer un rollout, observer
 ./build/neost-headless <rom> --machine st --disk <jeu> --fastfdc \
-    --load-state cellK.sav --frames 120 \
+    --load-state cellK.state --frames 120 \
     --joy-script 0 "R*40 [DF]*8 .*72" \
     --probe-every 10 --probe x=1A34:2 --hash-ram 1A00:200 \
-    --save-state cellK+1.sav
+    --save-state cellK+1.state
 ```
 
-Après `--load-state`, **le compteur de trames repart à 0** : `--joy-script 0 …` est donc
-relatif au point de reprise, et toutes les injections datées le sont aussi.
+Les injections datées sont **relatives au point de reprise** (`--joy-script 0 …` part de
+l'état chargé) : après `--load-state`, le compteur de trames repart à 0
+([Compteur de trames](#compteur-de-trames)).
 
 ## 7. Recette vérifiée — Rick Dangerous jusqu'en jeu
 
-Reproduite le 2026-09-04, `machine=st`, `tos102uk`, image `disks/st/Rick Dangerous
-(1989)(Core Design - Firebird)[cr TDA][m EMT][t +4].st` (non redistribuable) :
+Exemple **daté** : reproduit le 2026-09-04, `machine=st`, `tos102uk`, image `disks/st/Rick
+Dangerous (1989)(Core Design - Firebird)[cr TDA][m EMT][t +4].st` (non redistribuable). Les
+trames absolues dépendent du timing de la révision : les recaler avant de s'y fier.
 
 | Trame | Action | Écran obtenu |
 |---|---|---|
@@ -466,23 +480,23 @@ Reproduite le 2026-09-04, `machine=st`, `tos102uk`, image `disks/st/Rick Dangero
 | 10000→22000 | `--keys-at <f> " "` tous les 2000 | l'intro passe la main au jeu (**Hall of Fame**) |
 | 26000 | `--joy-script-file 26000 pulse.joy` (feu pulsé : `.*36 F*4` répété) | **niveau 1 en jeu** vers la trame 32000 |
 
-Coût : ~40 s pour les 32 000 trames. On grave alors `--save-state rick_l1.sav`, et toute
+Coût : ~40 s pour les 32 000 trames. On grave alors `--save-state rick_l1.state`, et toute
 l'exploration repart de là en ~60 ms par itération.
 
-Le feu **seul** ne fait rien à ce point du niveau, et `D` seul non plus — mais `[DF]`
-(dynamite) produit un écran distinct des deux, et `[$82]` donne le **même hachage** que
-`[DF]`, aux deux notations près. C'est la preuve de bout en bout que la combinaison
-atteint bien la machine.
-
-## 8. Pièges connus
+## 8. Pièges du headless en mode piloté
 
 - `--shot-every N PRÉFIXE` prend **deux** arguments : intercaler une autre option entre les
   deux fait passer le préfixe pour l'option et la ROM pour autre chose.
 - `--dump-at` lit par `bus.read8`, contrairement aux sondes `--probe` (`peek8`) : il relit
-  les puces (palette comprise), effets de bord MMIO inclus. Depuis le 2026-10-20, une faute
-  de bus hors instruction (`$FF8604` en octet, `$FF9200`) ne termine plus le processus.
+  les puces (palette comprise), effets de bord MMIO inclus. Une faute de bus hors
+  instruction (`$FF8604` en octet, `$FF9200`) ne termine pas le processus.
 - La ROM fixe la fréquence de balayage : suffixe `us` → 60 Hz NTSC, `uk`/`fr`/`de`/`es` →
   50 Hz PAL. Ça change l'image ET le nombre de trames par seconde de jeu.
+  [C] En-tête TOS, mot `os_conf` à l'offset `$1C`, bit 0 = 1 en PAL et 0 en NTSC : relu sur les
+  ROM TOS 1.00 à 2.06 US (`$0000`), UK (`$0007`) et FR (`$0005`), EmuTOS `us` et `fr` de même
+  (`src/core/Machine.cpp`, `resolveQuartz`) ; TOS 1.04 DE `$0003` (`src/core/TosChoice.cpp`).
+  [C] pour `es` : mot `$1C` = `$0009` sur les images locales TOS 1.04, 1.06 et 2.05 ES (`roms/`,
+  hors Git), bit 0 à 1.
 - Un save-state ne se relit qu'avec **la même configuration machine** (type, RAM, ROM).
 
 ## 9. Oracle différentiel — `tools/drive_oracle.py`
@@ -531,52 +545,45 @@ mais les machines en sortent à des trames différentes, et toutes les entrées 
 datées en absolu, arriveraient sinon décalées — les deux trajectoires de jeu divergent
 alors pour de bon, sans qu'aucune divergence d'émulation soit en cause.
 
-⚠ **Limite mesurée, à connaître avant d'accuser l'émulateur.** Le décalage n'est pas
-constant : il **saute à chaque chargement disque** — Hatari charge plus vite, `--fastfdc`
-des deux côtés n'étant pas la même approximation. Graine 1, Super Sprint, **sans aucune
-entrée** :
+### Limite : le décalage saute à chaque chargement disque
+
+⚠ À connaître avant d'accuser l'émulateur. Le décalage n'est pas constant : il **saute à
+chaque chargement disque** — Hatari charge plus vite, `--fastfdc` des deux côtés n'étant pas
+la même approximation. Conséquence : une comparaison n'est fiable que si l'ancre et la cible
+ne sont **pas séparées par un chargement**.
+
+Graine 1, Super Sprint, **sans aucune entrée** — tableau **à re-mesurer** :
 
 | trame NeoST | 600 | 1000 | 1500 | 2000 | 2500 |
 |---|---|---|---|---|---|
 | décalage Hatari | −7 | −11 | −110 | −200 ⚠ | *aucune trame identique* |
 
-⚠ Tout ce tableau a été mesuré contre un oracle **non épinglé** (`981f291`, sept semaines
-plus vieux que l'épingle `f0736b2`, avec un `fdc.c` différent de 176 lignes — là où la dérive
-saute) : à refaire contre l'épingle. Et le point **−200 à la trame 2000** vaut exactement la
-demi-fenêtre utilisée (±200) : il a été
-mesuré AVANT que l'outil ne détecte les ancres statiques, et peut n'être que l'artefact décrit
-ci-dessus. À re-mesurer avec la version actuelle ; les trois premiers points (≠ −scan) ne sont
-pas concernés.
+Deux réserves sur ce tableau :
 
-Conséquence : une comparaison n'est fiable que si l'ancre et la cible ne sont **pas séparées
-par un chargement**.
+- il a été mesuré contre un oracle **non épinglé** (`981f291`, sept semaines plus vieux que
+  l'épingle d'alors, `f0736b2`, avec un `fdc.c` différent de 176 lignes — là où la dérive
+  saute) : à refaire contre l'épingle de `tools/setup_hatari.sh` ;
+- le point **−200 à la trame 2000** vaut exactement la demi-fenêtre utilisée (±200) : il a été
+  mesuré AVANT que l'outil ne détecte les ancres statiques, et peut n'être que l'artefact
+  `−scan` décrit à la passe A. Les trois premiers points (≠ −scan) ne sont pas concernés.
 
-**Deux points de mesure qu'il faut lire pour ce qu'ils sont — des mesures, pas des
-verdicts d'émulation :**
+Au-delà d'un chargement, aucune trame identique n'a été trouvée — des mesures, **pas** des
+divergences d'émulation établies : trame 2500 sans entrée, 901 images (±450), la plus proche
+à 305 px (0,27 % de la zone comparée, écart localisé sur 22 scanlines de 16 px) ; trame 3400
+en pleine course, 601 images (±300), la plus proche à 587 px, au centre de la fenêtre. Détail
+et lecture de ces deux points :
+[archive](archive/ORACLE_SUPER_SPRINT_2026-09.md).
 
-- trame 2500, sans entrée : aucune trame identique sur **901 images** (±450) ; la plus
-  proche à **305 px** (0,27 % de la zone comparée), et l'écart est *localisé* — 22
-  scanlines de 16 px, soit un petit élément animé déphasé, pas un défaut de rendu réparti.
-  Soit le décalage a dépassé la fenêtre, soit les deux programmes ne sont plus dans le même
-  état après avoir chargé à des vitesses différentes. Ce n'est **pas** une divergence
-  d'émulation établie ;
-- même chose en pleine course (trame 3400, script de conduite, ±300 soit 601 images) :
-  aucune identique, la plus proche à 587 px, et **au centre de la fenêtre** — un simple
-  décalage de numérotation ferait chuter l'écart autour d'une trame précise. Entre l'ancre
-  (au titre) et la cible il y a un chargement de piste : les entrées de conduite tombent
-  donc à des instants-programme différents, ce qui suffit à expliquer deux courses
-  différentes.
-
-Pour aller au-delà, il faudrait **réancrer après le chargement** (feu au titre, puis
-réalignement sur l'écran d'attente, puis conduite) : l'outil ne sait aujourd'hui aligner
-que sur une trame sans entrée.
+L'outil ne sait aligner que sur une trame sans entrée : il ne réancre pas après un
+chargement. Restes au [TODO](../TODO.md) : « Dérive NeoST↔Hatari de Super Sprint à re-mesurer
+contre l'épingle » et « Oracle différentiel : réancrer après un chargement ».
 
 **L'oracle sait échouer** — sans quoi un « IDENTIQUE » ne vaudrait rien. Contrôle négatif
 fait : NeoST avec le script de tir contre Hatari **sans** script, sur 241 trames de
 fenêtre, aucune trame identique (la plus proche à 2 280 px). Avec le script des deux
 côtés, **0 px**.
 
-## 10. Outils — `memdiff`, `explore`
+## 10. Trouver les variables d'un jeu et explorer — `memdiff`, `explore`
 
 ### Trouver les variables du jeu — `tools/drive_memdiff.py`
 

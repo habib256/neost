@@ -968,7 +968,7 @@ async function main() {
     Module.ccall('neost_screenshot', null, [], []);
   })`);
   // Premier chargement à froid : octets compressés demandés avant « prêt » (gzip niveau 9,
-  // comme les chiffres du CHANGELOG), temps jusqu'à « prêt » et jusqu'au bureau.
+  // comme les chiffres de docs/archive/CHANGELOG_0.7.md, entrée 0.7.8 du 2026-12-17), temps jusqu'à « prêt » et jusqu'au bureau.
   let coldRuns = 0;
   async function coldLoad(srvG, query, { maxMs = 60000 } = {}) {
     const baseG = `http://127.0.0.1:${srvG.address().port}`;

@@ -23,9 +23,11 @@
 #  DEUX NIVEAUX, et c'est délibéré :
 #    · DOCUMENTS VIVANTS (TODO.md, DEV.md, docs/*.md) → ERREUR. Ils décrivent
 #      l'état ACTUEL du code ; une ancre morte y est un mensonge.
-#    · CHANGELOG.md → AVERTISSEMENT seulement. C'est un registre DATÉ : une entrée
-#      de juillet a le droit de citer un symbole renommé depuis, et la réécrire
-#      falsifierait l'histoire.
+#    · CHANGELOG.md et ses archives docs/archive/CHANGELOG_*.md → AVERTISSEMENT
+#      seulement. C'est un registre DATÉ : une entrée de juillet a le droit de citer
+#      un symbole renommé depuis, et la réécrire falsifierait l'histoire. Les versions
+#      closes ont quitté CHANGELOG.md le 2027-01-01 ; leurs archives restent lues ici,
+#      sinon ce texte ne serait plus contrôlé du tout.
 #
 #  Les symboles cités À DESSEIN comme inexistants (une phrase qui parle justement
 #  d'une ancre morte) vont dans ALLOWLIST, avec leur raison.
@@ -44,8 +46,11 @@ ROOT = Path(__file__).resolve().parent.parent
 LIVING = ["TODO.md", "DEV.md", "README.md"] + sorted(
     str(p.relative_to(ROOT)) for p in (ROOT / "docs").glob("*.md")
 )
-# Registre daté : avertissement seulement (cf. en-tête).
-HISTORICAL = ["CHANGELOG.md"]
+# Registre daté : avertissement seulement (cf. en-tête). Les séries closes du CHANGELOG
+# sont archivées une par fichier ; le motif les prend toutes, y compris les prochaines.
+HISTORICAL = ["CHANGELOG.md"] + sorted(
+    str(p.relative_to(ROOT)) for p in (ROOT / "docs" / "archive").glob("CHANGELOG_*.md")
+)
 
 # Symboles cités VOLONTAIREMENT alors qu'ils n'existent pas — la phrase parle
 # justement de leur disparition. Toute entrée doit porter sa raison.
@@ -54,7 +59,8 @@ ALLOWLIST = {
     #  § A7 a disparu avec la réorganisation du TODO ; entrée retirée car plus rien ne
     #  cite ce symbole.)
     "DmaSound::onFrameEnd":
-        "CHANGELOG.md : cité dans une phrase qui dit explicitement « qui n'existent pas ».",
+        "docs/archive/CHANGELOG_0.5_et_avant.md, entrée du 2026-08-19 : cité dans une phrase qui dit "
+        "explicitement « qui n'existent pas ».",
 }
 
 ANCHOR_RE = re.compile(

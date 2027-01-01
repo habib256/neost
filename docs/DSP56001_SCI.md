@@ -7,7 +7,13 @@ Le *Falcon030 Toolkit* v1.1, Hardware.26 [B], déconseille même de compter
 sur les registres du SCI. NeoST modélise le DSP56001 équipé du SCI interne.
 Le connecteur externe expose le SSI, une autre interface.
 
-## Dix vérifications du 29 décembre 2026
+Ce document donne les dix règles du manuel Motorola contrôlées par le banc,
+les limites du modèle avec les mesures qui les trancheraient, la sonde
+`SCIPROBE.PRG` à lancer sur un Falcon de série et l’écart du SCI avec Hatari.
+
+## Trames et états du SCI : dix règles du manuel vérifiées par testSciFrames et testSciIdleLine
+
+Contrôle du 29 décembre 2026.
 
 [B] Motorola, *DSP56000/DSP56001 Digital Signal Processor User’s Manual*,
 1990, chapitre 11, fichier local `extern/datasheets/DSP56000_DSP56001_UM_1990.pdf`,
@@ -28,7 +34,10 @@ Les essais vérifient le modèle sans constituer des mesures sur silicium.
 | 9 | § 11.2.2.2.4, § 11.2.5 et fig. 11-33. Dix ou onze bits hauts suffisent au repos. | Réveil avant un départ contigu. La demande SRIINT masquée par ILIE est livrée une seule fois après démasquage. |
 | 10 | § 11.2.2.2.2 et fig. 11-13. Le transfert dépend de l’horloge sélectionnée. | Sans front externe, STX reste en attente. Le retour à l’horloge interne livre le mot. |
 
-## Limites du modèle
+## Limites du modèle et mesures à faire sur Falcon et sur DSP
+
+Ces mesures sont suivies au [TODO](../TODO.md) § 10, item « DSP56001 et
+Crossbar », sous-item « SCI du DSP ».
 
 - [F] Vérifier sur Falcon le niveau de RXD et l’absence de fronts SCLK parasites.
   Sur plusieurs démarrages, relever SSR au repos, puis TDRE après écriture de STX
@@ -43,6 +52,8 @@ Les essais vérifient le modèle sans constituer des mesures sur silicium.
 - [F] Mesurer sur le même montage la longueur des mots pour WDS 001, 011 et 111
   (réservés, modélisés sur dix bits). Lire STXA après des motifs différents sur le
   bus pour éprouver la valeur zéro renvoyée par NeoST.
+
+## Rejouer les contrôles
 
 Pour reproduire les contrôles, compiler avec `cmake --build build`, puis lancer
 `SDL_AUDIODRIVER=dummy SDL_AUDIO_DRIVER=dummy ./build/neost-selftest`.
@@ -61,7 +72,7 @@ Noter la révision de carte mère, le marquage du DSP, la version de TOS et
 répéter après plusieurs mises sous tension. Un tiret double signale un délai
 dépassé sur le port hôte.
 
-| Colonne | Octet de poids faible lu | NeoST v110 |
+| Colonne | Octet de poids faible lu | NeoST |
 |---|---|---|
 | RE off | SSR après 1 024 NOP avec RE à zéro | 03 |
 | on | SSR immédiatement après validation de RE | 0B |
@@ -74,14 +85,19 @@ Les valeurs sont hexadécimales. Le bit 3 de SSR indique IDLE, le bit 1
 TDRE et le bit 0 TRNE. Un TDRE à zéro sur cette fenêtre borne le nombre
 de fronts utiles, sans prouver leur absence. L’essai STXA ne lit qu’un
 motif. Aucun des six résultats de NeoST ne constitue un relevé matériel.
+Ils ont été notés avec l’état sauvegardé v110 (`kStateVersion`, trame SCI et BREAK en attente).
+`python3 tools/make_falcon_sci_probe.py --check` rejoue la sonde et échoue si
+NeoST ne rend plus ces six octets.
 
 ## Comparaison différentielle
 
-Avant les [changements du port hôte](DSP56001_HI.md), le 29 décembre, avec Hatari `36a8acf0`, le banc `tools/dsp_lockstep/build.sh`
-puis `build/dsp_lockstep/dsp_lockstep --seeds 150 --insns 5000` relève
-2 703 instructions divergentes sur 37 749. Le rapport est identique à celui
-du cœur NeoST `5dc51117b` compilé avec le même script de liaison.
-Le premier écart concerne le bit 13 du masque des interruptions mémorisées.
+Le banc `tools/dsp_lockstep`, sa commande et le compte du modèle actuel contre Hatari `36a8acf0`
+sont dans [Contrôle différentiel](DSP56001_HI.md#contrôle-différentiel). Propre au SCI : le rapport
+du 29 décembre, antérieur aux changements du port hôte, relève 2 703 instructions divergentes
+sur 37 749 (`--seeds 150 --insns 5000`). Il est identique à celui du cœur NeoST `5dc51117b`
+compilé avec le même script de liaison
+([CHANGELOG](../CHANGELOG.md#falcon-port-hôte-du-dsp--sonde-hiprobe-contrôle-différentiel-et-banc-dsp_lockstep-2026-12-29)).
+Son premier écart concerne le bit 13 du masque des interruptions mémorisées.
 [D] Hatari `36a8acf0`, `src/falcon/dsp_core.h:176` et `dsp_core.c:619`
 initialisent le masque à $8004C00E. NeoST retient $8004E00E pour mémoriser
 IDLE (passe 9). Cette différence explique le premier écart uniquement.

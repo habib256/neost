@@ -2,7 +2,14 @@
 
 APK **arm64-v8a**, Android 5.0 (API 21) minimum. `./build_apk.sh [debug|release]`.
 
-## Ce que c'est (et ce que ce n'est pas)
+À ouvrir pour toucher à `src/android`, construire l'APK ou l'essayer sans appareil. Dans l'ordre
+d'usage : [Construire](#construire) et ses [pièges](#pièges-de-build--jdk-jlink-gradle), puis
+[Essayer sur l'émulateur Android](#essayer-sur-lémulateur-android) (l'APK entier) et
+[Valider le cœur arm64 sous QEMU](#valider-le-cœur-arm64-sous-qemu). Le reste décrit le frontend :
+ROM et réglages des machines, fichiers `files/data/*.cfg` (`rom.cfg`, `machine.cfg`,
+`keyboard.cfg`, `dongles.cfg`), menu, dossiers de disquettes, données embarquées et signature.
+
+## Architecture : frontend SDL2/GLES 2 calqué sur le web
 
 C'est un **troisième frontend**, calqué sur le **web** et non sur le GUI de bureau —
 et ce n'est pas un choix esthétique : le GUI de bureau (`src/gui/`) rend en OpenGL **mode immédiat**
@@ -18,16 +25,13 @@ SDL2 fournit ce que GLFW ne sait pas faire ici : fenêtre, contexte GLES, cycle 
 (mise en veille), tactile, manettes et sortie audio. Il est **vendorisé mais non
 commité** (`extern/SDL2`, comme Hatari) — `fetch_sdl.sh` le récupère.
 
-**État actuel** : la machine démarre sur EmuTOS, l'image et le son sont là, la souris
-se pilote au doigt, une manette physique tient le port joystick 1, et un **menu**
-permet de changer de disquette et de **ROM système** — donc de machine : ST, STE, et
-depuis le 2026-12-04 **TT030** et **Falcon030** —, de redémarrer et
-d'envoyer des touches. Pas encore de stick virtuel. Un clavier physique
-(Bluetooth, USB) est relayé au ST menu fermé : symbolique d'abord, selon le pays du TOS
-(`gui/StKeysSymbolic`, tables partagées avec le bureau), positionnel sinon. Clavier,
-tactile et changement de ROM ont été **exécutés sur l'émulateur Android arm64 (API 36)**
-le 2026-11-12 (§ *Essayer sur l'émulateur Android*) — toujours jamais sur un appareil
-réel.
+**État actuel** : ST, STE, TT030 et Falcon030 démarrent sur EmuTOS avec image et son ; souris au
+doigt, manette physique sur le port joystick 1, menu (disquette, ROM système donc machine,
+redémarrage, touches). Un clavier physique (Bluetooth, USB) est relayé au ST menu fermé :
+symbolique d'abord, selon le pays du TOS (`gui/StKeysSymbolic`, tables partagées avec le bureau),
+positionnel sinon. Clavier, tactile et changement de ROM ont été joués sur l'émulateur Android
+arm64 (API 36, § *Essayer sur l'émulateur Android*), jamais sur un appareil réel ; ce qui manque
+(stick virtuel…) : § *Reste à faire*.
 
 ## La ROM système
 
@@ -41,13 +45,16 @@ lecture du choix) — l'EmuTOS 512 Ko sert deux machines :
 | `etos192fr` | ST, 1 Mo | 50 Hz | FR (AZERTY) |
 | `etos256us` | STE, 1 Mo | 60 Hz | US |
 | `etos256fr` | STE, 1 Mo | 50 Hz | FR (AZERTY) |
-| `etos512us` | TT030 ou Falcon030 (experimental) | moniteur | US |
-| `etos512fr` | TT030 ou Falcon030 (experimental) | moniteur | FR (AZERTY) |
+| `etos512us` | TT030 | moniteur | US |
+| `etos512fr` | TT030 | moniteur | FR (AZERTY) |
+| `etos512us` | Falcon030 | moniteur | US |
+| `etos512fr` | Falcon030 | moniteur | FR (AZERTY) |
 
 Choisir une ROM **redémarre à froid** (autre OS : RAM, retour arrière et touches tenues
 sont vidés) ; la disquette reste dans le lecteur. Le profil est celui de l'entrée (puis
 `adjustMachineForTos` comme les autres frontends), la RAM celle du profil, le quartz
-celui du headless (`resolveQuartz` : l'oscillateur de 32,215905 MHz sur le TT), et le
+celui du headless (`resolveQuartz` : l'oscillateur de 32,215905 MHz sur le TT — [B] Atari, schéma
+TT030/32 C301762-001, 7 mai 1990, feuille 2 : U203 « 32215905Hz » → CLK32, SHA-256 e9c28f0e…), et le
 **pays du clavier physique** est relu dans l'en-tête de la nouvelle ROM. Le choix est
 gardé dans `files/data/rom.cfg` (« `etos512fr.img falcon` » : le fichier et la machine ;
 un nom seul, écrit par un APK antérieur, désigne la première entrée de ce fichier ; tout
@@ -56,7 +63,8 @@ autre contenu ramène `etos192us`) et repris au lancement suivant.
 ### Réglages du TT030 et du Falcon030
 
 Sous la liste des ROM, sept rangées : **RAM**, **MONITOR** et **SOUND** de chaque
-profil, et **TT030 FAST RAM** (aucune, 4 ou 16 Mo de TT-RAM, lue au démarrage). Taper une rangée ouvre la liste de ses valeurs, comme la page DONGLES.
+profil, et **TT030 FAST RAM** (aucune, 4, 16, puis 32 à 1 024 Mo de TT-RAM pour les cartes de tiers, lue au démarrage ;
+`kTtFastRamMiB[] = {0, 4, 16, 32, 64, 128, 256, 512, 1024}` dans `src/android/AndroidRoms.hpp`). Taper une rangée ouvre la liste de ses valeurs, comme la page DONGLES.
 
 | Réglage | TT030 | Falcon030 |
 |---|---|---|
@@ -71,29 +79,27 @@ prochain démarrage. La sortie écoutée change à chaud. Les valeurs vivent dan
 (`tt_mem=4m`, `falcon_monitor=rgb`, `falcon_output=speaker`…) ; une clé ou une valeur
 inconnue est ignorée. Pas de coprocesseur.
 
-**Page DRIVES** (bouton du menu, TT030 et Falcon030) : le disque dur (cible SCSI 0 du TT,
+### Page DRIVES : disque dur et disque compact
+
+Bouton du menu, TT030 et Falcon030 : le disque dur (cible SCSI 0 du TT,
 IDE maître du Falcon) et le disque compact (cible SCSI 6, `.iso` ou `.cue` avec ses `.bin`)
 se choisissent parmi les images du dossier d'import. Un disque dur redémarre la machine ;
 le premier disque compact branche le lecteur et la redémarre, les suivants s'insèrent à
 chaud. L'Atari écrit dans l'image de disque dur. Clés `tt_fast_ram=`, `tt_hd=`,
 `falcon_hd=` et `cd=` de `machine.cfg`. La TT-RAM va de 4 à 1 024 Mio (au-delà de 16, cartes
-de tiers, comme le GUI et `neost.cfg`, 2026-12-05) ; `tt_fast_ram=` suit la grammaire de
+de tiers, comme le GUI et `neost.cfg`) ; `tt_fast_ram=` suit la grammaire de
 `neost.cfg` (`16M` vaut `16m`), une taille absente du menu est ignorée. La mémoire de
 l'appareil et chaque état sauvé portent toute la TT-RAM. Non essayé sur l'émulateur ni sur un appareil (item
 TODO « TT030 et Falcon030 hors du bureau : essais réels »).
 
-**Image.** Le tampon du VIDEL et du TT change de taille avec le mode (320 × 200 à
+### Image : taille du tampon et aspect
+
+Le tampon du VIDEL et du TT change de taille avec le mode (320 × 200 à
 1280 × 960, couleurs vraies comprises) ; la texture GLES2 est réallouée à chaque
 changement, et l'aspect suit la règle du web et de la borne (≤ 480 px de large ou
-≤ 300 lignes : pixels doublés) — 320 × 480 et 640 × 480 sortent en 4:3. Avant le
-2026-12-04, l'aspect était celui du tampon brut, et la moyenne résolution du ST
-(640 × 200) sortait deux fois trop large. Un tampon plus grand que
+≤ 300 lignes : pixels doublés) — 320 × 480 et 640 × 480 sortent en 4:3, et la moyenne
+résolution du ST (640 × 200) n'est pas deux fois trop large. Un tampon plus grand que
 `GL_MAX_TEXTURE_SIZE` est signalé dans le logcat au lieu d'un écran noir muet.
-
-Le **bouton Retour** d'Android (et le geste de bord, le clic droit sous DeX/ChromeOS)
-est piégé (`SDL_HINT_ANDROID_TRAP_BACK_BUTTON`) : il **ouvre et ferme le menu**, il ne
-quitte jamais — on ne sort que par `QUIT`. Ne pas le confondre avec le `REWIND` du
-menu, qui recule la machine.
 
 ### Vrai processeur du clavier
 
@@ -103,26 +109,31 @@ ROM...* (*REPLACE...* une fois fournie) ouvre le sélecteur de fichiers d'Androi
 (`ACTION_OPEN_DOCUMENT`, aucune permission). Cette ROM appartient à Atari : l'APK ne la contient
 jamais (liste blanche de `stage_assets.sh`, contrôle du listing dans `build_apk.sh`).
 `NeoSTActivity` copie le fichier choisi (8 Ko au plus) dans `files/data/ikbd.rom.new` ; la boucle
-le reconnaît comme les autres frontends (4 096 octets et CRC-32, `Ikbd::isMcuRom`), le garde sous
+le reconnaît comme les autres frontends (4 096 octets et CRC-32, `Ikbd::isMcuRom` :
+[Ce qui se bascule](../../docs/LLE_HLE.md#ce-qui-se-bascule)), le garde sous
 `files/data/ikbd.rom` (stockage privé, effacé avec l'application) ou le refuse et l'efface ; le
 résultat s'affiche sous la section. Le mode vit dans `files/data/keyboard.cfg` (`real` ou
 `simulated`) ; une ROM absente ou refusée au lancement ramène le clavier simulé. Changer de mode
-redémarre le clavier et vide l'anneau du retour arrière (ses instantanés portent l'autre réglage).
+redémarre le clavier et vide l'anneau du retour arrière (ses instantanés portent l'autre réglage),
+comme un changement de ROM système.
 Avec le vrai processeur, un appui et son relâchement reçus avant qu'une trame ait tourné gardent
-la touche enfoncée trois trames (sinon la ROM, qui lit la matrice, ne la voyait pas).
+la touche enfoncée trois trames (sinon la ROM, qui lit la matrice, ne la voyait pas). [C] ROM du
+HD6301 du clavier (4 096 octets, SHA-256 b2c5c61b…), désassemblage `extern/mistery/ikbd/rom/IKBD.ASM`
+@ f45c953ef8d1 (sous-module `ikbd`) : balayage colonne par colonne, $F08C-$F09F au démarrage, colonne suivante en
+$F2D5-$F2E5 ; durée minimale d'appui : commentaire de `kBreakFrames`, `src/android/main_android.cpp`.
 
-**Recette jouée le 2026-12-19** sur l'émulateur (APK debug de ce poste, JDK 17, ROM de l'auteur
-poussée dans `Download/` puis effacée) : un faux fichier de 4 Ko choisi au sélecteur est refusé
-(logcat « keyboard ROM refused », rien gardé, mode simulé) ; la vraie ROM est acceptée
-(`ikbd.rom` et `keyboard.cfg` = `real` dans le stockage privé, « keyboard: real HD6301 processor
-(LLE) ») ; RESTART à froid puis le bureau EmuTOS 192 US : la souris au doigt ouvre le menu File et
-sélectionne DISK A, la boîte NEW FOLDER reçoit `AQWZM12` tapé par `input keyevent` ; relance de
-l'application : le vrai processeur revient ; bascule en simulé puis retour au réel par *REPLACE*.
+Vérifié sur l'émulateur arm64 API 36 (2026-12-19), jamais sur un appareil : refus d'un faux
+fichier de 4 Ko (logcat « keyboard ROM refused »), vraie ROM acceptée (logcat « keyboard: real
+HD6301 processor (LLE) »), souris et frappe à travers le HD6301, mode repris à la relance
+(recette entière : [journal de la 0.7](../../docs/archive/CHANGELOG_0.7.md), « Vrai processeur du
+clavier », « Recette jouée le 2026-12-19 »). Manette et retour arrière en mode réel : non joués sur l'émulateur.
+
 Limite vue : `input keycombination -t 200 CTRL O` n'ouvre pas la fenêtre avec le vrai processeur
 (l'ouvre avec 1 000 ms, et en simulé avec 200 ms). Les deux touches arrivent ensemble ; la ROM les
 rapporte dans l'ordre de sa scrutation, O sans doute avant Ctrl. [F] Explication non vérifiée :
 à trancher en relevant les octets reçus par l'ACIA pendant l'accord. Une main qui presse Ctrl avant
-O n'est pas concernée. Manette et retour arrière en mode réel : non joués sur l'émulateur.
+O n'est pas concernée. Suivi : ligne « Vrai clavier ailleurs que sur le bureau » du tableau
+d'ordre de reprise de [TODO.md](../../TODO.md).
 
 ## Où mettre ses disquettes
 
@@ -136,8 +147,8 @@ La ludothèque scanne **deux** dossiers :
   aucune permission. Le menu affiche ce chemin ; `RESCAN` relit la liste.
 
 ⚠ Depuis Android 11, les gestionnaires de fichiers *sur l'appareil* n'ouvrent plus
-`Android/data` : la copie se fait depuis un ordinateur. Un import par le sélecteur
-de fichiers système (SAF) reste à faire.
+`Android/data` : la copie se fait depuis un ordinateur. L'import par le sélecteur
+de fichiers système (SAF) n'existe pas encore (§ *Reste à faire*).
 
 ## Mises à jour de l'APK et données déballées
 
@@ -167,18 +178,21 @@ exactement la contrainte d'un téléphone :
 - page **DONGLES** (2026-11-12), la page Dongles du bureau au doigt : une rangée par
   emplacement (clé du port cartouche, puis joystick 0 et 1, RS-232, imprimante, bouton de
   cartouche) avec ce qui y est branché ; taper une rangée ouvre la liste de ses choix
-  (une clé joystick n'est proposée que sur le port que sonde son jeu, depuis le 2026-11-13).
-  Brancher ne redémarre
+  (une clé joystick n'est proposée que sur le port que sonde son jeu). Brancher ne redémarre
   rien. Un bouton Multiface/Ultimate Ripper branché ajoute `PRESS … BUTTON`, qui referme
   le menu. Le choix vit dans `files/data/dongles.cfg`, au format partagé avec le web
   (`io/DongleTable.hpp`, `formatDongleSetup` : `cart=cubase3`, `joy1=leaderboard`…), et
   se rebranche au lancement. La table `disks/dongles.txt` du bureau (branchement
   automatique selon le nom de l'image) n'est pas reprise.
 
-Les listes (ludothèque, ROM, dongles) défilent **au doigt** depuis le 2026-12-04 : ImGui ne
-fait défiler qu'à la molette ou par sa barre, et les réglages du TT et du Falcon, sous les huit
-ROM, n'étaient atteignables qu'en visant la barre. Au-delà d'une demi-ligne de glissé, la
-rangée pressée est relâchée sans être choisie.
+Les listes (ludothèque, ROM, dongles) défilent **au doigt** (ImGui seul ne fait défiler qu'à
+la molette ou par sa barre). Au-delà d'une demi-ligne de glissé, la rangée pressée est relâchée
+sans être choisie.
+
+Le **bouton Retour** d'Android (et le geste de bord, le clic droit sous DeX/ChromeOS)
+est piégé (`SDL_HINT_ANDROID_TRAP_BACK_BUTTON`) : il **ouvre et ferme le menu**, il ne
+quitte jamais — on ne sort que par `QUIT`. Ne pas le confondre avec le `REWIND` du
+menu, qui recule la machine.
 
 Le tri de la ludothèque n'est pas réécrit : `io/MediaScan` est **partagé** avec la
 borne (scan borné, détection des suites, ordre de proximité).
@@ -199,29 +213,25 @@ cmake --build build --target neost-menu-preview
 ./build/neost-menu-preview disks/st 2.0 dongles:2 /tmp/dongles.ppm   # menu|keys|rom|dongles[:N]
 ```
 
-C'est ainsi qu'a été trouvée l'erreur de mise à l'échelle du premier jet (tailles en
-pixels multipliées par l'échelle alors que la police l'était déjà : rangées deux fois
-trop hautes, deux jeux visibles, actions hors cadre). Sur appareil, ça se serait vu à
-la première installation — ici, en dix secondes.
-
 ## Construire
 
 ```sh
 sdkmanager --install "platforms;android-34" "build-tools;34.0.0" \
                      "ndk;27.2.12479018" "cmake;3.22.1"
 export ANDROID_HOME=~/android-sdk
-export JAVA_HOME=~/jdk17          # cf. le piège jlink ci-dessous
+export JAVA_HOME=~/jdk17          # cf. § Pièges de build
 ./build_apk.sh debug              # → app/build/outputs/apk/debug/app-debug.apk
 NEOST_GRADLE_JOBS=3 ./build_apk.sh debug   # poste de 8 Go : 3 compilations natives au plus
 ```
 
-Sur le Mac de développement (2026-11-12), le SDK d'Android Studio
-(`~/Library/Android/sdk`) n'avait ni `sdkmanager` ni NDK : on y a déballé les
-*command-line tools* (`cmdline-tools/latest`, archive `commandlinetools-mac-*` de
-dl.google.com), puis installé `platforms;android-34`, `ndk;27.2.12479018` et
-`cmake;3.22.1` par `sdkmanager --sdk_root=$HOME/Library/Android/sdk`, sans aucun
-privilège. Le JDK 23 du système est trop récent pour Gradle 8.9 : un Temurin 17
-déballé n'importe où suffit (`JAVA_HOME=…/Contents/Home`).
+Un SDK d'Android Studio sans `sdkmanager` ni NDK (`~/Library/Android/sdk` sur macOS) se
+complète sans privilège :
+
+```sh
+# déballer l'archive commandlinetools-mac-* de dl.google.com dans cmdline-tools/latest, puis :
+sdkmanager --sdk_root=$HOME/Library/Android/sdk --install \
+    "platforms;android-34" "ndk;27.2.12479018" "cmake;3.22.1"
+```
 
 Le natif est bâti par le **CMakeLists racine** du dépôt (branche `if(ANDROID)`), pas
 par un fichier dupliqué ici : une seule définition de `neost_core` pour les quatre
@@ -246,25 +256,24 @@ Même contrôle pour `libSDL2.so` et `libc++_shared.so`.)
 **`targetSdk` reste à 34**, volontairement : Google Play exige désormais un
 `targetSdk` plus récent pour publier, mais le relever peut imposer une autre version
 d'AGP/Gradle — et les pièges ci-dessous montrent ce que coûte un tel décalage. À faire
-avec un appareil sous la main, pas à l'aveugle.
+avec un appareil sous la main, pas à l'aveugle (§ *Reste à faire*).
 
-## Trois pièges rencontrés
+## Pièges de build : JDK, jlink, Gradle
 
-- **`jlink` manquant.** Le plugin Android construit ses « system modules » avec
-  `jlink` ; un `openjdk-21-jre-headless` n'en a pas, et l'erreur ne dit pas qu'il
-  manque un paquet. Il faut un **JDK complet** (Temurin déballé dans `$HOME` suffit).
+- **`jlink` manquant, JDK trop récent.** Le plugin Android construit ses « system modules »
+  avec `jlink` ; un `openjdk-21-jre-headless` n'en a pas, et l'erreur ne dit pas qu'il
+  manque un paquet. Il faut un **JDK complet**, et le JDK 23 est trop récent pour
+  Gradle 8.9 : un Temurin 17 déballé n'importe où suffit (`JAVA_HOME=…/Contents/Home`
+  sur macOS).
 - **Gradle 8.1 du gabarit SDL2 refuse le JDK 21.** On épingle donc Gradle 8.9 +
   AGP 8.5.2, décalés par rapport à `extern/SDL2/android-project` — c'est voulu.
-- **La garde SDL bloquait le cœur seul.** `-DNEOST_ANDROID_APP=OFF` construit
-  `neost_core` + `neost-headless` pour arm64 **sans** SDL : c'est ainsi qu'on valide
-  le cœur sur l'architecture cible (cf. ci-dessous).
 
 ## Essayer sur l'émulateur Android
 
 Un émulateur n'est pas un appareil (GPU logiciel SwiftShader, pas de tactile ni de
 thermique réels) — mais il exécute l'APK **livré**, entier : SDL, GLES2, ImGui, le
-cœur, et le chemin des touches d'Android jusqu'à l'IKBD. C'est ce que QEMU (ci-dessous)
-ne fait pas. Sur Apple Silicon, l'image `arm64-v8a` tourne en virtualisation native.
+cœur, et le chemin des touches d'Android jusqu'à l'IKBD. C'est ce que QEMU
+(§ *Valider le cœur arm64 sous QEMU*) ne fait pas. Sur Apple Silicon, l'image `arm64-v8a` tourne en virtualisation native.
 
 ```sh
 SDK=~/Library/Android/sdk; ADB=$SDK/platform-tools/adb
@@ -292,31 +301,33 @@ virtuel d'Android (source `KEYBOARD`) puis le même `onKey` de SDL qu'un clavier
 `adb emu event send EV_KEY:…` (le clavier `qwerty2` de l'émulateur) n'atteint **pas**
 l'invité sur l'émulateur 35.4 : `getevent` ne voit rien passer.
 
-**Recette jouée le 2026-11-12** (APK de la CI `ede89f6` pour le clavier US, puis un APK
-debug construit sur ce poste avec la page ROM) — EmuTOS 192 US : `Ctrl+R` ouvre
-« Switch resolution? », `Ctrl+O` sur l'icône DISK A ouvre la fenêtre du lecteur, `Ctrl+N` la boîte NEW FOLDER, où `A Q W Z M 1 2`
-s'inscrivent `AQWZM12`, `Échap` vide le champ et `Entrée` valide (sablier, dossier
-créé). Puis page ROM → `etos192fr` : redémarrage sur le bureau français, et les mêmes touches
-`A Q W Z M` s'inscrivent encore `AQWZM` sous le TOS français — la table AZERTY du pays
-a pris le relais (en positionnel pur, ce serait `QAZW,`). Relance de l'application :
-la ROM FR est reprise (`rom.cfg`). `etos256fr` démarre en STE (bureau à l'icône
-IMPRIMANTE), et le retour à `etos192us` repasse en ST. Captures : non versionnées.
+**Ce que la recette doit montrer** (jouée sur l'émulateur arm64 API 36, jamais sur un appareil ;
+séances du 2026-11-12 au [journal de la 0.6](../../docs/archive/CHANGELOG_0.6.md) et du
+2026-12-04 au [journal de la 0.7](../../docs/archive/CHANGELOG_0.7.md), « Recette jouée le … ») :
 
-**Recette jouée le 2026-12-04** (APK debug construit sur ce poste, `NEOST_GRADLE_JOBS=3`,
-JDK 17) : au premier lancement, les six EmuTOS se déballent et l'ancien `rom.cfg`
-(`etos192us.img` seul) redémarre le ST. Page ROM → « EmuTOS 512K US - Falcon030 » : bureau VGA
-640 × 480 en 4:3 ; réglage FALCON030 MONITOR → RGB : redémarrage à froid, bureau 840 × 491 avec
-ses bordures, `machine.cfg` écrit ; TT030 MONITOR → mono (le Falcon continue), puis « EmuTOS
-512K US - TT030 » : bureau 1280 × 960 ; relance de l'application : `rom.cfg` = `etos512us.img tt`,
-le TT repart en mono ; retour au ST : 1 Mo. L'APK debug est compilé en -O0 : le Falcon y met
-de 40 s à 2 min pour atteindre son bureau, selon la charge du Mac — aucune mesure de cadence
-n'en sort. Le défilement au doigt des listes du menu a été ajouté APRÈS cette séance : il est
-compilé (NDK, aperçu de bureau), pas rejoué sur l'émulateur.
+- EmuTOS 192 US : `Ctrl+R` ouvre « Switch resolution? », `Ctrl+O` sur l'icône DISK A la fenêtre
+  du lecteur, `Ctrl+N` la boîte NEW FOLDER, où `A Q W Z M 1 2` s'inscrivent `AQWZM12` ; `Échap`
+  vide le champ, `Entrée` valide.
+- Page ROM → `etos192fr` : bureau français, et `A Q W Z M` s'inscrivent encore `AQWZM` (table
+  AZERTY du pays ; en positionnel pur, ce serait `QAZW,`).
+- Relance de l'application : la ROM choisie est reprise (`rom.cfg`) ; un ancien `rom.cfg` au nom
+  seul redémarre le ST. `etos256fr` démarre en STE, le retour à `etos192us` repasse en ST, 1 Mo.
+- « EmuTOS 512K US - Falcon030 » : bureau VGA 640 × 480 en 4:3 ; FALCON030 MONITOR → RGB :
+  redémarrage à froid, bureau 840 × 491 avec ses bordures, `machine.cfg` écrit.
+- « EmuTOS 512K US - TT030 », TT030 MONITOR → mono : bureau 1280 × 960, repris à la relance
+  (`rom.cfg` = `etos512us.img tt`).
+- L'APK debug est compilé en -O0 : le Falcon y met de 40 s à 2 min pour atteindre son bureau,
+  selon la charge du Mac — aucune mesure de cadence n'en sort.
+- Défilement au doigt des listes du menu : compilé (NDK, aperçu de bureau), non rejoué sur
+  l'émulateur.
 
 Ce que l'émulateur **ne** prouve pas : la couche `.kl`/`.kcm` d'un vrai clavier
 (disposition choisie dans les réglages Android, AZERTY physique), que `input` court-circuite.
 
-## Vérifier sans appareil
+## Valider le cœur arm64 sous QEMU
+
+`-DNEOST_ANDROID_APP=OFF` (`CMakeLists.txt`, branche `if(ANDROID)`) construit `neost_core` et
+`neost-headless` pour arm64 **sans** SDL : la garde SDL bloquait sinon le cœur seul.
 
 Le cœur pour arm64 se valide **hors Android**, en le compilant pour ARM64 Linux et en
 le lançant sous `qemu-aarch64` : on compare alors sa sortie à celle du x86-64.
@@ -332,15 +343,16 @@ cmp a.ppm x.ppm && cmp a.wav x.wav      # doit être IDENTIQUE
 
 Mesuré le 2026-08-11 : **image et son identiques au bit près**. Perf : 1000 trames ST
 (20 s émulées) en 7,1 s sous QEMU — or QEMU coûte lui-même un facteur 5 à 10, donc du
-temps réel très confortable sur du silicium ARM réel. À re-mesurer sur appareil.
+temps réel très confortable sur du silicium ARM réel. À re-mesurer sur appareil
+(§ *Reste à faire*).
 
 ## Données embarquées, et la licence
 
 `stage_assets.sh` ne copie que **EmuTOS** (GPL, six images dont les deux 512 Ko du TT
 et du Falcon), `disks/diskA.st` et les textes de licence — ~3 Mo, avec un garde-fou qui refuse tout autre fichier. **Aucun TOS Atari**, aucun jeu : la politique
 du Play Store est plus stricte que celle des paquets de bureau, qui redistribuent
-`tos102uk`/`tos162uk`. L'utilisateur importera ses propres images quand le sélecteur
-de fichiers existera.
+`tos102uk`/`tos162uk`. L'import des images de l'utilisateur par le sélecteur de fichiers
+n'existe pas encore (§ *Reste à faire*).
 
 ## Signature
 
@@ -356,7 +368,4 @@ directement (`adb install -r app-debug.apk`) mais ne se publie pas.
 
 ## Reste à faire
 
-Stick et boutons virtuels · import de disquettes (SAF) · import de ROM utilisateur ·
-réglages restants (RAM de la famille ST, volume, zoom ; TT-RAM, coprocesseur et disque
-dur du TT et du Falcon) · sauvegarde d'état · bruits de lecteur · effets CRT
-(portage du GLSL de bureau vers ES 3) · **mesures et essais sur appareil réel**.
+Tout est dans [TODO.md](../../TODO.md) § 7, item « Android : ce qui manque au frontend ».

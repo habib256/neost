@@ -1,7 +1,14 @@
 # Mesures sur le bus et diagnostics Atari
 
+Catalogue de relevés sur machine et de sources Atari, avec leur grade et leur empreinte ; ce que
+NeoST en fait est dans [IMPLEMENTED](IMPLEMENTED.md), ce qui reste à mesurer dans le [TODO](../TODO.md).
+Ouvrir pour : le test d’accès simultanés du Sparrow, le port hôte du DSP et la GAL U68 du Falcon,
+le diagnostic de production 1.21 (tables VIDEL, bouclage du SCC), le préchargement DMA/ACSI,
+les relevés Exxos du DMA et du blitter du ST (BLITTST), les accès sans acquittement du Mega ST4,
+le DTACK du GLUE du ST et les bulletins de révisions des puces.
+
 Collecte du 27 décembre 2026. Les pièces restent en local dans `extern/datasheets/silicium/`,
-hors Git. Ouvrir `index.html` ou consulter `inventaire.tsv` pour retrouver le fichier, son
+hors Git, sauf celles des deux sections reprises des relevés Exxos, qui indiquent leur dossier. Ouvrir `index.html` ou consulter `inventaire.tsv` pour retrouver le fichier, son
 origine, le membre du ZIP et les SHA-256 complets. Les 161 fichiers ont 150 contenus
 distincts. Les deux arborescences AHDI et CHNLTST partagent dix fichiers et le
 diagnostic a deux sources identiques sous des noms différents. Les empreintes abrégées ci-dessous
@@ -29,11 +36,10 @@ SCSI, BLiTTER et remise en rotation d’un disque IDE.
 | Vérification | Jusqu’à 128 comparaisons longues, soit 512 octets. Le commentaire de la ligne 512 indique à tort 128 octets | `CHNLTST.S` 510–517 |
 | Audio | Deux zones de $2000 octets, boucle à deux canaux ou connecteur de bouclage à dix canaux | `CHNLTST.DOC` 8–16 et `CHNLTST.S` 409, 427 |
 
-[F] Pour NeoST, commencer par enregistrer l’ordre du démarrage SCSI, de BUSY, des
-relances et de l’IRQ. Le code confirme que le test lance le BLiTTER avant de consulter
-l’interruption. Le moment où celle-ci arrive et l’arbitrage effectif demandent une mesure.
-Le Sparrow était un prototype. Il faut relever cette séquence sur un Falcon de série
-avant de traiter ses délais comme un étalon.
+Le code confirme que le test lance le BLiTTER avant de consulter l’interruption.
+[F] Le moment où celle-ci arrive et l’arbitrage effectif se trancheraient en relevant
+l’ordre du démarrage SCSI, de BUSY, des relances et de l’IRQ sur un Falcon de série :
+le Sparrow était un prototype, ses délais ne sont pas un étalon.
 
 ## Port hôte du Falcon
 
@@ -73,15 +79,18 @@ dans cette plage. Les 2 130 autres positions coïncident, y compris les deux ter
 de la broche 14 commençant à 1312 et 1344. Refaire le contrôle depuis la racine
 avec `python3 extern/datasheets/silicium/01-Falcon/verifier_gal.py`.
 
-Lorsque AS et DSP sont actifs et A5 à A3 à zéro, HIGHZ à zéro sélectionne DL1AS
+[D] `F030_U68.pld` (même `F030_U68.zip`, `4ff681c6739a…`), équations de DSPDS
+lignes 72–73 et de DL2AS ligne 68, confirmées par les deux termes de la broche 14
+du JEDEC d’Amsdon. Lorsque AS et DSP sont actifs et A5 à A3 à zéro, HIGHZ à zéro sélectionne DL1AS
 et HIGHZ à un sélectionne DL2AS. Le second registre échantillonne le premier.
-Ce mécanisme peut décaler DSPDS d’un front d’horloge. [A] [Badwolf a testé une
+Ce mécanisme peut décaler DSPDS d’un front d’horloge : lecture des équations, pas une mesure. [A] [Badwolf a testé une
 modification de cette branche](https://www.exxosforum.co.uk/forum/viewtopic.php?p=136168#p136168).
 Les captures ne montrent ni HIGHZ, ni les adresses, ni R/W, ni DSACK0.
 [F] Il faut les relever ensemble pour attribuer un coût à chaque sens de transfert
 dans `NeostMoira::dspHostCycles` et isoler le délai de la DFB1. Sa révision et son
 firmware ne sont pas établis pour cette capture.
 
+[C] Mêmes archives d’Amsdon et de Czuba, recomptées par `verifier_gal.py`.
 Le relevé `fusibles.tsv` compte aussi les écarts bruts des autres GAL. Pour U62 et
 U63, des différences de termes inutilisés, d’ordre ou de polarité interdisent de
 conclure à partir du seul nombre d’écarts. U44 et U67 coïncident bit à bit.
@@ -132,8 +141,8 @@ Les tests externes actifs sont différents selon la voie. Les lignes 86–94 et
 Dans `sccmcl` (390–412), les messages d’erreur citent RTS, mais le seul bit
 modifié entre $68 et $E8 est D7, **DTR**. Le masque $08 ne vérifie que DCD.
 Dans `sccmc` (358–384), le port B doit aussi renvoyer DTR sur DSR et RTS sur CTS.
-`testSccBoardLines` rejoue ces valeurs et vérifie les données et le statut des
-deux voies. [F] Les délais électriques, les broches non testées du LAN et le
+Le banc qui rejoue ces valeurs : [IMPLEMENTED](IMPLEMENTED.md), « Prises de bouclage
+EXTERNES du kit Field Service ». [F] Les délais électriques, les broches non testées du LAN et le
 câblage des prises TT et Mega STE demandent encore un schéma ou une mesure.
 
 ## DMA et ACSI
@@ -145,8 +154,9 @@ pilote rapproche alors les écritures à $FF8604 et $FF8606 par un MOVE.L
 (lignes 1862, 2000, 2013). Même historique dans `TTDRIVER/ACSC/ACSC.S` 46–51.
 La note ne précise pas le suffixe du circuit.
 
-Dans le répertoire Atari nommé `AHDI606`, le bandeau de `DRIVER.S` 423 annonce
-6.00. `ACSI.S` 306–325 programme l’adresse, bascule $0090 puis $0190, écrit le
+[B] Atari, même lot AHDI (`7d43cf5486bf…`), `02-DMA/Atari/AHDI606/`.
+Dans le répertoire Atari nommé `AHDI606`, le bandeau de `DRIVER.S` 420
+(`e64df4eb8934…`) annonce 6.00. `ACSI.S` 306–325 (`863ddf30e2b4…`) programme l’adresse, bascule $0090 puis $0190, écrit le
 nombre de secteurs et envoie ensuite la commande. Chaque délai des lignes 525–530
 effectue quatre lectures GPIP. La relecture intermédiaire du registre de mode,
 évoquée pour une nouvelle MMU aux lignes 18–22, est désactivée par `DEFS.H` 6.
@@ -165,27 +175,110 @@ octets du paquet et le premier HDRQ. Elle est suivie de trente remplissages.
 [B] Avec deux banques de 16 octets (*ACSI/DMA Integration Guide*, 1991, p. 11),
 on retrouve les 512 octets du secteur, 32 au départ puis 30 × 16.
 
-Sur STE, `Fdc::prefetchWrite` lit les deux banques dès l’écriture d’un compteur
-non nul en début de secteur. Le pointeur avance aussitôt de 32 octets. Le banc
-`tests/fdc_acsi_logic.cpp` sauvegarde alors le contrôleur, le restaure et modifie
-la RAM avant WRITE(6). Seuls les 32 premiers octets conservent leurs valeurs
-initiales. Le format 105 garde les deux banques, y compris au milieu d’un transfert.
-NeoST reproduit le cas sain. Il n’injecte pas les six accès parasites.
+Ce que NeoST en reproduit (le cas sain, sans les six accès parasites) : [IMPLEMENTED](IMPLEMENTED.md),
+entrée « Préchargement du DMA en écriture sur STE ».
 
-[F] L’instant précis de BGACK, l’extension au WD1772 et l’abandon du préchargement
-si l’adresse est réécrite avant la première consommation restent à vérifier.
-Le modèle facture les accès de disquette par blocs de 16 et recharge à FIFO vide.
-Le décrément du compteur reste à mesurer sur ST, en lisant $FF8606 bit 1 autour des
-32ᵉ et 33ᵉ blocs de 16 octets sur une écriture de deux secteurs. La synthèse de
+[F] L’instant précis de BGACK, l’extension au WD1772, l’abandon du préchargement
+si l’adresse est réécrite avant la première consommation et le décrément du compteur
+se trancheraient par des sondes sur STE puis sur ST et par la lecture de $FF8606 bit 1
+pendant une écriture de deux secteurs : [TODO](../TODO.md), items « Préchargement DMA en
+écriture » et « Compteur DMA en écriture ». La synthèse de
 [J.-L. Guérin](https://info-coach.fr/atari/documents/_mydoc/FD-HD_Programming.pdf#page=10),
 v1.2, novembre 2019, p. 10 (`a2cdc91dc821…`), décrit le préchargement à l’écriture
 du compteur. La fiche interne du C025913 reste à retrouver.
 
-Les [deux images de secteurs d’exxos](https://www.exxosforum.co.uk/atari/last/DMAfix/)
+[F] exxos, `02-DMA/test1.zip` (`819672d92aaa…`, commentaire « exxos 2017 »), `ok.bin`
+et `test1.bin` du 9 février 2017. L’archive ne nomme ni la machine ni le disque : que
+ces images sortent d’un essai sur un vrai ST n’est pas établi par la pièce locale. La
+page liée, à relire, ou un message d’exxos nommant la machine le trancherait. Les
+comptes qui suivent se recalculent sur l’archive. Les [deux images de secteurs d’exxos](https://www.exxosforum.co.uk/atari/last/DMAfix/)
 concernent un autre essai avec NEWDESK.INF. Sur 255 blocs de 512 octets, neuf
 diffèrent, soit 775 octets au total. `comparaison-exxos.tsv` donne les écarts
 par bloc sans en présumer la cause. Les [diagrammes ACSI](https://atari.8bitchip.info/AcsiDmaExD.html)
 sont des illustrations documentaires.
+
+## DMA et blitter du ST : relevés Exxos
+
+Les pièces citées ici sont sous `extern/datasheets/exxos/`, pas sous `silicium/` ; `exxos/sources.tsv` donne leurs
+empreintes complètes. Deux exceptions : `extern/datasheets/Cwik_ST_DMA_FIFO_2025.pdf` et
+`extern/datasheets/atari-forum/05-BLITTST-BLITBUG/p412763/BLITTST.zip`.
+
+[A] [Oscilloscope deux voies d’exxos](https://www.exxosforum.co.uk/forum/viewtopic.php?p=100496#p100496),
+mai 2023. Sur les courbes ACK/DRQ, DRQ est pris **en sortie d’inverseur**. Les
+[comparaisons de supports](https://www.exxosforum.co.uk/forum/viewtopic.php?p=100499#p100499)
+placent la demande du disque mécanique plutôt près du front montant de CLK8,
+celle de l’UltraSatan sur le plateau haut et celle du Pico plutôt au front descendant.
+Le seuil de panne proposé dans le fil reste une hypothèse [F] liée au montage.
+Comparer chaque polarité, le modèle de carte et le sens du transfert avant de modifier
+les temporisations DMA. Les photos sont rangées par numéro de publication dans `ST-DMA/`.
+
+Dans [sa note sur les FIFO](https://www.exxosforum.co.uk/forum/viewtopic.php?p=124798#p124798),
+Jorge Cwik décrit la logique interne du DMA ST. Le PDF joint est identique à
+`Cwik_ST_DMA_FIFO_2025.pdf` (`b4c4727e…`). [L’auteur précise](https://www.exxosforum.co.uk/forum/viewtopic.php?p=125093#p125093)
+qu’il a relevé les connexions sur le silicium. Les délais de propagation des portes
+sont estimés. Éviter de déduire une durée en nanosecondes de ses simulations.
+
+[F] Pour l’arbitrage à trois fils du ST, [ijor propose](https://www.exxosforum.co.uk/forum/viewtopic.php?p=16651#p16651)
+un intervalle d’une horloge entre réception de BG et activation de BGACK, puis une
+horloge et demie jusqu’au relâchement de BR. Tester avec trois sondes simultanées
+sur ST. Ce témoignage ne décrit pas l’arbitrage interne du COMBEL du Falcon.
+
+[C] Le [BLITTST d’ijor sur Exxos](https://www.exxosforum.co.uk/forum/viewtopic.php?p=91864#p91864)
+est identique au ZIP d’Atari-Forum (`67801123…`). Dans le TEXT de `BLITTST.TOS`, le test
+charge X à 72 et Y à 1 (`+$2C–$32`), lance le blitter par `$FF8A3C` à `+$40`, puis
+arrête et relit X à `$FF8A36`. Le résultat à `+$52` est **72 moins X restant**.
+Ce nombre mesure le travail réalisé avant l’arrêt. Il ne provient pas d’un registre de version.
+
+[A] [Sur un STE de série, exxos](https://www.exxosforum.co.uk/forum/viewtopic.php?p=91912#p91912)
+rapporte `$003F` puis `$0040` après échange du CPU avec le même blitter.
+[Autres combinaisons essayées](https://www.exxosforum.co.uk/forum/viewtopic.php?p=91930#p91930).
+[F] [Explication d’ijor](https://www.exxosforum.co.uk/forum/viewtopic.php?p=91953#p91953) à vérifier
+en capturant la fin de l’écriture de BUSY, BR, BG et AS ensemble. Une demande assez
+tardive laisserait au CPU un accès compté dans les 64. Distinguer ce retard au
+démarrage de l’effet du [rappel de BGACK en fin de cycle](https://www.exxosforum.co.uk/forum/viewtopic.php?p=95670#p95670).
+Les [photos de la H5](https://www.exxosforum.co.uk/forum/viewtopic.php?p=120928#p120928)
+comparent un blitter réel et une implémentation FPGA sur cette plateforme.
+
+Reste à faire : [TODO](../TODO.md) § 3.3, « Première passe de BLITTST à 64 ou 63 accès ».
+
+## Accès sans acquittement sur Mega ST4
+
+[A] [asapreta, Exxos p121075](https://www.exxosforum.co.uk/forum/viewtopic.php?p=121075#p121075),
+`extern/datasheets/exxos/Mega-ST4/p121075/INICIO-FIM.csv`, SHA-256 `1dcd2ce0940e…`, **machine en panne**.
+Les 194 327 lignes de données suivent une grille de 1/24 µs déduite des horodatages.
+On dispose de AS, DTACK, HALT, A1–A3, UDS et LDS. CLK, R/W, BERR, les données et le
+reste de l’adresse manquent.
+
+[L’auteur rapporte ensuite](https://www.exxosforum.co.uk/forum/viewtopic.php?p=121108#p121108)
+un redémarrage du TOS après intervention sur la DRAM. La capture précède la réparation.
+
+Sur 34 863 intervalles AS bas complets, 1 639 gardent DTACK haut du début à la fin.
+UDS et LDS s’activent dans chacun de ces intervalles. Chercher seulement un front
+descendant de DTACK ajouterait quatre faux cas où DTACK est déjà actif au début.
+
+| Durée sur la grille du CSV | Nombre de cas |
+|---|---:|
+| AS bas 199 pas, soit 8,292 µs | 1 446 |
+| AS bas 200 pas, soit 8,333 µs | 193 |
+| AS↓ du cycle sans réponse → prochain AS↓, 233 ou 234 pas | 475 et 1 163 |
+
+Les deux derniers cycles sont sans acquittement. HALT↓ survient 20 pas après le
+dernier AS↑. Pour refaire le comptage, lancer `python3 lecture.txt` dans le dossier
+du CSV et comparer la sortie à `sans-dtack.tsv`.
+
+[B] Atari, [MegaST Bus](https://mikrosk.github.io/doitarchive/doit_st/030b.htm),
+9 mai 1991, section BERR. Le délai de 64 horloges concerne le déclenchement de BERR.
+La largeur d’AS inclut aussi la réaction du processeur.
+
+Depuis le 28 décembre 2026, `kBerrTimeoutWait` (`src/core/Cpu68k.cpp`) vaut 64 horloges d’attente au lieu de 60,
+ce qui porte l’accès à 68. Cette capture n’en est pas la seule raison. [A] Les
+[802 erreurs de bus chronométrées par Dio](ATARI_FORUM_MESURES.md#résultats-de-neost-sur-les-tables-de-dio)
+sur STE tombent alors au même décalage constant que ses 856 erreurs d’adresse, qui ne comptent aucun délai de bus.
+Avec 60, les deux familles s’écartaient de quatre cycles.
+Il reste à sonder BERR et CLK sur une carte saine avec un accès connu. Ne pas
+généraliser cette mesure au Mega STE ou au Falcon.
+
+Reste à faire : [TODO](../TODO.md), « Délai de BERR sur ST et Mega ST : sonder BERR et CLK ».
 
 ## GLUE, MMU et Shifter du ST
 
@@ -222,5 +315,5 @@ internes d’origine manquent.
 | [67](https://archive.org/details/atari-benelux-techinfo-067-dut), 21 juin 1989, p. 1, `9aa23b5c7990…` | Second RESET dans les 25 µs et blocage de certains SH205 et Megafile 20 |
 | [75](https://archive.org/details/atari-benelux-techinfo-075-fre), 10 juillet 1989, p. 1, `d58f52a6d34c…` | Sensibilité au dépassement de tension sur BGACK selon le fabricant et la date du BLiTTER |
 | [Atari Technical Bulletins](https://docs.dev-docs.org/htm/search.php?find=diag), ZIP `4850f0256fb7…`, STE-0001 et MSTE-0002 du 13 septembre 1991, p. 1 | Les distorsions du son DMA dépendent du Shifter B ou D et des bascules U500/U501 sur STE, de U699 sur Mega STE |
-| Même série, TT30-0003 du 24 mars 1992, p. 1 et DIAG-0002 du 30 juillet 1992, p. 1 | Vérifier W101 avant de comparer les vitesses FPU à 16 ou 32 MHz. Apparier TOS et diagnostic avant de conclure à une erreur ROM |
+| Même série, TT30-0003 du 24 mars 1992, p. 1 et DIAG-0002 du 30 juillet 1992, p. 1 | Vérifier [W101](TT_BRINGUP.md#coprocesseur) avant de comparer les vitesses FPU à 16 ou 32 MHz. Apparier TOS et diagnostic avant de conclure à une erreur ROM |
 | [Logic Devices L5380/L53C80](https://archive.org/details/rearc_atari-tt-l53c80-cmos-scsi-bus-controllers-data-manual-rev.-1-1987-12), rév. 1, décembre 1987, p. 10–11, `7646c0d75ff6…` | En émission, distinguer la fin du DMA (R5 bit 7) du dernier octet transmis (R3 bit 7). Vérifier la variante montée, ce dernier indicateur est absent du NCR5380 selon la fiche. L’édition Logic de septembre 1988 citée par Atari reste à retrouver |

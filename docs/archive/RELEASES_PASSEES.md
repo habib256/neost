@@ -1,7 +1,8 @@
 # Dossiers des releases passées (archive)
 
 > **Archive.** Extrait de [`../RELEASE.md`](../RELEASE.md) le 2026-11-10 : dossiers « jour J » et notes
-> publiques des versions déjà publiées. La procédure en vigueur est dans `RELEASE.md`.
+> publiques des versions 0.6.1 à 0.7.2. En fin de fichier : la purge des ROM Atari du dépôt (2026-08-30) et
+> la suppression des releases 0.5.2 et 0.5.4 (2026-09-02). La procédure en vigueur est dans `RELEASE.md`.
 
 ## Dossier 0.7.2 — 2026-12-08
 
@@ -161,7 +162,7 @@ Rien n'est tagué ici. Ce paragraphe existe pour que la pose du tag soit une
 **PATCH** — que des corrections, aucune fonctionnalité. Et il est **dû** : la 0.6
 publiée ne conserve **aucun réglage** sur **5 paquets sur 8** (le `.dmg` et les quatre
 AppImage). Ce n'est pas un confort, c'est un émulateur qui oublie sa configuration à
-chaque fermeture. Cf. `CHANGELOG.md` (2026-09-01, chantier A12) et
+chaque fermeture. Cf. [`CHANGELOG_0.6.md`](CHANGELOG_0.6.md) (2026-09-01, chantier A12) et
 [`docs/HW_VALIDATION.md`](../HW_VALIDATION.md).
 
 ⚠ **Pas le même jour que la 0.6** (2026-09-01) sans écrire la raison : c'est le geste
@@ -219,6 +220,19 @@ macOS is still unsigned by Apple: right-click the app and choose Open on first l
 ```
 
 ### ✅ Fait le 2026-09-02 — le dernier blocage est soldé
+
+- ✅ **CLOS le 2026-09-02** : 0.5.2 et 0.5.4 supprimées, plus aucun canal public ne
+  distribue de ROM Atari.
+- Le § BLOQUANT du `TODO.md` est **purgé le 2026-08-30** : l'historique est réécrit
+  (`git filter-repo`), le dépôt ne suit plus ni ROM Atari, ni jeux, ni cartouches, ni
+  Cubase Lite. Le pas **4** est fait le même jour : les paquets sont **100 % libres par
+  défaut** (défaut inversé dans `packaging/stage_free_data.sh` et les gardes CI ;
+  `NEOST_PACKAGE_NO_ATARI_TOS=0` ré-embarque des copies locales, usage personnel
+  seulement). Les **assets des releases 0.5.2/0.5.4** (paquets bureau avec
+  `tos102uk.img` + `tos162uk.img` — vérifié) étaient assumés tels quels : **les deux
+  releases seraient supprimées à la sortie de la 0.6** (décision du mainteneur,
+  2026-08-30). **Le tag `0.6` est posé le 2026-09-01** — la suppression était due dès
+  que ses paquets étaient publiés.
 
 **Les releases GitHub 0.5.2 et 0.5.4 sont SUPPRIMÉES**, leurs 17 assets avec elles : leurs
 paquets bureau contenaient `tos102uk.img` + `tos162uk.img`. Les **tags git sont conservés**

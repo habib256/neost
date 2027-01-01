@@ -33,7 +33,7 @@ ELECTRIC.ZIP    https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/DUNE/
 ENRAGE.ZIP      https://ftp.untergrund.net/users/ltk_tscc/fujiology/FALCON/AVENA/ENRAGE.ZIP
                 8e8f556e43e6cb0b1486021fd442cd9fcce58117a51b634fe69064c976be4967
 
-Défauts corrigés pour elles le 2026-12-09 (CHANGELOG.md, docs/CASE_STUDIES.md) : aspect des
+Défauts corrigés pour elles le 2026-12-09 (docs/archive/CHANGELOG_0.7.md, docs/CASE_STUDIES.md) : aspect des
 modes à lignes doublées (Sonolumineszenz), VBL du VIDEL au VBB (Sonolumineszenz, Electric
 Night), attente du blitter par le 68030 (Beams).
 

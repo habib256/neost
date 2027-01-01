@@ -40,7 +40,8 @@ def lea_pc(n, areg):                        # lea (d16,pc),Areg
 # (20→12) après l'ajout des wait states périphériques PSG/MFP/ACIA : ceux-ci décalent
 # le timing absolu CPU↔vidéo (le boot+setup paient désormais le coût réel des accès), ce
 # qui déplace la phase d'entrée du HBL. PAD1=12 redonne un retrait L+D PLEIN et propre
-# (white bord-à-bord, bordures haut/bas noires) ; cf. CHANGELOG §Wait states.
+# (white bord-à-bord, bordures haut/bas noires) ; cf. docs/IMPLEMENTED.md § « Attentes de bus »,
+# « Wait states d'accès aux périphériques 8 bits » (commit a702b55f1, 2026-06-06).
 PAD1 = int(sys.argv[2]) if len(sys.argv) > 2 else 12   # entrée→hi-res  (~cycle 250)
 PAD2 = int(sys.argv[3]) if len(sys.argv) > 3 else 23   # hi-res→lo-res  (~cycle 490)
 
