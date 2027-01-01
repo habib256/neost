@@ -1,47 +1,27 @@
 # Community 674
 
-> 25 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **File** (20 connections) — `src/io/GemdosContent.hpp`
-- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
-- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
-- **deque** (1 connections)
-- **unordered_set** (1 connections)
-- **vector** (1 connections)
-- **File** (1 connections)
-- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
-- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **known** (1 connections) — `src/io/GemdosContent.hpp`
-- **last** (1 connections) — `src/io/GemdosContent.hpp`
-- **meta** (1 connections) — `src/io/GemdosContent.hpp`
-- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
-- **order** (1 connections) — `src/io/GemdosContent.hpp`
-- **seen** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
-- **sum** (1 connections) — `src/io/GemdosContent.hpp`
-- **used** (1 connections) — `src/io/GemdosContent.hpp`
-- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
-- **dev** (1 connections) — `src/io/GemdosContent.hpp`
-- **ino** (1 connections) — `src/io/GemdosContent.hpp`
-- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
-- **ok** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **Binding** (4 connections) — `src/gui/DebuggerKeys.hpp`
+- **bindings()** (3 connections) — `src/gui/DebuggerKeys.hpp`
+- **size_t** (1 connections)
+- **keys** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **what** (1 connections) — `src/gui/DebuggerKeys.hpp`
 
 ## Relationships
 
-- [Community 714](Community_714.md) (5 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `src/gui/DebuggerKeys.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

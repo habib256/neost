@@ -34,17 +34,17 @@
 ## Relationships
 
 - [Community 221](Community_221.md) (10 shared connections)
+- [Community 20](Community_20.md) (8 shared connections)
 - [Community 18](Community_18.md) (5 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
+- [Community 899](Community_899.md) (5 shared connections)
+- [Community 752](Community_752.md) (3 shared connections)
 - [Community 46](Community_46.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 752](Community_752.md) (2 shared connections)
 - [Community 468](Community_468.md) (2 shared connections)
 - [Community 121](Community_121.md) (2 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 383](Community_383.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 578](Community_578.md) (1 shared connections)
 
 ## Source Files
 

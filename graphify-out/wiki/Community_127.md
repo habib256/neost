@@ -1,10 +1,9 @@
 # Community 127
 
-> 35 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **MemEditUi** (11 connections) — `src/gui/App.hpp`
 - **WorkstationInstallJob** (11 connections) — `src/gui/App.hpp`
 - **UiMessage** (9 connections) — `src/gui/App.hpp`
 - **DebugLaunchCli** (8 connections) — `src/gui/App.hpp`
@@ -19,23 +18,24 @@
 - **loadState** (1 connections) — `src/gui/App.hpp`
 - **stop** (1 connections) — `src/gui/App.hpp`
 - **symbols** (1 connections) — `src/gui/App.hpp`
-- **active** (1 connections) — `src/gui/App.hpp`
-- **addr** (1 connections) — `src/gui/App.hpp`
-- **ascii** (1 connections) — `src/gui/App.hpp`
-- **buf** (1 connections) — `src/gui/App.hpp`
-- **cursor** (1 connections) — `src/gui/App.hpp`
-- **focusReq** (1 connections) — `src/gui/App.hpp`
-- **hasCursor** (1 connections) — `src/gui/App.hpp`
-- **status** (1 connections) — `src/gui/App.hpp`
-- **statusError** (1 connections) — `src/gui/App.hpp`
 - **destination** (1 connections) — `src/gui/App.hpp`
-- *... and 10 more nodes in this community*
+- **done** (1 connections) — `src/gui/App.hpp`
+- **error** (1 connections) — `src/gui/App.hpp`
+- **ok** (1 connections) — `src/gui/App.hpp`
+- **preset** (1 connections) — `src/gui/App.hpp`
+- **worker** (1 connections) — `src/gui/App.hpp`
+- **count** (1 connections) — `src/gui/App.hpp`
+- **frames** (1 connections) — `src/gui/App.hpp`
+- **text** (1 connections) — `src/gui/App.hpp`
+- **warning** (1 connections) — `src/gui/App.hpp`
+- **when** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (6 shared connections)
+- [Community 1](Community_1.md) (5 shared connections)
 - [Community 658](Community_658.md) (2 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 43 (100%)
+- EXTRACTED: 33 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,45 +1,36 @@
 # Community 410
 
-> 20 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **Result** (7 connections) — `src/core/PaintModel.hpp`
+- **PaletteEdit** (6 connections) — `src/core/PaintModel.hpp`
+- **Pattern** (4 connections) — `src/core/PaintModel.hpp`
+- **array** (2 connections)
+- **optional** (2 connections)
+- **done** (1 connections) — `src/core/PaintModel.hpp`
+- **kept** (1 connections) — `src/core/PaintModel.hpp`
+- **palette** (1 connections) — `src/core/PaintModel.hpp`
+- **restored** (1 connections) — `src/core/PaintModel.hpp`
+- **after** (1 connections) — `src/core/PaintModel.hpp`
+- **before** (1 connections) — `src/core/PaintModel.hpp`
+- **rows** (1 connections) — `src/core/PaintModel.hpp`
 
 ## Relationships
 
-- [Community 158](Community_158.md) (5 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 287](Community_287.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `src/core/PaintModel.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

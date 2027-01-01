@@ -1,63 +1,47 @@
 # Community 140
 
-> 60 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
-- **run_falcon_ide.py** (24 connections) — `tools/run_falcon_ide.py`
-- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
-- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
-- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
-- **root_sector()** (12 connections) — `tools/make_hd_image.py`
-- **main()** (11 connections) — `tools/run_falcon_ide.py`
-- **fat16_volume()** (10 connections) — `tools/run_falcon_ide.py`
-- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
-- **generate()** (9 connections) — `tools/make_hd_image.py`
-- **main()** (9 connections) — `tools/run_falcon_scsi.py`
-- **part_type()** (8 connections) — `tools/make_hd_image.py`
-- **write_image()** (8 connections) — `tools/make_hd_image.py`
-- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
-- **run()** (7 connections) — `tools/make_hd_image.py`
-- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
-- **find_donor()** (6 connections) — `tools/make_hd_image.py`
-- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
-- **run_batched()** (6 connections) — `tools/make_hd_image.py`
-- **main()** (6 connections) — `tools/run_tt_scsi.py`
-- **native_boot()** (6 connections) — `tools/run_tt_scsi.py`
-- **read_fat16_file()** (5 connections) — `tools/make_hd_image.py`
-- **mbr_disk()** (5 connections) — `tools/run_falcon_ide.py`
-- **probed()** (5 connections) — `tools/run_falcon_ide.py`
-- **judge()** (5 connections) — `tools/run_falcon_state.py`
-- *... and 35 more nodes in this community*
+- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.data()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.finish()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 
 ## Relationships
 
-- [Community 546](Community_546.md) (25 shared connections)
-- [Community 23](Community_23.md) (13 shared connections)
-- [Community 735](Community_735.md) (12 shared connections)
-- [Community 204](Community_204.md) (12 shared connections)
-- [Community 86](Community_86.md) (10 shared connections)
-- [Community 49](Community_49.md) (8 shared connections)
-- [Community 71](Community_71.md) (8 shared connections)
-- [Community 318](Community_318.md) (3 shared connections)
-- [Community 222](Community_222.md) (3 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
+- [Community 158](Community_158.md) (4 shared connections)
+- [Community 593](Community_593.md) (3 shared connections)
+- [Community 302](Community_302.md) (2 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
+- [Community 531](Community_531.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_hd_image.py`
-- `tools/run_falcon_ide.py`
-- `tools/run_falcon_scsi.py`
-- `tools/run_falcon_state.py`
-- `tools/run_tt_scsi.py`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 215 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 31 (78%)
+- INFERRED: 9 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

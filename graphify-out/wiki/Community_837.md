@@ -1,34 +1,26 @@
 # Community 837
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **FalconRam.hpp** (11 connections) — `src/core/FalconRam.hpp`
-- **Occupation** (5 connections) — `src/core/FalconRam.hpp`
-- **refreshAt()** (4 connections) — `src/core/FalconRam.hpp`
-- **stall()** (3 connections) — `src/core/FalconRam.hpp`
-- **wait()** (3 connections) — `src/core/FalconRam.hpp`
-- **d** (1 connections) — `src/core/FalconRam.hpp`
-- **x** (1 connections) — `src/core/FalconRam.hpp`
+- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
 
 ## Relationships
 
-- [Community 353](Community_353.md) (2 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/FalconRam.hpp`
+- `tests/acsi_capacity_limit_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

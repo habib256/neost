@@ -1,41 +1,45 @@
 # Community 139
 
-> 13 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **.updateSerial()** (19 connections) — `src/io/Scc.hpp`
-- **.queueSdlcFrame()** (18 connections) — `src/io/Scc.hpp`
-- **.onSerialEvent()** (15 connections) — `src/io/Scc.hpp`
-- **.sdlcMode()** (15 connections) — `src/io/Scc.hpp`
-- **.receiveAllowed()** (12 connections) — `src/io/Scc.hpp`
-- **.receiveByte()** (9 connections) — `src/io/Scc.hpp`
-- **.startRxFrame()** (6 connections) — `src/io/Scc.hpp`
-- **.sdlcRxPending()** (6 connections) — `src/io/Scc.hpp`
-- **.localLoopbackOnly()** (5 connections) — `src/io/Scc.hpp`
-- **.echoByteAllowed()** (4 connections) — `src/io/Scc.hpp`
-- **dmaRequestSink_** (4 connections) — `src/io/Scc.hpp`
-- **.advanceSdlcRx()** (3 connections) — `src/io/Scc.hpp`
-- **Scc::endSdlcFrameAtPin()** (2 connections) — `src/io/Scc.cpp`
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (18 shared connections)
-- [Community 625](Community_625.md) (17 shared connections)
-- [Community 818](Community_818.md) (12 shared connections)
-- [Community 609](Community_609.md) (9 shared connections)
-- [Community 452](Community_452.md) (5 shared connections)
-- [Community 509](Community_509.md) (3 shared connections)
+- [Community 158](Community_158.md) (5 shared connections)
+- [Community 505](Community_505.md) (2 shared connections)
+- [Community 593](Community_593.md) (2 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.cpp`
-- `src/io/Scc.hpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (32%)
-- INFERRED: 62 (68%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

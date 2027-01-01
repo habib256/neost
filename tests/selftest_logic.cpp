@@ -21,6 +21,7 @@
 #include "gui/UiScale.hpp"
 #include "gui/StKeys.hpp"
 #include "util/HostPath.hpp"
+#include "util/StatePath.hpp"
 #include "util/JoyScript.hpp"
 #include "util/ConfigPath.hpp"
 #include "util/WorkstationStarter.hpp"
@@ -421,6 +422,13 @@ static void testWindowsPaths() {
              hostpath::lexicalAbsolute("/../x", "/home/u", Style::Posix), "/x");
     checkStr("lexicalAbsolute(/a/../../x) reste à la racine",
              hostpath::lexicalAbsolute("/a/../../x", "/home/u", Style::Posix), "/x");
+    // Chemin inscrit dans un état : les séparateurs mélangés de Windows désignent le même dossier.
+    checkStr("statePath Windows, séparateurs mélangés",
+             neost::statePath("D:/a/saves/neost\\disks\\K\\x.st", "D:\\A\\saves\\neost", true), "/neost/disks/K/x.st");
+    checkStr("statePath Windows, dossier voisin",
+             neost::statePath("D:/a/saves/neost2/x.st", "D:/a/saves/neost", true), "D:/a/saves/neost2/x.st");
+    checkStr("statePath POSIX", neost::statePath("/s/neost/a\\b", "/s/neost", false), "/neost/a\\b");
+    checkStr("statePath POSIX, casse", neost::statePath("/S/neost/a", "/s/neost", false), "/S/neost/a");
 
     // Racine de lecteur : « C:/ » rabattu en « C: » désignerait le dossier COURANT
     // du lecteur C, pas sa racine — piège classique de l'API Windows.

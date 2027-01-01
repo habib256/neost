@@ -1,52 +1,51 @@
 # Community 145
 
-> 21 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **iso_image()** (15 connections) — `tools/run_cdrom.py`
-- **main()** (15 connections) — `tools/run_cdrom.py`
-- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **audio_track()** (8 connections) — `tools/run_cdrom.py`
-- **audio_body()** (6 connections) — `tools/run_cdrom.py`
-- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
-- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
-- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
-- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **body()** (1 connections) — `tools/run_cdrom.py`
-- **put()** (1 connections) — `tools/run_cdrom.py`
-- **want()** (1 connections) — `tools/run_cdrom.py`
-- **psg_adc()** (1 connections) — `tools/run_libretro.py`
-- **Sinus de 441 Hz ; voie droite opposée (défaut) ou en phase (in_phase : une…** (1 connections) — `tools/run_cdrom.py`
-- **Codec du Falcon : ADC sur la prise micro des deux voies ($FF8938 = 0), cadence…** (1 connections) — `tools/run_cdrom.py`
-- **Codec sorti du silence ($FF8921 = 3), ADC laissé sur le PSG ($FF8938 = 3,…** (1 connections) — `tools/run_cdrom.py`
-- **Rend (image, LBA du fichier témoin). Racine au bloc 20, fichier au bloc 21.** (1 connections) — `tools/run_cdrom.py`
-- **Disques compacts dans Disc Control : une liste .m3u de deux disques (`.cue`…** (1 connections) — `tools/run_libretro.py`
-- **Une piste CD lue par le 68030, d'abord via Audio In, puis via le micro.** (1 connections) — `tools/run_libretro.py`
+- **MediaScan.cpp** (20 connections) — `src/io/MediaScan.cpp`
+- **areSiblingImages()** (10 connections) — `src/io/MediaScan.cpp`
+- **string** (9 connections)
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **sameGameOtherDisk()** (7 connections) — `src/io/MediaScan.cpp`
+- **gameDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **groupLibraryDisks()** (6 connections) — `src/io/MediaScan.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **lowerOf()** (5 connections) — `src/io/MediaScan.cpp`
+- **unordered_set** (5 connections)
+- **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
+- **size_t** (4 connections)
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
+- **vector** (3 connections)
+- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 204](Community_204.md) (20 shared connections)
-- [Community 222](Community_222.md) (9 shared connections)
-- [Community 735](Community_735.md) (3 shared connections)
-- [Community 143](Community_143.md) (3 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 382](Community_382.md) (2 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 711](Community_711.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 834](Community_834.md) (1 shared connections)
+- [Community 259](Community_259.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_cdrom.py`
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `src/android/AndroidMenu.cpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (93%)
-- INFERRED: 5 (7%)
+- EXTRACTED: 53 (84%)
+- INFERRED: 10 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

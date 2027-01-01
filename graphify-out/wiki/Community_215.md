@@ -1,65 +1,41 @@
 # Community 215
 
-> 50 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **socket** (22 connections)
-- **threading** (18 connections)
-- **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
-- **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
-- **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
-- **retroarch_netplay.py** (13 connections) — `tools/retroarch_netplay.py`
-- **modem_check()** (10 connections) — `tools/run_tt_serial.py`
-- **net_localdns.py** (9 connections) — `tools/net_localdns.py`
-- **handle()** (8 connections) — `tools/net_gateway80.py`
-- **main()** (8 connections) — `tools/retroarch_netplay.py`
-- **main()** (8 connections) — `tools/run_tt_lan.py`
-- **write_boot_rom()** (8 connections) — `tools/run_tt_probes.py`
-- **main()** (7 connections) — `tools/run_tt_serial.py`
-- **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
-- **Relay** (5 connections) — `tools/retroarch_netplay.py`
-- **local_peer()** (5 connections) — `tools/net_gateway80.py`
-- **read_head()** (5 connections) — `tools/net_gateway80.py`
-- **serve()** (5 connections) — `tools/net_gateway80.py`
-- **upstream_address()** (5 connections) — `tools/net_gateway80.py`
-- **upstream_host()** (5 connections) — `tools/net_gateway80.py`
-- **local_peer()** (5 connections) — `tools/net_localdns.py`
-- **ipaddress** (5 connections)
-- **reply()** (4 connections) — `tools/net_localdns.py`
-- **serve()** (4 connections) — `tools/net_localdns.py`
-- **ports()** (4 connections) — `tools/run_tt_lan.py`
-- *... and 25 more nodes in this community*
+- **Pending** (12 connections) — `src/gui/TosInstall.cpp`
+- **RomInstall** (8 connections) — `src/core/FirmwareCatalog.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **copy** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **ok** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **target** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **why** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **error** (1 connections) — `src/gui/TosInstall.cpp`
+- **from** (1 connections) — `src/gui/TosInstall.cpp`
+- **machines** (1 connections) — `src/gui/TosInstall.cpp`
+- **open** (1 connections) — `src/gui/TosInstall.cpp`
+- **plan** (1 connections) — `src/gui/TosInstall.cpp`
+- **rom** (1 connections) — `src/gui/TosInstall.cpp`
 
 ## Relationships
 
-- [Community 23](Community_23.md) (15 shared connections)
-- [Community 546](Community_546.md) (15 shared connections)
-- [Community 204](Community_204.md) (14 shared connections)
-- [Community 86](Community_86.md) (6 shared connections)
-- [Community 39](Community_39.md) (6 shared connections)
-- [Community 735](Community_735.md) (6 shared connections)
-- [Community 349](Community_349.md) (5 shared connections)
-- [Community 252](Community_252.md) (3 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 389](Community_389.md) (2 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_net_helpers.py`
-- `tools/net_gateway80.py`
-- `tools/net_localdns.py`
-- `tools/retroarch_netplay.py`
-- `tools/run_tt_lan.py`
-- `tools/run_tt_probes.py`
-- `tools/run_tt_serial.py`
+- `src/core/FirmwareCatalog.hpp`
+- `src/gui/TosInstall.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 163 (98%)
-- INFERRED: 4 (2%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

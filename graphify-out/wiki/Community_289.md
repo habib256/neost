@@ -1,6 +1,6 @@
 # Community 289
 
-> 33 nodes
+> 32 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **shared_ptr** (2 connections)
 - **vector** (2 connections)
 - **Picture** (2 connections)
-- **path** (2 connections) — `src/gui/PaintFiles.cpp`
 - **future** (1 connections)
 - **GlScreen** (1 connections)
 - **boot** (1 connections) — `src/gui/PaintFiles.cpp`
@@ -29,16 +28,15 @@
 - **running** (1 connections) — `src/gui/PaintFiles.cpp`
 - **source** (1 connections) — `src/gui/PaintFiles.cpp`
 - **status** (1 connections) — `src/gui/PaintFiles.cpp`
-- *... and 8 more nodes in this community*
+- **texture** (1 connections) — `src/gui/PaintFiles.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (3 shared connections)
+- [Community 679](Community_679.md) (6 shared connections)
 - [Community 753](Community_753.md) (2 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
 - [Community 653](Community_653.md) (2 shared connections)
-- [Community 679](Community_679.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
 - [Community 191](Community_191.md) (1 shared connections)
 
 ## Source Files
@@ -47,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 48 (96%)
+- EXTRACTED: 47 (96%)
 - INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 

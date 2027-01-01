@@ -91,7 +91,25 @@ int utime(const char* utf8, const struct utimbuf* times) {
     // struct utimbuf et struct _utimbuf de MinGW : mêmes champs (actime, modtime).
     struct _utimbuf t{};
     if (times) { t.actime = times->actime; t.modtime = times->modtime; }
-    return ::_wutime(widen(utf8).c_str(), times ? &t : nullptr);
+    const std::wstring name = widen(utf8);
+    const DWORD kind = times ? ::GetFileAttributesW(name.c_str()) : INVALID_FILE_ATTRIBUTES;
+    if (kind == INVALID_FILE_ATTRIBUTES || !(kind & FILE_ATTRIBUTE_DIRECTORY))
+        return ::_wutime(name.c_str(), times ? &t : nullptr);
+    // _wutime refuse un dossier. Un handle de dossier demande FILE_FLAG_BACKUP_SEMANTICS
+    // ([B] Microsoft Learn, CreateFileW, « Directories »). FILETIME : 100 ns depuis 1601.
+    const HANDLE h = ::CreateFileW(name.c_str(), FILE_WRITE_ATTRIBUTES,
+                                   FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING,
+                                   FILE_FLAG_BACKUP_SEMANTICS, nullptr);
+    if (h == INVALID_HANDLE_VALUE) { errno = EACCES; return -1; }
+    const auto fileTime = [](int64_t seconds) {
+        const uint64_t v = uint64_t(seconds + 11644473600LL) * 10000000u;
+        return FILETIME{DWORD(v), DWORD(v >> 32)};
+    };
+    const FILETIME read = fileTime(times->actime), written = fileTime(times->modtime);
+    const bool done = ::SetFileTime(h, nullptr, &read, &written) != 0;
+    ::CloseHandle(h);
+    if (!done) errno = EACCES;
+    return done ? 0 : -1;
 }
 
 Dir::Dir(const char* utf8) : handle_(::_wopendir(widen(utf8).c_str())) {}

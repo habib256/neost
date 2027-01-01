@@ -1,22 +1,21 @@
 # Community 784
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **** (5 connections) — `src/io/Ikbd.cpp`
-- **ACIA_IRQ** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_OVRN** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_RDRF** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_TDRE** (1 connections) — `src/io/Ikbd.cpp`
+- **FillStyle** (4 connections) — `src/gui/PaintEditor.cpp`
+- **Pattern** (2 connections)
+- **name** (1 connections) — `src/gui/PaintEditor.cpp`
+- **pattern** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 

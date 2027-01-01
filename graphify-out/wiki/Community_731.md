@@ -1,32 +1,25 @@
 # Community 731
 
-> 10 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
-- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
-- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
-- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
-- **string** (3 connections)
-- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
-- **map** (1 connections)
-- **time_point** (1 connections)
-- **asked** (1 connections) — `src/net/NatBackend.cpp`
-- **on** (1 connections) — `src/net/NatBackend.cpp`
+- **View** (4 connections) — `src/core/DisasmNav.hpp`
+- **cursor** (1 connections) — `src/core/DisasmNav.hpp`
+- **rows** (1 connections) — `src/core/DisasmNav.hpp`
+- **top** (1 connections) — `src/core/DisasmNav.hpp`
 
 ## Relationships
 
-- [Community 69](Community_69.md) (2 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
+- `src/core/DisasmNav.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,48 +1,40 @@
 # Community 446
 
-> 18 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **DriveSoundMix** (41 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **.reset()** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **.seekStepMs()** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **mixGain_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motorRamp_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **seekBy_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **seekIdx_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **seekMs_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **spin_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **startup_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **stop_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **voices_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **paint_image_logic.cpp** (16 connections) — `tests/paint_image_logic.cpp`
+- **testAtariFiles()** (7 connections) — `tests/paint_image_logic.cpp`
+- **testPaintImage()** (6 connections) — `tests/paint_image_logic.cpp`
+- **testResize()** (6 connections) — `tests/paint_image_logic.cpp`
+- **check()** (5 connections) — `tests/paint_image_logic.cpp`
+- **solid()** (5 connections) — `tests/paint_image_logic.cpp`
+- **testQuantize()** (5 connections) — `tests/paint_image_logic.cpp`
+- **channel()** (4 connections) — `tests/paint_image_logic.cpp`
+- **testImport()** (4 connections) — `tests/paint_image_logic.cpp`
+- **Image** (2 connections)
+- **stb_image_write** (2 connections)
+- **appendBytes()** (1 connections) — `tests/paint_image_logic.cpp`
 
 ## Relationships
 
-- [Community 436](Community_436.md) (9 shared connections)
-- [Community 592](Community_592.md) (6 shared connections)
-- [Community 866](Community_866.md) (3 shared connections)
-- [Community 893](Community_893.md) (2 shared connections)
-- [Community 664](Community_664.md) (2 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
+- [Community 753](Community_753.md) (3 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 191](Community_191.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 593](Community_593.md) (1 shared connections)
+- [Community 757](Community_757.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.cpp`
-- `src/audio/DriveSoundMix.hpp`
+- `tests/paint_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 32 (84%)
+- INFERRED: 6 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

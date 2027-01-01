@@ -1,10 +1,11 @@
 # Community 823
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
 - **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
 - **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
 - **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
@@ -14,22 +15,26 @@
 
 ## Relationships
 
-- [Community 12](Community_12.md) (3 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 64](Community_64.md) (1 shared connections)
 - [Community 82](Community_82.md) (1 shared connections)
 - [Community 3](Community_3.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/HATARI_DIVERGENCES.md`
+- `src/io/Dsp56001.hpp`
 - `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (79%)
-- INFERRED: 3 (21%)
+- EXTRACTED: 13 (72%)
+- INFERRED: 5 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

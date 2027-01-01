@@ -1,27 +1,25 @@
 # Community 850
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_av_enable_flags** (6 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_FAST_SAVESTATES** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_HARD_DISABLE_AUDIO** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_AV_ENABLE_VIDEO** (1 connections) — `src/libretro/libretro.h`
+- **Checks** (4 connections) — `tests/ikbd_response_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_response_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

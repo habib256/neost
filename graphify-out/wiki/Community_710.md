@@ -1,39 +1,40 @@
 # Community 710
 
-> 17 nodes
+> 21 nodes
 
 ## Key Concepts
 
+- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
 - **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
 - **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
 - **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
 - **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
-- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
 - **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
 - **time_t** (3 connections)
+- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
 - **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
 - **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
 - **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (7 shared connections)
-- [Community 264](Community_264.md) (7 shared connections)
-- [Community 593](Community_593.md) (2 shared connections)
-- [Community 233](Community_233.md) (2 shared connections)
+- [Community 17](Community_17.md) (13 shared connections)
+- [Community 264](Community_264.md) (10 shared connections)
+- [Community 233](Community_233.md) (4 shared connections)
 - [Community 98](Community_98.md) (1 shared connections)
 - [Community 834](Community_834.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 - [Community 76](Community_76.md) (1 shared connections)
-- [Community 853](Community_853.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
 - [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
@@ -44,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 25 (60%)
-- INFERRED: 17 (40%)
+- EXTRACTED: 36 (68%)
+- INFERRED: 17 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

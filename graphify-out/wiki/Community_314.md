@@ -1,10 +1,10 @@
 # Community 314
 
-> 70 nodes
+> 66 nodes
 
 ## Key Concepts
 
-- **neost_libretro.cpp** (260 connections) — `src/libretro/neost_libretro.cpp`
+- **neost_libretro.cpp** (261 connections) — `src/libretro/neost_libretro.cpp`
 - **applyLiveOptions()** (24 connections) — `src/libretro/neost_libretro.cpp`
 - **mountDisk()** (19 connections) — `src/libretro/neost_libretro.cpp`
 - **emptyTrayIndex()** (17 connections) — `src/libretro/neost_libretro.cpp`
@@ -29,22 +29,22 @@
 - **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **RETRO_CALLCONV diskSetIndex()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **.setDiskHostWriteBack()** (6 connections) — `src/io/Fdc.hpp`
-- *... and 45 more nodes in this community*
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (96 shared connections)
-- [Community 808](Community_808.md) (21 shared connections)
-- [Community 325](Community_325.md) (20 shared connections)
-- [Community 834](Community_834.md) (20 shared connections)
-- [Community 377](Community_377.md) (17 shared connections)
-- [Community 382](Community_382.md) (17 shared connections)
-- [Community 906](Community_906.md) (17 shared connections)
-- [Community 349](Community_349.md) (14 shared connections)
-- [Community 475](Community_475.md) (12 shared connections)
+- [Community 76](Community_76.md) (74 shared connections)
+- [Community 382](Community_382.md) (61 shared connections)
+- [Community 67](Community_67.md) (24 shared connections)
+- [Community 808](Community_808.md) (23 shared connections)
+- [Community 834](Community_834.md) (23 shared connections)
+- [Community 906](Community_906.md) (15 shared connections)
+- [Community 177](Community_177.md) (13 shared connections)
 - [Community 12](Community_12.md) (10 shared connections)
-- [Community 664](Community_664.md) (9 shared connections)
-- [Community 67](Community_67.md) (8 shared connections)
+- [Community 899](Community_899.md) (10 shared connections)
+- [Community 475](Community_475.md) (9 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 683](Community_683.md) (6 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 437 (90%)
-- INFERRED: 49 (10%)
+- EXTRACTED: 431 (90%)
+- INFERRED: 48 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

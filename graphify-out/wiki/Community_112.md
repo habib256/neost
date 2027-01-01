@@ -1,6 +1,6 @@
 # Community 112
 
-> 163 nodes
+> 162 nodes
 
 ## Key Concepts
 
@@ -29,21 +29,21 @@
 - **Moira::execBitFieldEa()** (9 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **.ceaCache030()** (8 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::execAddEaRg()** (8 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- *... and 138 more nodes in this community*
+- *... and 137 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (130 shared connections)
-- [Community 16](Community_16.md) (37 shared connections)
-- [Community 26](Community_26.md) (20 shared connections)
+- [Community 2](Community_2.md) (128 shared connections)
+- [Community 16](Community_16.md) (35 shared connections)
+- [Community 26](Community_26.md) (21 shared connections)
 - [Community 47](Community_47.md) (15 shared connections)
-- [Community 411](Community_411.md) (10 shared connections)
+- [Community 118](Community_118.md) (13 shared connections)
 - [Community 503](Community_503.md) (10 shared connections)
-- [Community 118](Community_118.md) (9 shared connections)
+- [Community 765](Community_765.md) (9 shared connections)
 - [Community 391](Community_391.md) (8 shared connections)
 - [Community 28](Community_28.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 605](Community_605.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 49](Community_49.md) (3 shared connections)
 - [Community 418](Community_418.md) (2 shared connections)
 
 ## Source Files
@@ -55,13 +55,14 @@
 - `extern/moira/Moira/MoiraExceptions_cpp.h`
 - `extern/moira/Moira/MoiraExecFPU_cpp.h`
 - `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraInfo_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
 - `src/core/BreakList.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 322 (45%)
-- INFERRED: 398 (55%)
+- EXTRACTED: 319 (44%)
+- INFERRED: 398 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

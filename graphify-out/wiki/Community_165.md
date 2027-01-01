@@ -4,6 +4,7 @@
 
 ## Key Concepts
 
+- **ArchiveDisks.cpp** (37 connections) — `src/util/ArchiveDisks.cpp`
 - **unpackArchive()** (25 connections) — `src/util/ArchiveDisks.cpp`
 - **unpackGemdos()** (13 connections) — `src/util/ArchiveDisks.cpp`
 - **string** (13 connections)
@@ -20,7 +21,6 @@
 - **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
 - **hostTime()** (5 connections) — `src/util/ArchiveDisks.cpp`
 - **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **safeMemberPath()** (4 connections) — `src/util/Archive.cpp`
 - **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
 - **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
 - **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
@@ -33,25 +33,25 @@
 
 ## Relationships
 
-- [Community 664](Community_664.md) (24 shared connections)
-- [Community 235](Community_235.md) (8 shared connections)
+- [Community 67](Community_67.md) (9 shared connections)
+- [Community 235](Community_235.md) (7 shared connections)
 - [Community 166](Community_166.md) (5 shared connections)
 - [Community 382](Community_382.md) (4 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
 - [Community 834](Community_834.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 853](Community_853.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
+- [Community 596](Community_596.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Archive.cpp`
 - `src/util/ArchiveDisks.cpp`
 - `src/util/ArchiveDisks.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 100 (84%)
-- INFERRED: 19 (16%)
+- EXTRACTED: 111 (86%)
+- INFERRED: 18 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

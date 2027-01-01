@@ -102,6 +102,9 @@ constexpr uint32_t kDefaultSampleRate = 48000;
 constexpr unsigned kMaxWidth = 832, kMaxHeight = 570;
 // Trames émulées au plus par retro_run quand le lecteur tourne (« Fast floppy »).
 constexpr int kFastFloppyFrames = 8;
+// Trames sans son avant d'accélérer de nouveau (cf. machineSounds) : une seconde, plus que
+// les silences d'une musique.
+constexpr uint8_t kSoundHoldFrames = 50;
 
 // Classes de caractères ASCII, sans la locale du processus. RetroArch (comme Python)
 // peut poser une locale UTF-8 : std::isalnum et std::tolower y classent alors chaque
@@ -662,10 +665,10 @@ void buildOptions(int lang) {
           "Envoie le MIDI à la sortie choisie dans RetroArch (Réglages > Audio > MIDI). Ignoré en mode bouclage interne."),
         "media", {{"enabled", on}, {"disabled", off}}, "enabled"));
     defs.push_back(def("neost_fast_floppy", T("Fast floppy loading", "Chargement accéléré"),
-        T("While the drive motor turns, run up to 8 Atari frames per host frame. The emulation stays exact: "
-          "only the waiting is shorter.",
-          "Tant que le moteur du lecteur tourne, jusqu'à 8 trames de l'Atari par trame de l'ordinateur. "
-          "L'émulation reste exacte : seule l'attente raccourcit."),
+        T("While the Atari reads a floppy in silence, run up to 8 Atari frames per host frame. The emulation stays "
+          "exact: only the waiting is shorter. Music playing during a load keeps its speed.",
+          "Tant que l'Atari lit une disquette en silence, jusqu'à 8 trames de l'Atari par trame de l'ordinateur. "
+          "L'émulation reste exacte : seule l'attente raccourcit. Une musique jouée pendant un chargement garde sa vitesse."),
         "media", {{"enabled", on}, {"disabled", off}}, "enabled"));
     defs.push_back(def("neost_disk_control_drive", T("Disc Control drive", "Lecteur piloté par Disc Control"),
         T("Choose the floppy drive controlled by the Quick Menu and next or previous disk buttons. "
@@ -875,6 +878,7 @@ struct Session {
     int stWake = -1;     // -1 : à choisir au chargement ; 0 : défaut du Shifter
     bool randomWake = false;
     uint32_t haltCycles = 0;
+    uint8_t soundHold = 0;                 // trames à vitesse exacte après un son (cf. machineSounds)
     bool haltRestarted = false;
     neost::FramingLatch latch;
     neost::pacing::AvTracker av;
@@ -2772,18 +2776,13 @@ bool undoRestartFor(const uint8_t* data, std::size_t size) {
     return true;
 }
 
-// Netplay : un invité qui rejoint APRÈS un redémarrage automatique de l'hôte reçoit un
-// état d'une autre machine que la sienne (contenu chargé de neuf). Dans ce contexte seul
-// (RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY : l'état de l'invité va être remplacé de
-// toute façon), et avec machine, TOS et RAM automatiques, la machine de l'état est
-// reconstruite — type et RAM de son en-tête, la même ROM de TOS — puis l'état
-// s'y charge. Aucun TOS ne convient : la machine d'avant est reconstruite (démarrage à
-// neuf) et la reprise refusée. Hors netplay, un état étranger reste refusé sans toucher
-// à la session.
+// Un état pris APRÈS un redémarrage automatique vient d'une autre machine que celle du contenu
+// chargé de neuf : invité du netplay qui rejoint, joueur qui relance son jeu et recharge aussitôt,
+// état automatique de RetroArch à l'ouverture. Ce qui diffère (machine, TOS, RAM) doit être en
+// automatique : la machine de l'état est alors reconstruite — type et RAM de son en-tête, la
+// même ROM de TOS — puis l'état s'y charge. S'il est refusé quand même, la machine d'avant
+// revient avec la partie en cours, mise de côté avant l'essai.
 bool adoptStateMachine(const uint8_t* data, std::size_t size) {
-    unsigned ctx = RETRO_SAVESTATE_CONTEXT_UNKNOWN;
-    if (!g_env(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &ctx) || ctx != RETRO_SAVESTATE_CONTEXT_ROLLBACK_NETPLAY)
-        return false;
     uint8_t mt;
     uint32_t ram, rom;
     uint16_t tos;
@@ -2797,8 +2796,10 @@ bool adoptStateMachine(const uint8_t* data, std::size_t size) {
         return false;
     if ((g_s.playlistMachine && mt != uint8_t(cur.machineType())) ||
         (g_s.playlistRam && ram != cur.bus.ram.size()) ||
-        mt > uint8_t(MachineType::Falcon) || machineRamBytes(MachineType(mt), ram) != ram || optionValue("neost_machine", "auto") != "auto"
-        || optionValue("neost_tos", "auto") != "auto" || optionValue("neost_ram", "auto") != "auto")
+        mt > uint8_t(MachineType::Falcon) || machineRamBytes(MachineType(mt), ram) != ram
+        || (mt != uint8_t(cur.machineType()) && optionValue("neost_machine", "auto") != "auto")
+        || (rom != cur.romFingerprint() && optionValue("neost_tos", "auto") != "auto")
+        || (ram != cur.bus.ram.size() && optionValue("neost_ram", "auto") != "auto"))
         return false;
     const MachineType want = MachineType(mt);
     std::vector<std::string> candidates;
@@ -2818,6 +2819,8 @@ bool adoptStateMachine(const uint8_t* data, std::size_t size) {
         if (neost::crc32(embedded->bytes, embedded->size) == rom) candidates.push_back(embedded->key);
     }
     if (candidates.empty()) return false;
+    std::vector<uint8_t> session;                // la partie en cours, rendue si l'état est refusé
+    if (!g_s.machine->saveStateWithMedia(session)) return false;
     struct Saved {
         bool machineForced; MachineType forcedMachine; std::string tosOverride; std::size_t ramForced; int restarts;
     } saved{g_s.machineForced, g_s.forcedMachine, g_s.tosOverride, g_s.ramForced, g_s.restarts};
@@ -2833,7 +2836,7 @@ bool adoptStateMachine(const uint8_t* data, std::size_t size) {
         if (!loadContent(content.empty() ? nullptr : content.c_str())) continue;
         if (g_s.machine->loadStateWithMedia(data, size)) {
             publishMemoryMap();
-            logf(RETRO_LOG_INFO, "netplay: rebuilt the host's machine (%s, %u KB) for its state\n",
+            logf(RETRO_LOG_INFO, "rebuilt the machine of the state (%s, %u KB)\n",
                  machineLabel(want), unsigned(ram >> 10));
             return true;
         }
@@ -2843,7 +2846,10 @@ bool adoptStateMachine(const uint8_t* data, std::size_t size) {
     g_s.tosOverride = saved.tosOverride;
     g_s.ramForced = saved.ramForced;
     g_s.restarts = saved.restarts;
-    if (loadContent(content.empty() ? nullptr : content.c_str())) publishMemoryMap();
+    if (loadContent(content.empty() ? nullptr : content.c_str())) {
+        g_s.machine->loadStateWithMedia(session.data(), session.size());
+        publishMemoryMap();
+    }
     return false;
 }
 
@@ -2960,6 +2966,7 @@ void resetAtari(bool warm) {
     if (warm) g_s.machine->reset();
     else g_s.machine->hardReset();
     g_s.haltCycles = 0;
+    g_s.soundHold = 0;
     g_s.latch.reset();
     neost::lr::oskForgetHeld();
     g_s.padKeys.fill(false);   // l'IKBD a tout oublié : un bouton encore tenu retape sa touche
@@ -3888,6 +3895,7 @@ bool loadContent(const char* path) {
     if (g_s.machine) next->continueClocksOf(*g_s.machine);   // redémarrage dans la session
     g_s.machine = std::move(next);
     g_s.haltCycles = 0;
+    g_s.soundHold = 0;
     Machine& m = *g_s.machine;
     // Les fichiers du lecteur GEMDOS suivent les reprises d'état de la session (cf.
     // GemdosHd::setHostJournal, et retro_serialize / retro_unserialize).
@@ -4374,6 +4382,26 @@ bool bootPhase(Machine& m) {
     return pc >= m.bus.romBase && pc < m.bus.romBase + m.bus.rom.size();
 }
 
+// La machine joue-t-elle un son ? Une démo ou un jeu qui charge derrière sa musique la jouerait
+// huit fois trop vite, et son animation avec : le chargement accéléré ne raccourcit que les
+// attentes muettes. Ne lit que l'état émulé : rejoué à l'identique (anticipation, netplay).
+//  · YM : une voie ouverte au mélangeur (R7, bits 0-2 son et 3-5 bruit, actifs bas) et un volume
+//    (R8-R10) non nul. En mode enveloppe (bit 4), seules les formes tenues ou répétées comptent :
+//    0-7, 9 et 15 finissent à zéro ([B] fiche YM2149, table 4, p. 8) ; ce
+//    sont la cloche et le clic de touche du TOS, qui laissent R8 en mode enveloppe.
+//  · DMA son du STE et du TT, lecture par le crossbar du Falcon : trame en cours.
+bool machineSounds(const Machine& m) {
+    if (m.bus.crossbar ? m.bus.crossbar->playing() : m.dmasnd.playing()) return true;
+    const auto& r = m.psg.regs_;
+    const unsigned shape = r[13] & 15u;
+    const bool envelopeHolds = shape >= 8 && shape != 9 && shape != 15;
+    for (unsigned v = 0; v < 3; ++v) {
+        if (((r[7] >> v) & 9u) == 9u) continue;
+        if (r[8 + v] & 0x10 ? envelopeHolds : (r[8 + v] & 0x0F) != 0) return true;
+    }
+    return false;
+}
+
 // Témoins des lecteurs (GET_LED_INTERFACE) : 0 = A, 1 = B, allumé quand le moteur tourne
 // et que le lecteur est sélectionné (port A du PSG, bits 1 et 2, actifs bas).
 // [F] Ce témoin approxime l'activité. À vérifier sur ST avec une disquette,
@@ -4669,6 +4697,7 @@ RETRO_API void retro_run(void) {
         const int64_t frameStart = m.sched.now();
         applyCheats(m);
         m.runFrame();
+        g_s.soundHold = machineSounds(m) ? kSoundHoldFrames : uint8_t(g_s.soundHold - (g_s.soundHold != 0));
         if (alreadyHalted && m.cpu.halted()) {
             // Seules les trames entièrement passées à l'arrêt comptent.
             g_s.haltCycles = uint32_t(std::min<uint64_t>(haltDeadline,
@@ -4694,8 +4723,9 @@ RETRO_API void retro_run(void) {
     //    jamais (pas d'impulsion d'index), et tout tournait huit fois trop vite.
     //  · Aucune entrée tenue : une touche tenue une trame de l'hôte le serait huit
     //    trames de l'Atari, et le TOS la répéterait.
+    //  · Aucun son depuis une seconde (machineSounds).
     if (g_opt.fastFloppy && !g_s.inputHeld) {
-        for (int i = 1; i < kFastFloppyFrames && !restartHalted && m.fdc.floppyCommandActive(); ++i) {
+        for (int i = 1; i < kFastFloppyFrames && !restartHalted && !g_s.soundHold && m.fdc.floppyCommandActive(); ++i) {
             drainAudio();
             runFrame();
         }
@@ -4827,6 +4857,7 @@ void writeHostBlock(uint8_t* p) {
     p += (kPointerQueueMax - n) * 12;
     const bool rec = g_s.crashRecord.size() == kCrashRecordBytes;
     p[0] = rec;
+    p[1] = g_s.soundHold;   // octet nul, ignoré, dans les versions d'avant
     put32le(p + 4, g_s.voidAddr);
     if (rec) std::memcpy(p + 8, g_s.crashRecord.data(), kCrashRecordBytes);
 }
@@ -4844,6 +4875,7 @@ void readHostBlock(const uint8_t* p) {
     g_s.desktopSeen = 0;
     g_s.crashRecord.clear();
     g_s.voidAddr = 0;
+    g_s.soundHold = 0;
     if (!have) {
         if (polledKeyboard()) g_s.keyHeld = keys;
         else resyncKeyboard(keys);
@@ -4877,6 +4909,7 @@ void readHostBlock(const uint8_t* p) {
         g_s.pointerQueue.push_back({int32_t(get32le(p)), int32_t(get32le(p + 4)), p[8] != 0});
     p += (kPointerQueueMax - n) * 12;
     g_s.voidAddr = get32le(p + 4);
+    g_s.soundHold = std::min(p[1], kSoundHoldFrames);
     if (p[0]) g_s.crashRecord.assign(p + 8, p + 8 + kCrashRecordBytes);
 }
 
@@ -5157,7 +5190,7 @@ bool loadWithSavedWakeState(const uint8_t* data, std::size_t size) {
     return false;
 }
 
-// État refusé parce qu'il vient d'une autre ROM de TOS (EmuTOS intégré français de la
+// État refusé parce qu'il vient d'une autre machine, d'une autre taille de RAM ou d'une autre ROM de TOS (EmuTOS intégré français de la
 // 0.7.8, autre pays installé…) : RetroArch ne dit que « échec ». Le dire au joueur, avec le
 // fichier installé qui le relirait s'il y en a un — l'option TOS le choisit. Seulement
 // pour une reprise demandée par le joueur : ni anticipation ni netplay.
@@ -5167,7 +5200,17 @@ void explainForeignRom(const uint8_t* data, std::size_t size) {
     uint8_t mt;
     uint32_t ram, rom;
     uint16_t tos;
-    if (!Machine::stateWithMediaConfig(data, size, mt, ram, tos, rom) || rom == g_s.machine->romFingerprint()) return;
+    if (!Machine::stateWithMediaConfig(data, size, mt, ram, tos, rom)) return;
+    const Machine& cur = *g_s.machine;
+    const bool otherMachine = mt != uint8_t(cur.machineType()) && mt <= uint8_t(MachineType::Falcon);
+    if (otherMachine || ram != cur.bus.ram.size()) {
+        std::string need = otherMachine ? machineLabel(MachineType(mt)) : "";
+        if (ram != cur.bus.ram.size()) need += (need.empty() ? "" : ", ") + std::to_string(ram >> 10) + neost::lr::L(" KB", " Ko");
+        notify(neost::lr::L("State refused: it needs ", "État refusé : il demande ") + need +
+                   neost::lr::L(" (Machine and Memory options)", " (options Machine et Mémoire)"), 6000, RETRO_LOG_WARN);
+        return;
+    }
+    if (rom == cur.romFingerprint()) return;
     std::string match;
     for (const auto& f : g_tosFiles) {
         std::vector<uint8_t> image;

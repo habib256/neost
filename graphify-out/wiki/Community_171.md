@@ -1,52 +1,41 @@
 # Community 171
 
-> 36 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **trace_diff.py** (18 connections) — `tools/trace_diff.py`
-- **parse()** (12 connections) — `tools/trace_diff.py`
-- **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
-- **Insn** (10 connections) — `tools/trace_diff.py`
-- **parse_hatari()** (10 connections) — `tools/trace_diff.py`
-- **main()** (9 connections) — `tools/trace_diff.py`
-- **report_periods()** (9 connections) — `tools/trace_diff.py`
-- **detect_format()** (5 connections) — `tools/trace_diff.py`
-- **color()** (4 connections) — `tools/trace_diff.py`
-- **cycle_periods()** (4 connections) — `tools/trace_diff.py`
-- **show_window()** (4 connections) — `tools/trace_diff.py`
-- **.test_absent_pc_fails_periods()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_cycle_trace_can_start_after_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_hatari_old_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_missing_timestamp_breaks_consecutive_passages()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_neost_operand_does_not_consume_register_dump()** (3 connections) — `tools/test_timing_oracle.py`
-- **hatari_instruction()** (3 connections) — `tools/trace_diff.py`
-- **histo()** (3 connections) — `tools/trace_diff.py`
-- **trim_to_pc()** (3 connections) — `tools/trace_diff.py`
-- **.test_detect_format_after_long_preamble()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_dump_preview_is_not_an_executed_instruction()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_hatari_mmu_keeps_logical_pc_registers_and_clock()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_intervening_exception_cannot_reuse_stale_registers()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_period_verdict_starts_at_alignment_pc()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_registers_only_and_unclocked_disassembly()** (2 connections) — `tools/test_timing_oracle.py`
-- *... and 11 more nodes in this community*
+- **Surface** (10 connections) — `src/core/PaintModel.hpp`
+- **Selection** (7 connections) — `src/gui/PaintEditor.cpp`
+- **stampText()** (6 connections) — `src/gui/PaintEditor.cpp`
+- **.surface()** (3 connections) — `src/core/PaintModel.hpp`
+- **Point** (3 connections)
+- **Canvas** (1 connections)
+- **addrMask** (1 connections) — `src/core/PaintModel.hpp`
+- **base** (1 connections) — `src/core/PaintModel.hpp`
+- **height** (1 connections) — `src/core/PaintModel.hpp`
+- **planes** (1 connections) — `src/core/PaintModel.hpp`
+- **strideBytes** (1 connections) — `src/core/PaintModel.hpp`
+- **width** (1 connections) — `src/core/PaintModel.hpp`
+- **end** (1 connections) — `src/gui/PaintEditor.cpp`
+- **start** (1 connections) — `src/gui/PaintEditor.cpp`
+- **surface** (1 connections) — `src/gui/PaintEditor.cpp`
 
 ## Relationships
 
-- [Community 23](Community_23.md) (8 shared connections)
-- [Community 327](Community_327.md) (6 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 182](Community_182.md) (4 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/test_timing_oracle.py`
-- `tools/trace_diff.py`
+- `src/core/PaintModel.hpp`
+- `src/gui/PaintEditor.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 80 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 23 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

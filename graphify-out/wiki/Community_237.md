@@ -1,11 +1,10 @@
 # Community 237
 
-> 28 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **TODO — NeoST** (13 connections) — `TODO.md`
-- **7. 📦 Livraison et interface** (7 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
 - **1. Feuille de route du TT030 — mesures sur le fer** (5 connections) — `TODO.md`
 - **Ordre de reprise au 28 décembre 2026** (4 connections) — `TODO.md`
@@ -25,24 +24,21 @@
 - **Campagnes à mener** (1 connections) — `TODO.md`
 - **Garde-fous (à NE PAS faire)** (1 connections) — `TODO.md`
 - **Mesures à recueillir dès que le matériel est disponible** (1 connections) — `TODO.md`
-- **Prochains chantiers de l'interface *(auteur, 2026-12-17, dans cet ordre)*** (1 connections) — `TODO.md`
 - **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
 - **Références du projet** (1 connections) — `TODO.md`
-- **Scène démo et outils de développement** (1 connections) — `TODO.md`
-- *... and 3 more nodes in this community*
+- **Station MIDI** (1 connections) — `TODO.md`
+- **TT030** (1 connections) — `TODO.md`
+- **À finir ou à tester pour la 0.8.0** (1 connections) — `TODO.md`
 
 ## Relationships
 
 - [Community 548](Community_548.md) (1 shared connections)
-- [Community 834](Community_834.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 19](Community_19.md) (1 shared connections)
 - [Community 133](Community_133.md) (1 shared connections)
-- [Community 752](Community_752.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (86%)
-- INFERRED: 5 (14%)
+- EXTRACTED: 29 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

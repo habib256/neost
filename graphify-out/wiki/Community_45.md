@@ -1,14 +1,13 @@
 # Community 45
 
-> 51 nodes
+> 50 nodes
 
 ## Key Concepts
 
 - **Isp1160** (87 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::sync()** (3 connections) — `src/io/Isp1160.cpp`
 - **.poll()** (2 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::operational()** (2 connections) — `src/io/Isp1160.cpp`
-- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
+- **.irqAsserted()** (2 connections) — `src/io/Isp1160.hpp`
 - **.reset()** (1 connections) — `src/io/Isp1160.hpp`
 - **vector** (1 connections)
 - **atl_** (1 connections) — `src/io/Isp1160.hpp`
@@ -29,20 +28,22 @@
 - **fifoRemaining_** (1 connections) — `src/io/Isp1160.hpp`
 - **fmintvl_** (1 connections) — `src/io/Isp1160.hpp`
 - **fmnum_** (1 connections) — `src/io/Isp1160.hpp`
-- *... and 26 more nodes in this community*
+- **fmrem_** (1 connections) — `src/io/Isp1160.hpp`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 730](Community_730.md) (10 shared connections)
-- [Community 676](Community_676.md) (9 shared connections)
-- [Community 875](Community_875.md) (6 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
+- [Community 730](Community_730.md) (14 shared connections)
+- [Community 676](Community_676.md) (7 shared connections)
+- [Community 875](Community_875.md) (7 shared connections)
+- [Community 169](Community_169.md) (5 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 - [Community 22](Community_22.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 - [Community 378](Community_378.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
+- [Community 802](Community_802.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 86 (95%)
-- INFERRED: 5 (5%)
+- EXTRACTED: 84 (93%)
+- INFERRED: 6 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

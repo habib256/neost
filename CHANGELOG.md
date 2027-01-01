@@ -27,6 +27,13 @@ l'ordre inverse. Version courante : **0.8.0**.
   parties allaient ensemble. Le chemin s'écrit « /neost », et un état partagé ne contient plus le nom de ce dossier. Le format ne change
   pas. Après un redémarrage automatique (autre machine, plus de mémoire, autre TOS), l'horloge continue au lieu de relire l'ordinateur.
   Cas `netplay_state_identical` et `netplay_restart_clock` ; dans deux vrais RetroArch, `tools/retroarch_netplay.py`.
+- **Libretro, musique pendant un chargement (2027-01-01)**. Le chargement accéléré ne raccourcit plus que les attentes muettes. Une démo
+  ou un jeu qui charge derrière sa musique la jouait jusqu'à huit fois trop vite, son animation avec. Cas `fast_floppy_music`.
+- **Libretro, état d'un jeu passé seul sur une autre machine (2027-01-01)**. Relancer un tel jeu puis charger aussitôt son état échouait :
+  la machine de l'état est maintenant reconstruite, si les options qui diffèrent sont en automatique. Sinon, le refus nomme la machine et
+  la mémoire à choisir. Cas `state_after_auto_restart`.
+- **Libretro sous Windows (2027-01-01)**. Le chemin des sauvegardes restait dans l'état quand Windows mélangeait « / » et « \ », et les
+  dossiers d'une archive prenaient la date du jour. Trouvé par la CI ; à confirmer par elle.
 - **Libretro, vitesse (2026-12-31)**. *Vector Rally* en course sur STE : 1,420 → 1,256 ms par trame émulée (−11,5 %) sans profil de
   compilation. Le Shifter remplit les lignes ordinaires par segments (toutes les versions en profitent), et le module est optimisé à
   l'édition de liens avec Clang. Mêmes images. [Mesures](docs/PERFORMANCE.md#36-shifter--la-ligne-ordinaire-par-segments).

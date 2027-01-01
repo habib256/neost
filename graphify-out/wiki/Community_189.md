@@ -1,46 +1,40 @@
 # Community 189
 
-> 18 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **LineState** (11 connections) — `src/core/BeamInspect.hpp`
-- **Borders** (6 connections) — `src/core/BeamInspect.hpp`
-- **VideoLineFetch** (5 connections) — `src/core/VideoWriteLog.hpp`
-- **addressAt()** (5 connections) — `src/core/BeamInspect.cpp`
-- **bordersOf()** (4 connections) — `src/core/BeamInspect.cpp`
-- **fineScroll()** (3 connections) — `src/core/BeamInspect.cpp`
-- **bottom** (1 connections) — `src/core/BeamInspect.hpp`
-- **left** (1 connections) — `src/core/BeamInspect.hpp`
-- **right** (1 connections) — `src/core/BeamInspect.hpp`
-- **top** (1 connections) — `src/core/BeamInspect.hpp`
-- **borderMask** (1 connections) — `src/core/BeamInspect.hpp`
-- **deEnd** (1 connections) — `src/core/BeamInspect.hpp`
-- **deStart** (1 connections) — `src/core/BeamInspect.hpp`
-- **displayed** (1 connections) — `src/core/BeamInspect.hpp`
-- **known** (1 connections) — `src/core/BeamInspect.hpp`
-- **scrollSnap** (1 connections) — `src/core/BeamInspect.hpp`
-- **base** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **bytes** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **Keep** (15 connections) — `src/io/ImageUndo.hpp`
+- **Interval** (9 connections) — `src/io/ImageUndo.hpp`
+- **.undoRestore()** (3 connections) — `src/io/UsbDevice.hpp`
+- **.undoRollback()** (3 connections) — `src/io/UsbDevice.hpp`
+- **deque** (2 connections)
+- **map** (2 connections)
+- **vector** (2 connections)
+- **before** (1 connections) — `src/io/ImageUndo.hpp`
+- **broken** (1 connections) — `src/io/ImageUndo.hpp`
+- **bytes** (1 connections) — `src/io/ImageUndo.hpp`
+- **id** (1 connections) — `src/io/ImageUndo.hpp`
+- **bytes** (1 connections) — `src/io/ImageUndo.hpp`
+- **intervals** (1 connections) — `src/io/ImageUndo.hpp`
+- **present** (1 connections) — `src/io/ImageUndo.hpp`
+- **used** (1 connections) — `src/io/ImageUndo.hpp`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (3 shared connections)
-- [Community 552](Community_552.md) (3 shared connections)
-- [Community 556](Community_556.md) (2 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 377](Community_377.md) (1 shared connections)
+- [Community 147](Community_147.md) (9 shared connections)
+- [Community 22](Community_22.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/BeamInspect.hpp`
-- `src/core/VideoWriteLog.hpp`
+- `src/io/ImageUndo.hpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

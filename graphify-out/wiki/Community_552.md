@@ -1,47 +1,31 @@
 # Community 552
 
-> 14 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **BeamInspect.cpp** (22 connections) — `src/core/BeamInspect.cpp`
-- **runToward()** (13 connections) — `src/core/BeamInspect.cpp`
-- **Target** (6 connections)
-- **nextLine()** (4 connections) — `src/core/BeamInspect.cpp`
-- **nextVbl()** (4 connections) — `src/core/BeamInspect.cpp`
-- **reached()** (4 connections) — `src/core/BeamInspect.cpp`
-- **nextFrame()** (3 connections) — `src/core/BeamInspect.cpp`
-- **targetAhead()** (3 connections) — `src/core/BeamInspect.cpp`
-- **beamToPixel()** (2 connections) — `src/core/BeamInspect.cpp`
-- **pixelToBeam()** (2 connections) — `src/core/BeamInspect.cpp`
-- **registerName()** (2 connections) — `src/core/BeamInspect.cpp`
-- **string** (1 connections)
-- **List** (1 connections)
-- **Machine** (1 connections)
+- **ArrayMemory** (9 connections) — `tests/paint_model_logic.cpp`
+- **.ArrayMemory()** (2 connections) — `tests/paint_model_logic.cpp`
+- **.write()** (2 connections) — `tests/paint_model_logic.cpp`
+- **.read()** (1 connections) — `tests/paint_model_logic.cpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **bytes** (1 connections) — `tests/paint_model_logic.cpp`
+- **romFrom** (1 connections) — `tests/paint_model_logic.cpp`
+- **Memory** (1 connections)
 
 ## Relationships
 
-- [Community 613](Community_613.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 189](Community_189.md) (3 shared connections)
-- [Community 661](Community_661.md) (3 shared connections)
-- [Community 556](Community_556.md) (2 shared connections)
-- [Community 724](Community_724.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 287](Community_287.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
+- `tests/paint_model_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (85%)
-- INFERRED: 7 (15%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -22,29 +22,29 @@
 - **narrow()** (5 connections) — `src/util/Utf8Io.cpp`
 - **sameFile()** (5 connections) — `src/util/Utf8Io.cpp`
 - **stat** (4 connections) — `src/util/Utf8Io.hpp`
+- **utime()** (4 connections) — `src/util/Utf8Io.hpp`
 - **isFloppyImageName()** (4 connections) — `src/util/RomProbe.cpp`
 - **tosRomSize()** (4 connections) — `src/util/RomProbe.cpp`
 - **string** (4 connections)
 - **FILE** (4 connections)
 - **Construction par la chaîne de libretro** (4 connections) — `docs/LIBRETRO.md`
 - **dirent** (4 connections)
-- **Dir::next()** (3 connections) — `src/util/Utf8Io.cpp`
 - *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 664](Community_664.md) (10 shared connections)
-- [Community 67](Community_67.md) (7 shared connections)
-- [Community 899](Community_899.md) (6 shared connections)
-- [Community 349](Community_349.md) (4 shared connections)
+- [Community 67](Community_67.md) (9 shared connections)
+- [Community 899](Community_899.md) (8 shared connections)
 - [Community 264](Community_264.md) (3 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
+- [Community 802](Community_802.md) (2 shared connections)
 - [Community 834](Community_834.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
 - [Community 75](Community_75.md) (1 shared connections)
-- [Community 147](Community_147.md) (1 shared connections)
-- [Community 752](Community_752.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,7 +57,7 @@
 ## Audit Trail
 
 - EXTRACTED: 154 (96%)
-- INFERRED: 6 (4%)
+- INFERRED: 7 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -33,13 +33,13 @@
 
 ## Relationships
 
-- [Community 870](Community_870.md) (7 shared connections)
+- [Community 870](Community_870.md) (10 shared connections)
 - [Community 37](Community_37.md) (3 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 790](Community_790.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 97](Community_97.md) (2 shared connections)
 - [Community 163](Community_163.md) (2 shared connections)
 - [Community 642](Community_642.md) (2 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 755](Community_755.md) (1 shared connections)
 - [Community 400](Community_400.md) (1 shared connections)
@@ -57,6 +57,7 @@
 - `docs/AUDIT_E_078.md`
 - `docs/BUS_FALCON_MESURES.md`
 - `docs/CASE_STUDIES.md`
+- `docs/CDROM_MODE_PAGES.md`
 - `docs/CLOSURE_CHANTIER.md`
 - `docs/COMBEL_NETLIST.md`
 - `docs/CPU_SWAP_GATE.md`
@@ -67,11 +68,10 @@
 - `docs/EXTENSIONS.md`
 - `docs/FALCON_BRINGUP.md`
 - `docs/FX68K_BENCH.md`
-- `docs/GLUE_SWEEP.md`
 
 ## Audit Trail
 
-- EXTRACTED: 402 (100%)
+- EXTRACTED: 400 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

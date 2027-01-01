@@ -1,54 +1,39 @@
 # Community 389
 
-> 21 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.start()** (8 connections) — `src/audio/Audio.hpp`
-- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
-- **.effectiveLatencyMs()** (4 connections) — `src/audio/Audio.hpp`
-- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
-- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
-- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
-- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
-- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.reset()** (2 connections) — `src/core/Pacing.hpp`
-- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
-- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
-- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
-- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
-- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
-- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
-- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
-- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
-- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
-- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
-- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
+- **RomImage** (19 connections) — `src/core/FirmwareCatalog.hpp`
+- **RomVerdict** (6 connections) — `src/core/FirmwareCatalog.hpp`
+- **crc** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **known** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **name** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **path** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **tos** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **verdict** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Known** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Unlisted** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **Unreadable** (1 connections) — `src/core/FirmwareCatalog.hpp`
+- **WrongSize** (1 connections) — `src/core/FirmwareCatalog.hpp`
 
 ## Relationships
 
-- [Community 541](Community_541.md) (4 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 412](Community_412.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 154](Community_154.md) (1 shared connections)
+- [Community 141](Community_141.md) (4 shared connections)
+- [Community 215](Community_215.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 303](Community_303.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 661](Community_661.md) (1 shared connections)
 
 ## Source Files
 
-- `packaging/raspberry/README.md`
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/Pacing.hpp`
+- `src/core/FirmwareCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (69%)
-- INFERRED: 11 (31%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
