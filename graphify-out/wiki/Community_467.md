@@ -1,28 +1,42 @@
 # Community 467
 
-> 5 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
+- **Timing** (21 connections) — `src/core/Videl.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
+- **dbl** (1 connections) — `src/core/Videl.hpp`
+- **displayLines** (1 connections) — `src/core/Videl.hpp`
+- **dispStartLine** (1 connections) — `src/core/Videl.hpp`
+- **fieldHz** (1 connections) — `src/core/Videl.hpp`
+- **halfLines** (1 connections) — `src/core/Videl.hpp`
+- **interlace** (1 connections) — `src/core/Videl.hpp`
+- **lineEndCycle** (1 connections) — `src/core/Videl.hpp`
+- **lineHz** (1 connections) — `src/core/Videl.hpp`
+- **linesPerFrame** (1 connections) — `src/core/Videl.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Videl.hpp`
+- **unitCycles** (1 connections) — `src/core/Videl.hpp`
+- **unitsPerLine** (1 connections) — `src/core/Videl.hpp`
+- **valid** (1 connections) — `src/core/Videl.hpp`
+- **Timing** (1 connections)
 
 ## Relationships
 
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 316](Community_316.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_frontend.py`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (50%)
-- INFERRED: 3 (50%)
+- EXTRACTED: 19 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

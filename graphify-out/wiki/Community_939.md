@@ -4,12 +4,12 @@
 
 ## Key Concepts
 
-- **0.8.0.md** (3 connections) — `docs/release-notes/0.8.0.md`
+- **0.8.0.md** (2 connections) — `docs/release-notes/0.8.0.md`
 - **NeoST 0.8.0** (1 connections) — `docs/release-notes/0.8.0.md`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
@@ -17,7 +17,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,44 +1,63 @@
 # Community 272
 
-> 21 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **map** (1 connections)
-- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **.reset()** (80 connections) — `src/core/Machine.hpp`
+- **bus030_logic.cpp** (34 connections) — `tests/bus030_logic.cpp`
+- **stepTimes()** (27 connections) — `tests/bus030_logic.cpp`
+- **testBus030Cycles()** (27 connections) — `tests/bus030_logic.cpp`
+- **romWith()** (26 connections) — `tests/bus030_logic.cpp`
+- **expect()** (24 connections) — `tests/bus030_logic.cpp`
+- **Patches de NeoST à vérifier à chaque import** (13 connections) — `docs/CPU_SWAP_GATE.md`
+- **testFalconDspStreamResume()** (12 connections) — `tests/bus030_logic.cpp`
+- **testFalconCasMovesChk()** (11 connections) — `tests/bus030_logic.cpp`
+- **testFalconPcRelativeDataCache()** (11 connections) — `tests/bus030_logic.cpp`
+- **testFalconMoveCache()** (10 connections) — `tests/bus030_logic.cpp`
+- **testTtSubroutineStack()** (10 connections) — `tests/bus030_logic.cpp`
+- **testAciaEClock()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspStreamRate()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconDspWordRead()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFamilies()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconOverlap()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconVidelBus()** (9 connections) — `tests/bus030_logic.cpp`
+- **testTtImmediateRegister()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconBriefAfterFull()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 799](Community_799.md) (2 shared connections)
-- [Community 727](Community_727.md) (1 shared connections)
+- [Community 10](Community_10.md) (25 shared connections)
+- [Community 27](Community_27.md) (16 shared connections)
+- [Community 391](Community_391.md) (13 shared connections)
+- [Community 505](Community_505.md) (10 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
+- [Community 52](Community_52.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 244](Community_244.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `docs/BUS_FALCON_MESURES.md`
+- `docs/CPU_SWAP_GATE.md`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Machine.hpp`
+- `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 145 (48%)
+- INFERRED: 155 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

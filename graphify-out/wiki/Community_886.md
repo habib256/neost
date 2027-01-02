@@ -1,21 +1,21 @@
 # Community 886
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **count** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **WatchSpan** (4 connections) — `src/core/HeatMapView.hpp`
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_mmio_decode_logic.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 

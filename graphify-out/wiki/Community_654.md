@@ -1,36 +1,38 @@
 # Community 654
 
-> 14 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Key** (15 connections) — `src/gui/DebuggerKeys.hpp`
-- **A** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Down** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **F5** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **F7** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **F8** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **G** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Left** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **PageDown** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **PageUp** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Right** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Space** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Tab** (1 connections) — `src/gui/DebuggerKeys.hpp`
-- **Up** (1 connections) — `src/gui/DebuggerKeys.hpp`
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
+- **.serialBaud()** (4 connections) — `src/io/Mfp.hpp`
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
+- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
+- **size_t** (2 connections)
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 594](Community_594.md) (2 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 52](Community_52.md) (4 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 555](Community_555.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebuggerKeys.hpp`
+- `src/io/Mfp.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,64 +1,62 @@
 # Community 363
 
-> 36 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **mixEmulatedFrame()** (21 connections) — `src/core/AudioMix.cpp`
-- **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
-- **.render()** (11 connections) — `src/core/Crossbar.hpp`
-- **Falcon030 (VIDEL, DSP, Crossbar, IDE, SCSI, CD-ROM)** (10 connections) — `docs/IMPLEMENTED.md`
-- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
-- **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **.applyHeadphoneResponse()** (5 connections) — `src/core/Crossbar.hpp`
-- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
-- **Falcon030 : Crossbar, codec et son** (4 connections) — `docs/IMPLEMENTED.md`
-- **.codecMuted()** (3 connections) — `src/core/Crossbar.hpp`
-- **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
-- **Page Sound : mixeur par source + choix MT-32 / CM-32L (2026-08-21)** (2 connections) — `docs/archive/CHANGELOG_0.5_et_avant.md`
-- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `docs/archive/CHANGELOG_0.7.md`
-- **Falcon030 : machine, 68030 et variantes de processeur** (2 connections) — `docs/IMPLEMENTED.md`
-- **Lecteur de CD-ROM, TT et Falcon** (2 connections) — `docs/IMPLEMENTED.md`
-- **function** (1 connections)
-- **vector** (1 connections)
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
-- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
-- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
-- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
-- **output** (1 connections) — `src/core/AudioMix.hpp`
-- **t0** (1 connections) — `src/core/AudioMix.hpp`
-- **t1** (1 connections) — `src/core/AudioMix.hpp`
-- *... and 11 more nodes in this community*
+- **.videl()** (30 connections) — `src/core/Bus.hpp`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (13 connections) — `src/core/Shifter.hpp`
+- **Vidéo — refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.liveLineLength()** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::updateRasterWindow()** (4 connections) — `src/core/VideoCounter.cpp`
+- **.videlVblAt()** (4 connections) — `src/core/Shifter.hpp`
+- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
+- **P2 — Restes vidéo « plan »** (3 connections) — `docs/CYCLE_ACCURACY.md`
+- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
+- **.setRasterWindow()** (2 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (11 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 834](Community_834.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 718](Community_718.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
+- [Community 5](Community_5.md) (23 shared connections)
+- [Community 6](Community_6.md) (16 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 350](Community_350.md) (5 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
+- [Community 182](Community_182.md) (4 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 533](Community_533.md) (3 shared connections)
+- [Community 448](Community_448.md) (3 shared connections)
+- [Community 718](Community_718.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `docs/archive/CHANGELOG_0.5_et_avant.md`
-- `docs/archive/CHANGELOG_0.7.md`
-- `src/core/AudioMix.cpp`
-- `src/core/AudioMix.hpp`
-- `src/core/Crossbar.hpp`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (64%)
-- INFERRED: 29 (36%)
+- EXTRACTED: 62 (44%)
+- INFERRED: 79 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,63 +1,78 @@
 # Community 787
 
-> 33 nodes
+> 69 nodes
 
 ## Key Concepts
 
+- **.machineType()** (71 connections) — `src/core/Machine.hpp`
 - **drawConfigWindow()** (54 connections) — `src/gui/ConfigWindow.cpp`
-- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
-- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
-- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **drawDesktopChrome()** (34 connections) — `src/gui/AppLoop.cpp`
+- **applyRequests()** (28 connections) — `src/gui/AppLoop.cpp`
+- **drawStatusBar()** (26 connections) — `src/gui/AppLoop.cpp`
+- **.wakestate()** (19 connections) — `src/core/Shifter.hpp`
+- **.colorMonitor()** (17 connections) — `src/io/Mfp.hpp`
+- **present()** (16 connections) — `src/gui/LevelsWindow.cpp`
+- **drawOverlays()** (15 connections) — `src/gui/AppLoop.cpp`
+- **LanguageMenu** (14 connections) — `src/gui/LanguageMenu.hpp`
+- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
+- **loadAdoptingWakeState()** (14 connections) — `src/gui/AppLoop.cpp`
+- **machineHasWakeState()** (13 connections) — `src/core/MachineType.hpp`
+- **centerOnce()** (11 connections) — `src/gui/UiCommon.cpp`
 - **scanRoms()** (10 connections) — `src/gui/ConfigWindow.cpp`
-- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
-- **size_t** (10 connections)
+- **floppyProfileAffected()** (10 connections) — `src/gui/MediaPages.cpp`
 - **string** (10 connections)
+- **.active()** (9 connections) — `src/io/GemdosHd.hpp`
+- **loadRtcFromConfig()** (9 connections) — `src/gui/App.cpp`
+- **snapshotRtc()** (9 connections) — `src/gui/App.cpp`
 - **tosPaths()** (9 connections) — `src/gui/ConfigWindow.cpp`
-- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
-- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
+- **machineLabel()** (8 connections) — `src/gui/ConfigWindow.cpp`
 - **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **machineForcedByTos()** (7 connections) — `src/gui/ConfigWindow.cpp`
 - **pickRomForMachine()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **tosHeaderVersion()** (6 connections) — `src/core/MachineType.hpp`
-- **drawDiskLibraryWindow()** (6 connections) — `src/gui/ConfigWindow.cpp`
-- **scanTosImages()** (6 connections) — `src/gui/ConfigWindow.cpp`
-- **testRamDisplay()** (6 connections) — `tests/selftest_logic.cpp`
-- **string** (6 connections)
-- **ConfigUi** (6 connections)
-- **parseRamBytesOrZero()** (5 connections) — `src/core/MachineType.hpp`
-- **ramDisplayName()** (5 connections) — `src/core/MachineType.hpp`
-- **distinctRomsDir()** (5 connections) — `src/gui/ConfigWindow.cpp`
-- **pickRomForPreset()** (5 connections) — `src/gui/ConfigWindow.cpp`
-- **MidiOutHost::portAvailable()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **seedPendingHardware()** (4 connections) — `src/gui/ConfigWindow.cpp`
-- *... and 8 more nodes in this community*
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (21 shared connections)
-- [Community 541](Community_541.md) (17 shared connections)
-- [Community 41](Community_41.md) (17 shared connections)
-- [Community 14](Community_14.md) (14 shared connections)
-- [Community 141](Community_141.md) (9 shared connections)
-- [Community 23](Community_23.md) (6 shared connections)
-- [Community 290](Community_290.md) (6 shared connections)
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 4](Community_4.md) (4 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
-- [Community 436](Community_436.md) (3 shared connections)
+- [Community 541](Community_541.md) (41 shared connections)
+- [Community 67](Community_67.md) (39 shared connections)
+- [Community 718](Community_718.md) (25 shared connections)
+- [Community 41](Community_41.md) (25 shared connections)
+- [Community 428](Community_428.md) (14 shared connections)
+- [Community 4](Community_4.md) (12 shared connections)
+- [Community 160](Community_160.md) (10 shared connections)
+- [Community 23](Community_23.md) (10 shared connections)
+- [Community 100](Community_100.md) (9 shared connections)
+- [Community 5](Community_5.md) (9 shared connections)
+- [Community 371](Community_371.md) (8 shared connections)
+- [Community 290](Community_290.md) (8 shared connections)
 
 ## Source Files
 
+- `docs/IMPLEMENTED.md`
 - `src/audio/MidiOutHost.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
 - `src/gui/ConfigWindow.cpp`
-- `src/gui/MachineSummary.hpp`
-- `tests/selftest_logic.cpp`
+- `src/gui/HelpWindows.cpp`
+- `src/gui/LanguageMenu.cpp`
+- `src/gui/LanguageMenu.hpp`
+- `src/gui/LevelsWindow.cpp`
+- `src/gui/MediaPages.cpp`
+- `src/gui/MessagesWindow.cpp`
+- `src/gui/StScreenView.cpp`
+- `src/gui/UiCommon.cpp`
+- `src/gui/WelcomeWindow.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 103 (54%)
-- INFERRED: 88 (46%)
+- EXTRACTED: 182 (40%)
+- INFERRED: 276 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,40 +1,36 @@
 # Community 568
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **PixelMap** (21 connections) — `src/core/BeamInspect.hpp`
-- **bytesPer16Pixels** (1 connections) — `src/core/BeamInspect.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/BeamInspect.hpp`
-- **deEndCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **deStartCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **displayLines** (1 connections) — `src/core/BeamInspect.hpp`
-- **firstLine** (1 connections) — `src/core/BeamInspect.hpp`
-- **height** (1 connections) — `src/core/BeamInspect.hpp`
-- **linesPerFrame** (1 connections) — `src/core/BeamInspect.hpp`
-- **pixelsPerCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **topRow** (1 connections) — `src/core/BeamInspect.hpp`
-- **valid** (1 connections) — `src/core/BeamInspect.hpp`
-- **visFirstCycle** (1 connections) — `src/core/BeamInspect.hpp`
-- **width** (1 connections) — `src/core/BeamInspect.hpp`
+- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
+- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
+- **main()** (7 connections) — `tools/check_hog_park.py`
+- **run()** (5 connections) — `tools/check_hog_park.py`
+- **hashes()** (2 connections) — `tools/check_hog_park.py`
+- **Path** (2 connections)
+- **mvb()** (1 connections) — `tools/check_hog_park.py`
+- **mvl()** (1 connections) — `tools/check_hog_park.py`
+- **mvw()** (1 connections) — `tools/check_hog_park.py`
+- **check()** (1 connections) — `tools/check_hog_park.py`
+- **CompletedProcess** (1 connections)
+- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
 
 ## Relationships
 
-- [Community 564](Community_564.md) (2 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 845](Community_845.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 709](Community_709.md) (1 shared connections)
+- [Community 735](Community_735.md) (4 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.hpp`
+- `tools/check_hog_park.py`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -65,8 +65,8 @@
 - main() `EXTRACTED`
 - .reset() `INFERRED`
 - .serializeState() `INFERRED`
-- TtRtc `EXTRACTED`
 - testTosImageLoad() `INFERRED`
+- TtRtc `EXTRACTED`
 - .hardReset() `INFERRED`
 - .reconfigure() `INFERRED`
 - TtScsi `EXTRACTED`

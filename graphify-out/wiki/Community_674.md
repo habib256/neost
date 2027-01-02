@@ -1,37 +1,35 @@
 # Community 674
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **VideoWrite** (9 connections) — `src/core/VideoWriteLog.hpp`
-- **writesInLine()** (5 connections) — `src/core/BeamInspect.cpp`
-- **paletteAtLineStart()** (4 connections) — `src/core/BeamInspect.cpp`
-- **sortedByCycle()** (3 connections) — `src/core/BeamInspect.cpp`
-- **vector** (3 connections)
-- **array** (1 connections)
-- **pair** (1 connections)
-- **size_t** (1 connections)
-- **addr** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **frameCycle** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **pc** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **value** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **NfClipboard.hpp** (8 connections) — `src/gui/NfClipboard.hpp`
+- **OpenDocuments_mac.mm** (6 connections) — `src/gui/OpenDocuments_mac.mm`
+- **connectNfClipboard()** (4 connections) — `src/gui/NfClipboard.hpp`
+- **appkit** (3 connections)
+- **GLFWwindow** (2 connections) — `src/gui/NfClipboard.hpp`
+- **NfClipboard_mac.mm** (2 connections) — `src/gui/NfClipboard_mac.mm`
+- **NSPasteboard** (1 connections) — `src/gui/NfClipboard.hpp`
+- **NatFeats** (1 connections)
+- **runtime** (1 connections)
 
 ## Relationships
 
-- [Community 564](Community_564.md) (3 shared connections)
-- [Community 709](Community_709.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 727](Community_727.md) (5 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/VideoWriteLog.hpp`
+- `src/gui/NfClipboard.hpp`
+- `src/gui/NfClipboard_mac.mm`
+- `src/gui/OpenDocuments_mac.mm`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,51 +1,55 @@
 # Community 288
 
-> 24 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **HotList** (21 connections) — `src/core/HeatMapView.hpp`
+- **NavHistory** (16 connections) — `src/core/HeatMapView.hpp`
+- **NavSpot** (12 connections) — `src/core/HeatMapView.hpp`
+- **HotCell** (9 connections) — `src/core/HeatMapView.hpp`
+- **.top()** (5 connections) — `src/core/HeatMapView.hpp`
+- **.back()** (4 connections) — `src/core/HeatMapView.hpp`
+- **.forward()** (4 connections) — `src/core/HeatMapView.hpp`
+- **.jumped()** (4 connections) — `src/core/HeatMapView.hpp`
+- **size_t** (4 connections)
+- **.pagesScanned()** (3 connections) — `src/core/HeatMapView.hpp`
+- **.backSize()** (3 connections) — `src/core/HeatMapView.hpp`
+- **.clear()** (3 connections) — `src/core/HeatMapView.hpp`
+- **hotterThan()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.passes()** (2 connections) — `src/core/HeatMapView.hpp`
+- **HotList::restart()** (2 connections) — `src/core/HeatMapView.cpp`
+- **.canBack()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.canForward()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.restart()** (1 connections) — `src/core/HeatMapView.hpp`
+- **.HotList()** (1 connections) — `src/core/HeatMapView.hpp`
+- **.NavHistory()** (1 connections) — `src/core/HeatMapView.hpp`
+- **cell** (1 connections) — `src/core/HeatMapView.hpp`
+- **count** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **epoch_** (1 connections) — `src/core/HeatMapView.hpp`
+- **heap_** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 34](Community_34.md) (3 shared connections)
-- [Community 185](Community_185.md) (3 shared connections)
-- [Community 373](Community_373.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 18](Community_18.md) (13 shared connections)
+- [Community 46](Community_46.md) (7 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 162](Community_162.md) (3 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (79%)
-- INFERRED: 10 (21%)
+- EXTRACTED: 66 (87%)
+- INFERRED: 10 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

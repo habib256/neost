@@ -1,26 +1,25 @@
 # Community 874
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **StepRun** (5 connections) — `src/core/Cpu68k.cpp`
-- **None** (1 connections) — `src/core/Cpu68k.cpp`
-- **Out** (1 connections) — `src/core/Cpu68k.cpp`
-- **Over** (1 connections) — `src/core/Cpu68k.cpp`
-- **RunTo** (1 connections) — `src/core/Cpu68k.cpp`
+- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
 
 ## Relationships
 
-- [Community 66](Community_66.md) (1 shared connections)
+- [Community 727](Community_727.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
+- `tests/acsi_capacity_limit_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

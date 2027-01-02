@@ -1,17 +1,20 @@
 # Community 88
 
-> 27 nodes
+> 34 nodes
 
 ## Key Concepts
 
 - **NfVdi** (24 connections) — `src/core/NfVdi.hpp`
 - **.display()** (13 connections) — `src/core/NatFeats.hpp`
 - **Cursor** (11 connections) — `src/core/NfVdi.hpp`
+- **NfVdiActivity** (10 connections) — `src/core/NfVdi.hpp`
 - **testNfVdi()** (7 connections) — `tests/nfvdi_logic.cpp`
 - **.pixels()** (6 connections) — `src/core/NfVdi.hpp`
+- **.vdiActivity()** (4 connections) — `src/core/NatFeats.hpp`
 - **.reset()** (4 connections) — `src/core/NfVdi.hpp`
 - **.argb()** (3 connections) — `src/core/NfVdi.hpp`
 - **.active()** (3 connections) — `src/core/NfVdi.hpp`
+- **.activity()** (3 connections) — `src/core/NfVdi.hpp`
 - **.width()** (3 connections) — `src/core/NfVdi.hpp`
 - **.height()** (2 connections) — `src/core/NfVdi.hpp`
 - **array** (2 connections)
@@ -26,23 +29,21 @@
 - **x** (1 connections) — `src/core/NfVdi.hpp`
 - **y** (1 connections) — `src/core/NfVdi.hpp`
 - **depth_** (1 connections) — `src/core/NfVdi.hpp`
-- **dirty_** (1 connections) — `src/core/NfVdi.hpp`
-- **native_** (1 connections) — `src/core/NfVdi.hpp`
-- **open_** (1 connections) — `src/core/NfVdi.hpp`
-- *... and 2 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
 - [Community 58](Community_58.md) (8 shared connections)
-- [Community 504](Community_504.md) (4 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 509](Community_509.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 504](Community_504.md) (6 shared connections)
+- [Community 727](Community_727.md) (4 shared connections)
+- [Community 321](Community_321.md) (2 shared connections)
 - [Community 541](Community_541.md) (2 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 372](Community_372.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 787](Community_787.md) (1 shared connections)
 - [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
@@ -53,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 42 (70%)
-- INFERRED: 18 (30%)
+- EXTRACTED: 52 (72%)
+- INFERRED: 20 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

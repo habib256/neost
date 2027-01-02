@@ -1,6 +1,6 @@
 # Community 172
 
-> 77 nodes
+> 82 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **case_gemdos_state_other_player()** (9 connections) — `tools/run_libretro.py`
 - **case_tt_state_size()** (9 connections) — `tools/run_libretro.py`
 - **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
-- *... and 52 more nodes in this community*
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (29 shared connections)
+- [Community 76](Community_76.md) (32 shared connections)
 - [Community 87](Community_87.md) (17 shared connections)
-- [Community 86](Community_86.md) (14 shared connections)
 - [Community 9](Community_9.md) (9 shared connections)
-- [Community 113](Community_113.md) (8 shared connections)
+- [Community 86](Community_86.md) (8 shared connections)
+- [Community 113](Community_113.md) (7 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
 - [Community 252](Community_252.md) (7 shared connections)
 - [Community 444](Community_444.md) (6 shared connections)
 - [Community 413](Community_413.md) (6 shared connections)
 - [Community 382](Community_382.md) (4 shared connections)
 - [Community 222](Community_222.md) (4 shared connections)
 - [Community 189](Community_189.md) (3 shared connections)
-- [Community 410](Community_410.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 205 (65%)
-- INFERRED: 109 (35%)
+- EXTRACTED: 207 (65%)
+- INFERRED: 112 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

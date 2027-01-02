@@ -1,44 +1,60 @@
 # Community 129
 
-> 14 nodes
+> 53 nodes
 
 ## Key Concepts
 
-- **App** (16 connections)
-- **drawWorkstationSession()** (9 connections) — `src/gui/WorkstationSession.cpp`
-- **drawQuestion()** (8 connections) — `src/gui/WorkstationSession.cpp`
-- **carryOn()** (7 connections) — `src/gui/WorkstationSession.cpp`
-- **App::workstationShutDown()** (6 connections) — `src/gui/WorkstationSession.cpp`
-- **screenAnchor()** (6 connections) — `src/gui/WorkstationSession.cpp`
-- **drawHelp()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **drawPoweredOff()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **xaaesUp()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **drawShutdownBanner()** (4 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationHoldModelChange()** (4 connections) — `src/gui/WorkstationSession.cpp`
-- **questionText()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationBeforeFrame()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **ImVec2** (1 connections)
+- **Videl.cpp** (76 connections) — `src/core/Videl.cpp`
+- **LineMode** (17 connections) — `src/core/Videl.hpp`
+- **.ramOccupation()** (17 connections) — `src/core/Videl.hpp`
+- **.renderPixels()** (13 connections) — `src/core/Videl.hpp`
+- **.renderRow()** (12 connections) — `src/core/Videl.hpp`
+- **.borderColor()** (9 connections) — `src/core/Videl.hpp`
+- **.bppOf()** (9 connections) — `src/core/Videl.hpp`
+- **.buildColors()** (9 connections) — `src/core/Videl.hpp`
+- **.currentMode()** (9 connections) — `src/core/Videl.hpp`
+- **.lineFetch()** (8 connections) — `src/core/Videl.hpp`
+- **.lineSpan()** (8 connections) — `src/core/Videl.hpp`
+- **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
+- **Videl::paintBorders()** (8 connections) — `src/core/Videl.cpp`
+- **beam_** (8 connections) — `src/core/Videl.hpp`
+- **.locate()** (7 connections) — `src/core/Videl.hpp`
+- **.logPalette()** (7 connections) — `src/core/Videl.hpp`
+- **.renderAll()** (7 connections) — `src/core/Videl.hpp`
+- **.lineIsFrame()** (7 connections) — `src/core/Videl.hpp`
+- **fill()** (7 connections) — `src/core/Videl.cpp`
+- **.lineAddress()** (6 connections) — `src/core/Videl.hpp`
+- **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
+- **.paintBorderSpan()** (6 connections) — `src/core/Videl.hpp`
+- **.pictureHorizontalSpan()** (6 connections) — `src/core/Videl.hpp`
+- **Videl::currentMode()** (6 connections) — `src/core/Videl.cpp`
+- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (12 shared connections)
-- [Community 1](Community_1.md) (6 shared connections)
-- [Community 354](Community_354.md) (6 shared connections)
-- [Community 349](Community_349.md) (5 shared connections)
-- [Community 684](Community_684.md) (4 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 82](Community_82.md) (42 shared connections)
+- [Community 284](Community_284.md) (18 shared connections)
+- [Community 605](Community_605.md) (10 shared connections)
+- [Community 460](Community_460.md) (10 shared connections)
+- [Community 454](Community_454.md) (7 shared connections)
+- [Community 823](Community_823.md) (3 shared connections)
+- [Community 533](Community_533.md) (3 shared connections)
+- [Community 899](Community_899.md) (3 shared connections)
+- [Community 629](Community_629.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 757](Community_757.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/WorkstationSession.cpp`
+- `src/core/Videl.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (83%)
-- INFERRED: 10 (17%)
+- EXTRACTED: 177 (75%)
+- INFERRED: 60 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

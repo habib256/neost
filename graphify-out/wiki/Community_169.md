@@ -1,6 +1,6 @@
 # Community 169
 
-> 60 nodes
+> 59 nodes
 
 ## Key Concepts
 
@@ -10,10 +10,9 @@
 - **string** (14 connections)
 - **unpackGemdos()** (13 connections) — `src/util/ArchiveDisks.cpp`
 - **Member** (12 connections) — `src/util/Archive.hpp`
-- **archiveCases()** (9 connections) — `tests/media_boundaries_logic.cpp`
+- **UnpackedDates** (9 connections) — `src/util/ArchiveDisks.hpp`
 - **path** (9 connections)
 - **extOf()** (8 connections) — `src/util/ArchiveDisks.cpp`
-- **UnpackedDates** (7 connections) — `src/util/ArchiveDisks.hpp`
 - **.file()** (7 connections) — `src/util/ArchiveDisks.hpp`
 - **lowerOf()** (7 connections) — `src/util/ArchiveDisks.cpp`
 - **vector** (7 connections)
@@ -29,18 +28,20 @@
 - **unpackFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
 - **isFloppyArchiveName()** (4 connections) — `src/util/ArchiveDisks.cpp`
 - **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- *... and 35 more nodes in this community*
+- **maxFloppyBytes()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
+- [Community 67](Community_67.md) (12 shared connections)
 - [Community 235](Community_235.md) (11 shared connections)
-- [Community 727](Community_727.md) (9 shared connections)
-- [Community 67](Community_67.md) (7 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
+- [Community 377](Community_377.md) (4 shared connections)
 - [Community 664](Community_664.md) (4 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
+- [Community 727](Community_727.md) (4 shared connections)
+- [Community 767](Community_767.md) (2 shared connections)
 - [Community 122](Community_122.md) (1 shared connections)
 - [Community 695](Community_695.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 - [Community 166](Community_166.md) (1 shared connections)
 - [Community 459](Community_459.md) (1 shared connections)
 
@@ -49,12 +50,11 @@
 - `src/util/Archive.hpp`
 - `src/util/ArchiveDisks.cpp`
 - `src/util/ArchiveDisks.hpp`
-- `tests/media_boundaries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 147 (87%)
-- INFERRED: 22 (13%)
+- EXTRACTED: 142 (86%)
+- INFERRED: 24 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

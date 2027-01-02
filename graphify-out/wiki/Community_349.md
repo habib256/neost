@@ -1,50 +1,55 @@
 # Community 349
 
-> 20 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **WorkstationBoot** (22 connections) — `src/WorkstationBoot.hpp`
-- **workstationAfterFrame()** (11 connections) — `src/gui/WorkstationSession.cpp`
-- **drawBootBanner()** (8 connections) — `src/gui/WorkstationSession.cpp`
-- **.booting()** (5 connections) — `src/WorkstationBoot.hpp`
-- **since()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **workstationFastPacing()** (5 connections) — `src/gui/WorkstationSession.cpp`
-- **.onFrame()** (3 connections) — `src/WorkstationBoot.hpp`
-- **.step()** (3 connections) — `src/WorkstationBoot.hpp`
-- **stepLabel()** (3 connections) — `src/gui/WorkstationSession.cpp`
-- **.frames()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.remember()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.seconds()** (2 connections) — `src/WorkstationBoot.hpp`
-- **.start()** (2 connections) — `src/WorkstationBoot.hpp`
-- **time_point** (1 connections)
-- **kGuardSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kQuietSeconds** (1 connections) — `src/WorkstationBoot.hpp`
-- **kSteps** (1 connections) — `src/WorkstationBoot.hpp`
-- **last_** (1 connections) — `src/WorkstationBoot.hpp`
-- **lastIde_** (1 connections) — `src/WorkstationBoot.hpp`
-- **quiet_** (1 connections) — `src/WorkstationBoot.hpp`
+- **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
+- **LegendCases** (14 connections) — `tools/check_atari_legend.py`
+- **.export()** (13 connections) — `tools/check_atari_legend.py`
+- **main()** (9 connections) — `tools/import_atari_legend.py`
+- **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
+- **read_export()** (6 connections) — `tools/import_atari_legend.py`
+- **recognise()** (5 connections) — `tools/import_atari_legend.py`
+- **.test_zip_contains_second_mountable_disk()** (4 connections) — `tools/check_atari_legend.py`
+- **game_label()** (4 connections) — `tools/import_atari_legend.py`
+- **label()** (4 connections) — `tools/import_atari_legend.py`
+- **.test_archive_and_raw_image_agree()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_failed_publication_cleans_temp()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_literal_null_title()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_sql_whitespace_escapes()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_unterminated_final_insert()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_uppercase_dump_format()** (3 connections) — `tools/check_atari_legend.py`
+- **read_values()** (3 connections) — `tools/import_atari_legend.py`
+- **sql_tokens()** (3 connections) — `tools/import_atari_legend.py`
+- **.test_indented_tuple()** (2 connections) — `tools/check_atari_legend.py`
+- **.test_inline_values()** (2 connections) — `tools/check_atari_legend.py`
+- **.test_space_before_quoted_comma()** (2 connections) — `tools/check_atari_legend.py`
+- **.test_two_rows_one_line()** (2 connections) — `tools/check_atari_legend.py`
+- **.setUp()** (1 connections) — `tools/check_atari_legend.py`
+- **add()** (1 connections) — `tools/import_atari_legend.py`
+- **Reconnaît les disquettes locales dans un export public Atari Legend (CC BY-NC-…** (1 connections) — `tools/import_atari_legend.py`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (6 shared connections)
-- [Community 354](Community_354.md) (5 shared connections)
-- [Community 129](Community_129.md) (5 shared connections)
-- [Community 783](Community_783.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
-- [Community 738](Community_738.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 549](Community_549.md) (2 shared connections)
+- [Community 435](Community_435.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 614](Community_614.md) (2 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
-- `src/WorkstationBoot.hpp`
-- `src/gui/WorkstationSession.cpp`
+- `tools/check_atari_legend.py`
+- `tools/import_atari_legend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (75%)
-- INFERRED: 13 (25%)
+- EXTRACTED: 69 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

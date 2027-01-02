@@ -15,10 +15,11 @@
 
 ## Relationships
 
-- [Community 215](Community_215.md) (3 shared connections)
-- [Community 171](Community_171.md) (2 shared connections)
-- [Community 727](Community_727.md) (1 shared connections)
+- [Community 171](Community_171.md) (3 shared connections)
+- [Community 645](Community_645.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 504](Community_504.md) (1 shared connections)
+- [Community 215](Community_215.md) (1 shared connections)
 
 ## Source Files
 

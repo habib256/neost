@@ -32,9 +32,9 @@
 
 ## Relationships
 
-- [Community 586](Community_586.md) (20 shared connections)
-- [Community 385](Community_385.md) (8 shared connections)
+- [Community 586](Community_586.md) (26 shared connections)
 - [Community 404](Community_404.md) (7 shared connections)
+- [Community 385](Community_385.md) (2 shared connections)
 - [Community 456](Community_456.md) (1 shared connections)
 
 ## Source Files

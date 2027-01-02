@@ -1189,6 +1189,38 @@ void testFraming() {
     check("cadrage VGA : pixel étroit malgré le petit tampon", sx, 1);
 }
 
+// Le rideau reste en place quand le programme ne réécrit ses bornes qu'une trame sur deux.
+void testVerticalCurtain(int per) {
+    Videl v;
+    program(v, kPal[1], Videl::Monitor::Rgb);
+    std::vector<uint8_t> ram(0x10000, 0xFF);
+    setColor(v, 15, 0, 0, 0xFC);
+    if (per == 4) w16(v, 0xC2, 1);
+    for (int pass = 0; pass < 3; ++pass) {
+        if (pass == 2) w16(v, 0xA6, 0x7FF);  // VBE négatif
+        v.beginFrame(kBusPal);
+        const auto t = v.frameTiming();
+        const auto L = v.frameLayout();
+        if (!pass) {
+            w16(v, 0xA6, uint16_t(kPal[1].vdb + per * 20));
+            w16(v, 0xA4, uint16_t(kPal[1].vdb + per * 75));
+        }
+        for (int line = 1; line < t.linesPerFrame; ++line) {
+            v.startLine(line);
+            const int y = line - t.dispStartLine;
+            if (y >= 0 && y < t.displayLines) v.renderLine(y, ram.data(), ram.size());
+        }
+        v.finishFrame();
+        auto pixel = [&](int y) { return v.picture()[size_t(L.top + y) * v.pictureWidth() + L.left + 10]; };
+        const auto blue = falconArgb(0, 0, 0xFC);
+        check("rideau : avant VBE", pixel(19), pass == 2 ? blue : 0xFF000000u);
+        check("rideau : depuis VBE", pixel(20), blue);
+        check("rideau : avant VBB", pixel(74), blue);
+        check("rideau : depuis VBB", pixel(75), 0xFF000000u);
+        check("rideau : DE toujours actif sous le noir", v.lineDisplayed(t.dispStartLine + 75), 1);
+    }
+}
+
 }  // namespace
 
 int testVidel() {
@@ -1202,6 +1234,8 @@ int testVidel() {
     testScan();
     testDoubledLive();
     testVerticalLive();
+    testVerticalCurtain(2);
+    testVerticalCurtain(4);
     testBorders();
     testSerialize();
     testFraming();

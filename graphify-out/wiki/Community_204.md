@@ -1,11 +1,10 @@
 # Community 204
 
-> 168 nodes
+> 152 nodes
 
 ## Key Concepts
 
 - **Assembler** (45 connections) — `tools/timing_extended.py`
-- **run_cdrom.py** (32 connections) — `tools/run_cdrom.py`
 - **.w()** (28 connections) — `tools/timing_extended.py`
 - **run_ossc_overscan.py** (25 connections) — `tools/run_ossc_overscan.py`
 - **timing_extended.py** (23 connections) — `tools/timing_extended.py`
@@ -29,22 +28,23 @@
 - **modem_program()** (14 connections) — `tools/run_tt_serial.py`
 - **build_extended()** (14 connections) — `tools/timing_extended.py`
 - **program()** (13 connections) — `tools/run_tt_lan.py`
-- *... and 143 more nodes in this community*
+- **run_hwtst_loop.py** (13 connections) — `tools/run_hwtst_loop.py`
+- *... and 127 more nodes in this community*
 
 ## Relationships
 
-- [Community 614](Community_614.md) (33 shared connections)
-- [Community 24](Community_24.md) (24 shared connections)
-- [Community 140](Community_140.md) (20 shared connections)
-- [Community 125](Community_125.md) (20 shared connections)
+- [Community 614](Community_614.md) (21 shared connections)
+- [Community 549](Community_549.md) (15 shared connections)
+- [Community 125](Community_125.md) (15 shared connections)
+- [Community 24](Community_24.md) (14 shared connections)
+- [Community 140](Community_140.md) (12 shared connections)
 - [Community 96](Community_96.md) (12 shared connections)
-- [Community 32](Community_32.md) (12 shared connections)
-- [Community 145](Community_145.md) (7 shared connections)
-- [Community 549](Community_549.md) (6 shared connections)
+- [Community 735](Community_735.md) (12 shared connections)
+- [Community 145](Community_145.md) (9 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
 - [Community 435](Community_435.md) (3 shared connections)
 - [Community 76](Community_76.md) (2 shared connections)
 - [Community 87](Community_87.md) (2 shared connections)
-- [Community 189](Community_189.md) (2 shared connections)
 
 ## Source Files
 
@@ -68,8 +68,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 432 (75%)
-- INFERRED: 141 (25%)
+- EXTRACTED: 383 (73%)
+- INFERRED: 141 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

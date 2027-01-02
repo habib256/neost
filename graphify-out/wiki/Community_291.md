@@ -26,10 +26,10 @@
 
 ## Relationships
 
-- [Community 89](Community_89.md) (5 shared connections)
+- [Community 504](Community_504.md) (4 shared connections)
+- [Community 89](Community_89.md) (4 shared connections)
 - [Community 67](Community_67.md) (3 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files

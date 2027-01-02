@@ -12,6 +12,9 @@ Sauter à une section : `grep -n '^##' CHANGELOG.md` ; à une version close : `g
 
 ## Après la 0.8.1
 
+- **Falcon, vidéo (2027-01-02)**. Dans *Enraged*, le rideau autour de la boule violette
+  s’ouvre et se ferme progressivement. Le bas de l’image ne clignote plus une trame sur deux.
+
 ## 0.8.1 — Captures de disquettes, reprise des parties et corrections Falcon et TT (2027-01-02)
 
 NeoST lit les captures SuperCard Pro et KryoFlux. Sur le bureau, la bibliothèque locale

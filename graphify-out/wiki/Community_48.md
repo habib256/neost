@@ -1,73 +1,65 @@
 # Community 48
 
-> 68 nodes
+> 41 nodes
 
 ## Key Concepts
 
 - **retro_run()** (41 connections) — `src/libretro/neost_libretro.cpp`
 - **Machine** (22 connections)
-- **retro_serialize_size()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **États, anticipation et netplay** (16 connections) — `docs/LIBRETRO.md`
+- **size** (15 connections) — `src/libretro/neost_libretro.cpp`
 - **Options du joueur** (13 connections) — `docs/LIBRETRO.md`
-- **mmioNeedsBetterMachine()** (12 connections) — `src/core/MachineType.hpp`
-- **.finishFrame()** (10 connections) — `src/core/Shifter.hpp`
-- **.setWriteOverlay()** (10 connections) — `src/io/Acsi.hpp`
-- **Libretro : détail des entrées du 2026-12-31 et du 2027-01-01** (10 connections) — `CHANGELOG.md`
-- **Fonctions du module et cas du banc** (10 connections) — `docs/LIBRETRO.md`
-- **.setOverlayOrigin()** (9 connections) — `src/io/Acsi.hpp`
+- **.inserted()** (11 connections) — `src/io/Fdc.hpp`
 - **Démarrage automatique (machine, TOS, mémoire, autorun, accélération)** (9 connections) — `docs/LIBRETRO.md`
-- **Machines et contenus (TT, Falcon, .m3u, CD, archives, .gemdos)** (9 connections) — `docs/LIBRETRO.md`
 - **machineSounds()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **tosBeforeFirstProgram()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **.motorOn()** (7 connections) — `src/io/Fdc.hpp`
-- **.continueClocksOf()** (7 connections) — `src/core/Machine.hpp`
-- **.setStatePathBase()** (7 connections) — `src/core/Machine.hpp`
+- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
 - **tosWaitsEmptyDrive()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **ttNvramFromMachine()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **updateDriveLeds()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-26 — Libretro : mémoire automatique, MIDI, campagne soldée** (6 connections) — `docs/archive/CHANGELOG_0.7.md`
-- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `docs/archive/CHANGELOG_0.7.md`
+- **orderOptions()** (6 connections) — `src/libretro/neost_libretro.cpp`
 - **.floppyCommandActive()** (5 connections) — `src/io/Fdc.hpp`
 - **.setForceWriteProtect()** (5 connections) — `src/io/Fdc.hpp`
-- *... and 43 more nodes in this community*
+- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **.voidWrites()** (4 connections) — `src/core/Bus.hpp`
+- **applyCheats()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **buildOptions()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **desktopIsCurrentProcess()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **ttNvramAttach()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (44 shared connections)
-- [Community 314](Community_314.md) (8 shared connections)
-- [Community 5](Community_5.md) (7 shared connections)
-- [Community 61](Community_61.md) (7 shared connections)
-- [Community 834](Community_834.md) (7 shared connections)
-- [Community 39](Community_39.md) (7 shared connections)
-- [Community 103](Community_103.md) (6 shared connections)
+- [Community 23](Community_23.md) (45 shared connections)
+- [Community 767](Community_767.md) (10 shared connections)
+- [Community 314](Community_314.md) (7 shared connections)
 - [Community 12](Community_12.md) (6 shared connections)
-- [Community 474](Community_474.md) (6 shared connections)
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 183](Community_183.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
+- [Community 834](Community_834.md) (4 shared connections)
+- [Community 428](Community_428.md) (3 shared connections)
+- [Community 718](Community_718.md) (3 shared connections)
+- [Community 354](Community_354.md) (3 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 244](Community_244.md) (3 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
 - `docs/LIBRETRO.md`
-- `docs/PERFORMANCE.md`
 - `docs/archive/CHANGELOG_0.7.md`
-- `docs/archive/LIBRETRO_MESURES_2026-12.md`
 - `src/audio/DriveSoundMix.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
 - `src/io/Fdc.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 130 (49%)
-- INFERRED: 135 (51%)
+- EXTRACTED: 112 (59%)
+- INFERRED: 77 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

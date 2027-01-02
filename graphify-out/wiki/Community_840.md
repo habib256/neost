@@ -1,27 +1,26 @@
 # Community 840
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **SmallRam** (6 connections) — `tests/debug_launch_logic.cpp`
-- **.read()** (1 connections) — `tests/debug_launch_logic.cpp`
-- **.write()** (1 connections) — `tests/debug_launch_logic.cpp`
-- **map** (1 connections)
-- **paint::Memory** (1 connections)
-- **bytes** (1 connections) — `tests/debug_launch_logic.cpp`
+- **Box** (7 connections) — `src/libretro/Osk.cpp`
+- **x0** (1 connections) — `src/libretro/Osk.cpp`
+- **x1** (1 connections) — `src/libretro/Osk.cpp`
+- **y0** (1 connections) — `src/libretro/Osk.cpp`
+- **y1** (1 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 727](Community_727.md) (1 shared connections)
+- [Community 586](Community_586.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/debug_launch_logic.cpp`
+- `src/libretro/Osk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

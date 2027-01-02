@@ -1,41 +1,45 @@
 # Community 394
 
-> 12 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **LineState** (12 connections) — `src/core/BeamInspect.hpp`
-- **VideoLineFetch** (5 connections) — `src/core/VideoWriteLog.hpp`
-- **addressAt()** (5 connections) — `src/core/BeamInspect.cpp`
-- **fineScroll()** (3 connections) — `src/core/BeamInspect.cpp`
-- **borderMask** (1 connections) — `src/core/BeamInspect.hpp`
-- **deEnd** (1 connections) — `src/core/BeamInspect.hpp`
-- **deStart** (1 connections) — `src/core/BeamInspect.hpp`
-- **displayed** (1 connections) — `src/core/BeamInspect.hpp`
-- **known** (1 connections) — `src/core/BeamInspect.hpp`
-- **scrollSnap** (1 connections) — `src/core/BeamInspect.hpp`
-- **base** (1 connections) — `src/core/VideoWriteLog.hpp`
-- **bytes** (1 connections) — `src/core/VideoWriteLog.hpp`
+- **Rig** (23 connections) — `tests/ipf_image_logic.cpp`
+- **.reg()** (7 connections) — `tests/ipf_image_logic.cpp`
+- **.dma()** (7 connections) — `tests/ipf_image_logic.cpp`
+- **.mode()** (6 connections) — `tests/ipf_image_logic.cpp`
+- **.data()** (6 connections) — `tests/ipf_image_logic.cpp`
+- **.writeSector()** (5 connections) — `tests/ipf_image_logic.cpp`
+- **.readSector()** (4 connections) — `tests/ipf_image_logic.cpp`
+- **.readTrack()** (3 connections) — `tests/ipf_image_logic.cpp`
+- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
+- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
+- **live** (1 connections) — `tests/ipf_image_logic.cpp`
+- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
+- **psg** (1 connections) — `tests/ipf_image_logic.cpp`
+- **sched** (1 connections) — `tests/ipf_image_logic.cpp`
 
 ## Relationships
 
-- [Community 594](Community_594.md) (3 shared connections)
-- [Community 564](Community_564.md) (2 shared connections)
-- [Community 709](Community_709.md) (1 shared connections)
-- [Community 845](Community_845.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 568](Community_568.md) (1 shared connections)
+- [Community 373](Community_373.md) (4 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
+- [Community 78](Community_78.md) (2 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/BeamInspect.hpp`
-- `src/core/VideoWriteLog.hpp`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 37 (88%)
+- INFERRED: 5 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

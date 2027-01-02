@@ -1,6 +1,6 @@
 # Community 434
 
-> 42 nodes
+> 40 nodes
 
 ## Key Concepts
 
@@ -25,26 +25,26 @@
 - **diskMarker()** (4 connections) — `src/io/MediaScan.cpp`
 - **size_t** (4 connections)
 - **Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13)** (4 connections) — `docs/archive/CHANGELOG_0.6.md`
-- **Terminal sobre ; la page ROM choisit le modèle (2026-11-13)** (4 connections) — `docs/archive/CHANGELOG_0.6.md`
 - **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
 - **readAux()** (3 connections) — `src/io/JoystickInput.hpp`
 - **diskIndexToken()** (3 connections) — `src/io/MediaScan.cpp`
-- *... and 17 more nodes in this community*
+- **vector** (3 connections)
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
 - [Community 67](Community_67.md) (14 shared connections)
 - [Community 727](Community_727.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
 - [Community 23](Community_23.md) (3 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
 - [Community 68](Community_68.md) (2 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 899](Community_899.md) (2 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 - [Community 428](Community_428.md) (1 shared connections)
 - [Community 294](Community_294.md) (1 shared connections)
 - [Community 505](Community_505.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,15 +52,14 @@
 - `docs/archive/CHANGELOG_0.5_et_avant.md`
 - `docs/archive/CHANGELOG_0.6.md`
 - `src/android/AndroidMenu.cpp`
-- `src/core/Pacing.hpp`
 - `src/io/JoystickInput.hpp`
 - `src/io/MediaScan.cpp`
 - `src/io/StJoyBits.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 102 (82%)
-- INFERRED: 23 (18%)
+- EXTRACTED: 100 (83%)
+- INFERRED: 21 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,37 +1,28 @@
 # Community 763
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Nova.cpp** (23 connections) — `src/io/Nova.cpp`
-- **.render()** (8 connections) — `src/io/Nova.hpp`
-- **.planarColor()** (5 connections) — `src/io/Nova.hpp`
-- **.outputColor()** (4 connections) — `src/io/Nova.hpp`
-- **.attributeColor()** (3 connections) — `src/io/Nova.hpp`
-- **argb()** (2 connections) — `src/io/Nova.cpp`
-- **expand5()** (2 connections) — `src/io/Nova.cpp`
-- **expand6()** (2 connections) — `src/io/Nova.cpp`
-- **vector** (1 connections)
+- **NeoST 0.8.1** (5 connections) — `docs/release-notes/0.8.1.md`
+- **0.8.1.md** (2 connections) — `docs/release-notes/0.8.1.md`
+- **Disks and manuals** (1 connections) — `docs/release-notes/0.8.1.md`
+- **Falcon and TT** (1 connections) — `docs/release-notes/0.8.1.md`
+- **Libretro** (1 connections) — `docs/release-notes/0.8.1.md`
+- **Saved states and diagnostics** (1 connections) — `docs/release-notes/0.8.1.md`
 
 ## Relationships
 
-- [Community 81](Community_81.md) (10 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
-- [Community 727](Community_727.md) (1 shared connections)
-- [Community 784](Community_784.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Nova.cpp`
-- `src/io/Nova.hpp`
+- `docs/release-notes/0.8.1.md`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (86%)
-- INFERRED: 5 (14%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

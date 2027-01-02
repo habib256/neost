@@ -1,6 +1,6 @@
 # Community 254
 
-> 33 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -13,6 +13,7 @@
 - **Réseau — installer STinG (EtherNEC + NAT, modem)** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **Shifter et synchro CPU-vidéo** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **Shower 1.1 sur Falcon030** (2 connections) — `docs/TEST_SOFTWARE.md`
+- **Sondes `blankline_*` : lignes masquées BLANK / NO_DE / STOP** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **Auto-tests logique pure (P0 — ms, sans boot ni oracle)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Auto-tests à verdict série (P1 — s, déterministe, sans oracle)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Catalogue Demozoo TT et Falcon** (1 connections) — `docs/TEST_SOFTWARE.md`
@@ -28,14 +29,13 @@
 - **Pilote FAT32 de TOS (2026-12-15)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Pont config GUI↔headless (P3)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Provenance des références & diff par ligne (P2)** (1 connections) — `docs/TEST_SOFTWARE.md`
-- **Quirk connu — PAS un bug d'émulation** (1 connections) — `docs/TEST_SOFTWARE.md`
-- *... and 8 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 - [Community 546](Community_546.md) (1 shared connections)
+- [Community 718](Community_718.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 34 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 34 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

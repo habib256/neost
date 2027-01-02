@@ -1,38 +1,42 @@
 # Community 533
 
-> 16 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **NeoSTActivity.java** (10 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
-- **NeoSTActivity** (7 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
-- **.onActivityResult()** (4 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
-- **.copyKeyboardRom()** (3 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
-- **.getLibraries()** (2 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
-- **android.content.Intent** (2 connections)
-- **android.net.Uri** (2 connections)
-- **org.libsdl.app.SDLActivity** (2 connections)
-- **Override** (2 connections)
-- **.pickKeyboardRom()** (1 connections) — `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
-- **activitynotfoundexception** (1 connections)
-- **file** (1 connections)
-- **fileoutputstream** (1 connections)
-- **inputstream** (1 connections)
-- **log** (1 connections)
-- **outputstream** (1 connections)
+- **.presentVidelFrame()** (13 connections) — `src/core/Shifter.hpp`
+- **Shifter::videlFrameShown()** (10 connections) — `src/core/Shifter.cpp`
+- **pixelUnits()** (9 connections) — `src/core/Shifter.cpp`
+- **Shifter::finishVidelFrame()** (6 connections) — `src/core/Shifter.cpp`
+- **VidelPixelUnits** (4 connections) — `src/core/Shifter.cpp`
+- **.pictureHeight()** (4 connections) — `src/core/Videl.hpp`
+- **.hasPicture()** (3 connections) — `src/core/Videl.hpp`
+- **.blankVidelFrame()** (2 connections) — `src/core/Shifter.hpp`
+- **.framePixelCycles()** (2 connections) — `src/core/Videl.hpp`
+- **Videl** (1 connections)
+- **x** (1 connections) — `src/core/Shifter.cpp`
+- **y** (1 connections) — `src/core/Shifter.cpp`
 
 ## Relationships
 
-- [Community 259](Community_259.md) (1 shared connections)
+- [Community 5](Community_5.md) (9 shared connections)
+- [Community 284](Community_284.md) (8 shared connections)
+- [Community 82](Community_82.md) (4 shared connections)
+- [Community 363](Community_363.md) (3 shared connections)
+- [Community 129](Community_129.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 767](Community_767.md) (1 shared connections)
 
 ## Source Files
 
-- `packaging/android/app/src/main/java/net/gistlabs/neost/NeoSTActivity.java`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 20 (47%)
+- INFERRED: 23 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

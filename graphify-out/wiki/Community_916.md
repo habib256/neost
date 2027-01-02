@@ -4,14 +4,14 @@
 
 ## Key Concepts
 
-- **Span** (5 connections) — `src/core/PaintModel.hpp`
+- **Span** (4 connections) — `src/core/PaintModel.hpp`
 - **left** (1 connections) — `src/core/PaintModel.hpp`
 - **right** (1 connections) — `src/core/PaintModel.hpp`
 - **y** (1 connections) — `src/core/PaintModel.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
@@ -19,7 +19,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

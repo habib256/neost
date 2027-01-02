@@ -7,8 +7,8 @@
 - **DisasmNav.cpp** (28 connections) — `src/core/DisasmNav.cpp`
 - **Listing** (21 connections) — `src/core/DisasmNav.hpp`
 - **.previous()** (9 connections) — `src/core/DisasmNav.hpp`
+- **page()** (8 connections) — `src/core/DisasmNav.cpp`
 - **moveCursor()** (7 connections) — `src/core/DisasmNav.cpp`
-- **page()** (7 connections) — `src/core/DisasmNav.cpp`
 - **.addKnown()** (6 connections) — `src/core/DisasmNav.hpp`
 - **.back()** (6 connections) — `src/core/DisasmNav.hpp`
 - **rowOf()** (6 connections) — `src/core/DisasmNav.cpp`
@@ -34,10 +34,11 @@
 ## Relationships
 
 - [Community 241](Community_241.md) (6 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 727](Community_727.md) (2 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
 - [Community 891](Community_891.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
+- [Community 727](Community_727.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 77 (84%)
-- INFERRED: 15 (16%)
+- EXTRACTED: 77 (83%)
+- INFERRED: 16 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

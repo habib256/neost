@@ -656,9 +656,7 @@ Videl::LineTiming Videl::lineTiming(int line) const {
 // ligne qui devient affichée hors de la fenêtre de la trame compte pour le Timer B mais
 // n'est pas dessinée (l'image garde la géométrie de la trame) ; une écriture de VFT pendant
 // la dernière ligne ne prolonge plus la trame ; VSS ne donne que la VBL et HSS n'a pas d'effet (NeoST ne
-// modélise pas la date du HBL dans la ligne) ; l'effacement à l'intérieur de
-// l'affichage décrit par des registres FIXES (VBB < VDE, curtain de « 124 Beers Later »
-// selon Falcon_MiSTer) n'est pas modélisé : layout() montre alors tout l'affichage.
+// modélise pas la date du HBL dans la ligne).
 int Videl::linePixels() const {
     const int b = bpp();
     return b > 0 ? std::min(deWords(b) * 16 / b, kMaxWidth) : 0;
@@ -687,14 +685,22 @@ int32_t Videl::verticalFlags(int line) const {
     const int ds = vdb / per, dn = vde > vdb ? (vde - vdb) / per : 0;
     int32_t f = (line >= ds && line < ds + dn) ? kLineDisplay : 0;
     if (monitor_ == Monitor::Mono) return f;            // aucune bordure (cf. layout)
-    // Fenêtre visible verticale. Registres de la trame : celle de layout(), qui montre tout
-    // l'affichage quand VBE … VBB est plus court que lui. Registres changés en cours de
-    // trame : la fenêtre VBE … VBB des registres du moment, qui coupe aussi l'affichage
-    // ([D] Falcon_MiSTer @ 03d7ec28 : ligne effacée si VFC ≥ VBB au début de la ligne).
-    const bool asFrame = vbb == frame_.vbb && vbe == frame_.vbe && vdb == frame_.vdb && vde == frame_.vde;
-    if (asFrame && vbb - vbe < vde - vdb) return f;
+    // [D] Falcon_MiSTer rtl/falcon/falcon_videl.sv:773-776 @ 55f6a48f : VBE/VBB
+    // masquent aussi le DE, même sans réécriture. VBE signé (bit 10 à 1) ne
+    // masque rien en haut. Sans comparaison à chaque ligne, un rideau animé une trame
+    // sur deux disparaît entre deux écritures. Le compteur vidéo continue derrière.
+    // [F] Dans le DE, aligner la première ligne sur VDB comme pour displayLines ;
+    // hors du DE, conserver les bordures entières de layout(). Une capture RGB
+    // avec VBE/VBB décalés d'une demi-ligne trancherait les arrondis.
     const int top = std::max(0, vdb - vbe) / per, bottom = std::max(0, vbb - vde) / per;
-    if (line < ds - top || line >= ds + dn + bottom || (!asFrame && line * per >= vbb)) f |= kLineBlank;
+    if (line < ds - top || line >= ds + dn + bottom) f |= kLineBlank;
+    // [F] Comme layout(), conserver tout le DE quand il tient dans la fenêtre
+    // visible. En RGB 60 Hz ($0064), les 491 demi-lignes visibles en contiennent
+    // 480 mais VBB précède VDE de quatre. À mesurer sur la sortie RGB du Falcon.
+    if (vbb - vbe < vde - vdb) {
+        const int vfc = vdb + (line - ds) * per;
+        if ((vbe < 0x400 && vfc < vbe) || vfc >= vbb) f |= kLineBlank;
+    }
     return f;
 }
 

@@ -1,32 +1,26 @@
 # Community 866
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.currentDrive()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
-- **Défauts corrigés pour le corpus** (3 connections) — `docs/CASE_STUDIES.md`
+- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
+- **percent** (1 connections) — `src/libretro/libretro.h`
+- **seconds** (1 connections) — `src/libretro/libretro.h`
+- **state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (4 shared connections)
-- [Community 389](Community_389.md) (3 shared connections)
-- [Community 264](Community_264.md) (2 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
-- `src/io/GemdosHd.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (67%)
-- INFERRED: 5 (33%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

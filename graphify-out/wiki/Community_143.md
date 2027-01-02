@@ -1,65 +1,61 @@
 # Community 143
 
-> 44 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **illegalOpcodeHook()** (12 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **dsack()** (11 connections) — `src/core/Cpu68k.cpp`
-- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Méthodes surchargées** (9 connections) — `docs/CPU_SWAP_GATE.md`
-- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **5.c Ce que NeoST a dû patcher pour le 68030 et ce qui serait à refaire** (8 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **Import pour la 0.7.0** (8 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (8 connections) — `extern/moira/NEOST_VENDOR.md`
-- **WriteBacks** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **cback()** (6 connections) — `src/core/Cpu68k.cpp`
-- **ciin()** (6 connections) — `src/core/Cpu68k.cpp`
-- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **watchAddress()** (5 connections) — `src/core/Cpu68k.cpp`
-- **5. Manques dans Moira (épingle `5011f37f` + patches NeoST)** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **size_t** (4 connections)
-- **Mise à jour amont du 2026-12-09 : `6fe85982` → `8668f3d8`** (4 connections) — `extern/moira/NEOST_VENDOR.md`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **vector** (3 connections)
-- **Crochets amont à la place de patches locaux — analyse à l'épingle `57a7035f`** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-11-30 : `c6fbb4ea` → `67e7a468`** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- *... and 19 more nodes in this community*
+- **run_falcon_video.py** (34 connections) — `tools/run_falcon_video.py`
+- **_read_ppm()** (24 connections) — `tools/compare_screenshot.py`
+- **main()** (15 connections) — `tools/run_falcon_video.py`
+- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
+- **check_vscan()** (9 connections) — `tools/run_falcon_video.py`
+- **check_scan()** (8 connections) — `tools/run_falcon_video.py`
+- **program()** (8 connections) — `tools/run_falcon_video.py`
+- **raster_program()** (8 connections) — `tools/run_falcon_video.py`
+- **scan_program()** (8 connections) — `tools/run_falcon_video.py`
+- **main()** (7 connections) — `tools/run_falcon_boot.py`
+- **check_raster()** (7 connections) — `tools/run_falcon_video.py`
+- **expected()** (7 connections) — `tools/run_falcon_video.py`
+- **image_bytes()** (7 connections) — `tools/run_falcon_video.py`
+- **palette_rgb()** (7 connections) — `tools/run_falcon_video.py`
+- **raster_color()** (7 connections) — `tools/run_falcon_video.py`
+- **vscan_program()** (7 connections) — `tools/run_falcon_video.py`
+- **find_active()** (6 connections) — `tools/run_falcon_video.py`
+- **index_at()** (6 connections) — `tools/run_falcon_video.py`
+- **ink_hash()** (4 connections) — `tools/run_falcon_boot.py`
+- **raster_image()** (4 connections) — `tools/run_falcon_video.py`
+- **raster_index()** (4 connections) — `tools/run_falcon_video.py`
+- **want()** (3 connections) — `tools/run_falcon_video.py`
+- **at()** (3 connections) — `tools/run_falcon_video.py`
+- **image_row()** (3 connections) — `tools/run_falcon_video.py`
+- **uniform()** (3 connections) — `tools/run_falcon_video.py`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 2](Community_2.md) (8 shared connections)
-- [Community 28](Community_28.md) (7 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 391](Community_391.md) (5 shared connections)
-- [Community 16](Community_16.md) (4 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 418](Community_418.md) (3 shared connections)
-- [Community 112](Community_112.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 26](Community_26.md) (3 shared connections)
-- [Community 217](Community_217.md) (3 shared connections)
+- [Community 37](Community_37.md) (8 shared connections)
+- [Community 735](Community_735.md) (8 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
+- [Community 125](Community_125.md) (7 shared connections)
+- [Community 268](Community_268.md) (5 shared connections)
+- [Community 549](Community_549.md) (4 shared connections)
+- [Community 189](Community_189.md) (4 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 614](Community_614.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 96](Community_96.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/CPU_SWAP_GATE.md`
-- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- `extern/moira/Moira/MoiraInterface.h`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Cpu68k.cpp`
+- `tools/compare_screenshot.py`
+- `tools/run_falcon_boot.py`
+- `tools/run_falcon_video.py`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (54%)
-- INFERRED: 58 (46%)
+- EXTRACTED: 155 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,27 +1,25 @@
 # Community 857
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **** (6 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_IRQ** (1 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_OVRN** (1 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_PE** (1 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_RDRF** (1 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_TDRE** (1 connections) — `src/io/MidiAcia.cpp`
+- **retro_core_option_v2_category** (4 connections) — `src/libretro/libretro.h`
+- **desc** (1 connections) — `src/libretro/libretro.h`
+- **info** (1 connections) — `src/libretro/libretro.h`
+- **key** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/MidiAcia.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

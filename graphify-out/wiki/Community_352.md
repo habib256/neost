@@ -1,12 +1,11 @@
 # Community 352
 
-> 41 nodes
+> 30 nodes
 
 ## Key Concepts
 
 - **Observe.hpp** (21 connections) — `src/headless/Observe.hpp`
 - **JoyScript.hpp** (17 connections) — `src/util/JoyScript.hpp`
-- **Options** (13 connections) — `src/headless/Server.hpp`
 - **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
 - **ProbeSpec** (9 connections) — `src/headless/Observe.hpp`
 - **probeFields()** (8 connections) — `src/headless/Observe.hpp`
@@ -27,33 +26,32 @@
 - **isBlank()** (2 connections) — `src/util/JoyScript.hpp`
 - **string** (2 connections)
 - **vector** (1 connections)
-- **function** (1 connections)
-- **string** (1 connections)
-- *... and 16 more nodes in this community*
+- **vector** (1 connections)
+- **hashRam** (1 connections) — `src/headless/Observe.hpp`
+- **hashRamAddr** (1 connections) — `src/headless/Observe.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (12 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 177](Community_177.md) (2 shared connections)
+- [Community 67](Community_67.md) (11 shared connections)
+- [Community 727](Community_727.md) (5 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
 - [Community 505](Community_505.md) (2 shared connections)
 - [Community 232](Community_232.md) (2 shared connections)
 - [Community 142](Community_142.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 509](Community_509.md) (1 shared connections)
-- [Community 436](Community_436.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 
 ## Source Files
 
 - `src/headless/Observe.hpp`
-- `src/headless/Server.hpp`
 - `src/util/JoyScript.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (94%)
-- INFERRED: 6 (6%)
+- EXTRACTED: 78 (94%)
+- INFERRED: 5 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---
