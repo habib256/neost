@@ -28,7 +28,10 @@ git config --global --add safe.directory '*'
 # relèveraient sinon le plancher au-dessus de ce que Mint 19 embarque.
 # PGO + LTO (packaging/pgo_build.sh) : instrumenté, entraîné, recompilé dans build-bionic.
 # Les drapeaux de lien passent par PGO_LDFLAGS, que le script complète.
-PGO_LDFLAGS="-static-libstdc++ -static-libgcc" \
+# Sur Bionic, pthread_create est encore dans libpthread. Avec libstdc++
+# statique, le -lpthread de CMake peut précéder thread.o et être écarté par
+# --as-needed. -pthread demande au pilote GCC de le lier après libstdc++.
+PGO_LDFLAGS="-static-libstdc++ -static-libgcc -pthread" \
     packaging/pgo_build.sh build-bionic -DNEOST_VERSION_STR="${NEOST_VERSION:-dev}"
 test -x build-bionic/neost || { echo "ERREUR : frontend GUI non construit (GLFW ?)"; exit 1; }
 
