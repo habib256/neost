@@ -693,9 +693,14 @@ int32_t Videl::verticalFlags(int line) const {
     // hors du DE, conserver les bordures entières de layout(). Une capture RGB
     // avec VBE/VBB décalés d'une demi-ligne trancherait les arrondis.
     const int top = std::max(0, vdb - vbe) / per, bottom = std::max(0, vbb - vde) / per;
-    const int vfc = vdb + (line - ds) * per;
-    if (line < ds - top || line >= ds + dn + bottom ||
-        (vbe < 0x400 && vbe > vdb && vfc < vbe) || (vbb < vde && vfc >= vbb)) f |= kLineBlank;
+    if (line < ds - top || line >= ds + dn + bottom) f |= kLineBlank;
+    // [F] Comme layout(), conserver tout le DE quand il tient dans la fenêtre
+    // visible. En RGB 60 Hz ($0064), les 491 demi-lignes visibles en contiennent
+    // 480 mais VBB précède VDE de quatre. À mesurer sur la sortie RGB du Falcon.
+    if (vbb - vbe < vde - vdb) {
+        const int vfc = vdb + (line - ds) * per;
+        if ((vbe < 0x400 && vfc < vbe) || vfc >= vbb) f |= kLineBlank;
+    }
     return f;
 }
 
