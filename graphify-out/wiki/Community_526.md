@@ -1,36 +1,40 @@
 # Community 526
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
-- **FILE** (2 connections)
-- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
-- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
-- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
-- **datime** (1 connections) — `src/io/GemdosHd.hpp`
-- **datimeSet** (1 connections) — `src/io/GemdosHd.hpp`
-- **deleted** (1 connections) — `src/io/GemdosHd.hpp`
-- **fp** (1 connections) — `src/io/GemdosHd.hpp`
-- **mode** (1 connections) — `src/io/GemdosHd.hpp`
-- **readOnly** (1 connections) — `src/io/GemdosHd.hpp`
-- **used** (1 connections) — `src/io/GemdosHd.hpp`
-- **written** (1 connections) — `src/io/GemdosHd.hpp`
+- **FloppyCatalog.cpp** (14 connections) — `src/io/FloppyCatalog.cpp`
+- **pickAutoStartProgram()** (7 connections) — `src/io/FloppyCatalog.cpp`
+- **upper()** (7 connections) — `src/io/FloppyCatalog.cpp`
+- **readFloppyCatalog()** (6 connections) — `src/io/FloppyCatalog.cpp`
+- **string** (5 connections)
+- **etherNecDriverOnFloppy()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **parseEntry()** (4 connections) — `src/io/FloppyCatalog.cpp`
+- **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
+- **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
+- **bitset** (1 connections)
 
 ## Relationships
 
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 702](Community_702.md) (1 shared connections)
+- [Community 545](Community_545.md) (4 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
+- [Community 643](Community_643.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.hpp`
+- `src/io/FloppyCatalog.cpp`
+- `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 34 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

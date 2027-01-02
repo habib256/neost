@@ -1,36 +1,28 @@
 # Community 697
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **case_ikbd_real_mouse()** (8 connections) — `tools/run_libretro.py`
-- **case_ikbd_state_modes()** (7 connections) — `tools/run_libretro.py`
-- **put_ikbd_rom()** (7 connections) — `tools/run_libretro.py`
-- **ikbd_rom()** (6 connections) — `tools/run_libretro.py`
-- **case_ikbd_netplay()** (5 connections) — `tools/run_libretro.py`
-- **white()** (1 connections) — `tools/run_libretro.py`
-- **follow()** (1 connections) — `tools/run_libretro.py`
-- **Pose la ROM dans system/neost du bac à sable (créé par sandbox).** (1 connections) — `tools/run_libretro.py`
-- **Vrai 6301 : la souris relative déplace le pointeur GEM (image changée), rejouée…** (1 connections) — `tools/run_libretro.py`
-- **États et changement de mode : l'état du vrai 6301 est dans l'état sauvegardé…** (1 connections) — `tools/run_libretro.py`
-- **Netplay : l'hôte joue avec le vrai 6301 ; l'invité, réglé en simulé mais avec…** (1 connections) — `tools/run_libretro.py`
+- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
+- **CPpmd7_Context_Ref** (1 connections)
+- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
+- **UInt16** (1 connections)
 
 ## Relationships
 
-- [Community 76](Community_76.md) (9 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `extern/lzma/Ppmd7.h`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

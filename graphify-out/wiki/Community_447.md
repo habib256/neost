@@ -1,52 +1,47 @@
 # Community 447
 
-> 25 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_live_media_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_live_media_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_live_media_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_live_media_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_live_media_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_live_media_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **live** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **.updateRR0()** (25 connections) — `src/io/Scc.hpp`
+- **.updateIRQ()** (15 connections) — `src/io/Scc.hpp`
+- **.syncPinFell()** (12 connections) — `src/io/Scc.hpp`
+- **Scc::advanceSdlcRx()** (10 connections) — `src/io/Scc.cpp`
+- **.onBrgEvent()** (9 connections) — `src/io/Scc.hpp`
+- **.setLoopback()** (8 connections) — `src/io/Scc.hpp`
+- **.updateRR3Bit()** (8 connections) — `src/io/Scc.hpp`
+- **.externalSync()** (7 connections) — `src/io/Scc.hpp`
+- **.leaveHunt()** (6 connections) — `src/io/Scc.hpp`
+- **.updateRR0LatchOff()** (6 connections) — `src/io/Scc.hpp`
+- **.updateRts()** (6 connections) — `src/io/Scc.hpp`
+- **.setSyncInput()** (5 connections) — `src/io/Scc.hpp`
+- **.syncMatch()** (5 connections) — `src/io/Scc.hpp`
+- **.syncHuntLevel()** (5 connections) — `src/io/Scc.hpp`
+- **.breakStatusAllowed()** (4 connections) — `src/io/Scc.hpp`
+- **.finishSdlcRxCount()** (3 connections) — `src/io/Scc.hpp`
+- **.syncPinLow()** (3 connections) — `src/io/Scc.hpp`
+- **.endSdlcFrameAtPin()** (2 connections) — `src/io/Scc.hpp`
 
 ## Relationships
 
-- [Community 505](Community_505.md) (5 shared connections)
-- [Community 185](Community_185.md) (3 shared connections)
-- [Community 373](Community_373.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
+- [Community 452](Community_452.md) (28 shared connections)
+- [Community 608](Community_608.md) (22 shared connections)
+- [Community 818](Community_818.md) (19 shared connections)
+- [Community 424](Community_424.md) (3 shared connections)
+- [Community 579](Community_579.md) (3 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_live_media_logic.cpp`
+- `src/io/Scc.cpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 33 (31%)
+- INFERRED: 75 (69%)
 - AMBIGUOUS: 0 (0%)
 
 ---

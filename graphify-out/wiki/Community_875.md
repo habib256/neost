@@ -1,10 +1,11 @@
 # Community 875
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
 - **Reprise des versions publiées** (6 connections) — `tests/previous_states/README.md`
+- **Grandeurs réenregistrées** (3 connections) — `tests/previous_states/README.md`
 - **Ce que le banc compare** (1 connections) — `tests/previous_states/README.md`
 - **Lancer le banc** (1 connections) — `tests/previous_states/README.md`
 - **Relecture des anciens formats** (1 connections) — `tests/previous_states/README.md`
@@ -12,8 +13,9 @@
 
 ## Relationships
 
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
@@ -21,8 +23,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (75%)
+- INFERRED: 2 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,21 +1,21 @@
 # Community 918
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **PhaseEvent** (4 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
-- **line** (1 connections) — `src/core/Shifter.hpp`
-- **phase** (1 connections) — `src/core/Shifter.hpp`
+- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (4 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Méthode, sondage et bilan chiffré de l'audit (en-tête d'origine)** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 
 ## Audit Trail
 

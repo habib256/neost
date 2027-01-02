@@ -1,32 +1,29 @@
 # Community 740
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **MegaSteTransferChecks** (11 connections) — `tools/test_timing_oracle.py`
-- **.valid()** (4 connections) — `tools/test_timing_oracle.py`
-- **.validate()** (4 connections) — `tools/test_timing_oracle.py`
-- **.test_lower_bounds_keep_blitter_at_bus_frequency()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_missing_sample_rejected()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_one_impossible_completion_or_irq_rejected()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_irq_while_busy_rejected_even_with_valid_counts_and_durations()** (2 connections) — `tools/test_timing_oracle.py`
-- **.setUpClass()** (1 connections) — `tools/test_timing_oracle.py`
-- **.test_iack_idle_keeps_cpu_clock_domain()** (1 connections) — `tools/test_timing_oracle.py`
-- **.test_iack_missing_or_wrong_domain_rejected()** (1 connections) — `tools/test_timing_oracle.py`
+- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **vector** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
 
 ## Relationships
 
-- [Community 614](Community_614.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
+- [Community 727](Community_727.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/test_timing_oracle.py`
+- `tests/mfp_internal_loopback_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

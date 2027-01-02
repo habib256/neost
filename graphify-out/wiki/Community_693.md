@@ -19,13 +19,15 @@
 
 ## Relationships
 
-- [Community 899](Community_899.md) (3 shared connections)
+- [Community 727](Community_727.md) (2 shared connections)
 - [Community 368](Community_368.md) (2 shared connections)
-- [Community 83](Community_83.md) (2 shared connections)
 - [Community 329](Community_329.md) (2 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 899](Community_899.md) (1 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
+- [Community 738](Community_738.md) (1 shared connections)
 
 ## Source Files
 

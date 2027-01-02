@@ -1,25 +1,13 @@
 # Community 545
 
-> 28 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **FloppyCatalog** (17 connections) — `src/io/FloppyCatalog.hpp`
-- **FloppyCatalog.cpp** (14 connections) — `src/io/FloppyCatalog.cpp`
 - **FloppyEntry** (7 connections) — `src/io/FloppyCatalog.hpp`
-- **pickAutoStartProgram()** (7 connections) — `src/io/FloppyCatalog.cpp`
-- **upper()** (7 connections) — `src/io/FloppyCatalog.cpp`
-- **readFloppyCatalog()** (6 connections) — `src/io/FloppyCatalog.cpp`
-- **string** (5 connections)
-- **etherNecDriverOnFloppy()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **isProgram()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **isUtility()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **parseEntry()** (4 connections) — `src/io/FloppyCatalog.cpp`
-- **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
 - **string** (2 connections)
-- **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
 - **2026-11-25 — Libretro : campagne de compatibilité, autorun et machine automatique revus** (2 connections) — `docs/archive/CHANGELOG_0.7.md`
-- **Disquette STinG livrée et avis de carte réseau (`gui/NetDiskNotice`)** (2 connections) — `docs/EXTENSIONS.md`
 - **pair** (1 connections)
 - **vector** (1 connections)
 - **autoFolder** (1 connections) — `src/io/FloppyCatalog.hpp`
@@ -29,30 +17,26 @@
 - **foldersTruncated** (1 connections) — `src/io/FloppyCatalog.hpp`
 - **root** (1 connections) — `src/io/FloppyCatalog.hpp`
 - **attr** (1 connections) — `src/io/FloppyCatalog.hpp`
-- *... and 3 more nodes in this community*
+- **name** (1 connections) — `src/io/FloppyCatalog.hpp`
+- **size** (1 connections) — `src/io/FloppyCatalog.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (6 shared connections)
+- [Community 526](Community_526.md) (4 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
 - [Community 470](Community_470.md) (1 shared connections)
-- [Community 412](Community_412.md) (1 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 643](Community_643.md) (1 shared connections)
 - [Community 39](Community_39.md) (1 shared connections)
-- [Community 325](Community_325.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/EXTENSIONS.md`
 - `docs/archive/CHANGELOG_0.7.md`
-- `src/io/FloppyCatalog.cpp`
 - `src/io/FloppyCatalog.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

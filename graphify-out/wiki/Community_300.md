@@ -1,6 +1,6 @@
 # Community 300
 
-> 22 nodes
+> 21 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **6. Côté machine NeoST** (6 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **2. TOS et ROM** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **7. Synthèse** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **ETUDE_ACCELERATEURS_FALCON_040_060.md** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **1. Inventaire des cartes** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **3. Documents constructeurs et sources primaires** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **4. Ce que font les autres émulateurs** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
@@ -29,13 +28,13 @@
 
 ## Relationships
 
-- [Community 232](Community_232.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 143](Community_143.md) (2 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 - [Community 39](Community_39.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 24 (77%)
-- INFERRED: 7 (23%)
+- EXTRACTED: 22 (76%)
+- INFERRED: 7 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

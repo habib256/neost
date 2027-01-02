@@ -24,10 +24,10 @@
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 256](Community_256.md) (1 shared connections)
 - [Community 153](Community_153.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 - [Community 102](Community_102.md) (1 shared connections)
 - [Community 396](Community_396.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
 
 ## Source Files
 

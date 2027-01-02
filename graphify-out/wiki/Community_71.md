@@ -1,60 +1,70 @@
 # Community 71
 
-> 57 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **Ikbd.cpp** (94 connections) — `src/io/Ikbd.cpp`
-- **.rxFree()** (16 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onJoystickMonitor()** (13 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::sendAutoInput()** (11 connections) — `src/io/Ikbd.cpp`
-- **.mouseEvent()** (10 connections) — `src/io/Ikbd.hpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::debounceJoysticks()** (9 connections) — `src/io/Ikbd.cpp`
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.ocfIndexAtOrBefore()** (8 connections) — `src/io/Ikbd.hpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- **.ocfTick()** (6 connections) — `src/io/Ikbd.hpp`
-- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
-- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
-- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
-- **.effectiveButtons()** (5 connections) — `src/io/Ikbd.hpp`
-- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
-- **.joyDebounced()** (5 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- *... and 32 more nodes in this community*
+- **main()** (102 connections) — `src/headless/main_headless.cpp`
+- **Tracer** (23 connections) — `src/core/Tracer.hpp`
+- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
+- **YmDump** (11 connections) — `src/headless/YmDump.hpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
+- **falconCpuName()** (7 connections) — `src/core/MachineType.hpp`
+- **falconCpuIs040()** (6 connections) — `src/core/MachineType.hpp`
+- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **.capture()** (5 connections) — `src/headless/YmDump.hpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **.close()** (4 connections) — `src/core/Tracer.hpp`
+- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
+- **.setFalconCpu()** (4 connections) — `src/core/Bus.hpp`
+- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
+- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
+- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
+- **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
+- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
+- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
+- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
+- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `docs/archive/CHANGELOG_0.6.md`
+- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
+- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
+- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (55 shared connections)
-- [Community 170](Community_170.md) (35 shared connections)
-- [Community 6](Community_6.md) (20 shared connections)
-- [Community 3](Community_3.md) (13 shared connections)
-- [Community 899](Community_899.md) (5 shared connections)
-- [Community 438](Community_438.md) (4 shared connections)
-- [Community 52](Community_52.md) (3 shared connections)
-- [Community 757](Community_757.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
+- [Community 718](Community_718.md) (16 shared connections)
+- [Community 67](Community_67.md) (11 shared connections)
+- [Community 290](Community_290.md) (7 shared connections)
+- [Community 41](Community_41.md) (6 shared connections)
+- [Community 436](Community_436.md) (6 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 220](Community_220.md) (5 shared connections)
+- [Community 69](Community_69.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
+- [Community 194](Community_194.md) (4 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `docs/archive/CHANGELOG_0.6.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
+- `src/core/YM2149.hpp`
+- `src/headless/Observe.hpp`
+- `src/headless/YmDump.hpp`
+- `src/headless/main_headless.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 196 (74%)
-- INFERRED: 69 (26%)
+- EXTRACTED: 118 (56%)
+- INFERRED: 91 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

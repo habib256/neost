@@ -1,26 +1,24 @@
 # Community 889
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **retro_fastforwarding_override** (5 connections) — `src/libretro/libretro.h`
-- **fastforward** (1 connections) — `src/libretro/libretro.h`
-- **inhibit_toggle** (1 connections) — `src/libretro/libretro.h`
-- **notification** (1 connections) — `src/libretro/libretro.h`
-- **ratio** (1 connections) — `src/libretro/libretro.h`
+- **Point** (3 connections) — `src/core/PaintModel.hpp`
+- **x** (1 connections) — `src/core/PaintModel.hpp`
+- **y** (1 connections) — `src/core/PaintModel.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/PaintModel.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

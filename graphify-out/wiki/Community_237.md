@@ -1,12 +1,13 @@
 # Community 237
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **TODO — NeoST** (14 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle** (6 connections) — `TODO.md`
 - **10. Falcon030, 68040/68060 et travaux communs TT-Falcon** (4 connections) — `TODO.md`
+- **VIDEL, DSP, Crossbar** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
 - **Mode d'emploi de ce fichier** (3 connections) — `TODO.md`
@@ -28,17 +29,18 @@
 - **Mesures à recueillir dès que le matériel est disponible** (1 connections) — `TODO.md`
 - **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
 - **Station MIDI** (1 connections) — `TODO.md`
-- **Stockage, systèmes et accélérateurs (68040, CT60)** (1 connections) — `TODO.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 133](Community_133.md) (3 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

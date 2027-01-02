@@ -1,46 +1,48 @@
 # Community 353
 
-> 20 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **writer_folder()** (9 connections) — `tools/run_libretro.py`
+- **case_content_gemdos()** (7 connections) — `tools/run_libretro.py`
+- **writer_prg()** (7 connections) — `tools/run_libretro.py`
+- **case_archive_empty_dir()** (5 connections) — `tools/run_libretro.py`
+- **case_archive_stale_parts()** (5 connections) — `tools/run_libretro.py`
+- **case_content_folder_empty_dir()** (5 connections) — `tools/run_libretro.py`
+- **case_content_folder_too_large()** (5 connections) — `tools/run_libretro.py`
+- **case_content_folder_untouched()** (5 connections) — `tools/run_libretro.py`
+- **case_content_gem_folder()** (5 connections) — `tools/run_libretro.py`
+- **folder_snapshot()** (5 connections) — `tools/run_libretro.py`
+- **case_content_folder_original_option()** (4 connections) — `tools/run_libretro.py`
+- **case_content_folder_updated()** (4 connections) — `tools/run_libretro.py`
+- **case_stale_copy_stages()** (4 connections) — `tools/run_libretro.py`
+- **pack()** (1 connections) — `tools/run_libretro.py`
+- **Fcreate(name), Fwrite de « NEST », Fclose, puis attente sans fin.** (1 connections) — `tools/run_libretro.py`
+- **Une copie privée interrompue (processus tué) laisse « <clé>.tmp-N » : effacé à…** (1 connections) — `tools/run_libretro.py`
+- **Un .PRG qui écrit : son dossier reste identique octet pour octet, le fichier va…** (1 connections) — `tools/run_libretro.py`
+- **Écritures du dossier du programme = Dossier d'origine : la conduite d'avant.** (1 connections) — `tools/run_libretro.py`
+- **Dossier trop gros pour une copie : C: en lecture seule, rien d'écrit, message à…** (1 connections) — `tools/run_libretro.py`
+- **Marqueur .gem : le dossier voisin est copié puis monté ; l'original reste tel…** (1 connections) — `tools/run_libretro.py`
+- **`.gemdos` : le dossier de Batocera, le même avec « / » final, l'archive d'un…** (1 connections) — `tools/run_libretro.py`
+- **Copie privée fidèle : un dossier livré vide (« SAVE ») existe dans la copie, où…** (1 connections) — `tools/run_libretro.py`
+- **Le joueur met son dossier à jour : nouvelle copie, où passent les fichiers que…** (1 connections) — `tools/run_libretro.py`
+- **Programme dans une archive avec un dossier vide (« GAME/SAVE/ ») : le dossier…** (1 connections) — `tools/run_libretro.py`
+- **Extraction interrompue (processus tué) : « GAME.PRG.part-0 » reste à côté du…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 185](Community_185.md) (3 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 373](Community_373.md) (2 shared connections)
-- [Community 899](Community_899.md) (1 shared connections)
+- [Community 76](Community_76.md) (23 shared connections)
+- [Community 87](Community_87.md) (5 shared connections)
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 55 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

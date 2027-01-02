@@ -1,54 +1,47 @@
 # Community 412
 
-> 19 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **.loadOverlayBytes()** (13 connections) — `src/io/StxImage.hpp`
-- **.findTrack()** (11 connections) — `src/io/StxImage.hpp`
-- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
-- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **Track** (8 connections)
-- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
-- **Formats d'image (ST, MSA, DIM, STX, IPF, CTR, SCP, KryoFlux STREAM, STT)** (7 connections) — `docs/IMPLEMENTED.md`
-- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
-- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
-- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
-- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
-- **Sector** (4 connections)
-- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
-- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
-- **unique_ptr** (1 connections)
+- **state_diff()** (16 connections) — `tools/run_libretro.py`
+- **case_state_touch_framing()** (6 connections) — `tools/run_libretro.py`
+- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
+- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
+- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
+- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
+- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
+- **state_tail()** (3 connections) — `tools/run_libretro.py`
+- **next_blocks()** (1 connections) — `tools/run_libretro.py`
+- **press()** (1 connections) — `tools/run_libretro.py`
+- **touched()** (1 connections) — `tools/run_libretro.py`
+- **replay()** (1 connections) — `tools/run_libretro.py`
+- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
+- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
+- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
+- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
+- **Un toucher vise le même point dans la session et chez qui reprend l'état sans…** (1 connections) — `tools/run_libretro.py`
+- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
+- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
+- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 193](Community_193.md) (22 shared connections)
-- [Community 102](Community_102.md) (12 shared connections)
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 691](Community_691.md) (2 shared connections)
-- [Community 814](Community_814.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 302](Community_302.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 166](Community_166.md) (1 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
+- [Community 76](Community_76.md) (14 shared connections)
+- [Community 222](Community_222.md) (3 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (61%)
-- INFERRED: 32 (39%)
+- EXTRACTED: 41 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

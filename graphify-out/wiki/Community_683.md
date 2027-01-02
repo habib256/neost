@@ -4,32 +4,29 @@
 
 ## Key Concepts
 
-- **StoredZip.hpp** (10 connections) — `tests/StoredZip.hpp`
-- **sharedZip()** (8 connections) — `tests/StoredZip.hpp`
-- **le16()** (4 connections) — `tests/StoredZip.hpp`
-- **le32()** (4 connections) — `tests/StoredZip.hpp`
-- **Bytes** (4 connections) — `tests/StoredZip.hpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
+- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
 - **vector** (1 connections)
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
 
 ## Relationships
 
-- [Community 727](Community_727.md) (4 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/StoredZip.hpp`
-- `tests/archive_total_logic.cpp`
+- `tests/psg_odd_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

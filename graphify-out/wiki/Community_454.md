@@ -1,43 +1,43 @@
 # Community 454
 
-> 19 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **HostInput** (17 connections) — `src/core/Machine.hpp`
-- **Kind** (7 connections) — `src/core/Machine.hpp`
-- **a** (1 connections) — `src/core/Machine.hpp`
-- **b** (1 connections) — `src/core/Machine.hpp`
-- **btnA** (1 connections) — `src/core/Machine.hpp`
-- **btnB** (1 connections) — `src/core/Machine.hpp`
-- **dx** (1 connections) — `src/core/Machine.hpp`
-- **dy** (1 connections) — `src/core/Machine.hpp`
-- **Joysticks** (1 connections) — `src/core/Machine.hpp`
-- **Key** (1 connections) — `src/core/Machine.hpp`
-- **Mouse** (1 connections) — `src/core/Machine.hpp`
-- **ParallelJoysticks** (1 connections) — `src/core/Machine.hpp`
-- **StePadAnalog** (1 connections) — `src/core/Machine.hpp`
-- **StePads** (1 connections) — `src/core/Machine.hpp`
-- **left** (1 connections) — `src/core/Machine.hpp`
-- **on** (1 connections) — `src/core/Machine.hpp`
-- **right** (1 connections) — `src/core/Machine.hpp`
-- **x** (1 connections) — `src/core/Machine.hpp`
-- **y** (1 connections) — `src/core/Machine.hpp`
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 228](Community_228.md) (3 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 129](Community_129.md) (7 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 363](Community_363.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

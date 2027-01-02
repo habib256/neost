@@ -1,31 +1,28 @@
 # Community 814
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
-- **string** (7 connections)
-- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
-- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
-- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
-- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
-- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **Geo** (9 connections) — `src/libretro/Osk.cpp`
+- **kbW** (1 connections) — `src/libretro/Osk.cpp`
+- **sx** (1 connections) — `src/libretro/Osk.cpp`
+- **sy** (1 connections) — `src/libretro/Osk.cpp`
+- **top** (1 connections) — `src/libretro/Osk.cpp`
+- **x0** (1 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 193](Community_193.md) (7 shared connections)
-- [Community 102](Community_102.md) (7 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
+- [Community 586](Community_586.md) (4 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/libretro/Osk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

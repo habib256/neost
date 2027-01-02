@@ -1,6 +1,6 @@
 # Community 189
 
-> 64 nodes
+> 63 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
 - **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
 - **case_disk_control_state()** (6 connections) — `tools/run_libretro.py`
-- **case_state_touch_framing()** (6 connections) — `tools/run_libretro.py`
 - **case_tos_fallback_running()** (6 connections) — `tools/run_libretro.py`
 - **case_autorun()** (5 connections) — `tools/run_libretro.py`
 - **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
@@ -28,23 +27,24 @@
 - **setup()** (4 connections) — `tools/run_libretro.py`
 - **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
 - **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
+- **case_video_doubling()** (4 connections) — `tools/run_libretro.py`
 - **_flopwr_twice_prg()** (4 connections) — `tools/run_libretro.py`
-- *... and 39 more nodes in this community*
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
 - [Community 76](Community_76.md) (50 shared connections)
 - [Community 87](Community_87.md) (17 shared connections)
-- [Community 268](Community_268.md) (6 shared connections)
 - [Community 382](Community_382.md) (5 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 143](Community_143.md) (4 shared connections)
 - [Community 172](Community_172.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
+- [Community 735](Community_735.md) (3 shared connections)
 - [Community 546](Community_546.md) (2 shared connections)
 - [Community 86](Community_86.md) (2 shared connections)
-- [Community 435](Community_435.md) (2 shared connections)
 - [Community 204](Community_204.md) (2 shared connections)
 - [Community 234](Community_234.md) (2 shared connections)
+- [Community 578](Community_578.md) (2 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 169 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 167 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

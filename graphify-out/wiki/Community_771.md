@@ -1,26 +1,28 @@
 # Community 771
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Dest** (6 connections) — `src/core/Crossbar.hpp`
-- **Dac** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
-- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
+- **DacSample** (5 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::pendingDac()** (4 connections) — `src/core/Crossbar.cpp`
+- **vector** (1 connections)
+- **date** (1 connections) — `src/core/Crossbar.hpp`
+- **left** (1 connections) — `src/core/Crossbar.hpp`
+- **right** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 133](Community_133.md) (3 shared connections)
 
 ## Source Files
 
+- `src/core/Crossbar.cpp`
 - `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

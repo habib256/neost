@@ -1,25 +1,24 @@
 # Community 897
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **shforstv (2026-11-15)** (4 connections) — `docs/CASE_STUDIES.md`
-- **shforstv STE : réveil STOP après une HBL préarmée (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
-- **shforstv STF : flash après Espace, base relue pendant VSYNC** (1 connections) — `docs/CASE_STUDIES.md`
-- **shforstv STF : ligne suivante invalidée après Timer B** (1 connections) — `docs/CASE_STUDIES.md`
+- **retro_variable** (3 connections) — `src/libretro/libretro.h`
+- **key** (1 connections) — `src/libretro/libretro.h`
+- **value** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

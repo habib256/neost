@@ -1,63 +1,45 @@
 # Community 676
 
-> 45 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **CartridgeKey** (55 connections) — `src/io/CartridgeKey.hpp`
-- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
-- **CartridgeKey.cpp** (13 connections) — `src/io/CartridgeKey.cpp`
-- **Model** (8 connections) — `src/io/CartridgeKey.hpp`
-- **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
-- **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.rom4Listen()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.udsCycle()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.clockN()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **.setModel()** (5 connections) — `src/io/CartridgeKey.hpp`
-- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
-- **Ports, cartouches et clés** (5 connections) — `docs/IMPLEMENTED.md`
-- **.clock2()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.clock3()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.rom3Read()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.setLog()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.wantsUds()** (3 connections) — `src/io/CartridgeKey.hpp`
-- **.outputByte()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.armed()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **CartridgeKey::outputByte()** (2 connections) — `src/io/CartridgeKey.cpp`
-- **CartridgeKey::reset()** (2 connections) — `src/io/CartridgeKey.cpp`
-- **.rom4Read()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **.state()** (2 connections) — `src/io/CartridgeKey.hpp`
-- *... and 20 more nodes in this community*
+- **.rdStePads()** (8 connections) — `src/core/Bus.hpp`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rdFalconCfg()** (3 connections) — `src/core/Bus.hpp`
+- **Registres du COMBEL** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées** (2 connections) — `docs/archive/CHANGELOG_0.7.md`
+- **Sources et usages dans NeoST** (2 connections) — `docs/HARDWARE_SOURCES.md`
+- **Blitter** (1 connections) — `docs/MAME_DIVERGENCES.md`
+- **Écarts qu'une source de rang supérieur tranche** (1 connections) — `docs/MAME_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
-- [Community 505](Community_505.md) (6 shared connections)
-- [Community 290](Community_290.md) (5 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 428](Community_428.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 797](Community_797.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 373](Community_373.md) (2 shared connections)
+- [Community 718](Community_718.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/gui/App.cpp`
-- `src/io/CartridgeKey.cpp`
-- `src/io/CartridgeKey.hpp`
-- `tests/selftest_logic.cpp`
+- `docs/FALCON_BRINGUP.md`
+- `docs/HARDWARE_SOURCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/archive/CHANGELOG_0.7.md`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (69%)
-- INFERRED: 36 (31%)
+- EXTRACTED: 15 (60%)
+- INFERRED: 10 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

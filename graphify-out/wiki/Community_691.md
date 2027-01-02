@@ -1,36 +1,33 @@
 # Community 691
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
-- **bitPos** (1 connections) — `src/io/StxImage.hpp`
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **dataMark** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
-- **used** (1 connections) — `src/io/StxImage.hpp`
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
+- **cart** (1 connections) — `src/core/Machine.hpp`
+- **colorMonitor** (1 connections) — `src/core/Machine.hpp`
+- **falconBattery** (1 connections) — `src/core/Machine.hpp`
+- **falconMonitor** (1 connections) — `src/core/Machine.hpp`
+- **fpu** (1 connections) — `src/core/Machine.hpp`
+- **fpu68881** (1 connections) — `src/core/Machine.hpp`
+- **ttBattery** (1 connections) — `src/core/Machine.hpp`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

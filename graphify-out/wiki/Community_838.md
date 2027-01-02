@@ -1,30 +1,27 @@
 # Community 838
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10) : signalement et passes sous charge (dossier clos)** (7 connections) — `docs/archive/PERFORMANCE_SONOLUMINESZENZ_2026-12.md`
-- **Ce qui restait après l'allègement du rattrapage (2026-12-10)** (2 connections) — `docs/archive/PERFORMANCE_SONOLUMINESZENZ_2026-12.md`
-- **Lecture des mesures** (1 connections) — `docs/archive/PERFORMANCE_SONOLUMINESZENZ_2026-12.md`
-- **Mesures sous charge hôte (autre build en cours, charge 4,2 à 5,6)** (1 connections) — `docs/archive/PERFORMANCE_SONOLUMINESZENZ_2026-12.md`
-- **Recette des passes headless et GUI** (1 connections) — `docs/archive/PERFORMANCE_SONOLUMINESZENZ_2026-12.md`
-- **Signalement du 2026-12-09** (1 connections) — `docs/archive/PERFORMANCE_SONOLUMINESZENZ_2026-12.md`
+- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
+- **Aperture** (1 connections) — `src/gui/CrtParams.h`
+- **Dot** (1 connections) — `src/gui/CrtParams.h`
+- **Off** (1 connections) — `src/gui/CrtParams.h`
+- **Triad** (1 connections) — `src/gui/CrtParams.h`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 256](Community_256.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/PERFORMANCE_SONOLUMINESZENZ_2026-12.md`
+- `src/gui/CrtParams.h`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (88%)
-- INFERRED: 1 (12%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

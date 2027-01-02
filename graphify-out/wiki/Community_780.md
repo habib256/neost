@@ -1,6 +1,6 @@
 # Community 780
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
@@ -10,14 +10,14 @@
 - **path** (1 connections)
 - **by** (1 connections) — `src/gui/WelcomeWindow.cpp`
 - **packaged** (1 connections) — `src/gui/WelcomeWindow.cpp`
+- **source** (1 connections) — `src/gui/WelcomeWindow.cpp`
 - **title** (1 connections) — `src/gui/WelcomeWindow.cpp`
 - **what** (1 connections) — `src/gui/WelcomeWindow.cpp`
 
 ## Relationships
 
 - [Community 67](Community_67.md) (2 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
+- [Community 787](Community_787.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,27 +1,30 @@
 # Community 760
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **StKeyboardLayout.cpp** (3 connections) — `src/gui/StKeyboardLayout.cpp`
-- **keyCount()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
-- **keys()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
-- **size_t** (1 connections)
-- **Key** (1 connections)
+- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (7 connections) — `docs/IMPLEMENTED.md`
+- **IKBD HD6301** (2 connections) — `docs/IMPLEMENTED.md`
+- **ACIA clavier** (1 connections) — `docs/IMPLEMENTED.md`
+- **Clavier et souris de l'hôte, traces et pilotage** (1 connections) — `docs/IMPLEMENTED.md`
+- **MIDI** (1 connections) — `docs/IMPLEMENTED.md`
+- **MIDI de l'hôte : synthés, appareils, MTC** (1 connections) — `docs/IMPLEMENTED.md`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 665](Community_665.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeyboardLayout.cpp`
+- `docs/IMPLEMENTED.md`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (88%)
+- INFERRED: 1 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

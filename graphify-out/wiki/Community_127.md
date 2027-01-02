@@ -1,6 +1,6 @@
 # Community 127
 
-> 64 nodes
+> 63 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **UiMessage** (9 connections) — `src/gui/App.hpp`
 - **DebugLaunchCli** (8 connections) — `src/gui/App.hpp`
 - **string** (6 connections)
-- **recordStop()** (3 connections) — `src/gui/DebugWindows.cpp`
 - **vector** (3 connections)
 - **array** (2 connections)
 - **View** (2 connections)
@@ -29,23 +28,23 @@
 - **machineStop** (1 connections) — `src/gui/App.hpp`
 - **mark** (1 connections) — `src/gui/App.hpp`
 - **memo** (1 connections) — `src/gui/App.hpp`
-- *... and 39 more nodes in this community*
+- **stopClock** (1 connections) — `src/gui/App.hpp`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
 - [Community 1](Community_1.md) (9 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
 - [Community 241](Community_241.md) (2 shared connections)
 - [Community 98](Community_98.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/App.hpp`
-- `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (100%)
+- EXTRACTED: 77 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

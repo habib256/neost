@@ -1,6 +1,6 @@
 # Community 54
 
-> 116 nodes
+> 114 nodes
 
 ## Key Concepts
 
@@ -15,7 +15,6 @@
 - **.open()** (7 connections) — `src/audio/GmSynth.hpp`
 - **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
 - **.byteAt()** (6 connections) — `src/audio/GmSynth.hpp`
-- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
 - **.isOpen()** (6 connections) — `src/audio/GmSynth.hpp`
 - **Held** (5 connections) — `src/audio/GmSynth.hpp`
 - **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
@@ -29,22 +28,23 @@
 - **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
 - **Event** (4 connections) — `src/audio/GmSynth.hpp`
 - **.hold()** (4 connections) — `src/audio/GmSynth.hpp`
-- *... and 91 more nodes in this community*
+- **GmSynth::panic()** (4 connections) — `src/audio/GmSynth.cpp`
+- *... and 89 more nodes in this community*
 
 ## Relationships
 
-- [Community 541](Community_541.md) (10 shared connections)
-- [Community 41](Community_41.md) (9 shared connections)
+- [Community 541](Community_541.md) (11 shared connections)
 - [Community 94](Community_94.md) (8 shared connections)
+- [Community 41](Community_41.md) (7 shared connections)
 - [Community 44](Community_44.md) (7 shared connections)
 - [Community 67](Community_67.md) (6 shared connections)
-- [Community 436](Community_436.md) (5 shared connections)
-- [Community 40](Community_40.md) (4 shared connections)
-- [Community 899](Community_899.md) (4 shared connections)
-- [Community 787](Community_787.md) (3 shared connections)
+- [Community 727](Community_727.md) (5 shared connections)
+- [Community 787](Community_787.md) (4 shared connections)
+- [Community 160](Community_160.md) (3 shared connections)
 - [Community 505](Community_505.md) (3 shared connections)
-- [Community 727](Community_727.md) (3 shared connections)
 - [Community 381](Community_381.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
 
 ## Source Files
 
@@ -58,14 +58,12 @@
 - `src/audio/Mt32Synth.hpp`
 - `src/gui/App.cpp`
 - `src/gui/AppLoop.cpp`
-- `src/net/HayesModem.hpp`
-- `src/net/MidiRing.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 182 (72%)
-- INFERRED: 70 (28%)
+- EXTRACTED: 179 (73%)
+- INFERRED: 65 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

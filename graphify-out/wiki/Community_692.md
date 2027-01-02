@@ -1,34 +1,31 @@
 # Community 692
 
-> 11 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/touch_hold_logic.cpp`
-- **.fireSeen()** (1 connections) — `tests/touch_hold_logic.cpp`
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/touch_hold_logic.cpp`
-- **live** (1 connections) — `tests/touch_hold_logic.cpp`
-- **mfp** (1 connections) — `tests/touch_hold_logic.cpp`
-- **out** (1 connections) — `tests/touch_hold_logic.cpp`
-- **sched** (1 connections) — `tests/touch_hold_logic.cpp`
+- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **cd** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mountedPath** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **noFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **path** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **readOnly** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **unpacked** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 899](Community_899.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
+- [Community 23](Community_23.md) (8 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/touch_hold_logic.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,14 +1,12 @@
 # Community 484
 
-> 16 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **Builds spécialisés** (9 connections) — `DEV.md`
-- **neost_set_ikbd_rom()** (6 connections) — `src/web/main_web.cpp`
 - **pickBootRom()** (6 connections) — `src/web/main_web.cpp`
 - **presetQuery()** (6 connections) — `src/web/main_web.cpp`
-- **0.7.8 — MegaDemo : page web légère et tactile, wakestate du ST au choix (2026-12-17)** (6 connections) — `docs/archive/CHANGELOG_0.7.md`
 - **neost_pick_boot_rom()** (5 connections) — `src/web/main_web.cpp`
 - **WebAssembly : fichiers à la demande** (4 connections) — `DEV.md`
 - **neost_midi_ready()** (3 connections) — `src/web/main_web.cpp`
@@ -23,28 +21,22 @@
 
 ## Relationships
 
-- [Community 68](Community_68.md) (12 shared connections)
-- [Community 173](Community_173.md) (2 shared connections)
-- [Community 474](Community_474.md) (2 shared connections)
-- [Community 259](Community_259.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 436](Community_436.md) (1 shared connections)
+- [Community 68](Community_68.md) (9 shared connections)
+- [Community 718](Community_718.md) (3 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 - [Community 668](Community_668.md) (1 shared connections)
 - [Community 59](Community_59.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
 
 ## Source Files
 
 - `DEV.md`
-- `docs/archive/CHANGELOG_0.7.md`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (70%)
-- INFERRED: 12 (30%)
+- EXTRACTED: 23 (77%)
+- INFERRED: 7 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

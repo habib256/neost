@@ -1,38 +1,33 @@
 # Community 733
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **printTop()** (10 connections) — `src/headless/HeatReport.hpp`
-- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
-- **symbolSuffix()** (5 connections) — `src/headless/HeatReport.hpp`
-- **displayAddress()** (4 connections) — `src/headless/HeatReport.hpp`
-- **Bus** (2 connections)
-- **HeatMap** (2 connections)
-- **SymbolTable** (2 connections)
-- **string** (1 connections)
-- **Machine** (1 connections)
-- **Options** (1 connections)
+- **CdRequest** (10 connections) — `src/gui/ConfigWindow.hpp`
+- **.pending()** (2 connections) — `src/gui/ConfigWindow.hpp`
+- **string** (2 connections)
+- **drive** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **eject** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **force** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **insert** (1 connections) — `src/gui/ConfigWindow.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/HeatReport.hpp`
+- `src/gui/ConfigWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (74%)
-- INFERRED: 6 (26%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

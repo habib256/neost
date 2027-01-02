@@ -1,44 +1,37 @@
 # Community 653
 
-> 14 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **NfVdiActivity** (10 connections) — `src/core/NfVdi.hpp`
-- **Démarrage accéléré, aide et arrêt propre** (6 connections) — `docs/WORKSTATION.md`
-- **.vdiActivity()** (4 connections) — `src/core/NatFeats.hpp`
-- **.activity()** (3 connections) — `src/core/NfVdi.hpp`
-- **Démarrage accéléré** (3 connections) — `docs/WORKSTATION.md`
-- **.commandCount()** (2 connections) — `src/io/FalconIde.hpp`
-- **calls** (1 connections) — `src/core/NfVdi.hpp`
-- **mouse** (1 connections) — `src/core/NfVdi.hpp`
-- **opens** (1 connections) — `src/core/NfVdi.hpp`
-- **texts** (1 connections) — `src/core/NfVdi.hpp`
-- **Aide à l'arrivée** (1 connections) — `docs/WORKSTATION.md`
-- **Arrêt propre** (1 connections) — `docs/WORKSTATION.md`
-- **Limites de l'aide et de l'arrêt** (1 connections) — `docs/WORKSTATION.md`
-- **Messages attendus au journal** (1 connections) — `docs/WORKSTATION.md`
+- **ModemPort** (15 connections) — `src/net/HayesModem.hpp`
+- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.hpp`
+- **unique_ptr** (2 connections)
+- **.baud()** (1 connections) — `src/net/HayesModem.hpp`
+- **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (1 connections) — `src/net/HayesModem.hpp`
+- **.dtr()** (1 connections) — `src/net/HayesModem.hpp`
+- **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
+- **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
+- **Mfp** (1 connections)
 
 ## Relationships
 
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 504](Community_504.md) (2 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 509](Community_509.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
+- [Community 555](Community_555.md) (3 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 654](Community_654.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/WORKSTATION.md`
-- `src/core/NatFeats.hpp`
-- `src/core/NfVdi.hpp`
-- `src/io/FalconIde.hpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (86%)
-- INFERRED: 3 (14%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

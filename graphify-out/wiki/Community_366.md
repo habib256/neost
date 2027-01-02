@@ -1,10 +1,14 @@
 # Community 366
 
-> 14 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **FoundSector** (17 connections) — `src/io/IpfImage.cpp`
+- **StxStats** (13 connections) — `src/io/IpfImage.hpp`
+- **findSectors()** (8 connections) — `src/io/IpfImage.cpp`
+- **readDataField()** (7 connections) — `src/io/IpfImage.cpp`
+- **crc16Ccitt()** (4 connections) — `src/io/IpfImage.cpp`
 - **data** (2 connections) — `src/io/IpfImage.cpp`
 - **bitPos** (1 connections) — `src/io/IpfImage.cpp`
 - **crcSeed** (1 connections) — `src/io/IpfImage.cpp`
@@ -18,18 +22,30 @@
 - **readTimeUs** (1 connections) — `src/io/IpfImage.cpp`
 - **status** (1 connections) — `src/io/IpfImage.cpp`
 - **timing** (1 connections) — `src/io/IpfImage.cpp`
+- **dataCrcErrors** (1 connections) — `src/io/IpfImage.hpp`
+- **deleted** (1 connections) — `src/io/IpfImage.hpp`
+- **fuzzySectors** (1 connections) — `src/io/IpfImage.hpp`
+- **idCrcErrors** (1 connections) — `src/io/IpfImage.hpp`
+- **noData** (1 connections) — `src/io/IpfImage.hpp`
+- **sectors** (1 connections) — `src/io/IpfImage.hpp`
+- **timedSectors** (1 connections) — `src/io/IpfImage.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 610](Community_610.md) (5 shared connections)
+- [Community 610](Community_610.md) (11 shared connections)
+- [Community 588](Community_588.md) (2 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/IpfImage.cpp`
+- `src/io/IpfImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 43 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 89
 
-> 88 nodes
+> 87 nodes
 
 ## Key Concepts
 
@@ -23,39 +23,37 @@
 - **.page0Write()** (4 connections) — `src/io/Ne2000.hpp`
 - **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
 - **.loopMode()** (4 connections) — `src/io/Ne2000.hpp`
-- **.nicReset()** (4 connections) — `src/net/NetBackend.hpp`
 - **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
 - **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
 - **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
 - **.multicastHit()** (3 connections) — `src/io/Ne2000.hpp`
 - **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
-- *... and 63 more nodes in this community*
+- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
+- *... and 62 more nodes in this community*
 
 ## Relationships
 
-- [Community 69](Community_69.md) (6 shared connections)
-- [Community 291](Community_291.md) (5 shared connections)
-- [Community 509](Community_509.md) (3 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
+- [Community 899](Community_899.md) (4 shared connections)
+- [Community 291](Community_291.md) (4 shared connections)
 - [Community 292](Community_292.md) (3 shared connections)
-- [Community 505](Community_505.md) (2 shared connections)
-- [Community 899](Community_899.md) (2 shared connections)
+- [Community 727](Community_727.md) (3 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
 - [Community 757](Community_757.md) (2 shared connections)
-- [Community 727](Community_727.md) (2 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Ne2000.cpp`
 - `src/io/Ne2000.hpp`
-- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 150 (79%)
-- INFERRED: 39 (21%)
+- EXTRACTED: 149 (80%)
+- INFERRED: 37 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

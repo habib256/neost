@@ -1,11 +1,11 @@
 # Community 106
 
-> 56 nodes
+> 54 nodes
 
 ## Key Concepts
 
 - **StePads** (55 connections) — `src/io/StePads.hpp`
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (7 connections) — `docs/IMPLEMENTED.md`
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (9 connections) — `TODO.md`
 - **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
 - **.sel()** (4 connections) — `src/io/StePads.hpp`
 - **.readAnalog()** (3 connections) — `src/io/StePads.hpp`
@@ -13,7 +13,7 @@
 - **Joypads STE** (3 connections) — `docs/IMPLEMENTED.md`
 - **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
 - **.stickData()** (2 connections) — `src/io/StePads.hpp`
-- **IKBD HD6301** (2 connections) — `docs/IMPLEMENTED.md`
+- **3.2 MFP 68901** (2 connections) — `TODO.md`
 - **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (2 connections) — `TODO.md`
 - **.noteLowByteRead()** (1 connections) — `src/io/StePads.hpp`
 - **.resetSelect()** (1 connections) — `src/io/StePads.hpp`
@@ -29,18 +29,22 @@
 - **DOWN** (1 connections) — `src/io/StePads.hpp`
 - **FIRE** (1 connections) — `src/io/StePads.hpp`
 - **hasAnalog_** (1 connections) — `src/io/StePads.hpp`
-- *... and 31 more nodes in this community*
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 767](Community_767.md) (2 shared connections)
-- [Community 258](Community_258.md) (2 shared connections)
+- [Community 826](Community_826.md) (2 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
 - [Community 899](Community_899.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 665](Community_665.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
+- [Community 666](Community_666.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 760](Community_760.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 718](Community_718.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 63 (88%)
+- EXTRACTED: 65 (88%)
 - INFERRED: 9 (12%)
 - AMBIGUOUS: 0 (0%)
 

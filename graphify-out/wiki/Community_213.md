@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Profiler** (20 connections) — `src/core/Profiler.hpp`
+- **Profiler** (19 connections) — `src/core/Profiler.hpp`
 - **drawProfilerWindow()** (15 connections) — `src/gui/ProfilerWindow.cpp`
 - **testProfilerPure()** (11 connections) — `tests/debugger_tools_logic.cpp`
 - **Row** (10 connections) — `src/core/Profiler.hpp`
@@ -33,15 +33,13 @@
 
 ## Relationships
 
-- [Community 727](Community_727.md) (6 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 228](Community_228.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 67](Community_67.md) (7 shared connections)
+- [Community 194](Community_194.md) (7 shared connections)
 - [Community 98](Community_98.md) (3 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 727](Community_727.md) (2 shared connections)
+- [Community 718](Community_718.md) (1 shared connections)
 - [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
@@ -54,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (70%)
+- EXTRACTED: 71 (70%)
 - INFERRED: 31 (30%)
 - AMBIGUOUS: 0 (0%)
 

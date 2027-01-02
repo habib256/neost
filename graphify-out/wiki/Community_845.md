@@ -1,31 +1,25 @@
 # Community 845
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Borders** (7 connections) — `src/core/BeamInspect.hpp`
-- **bordersOf()** (4 connections) — `src/core/BeamInspect.cpp`
-- **bottom** (1 connections) — `src/core/BeamInspect.hpp`
-- **left** (1 connections) — `src/core/BeamInspect.hpp`
-- **right** (1 connections) — `src/core/BeamInspect.hpp`
-- **top** (1 connections) — `src/core/BeamInspect.hpp`
+- **Vidéo du TT : modes, palette et balayage** (4 connections) — `docs/TT_BRINGUP.md`
+- **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
+- **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
+- **TT-high (ECL), duochrome, fréquences de balayage et quartz** (1 connections) — `docs/TT_BRINGUP.md`
 
 ## Relationships
 
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 568](Community_568.md) (1 shared connections)
-- [Community 564](Community_564.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BeamInspect.cpp`
-- `src/core/BeamInspect.hpp`
+- `docs/TT_BRINGUP.md`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,12 +1,12 @@
 # Community 142
 
-> 45 nodes
+> 53 nodes
 
 ## Key Concepts
 
 - **run()** (40 connections) — `src/headless/Server.cpp`
 - **Debugger** (18 connections) — `src/headless/Server.cpp`
-- **.onStop()** (15 connections) — `src/core/BreakList.hpp`
+- **Options** (13 connections) — `src/headless/Server.hpp`
 - **.describe()** (11 connections) — `src/headless/Server.cpp`
 - **string** (11 connections)
 - **Machine** (9 connections)
@@ -20,7 +20,6 @@
 - **runningTextBase()** (5 connections) — `src/headless/Server.cpp`
 - **.digits()** (4 connections) — `src/headless/Server.cpp`
 - **.symToken()** (4 connections) — `src/headless/Server.cpp`
-- **.forgetStop()** (4 connections) — `src/core/BreakList.hpp`
 - **hexN()** (4 connections) — `src/headless/Server.cpp`
 - **resumeCpu()** (4 connections) — `src/headless/Server.cpp`
 - **words()** (4 connections) — `src/headless/Server.cpp`
@@ -29,33 +28,34 @@
 - **prgTextSize()** (3 connections) — `src/headless/Server.cpp`
 - **reply()** (3 connections) — `src/headless/Server.cpp`
 - **splitFirst()** (3 connections) — `src/headless/Server.cpp`
-- *... and 20 more nodes in this community*
+- **data** (2 connections) — `src/headless/Server.cpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (15 shared connections)
-- [Community 27](Community_27.md) (10 shared connections)
-- [Community 186](Community_186.md) (9 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 182](Community_182.md) (5 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 541](Community_541.md) (3 shared connections)
-- [Community 194](Community_194.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
-- [Community 177](Community_177.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 67](Community_67.md) (16 shared connections)
+- [Community 98](Community_98.md) (8 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 541](Community_541.md) (5 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 194](Community_194.md) (3 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
+- [Community 315](Community_315.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BreakList.hpp`
 - `src/core/Cpu68k.hpp`
 - `src/headless/Server.cpp`
+- `src/headless/Server.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (64%)
-- INFERRED: 51 (36%)
+- EXTRACTED: 96 (69%)
+- INFERRED: 43 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

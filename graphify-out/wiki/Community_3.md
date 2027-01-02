@@ -1,65 +1,71 @@
 # Community 3
 
-> 25 nodes
+> 98 nodes
 
 ## Key Concepts
 
-- **.keyEvent()** (13 connections) — `src/io/Ikbd.hpp`
-- **ACIA, IKBD et MIDI — écarts voulus (ne pas réaligner)** (12 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setJoystick()** (11 connections) — `src/io/Ikbd.hpp`
-- **.debounceJoysticks()** (8 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onAutoSend()** (8 connections) — `src/io/Ikbd.cpp`
-- **.clockSciRx()** (7 connections) — `src/io/Ikbd.hpp`
-- **.runMcu()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoInput()** (6 connections) — `src/io/Ikbd.hpp`
-- **.restore()** (5 connections) — `tests/ikbd_held_logic.cpp`
-- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Ikbd::mcuLineLow()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::mcuMouse()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **Ikbd::receiveMcu()** (4 connections) — `src/io/IkbdMcu.cpp`
-- **.customReadDispatch()** (3 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
-- **.mcuLineLow()** (2 connections) — `src/io/Ikbd.hpp`
-- **.onMcuSlice()** (2 connections) — `src/io/Ikbd.hpp`
-- **.keys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.keys()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **Fenêtre « Keyboard » : le clavier ST en photo, toutes ses touches cliquables (2026-08-21)** (2 connections) — `docs/archive/CHANGELOG_0.5_et_avant.md`
-- **ACIA, IKBD et MIDI — refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Held** (1 connections)
-- **ACIA, IKBD et MIDI — faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **ACIA, IKBD et MIDI — écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **IKBD d'après la ROM 6301** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Bus.cpp** (142 connections) — `src/core/Bus.cpp`
+- **.peekMapped8()** (31 connections) — `src/core/Bus.hpp`
+- **.read8Slow()** (30 connections) — `src/core/Bus.hpp`
+- **.normalizeAddress()** (30 connections) — `src/core/Bus.hpp`
+- **.mmuTranslate()** (29 connections) — `src/core/Bus.hpp`
+- **.wide32()** (27 connections) — `src/core/Bus.hpp`
+- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
+- **.busFault()** (23 connections) — `src/core/Bus.hpp`
+- **.peek8()** (22 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (20 connections) — `src/core/Bus.hpp`
+- **.mmioWrite8()** (17 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (17 connections) — `src/core/Bus.hpp`
+- **Bus — écarts voulus (ne pas réaligner)** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.busFaultNSlow()** (14 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (14 connections) — `src/core/Bus.hpp`
+- **.ramAt()** (14 connections) — `src/core/Bus.hpp`
+- **.stRamWindowEnd()** (14 connections) — `src/core/Bus.hpp`
+- **3. Les optimisations, et ce qu'elles paient** (13 connections) — `docs/PERFORMANCE.md`
+- **.hostRamPtr()** (12 connections) — `src/core/Bus.hpp`
+- **.pokeRam8()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.novaMemorySelect()** (11 connections) — `src/core/Bus.hpp`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **DmaSound::fifoRefill()** (10 connections) — `src/core/DmaSound.cpp`
+- *... and 73 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (14 shared connections)
-- [Community 71](Community_71.md) (13 shared connections)
-- [Community 6](Community_6.md) (13 shared connections)
-- [Community 170](Community_170.md) (5 shared connections)
-- [Community 899](Community_899.md) (3 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 14](Community_14.md) (90 shared connections)
+- [Community 20](Community_20.md) (36 shared connections)
+- [Community 718](Community_718.md) (32 shared connections)
+- [Community 27](Community_27.md) (18 shared connections)
+- [Community 899](Community_899.md) (16 shared connections)
+- [Community 59](Community_59.md) (14 shared connections)
+- [Community 193](Community_193.md) (13 shared connections)
+- [Community 98](Community_98.md) (13 shared connections)
+- [Community 727](Community_727.md) (12 shared connections)
+- [Community 182](Community_182.md) (11 shared connections)
+- [Community 81](Community_81.md) (11 shared connections)
+- [Community 5](Community_5.md) (10 shared connections)
 
 ## Source Files
 
+- `DEV.md`
+- `TODO.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
 - `docs/archive/CHANGELOG_0.5_et_avant.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/IkbdMcu.cpp`
-- `tests/ikbd_held_logic.cpp`
-- `tests/ikbd_output_capacity_logic.cpp`
-- `tests/ikbd_pause_logic.cpp`
+- `docs/archive/CHANGELOG_0.6.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/MmuGlue.hpp`
+- `src/io/Nova.hpp`
+- `tests/mmu_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (52%)
-- INFERRED: 43 (48%)
+- EXTRACTED: 300 (44%)
+- INFERRED: 380 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

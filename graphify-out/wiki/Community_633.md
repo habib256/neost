@@ -1,42 +1,43 @@
 # Community 633
 
-> 15 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **ConfigPath.cpp** (12 connections) — `src/util/ConfigPath.cpp`
-- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
-- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
-- **string** (6 connections)
-- **profilesDirFor()** (5 connections) — `src/util/ConfigPath.cpp`
-- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
-- **dirOf()** (4 connections) — `src/util/ConfigPath.cpp`
-- **workstationsDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
-- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
-- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
-- **function** (1 connections)
-- **string** (1 connections)
-- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
-- **env** (1 connections) — `src/util/ConfigPath.hpp`
-- **exists** (1 connections) — `src/util/ConfigPath.hpp`
+- **HostFile.cpp** (12 connections) — `src/util/HostFile.cpp`
+- **system_error** (8 connections)
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
+- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
+- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
+- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
+- **error_code** (1 connections)
+- **size_t** (1 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 75](Community_75.md) (4 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 727](Community_727.md) (2 shared connections)
-- [Community 505](Community_505.md) (1 shared connections)
+- [Community 75](Community_75.md) (7 shared connections)
+- [Community 727](Community_727.md) (5 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
 - [Community 757](Community_757.md) (1 shared connections)
+- [Community 459](Community_459.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
 - `src/util/ConfigPath.cpp`
-- `src/util/ConfigPath.hpp`
+- `src/util/HostFile.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 39 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

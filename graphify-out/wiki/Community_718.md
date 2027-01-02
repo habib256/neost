@@ -1,49 +1,78 @@
 # Community 718
 
-> 10 nodes
+> 121 nodes
 
 ## Key Concepts
 
-- **.frameCycles()** (15 connections) — `src/core/Machine.hpp`
+- **MachineType** (102 connections) — `src/core/MachineType.hpp`
+- **machineHas68030()** (59 connections) — `src/core/MachineType.hpp`
+- **MachineType.hpp** (55 connections) — `src/core/MachineType.hpp`
+- **.reconfigure()** (50 connections) — `src/core/Machine.hpp`
+- **machineIsSte()** (41 connections) — `src/core/MachineType.hpp`
+- **Machine::Machine()** (26 connections) — `src/core/Machine.cpp`
+- **machineName()** (23 connections) — `src/core/MachineType.hpp`
+- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
+- **.adjustMachineForTos()** (15 connections) — `src/core/Machine.hpp`
+- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
 - **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
-- **produceAudioFrame()** (9 connections) — `src/web/main_web.cpp`
-- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
-- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
-- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (5 connections) — `docs/archive/CHANGELOG_0.7.md`
-- **.claimsDmaSnd()** (2 connections) — `src/core/Bus.hpp`
-- **filterAudio()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause : relevé du 2026-11-10 (dossier clos)** (13 connections) — `docs/archive/HYPOTHESES_ST_2026-11-10.md`
+- **Quartz** (12 connections) — `src/core/Pacing.hpp`
+- **mmioNeedsBetterMachine()** (12 connections) — `src/core/MachineType.hpp`
+- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
+- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
+- **memConfigForBytes()** (11 connections) — `src/core/MachineType.hpp`
+- **Hypothèses ST encore en place** (11 connections) — `docs/HYPOTHESES_ST.md`
+- **CpuCore** (10 connections) — `src/core/Cpu68k.hpp`
+- **.loadTos()** (10 connections) — `src/core/Bus.hpp`
+- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
+- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **tosUnsupportedMachine()** (10 connections) — `src/core/MachineType.hpp`
+- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
+- *... and 96 more nodes in this community*
 
 ## Relationships
 
-- [Community 121](Community_121.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 428](Community_428.md) (3 shared connections)
-- [Community 200](Community_200.md) (3 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 436](Community_436.md) (2 shared connections)
-- [Community 734](Community_734.md) (2 shared connections)
-- [Community 363](Community_363.md) (1 shared connections)
-- [Community 634](Community_634.md) (1 shared connections)
+- [Community 41](Community_41.md) (35 shared connections)
+- [Community 3](Community_3.md) (32 shared connections)
+- [Community 23](Community_23.md) (26 shared connections)
+- [Community 787](Community_787.md) (25 shared connections)
+- [Community 67](Community_67.md) (24 shared connections)
+- [Community 505](Community_505.md) (23 shared connections)
+- [Community 14](Community_14.md) (18 shared connections)
+- [Community 10](Community_10.md) (18 shared connections)
+- [Community 141](Community_141.md) (17 shared connections)
+- [Community 100](Community_100.md) (17 shared connections)
+- [Community 27](Community_27.md) (16 shared connections)
+- [Community 71](Community_71.md) (16 shared connections)
 
 ## Source Files
 
-- `docs/archive/CHANGELOG_0.7.md`
-- `src/android/main_android.cpp`
+- `TODO.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/archive/CHANGELOG_0.5_et_avant.md`
+- `docs/archive/HYPOTHESES_ST_2026-11-10.md`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Framing.cpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/libretro/neost_libretro.cpp`
-- `src/web/main_web.cpp`
+- `src/core/Pacing.hpp`
+- `src/core/VideoGlue.cpp`
+- `src/gui/App.cpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/MachineSummary.hpp`
+- `src/gui/TosInstall.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (35%)
-- INFERRED: 37 (65%)
+- EXTRACTED: 339 (48%)
+- INFERRED: 363 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

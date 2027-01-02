@@ -1,6 +1,6 @@
 # Community 74
 
-> 42 nodes
+> 47 nodes
 
 ## Key Concepts
 
@@ -29,16 +29,16 @@
 - **LzmaProps_Decode()** (6 connections) — `extern/lzma/LzmaDec.c`
 - **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
 - **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
-- *... and 17 more nodes in this community*
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 356](Community_356.md) (16 shared connections)
-- [Community 164](Community_164.md) (14 shared connections)
+- [Community 164](Community_164.md) (15 shared connections)
+- [Community 356](Community_356.md) (15 shared connections)
 - [Community 285](Community_285.md) (9 shared connections)
 - [Community 101](Community_101.md) (6 shared connections)
+- [Community 293](Community_293.md) (5 shared connections)
 - [Community 123](Community_123.md) (5 shared connections)
-- [Community 293](Community_293.md) (4 shared connections)
 - [Community 305](Community_305.md) (4 shared connections)
 - [Community 620](Community_620.md) (2 shared connections)
 - [Community 67](Community_67.md) (2 shared connections)
@@ -48,12 +48,14 @@
 
 - `extern/lzma/7zTypes.h`
 - `extern/lzma/Lzma2Dec.c`
+- `extern/lzma/Lzma2Dec.h`
 - `extern/lzma/LzmaDec.c`
+- `extern/lzma/LzmaDec.h`
 
 ## Audit Trail
 
-- EXTRACTED: 172 (92%)
-- INFERRED: 14 (8%)
+- EXTRACTED: 180 (93%)
+- INFERRED: 14 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---
