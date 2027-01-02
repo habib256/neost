@@ -2002,6 +2002,14 @@ Enraged (Avena & Digital Chaos), Espace. ✅ plasmas pleins, damier, logos ; pla
 
 Depuis le 2026-12-31, plus de long écran blanc (la démo attend le repère 8 de sa musique, présent des trames 16072 à 16392, et l’atteint vers 16280) et motifs sur toute la largeur (`Videl::deWords`).
 
+**Boule violette (2027-01-02)**. Sur Falcon RGB, 4 Mo, EmuTOS 512 US, lancer `AVENA_DC.PRG`
+depuis C: et appuyer sur Espace à la trame 1000. Vers la trame 18 000, la démo ouvre puis referme
+un rideau en déplaçant VBE et VBB toutes les deux trames. La 0.8.1 masquait le bas à l’écriture
+de VBB puis remontrait l’image entière à la trame suivante. Pour VDB/VDE = 87/567 et VBE/VBB = 245/415,
+la dernière ligne colorée passait ainsi de 81 à 119 (origine 0). Elle reste à 81 sur les deux trames
+depuis la correction de `Videl::verticalFlags`. Le test `testVerticalCurtain` vérifie les deux bords,
+avec et sans doublage, et le maintien du DE sous le noir.
+
 Le sol noir par éclairs de la scène 3D existe sur le vrai Falcon ([A] 16 éclairs sur la vidéo) : la démo coupe le cache de données pendant le remplissage, et le compteur que l’interruption du Timer B écrit alors peut rester périmé dans le cache ([B] MC68030 UM § 6.3.1.6). Mais cette interruption lit d’abord, relativement au PC, un pointeur placé 8 octets avant le compteur. [B] § 6.1.2, p. 6-6 : le cache garde ces lectures et son étiquette porte FC0 à FC2 ; la ligne change donc d’étiquette et le compteur est relu en mémoire. NeoST ne faisait ni l’un ni l’autre jusqu’au 2026-12-31 (92 éclairs sur la scène, à 50 images/s). Depuis, l’éclair ne dépend plus que de l’adresse de chargement : aucun quand les deux variables partagent une ligne (EmuTOS, TOS 4.04 sans résident), 22 à 25 à 25 images/s quand la démo est chargée 8 octets plus loin. [F] La machine filmée était dans le second cas ; un relevé de l’adresse de chargement le dirait.
 
 Hatari a03cd7c3 : ❌ plasmas en bandes dédoublées (« updated only in narrow strips »). Autre point ouvert du titre : TODO, « Enraged : scène 3D 6 % trop lente ».

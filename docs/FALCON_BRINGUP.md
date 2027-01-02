@@ -888,7 +888,11 @@ montants de DOTCK en 256 couleurs, un en couleurs directes, sur 37 000 lignes ; 
   [D] Falcon_MiSTer ; la spécification A5, [B], nomme des compteurs DE/Blank et ne parle
   d’aucun registre tampon, ce qui ne date pas la prise d’effet) : au début de chaque ligne, VDB/VDE disent si elle est affichée (Timer B, rendu ;
   une ligne qui ne l’est plus prend la bordure et le compteur vidéo s’arrête), VBB/VBE si
-  elle est effacée (noire), VFT si la trame finit (`Machine::onHbl`). HBE et HBB (fenêtre
+  elle est effacée (noire), VFT si la trame finit (`Machine::onHbl`). Depuis le 2027-01-02,
+  VBE et VBB masquent aussi l’intérieur du DE quand leurs valeurs restent fixes, sans arrêter
+  les lectures vidéo. VBE négatif laisse le haut visible ([D] Falcon_MiSTer, `rtl/falcon/falcon_videl.sv:773-776`
+  @ `55f6a48f`). [F] L’arrondi à la ligne dans le DE prend VDB pour origine. Une capture RGB
+  avec VBE et VBB décalés d’une demi-ligne permettrait de le vérifier. HBE et HBB (fenêtre
   visible, noire au-dehors dans la durée de la ligne, DE compris) et LWD (durée du DE)
   sont latchés à chaque ligne. Le doublage (VMD bit 0) posé en cours de trame agit par paires de lignes depuis le
   2026-12-30 (`Videl::doubledFlags`, [A] vidéo d’Enraged sur un Falcon). Restent à la trame l’entrelacé, un doublage retiré après le début d’une trame doublée, et la
